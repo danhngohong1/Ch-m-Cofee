@@ -1,129 +1,103 @@
 # Tài liệu Đặc tả & Định hướng Thiết kế Logo — Chạm Coffee & Tea
 
-> **Trạng thái:** **Đã chốt Brief & Direction A** (Hoàn tất Phases 1–3, sẵn sàng chuyển sang Phase 4 — Dựng Vector SVG khi có yêu cầu).  
-> **Phạm vi hiện tại:** Tài liệu chiến lược & đặc tả thiết kế (*chưa viết code SVG, chưa tạo ảnh*).  
-> **Phương pháp luận:** Xây dựng theo bộ skill [`logo-design`](../plugins/elite-workflows-and-taste/skills/logo-design/SKILL.md) và nguyên tắc kiểm soát bản quyền từ [`logo-image-design`](../plugins/vietnam-agentic-skills/skills/logo-image-design/SKILL.md).
+> **Trạng thái:** **Đã chốt Hướng thiết kế (Mẫu 2 — Nordic / Swiss Editorial · Architectural Stencil)** — sẵn sàng dựng file vector SVG chuẩn sản xuất & bộ nhận diện khi có yêu cầu.  
+> **Phương pháp luận:** Xây dựng theo bộ skill [`logo-design`](../plugins/elite-workflows-and-taste/skills/logo-design/SKILL.md) và nguyên tắc kiểm soát tài sản & bản quyền từ [`logo-image-design`](../plugins/vietnam-agentic-skills/skills/logo-image-design/SKILL.md).
 
 ---
 
 ## 1. Triết lý & Định vị cốt lõi
 
-Theo nguyên lý thiết kế nhận diện chuyên nghiệp, **logo là dấu hiệu nhận diện (identifier), không phải tranh minh họa (illustration)**. Với định vị **tối giản, tinh tế** và câu chuyện sản phẩm **cà phê thủ công Tây Nguyên × matcha Nhật Bản**, việc chọn **logo chữ in hoa cách điệu (`CHẠM`)** không vẽ vời là lựa chọn chiến lược rất chuẩn:
+Theo nguyên lý thiết kế nhận diện chuyên nghiệp, **logo là dấu hiệu nhận diện (identifier), không phải tranh minh họa (illustration)**. Với định vị **tối giản, tinh tế** và câu chuyện sản phẩm **cà phê thủ công Tây Nguyên × matcha Nhật Bản**, việc chốt hướng **Nordic / Swiss Editorial — Architectural Stencil** cho chữ in hoa **`CHẠM`** đạt trọn 5 giá trị chiến lược:
 
-1. **Nhận diện, không diễn giải (*Identify, don't explain*):** Không vẽ núi đồi Tây Nguyên, hạt cà phê, tách bốc khói hay chổi đánh trà Chasen lên logo. Tinh thần *thủ công* và *tối giản* được thể hiện qua **tỷ lệ chữ chuẩn xác, khoảng thở rộng và độ sắc nét của từng đường nét**.
-2. **Tối giản nhưng có điểm sở hữu (*Simple, but not plain*):** Không dùng font mặc định gõ ra là xong. Điểm sở hữu độc bản nằm ở **dấu nặng (`.`) của chữ `Ạ`** — biến hóa thành **"Điểm Chạm"** tinh tế và trở thành sợi dây nối giữa chữ **`CHẠM`** với icon rút gọn **`C.`**.
-3. **Một ý tưởng duy nhất (*One idea*):** Giải thích trọn vẹn trong 1 câu, đọc đúng ngay trong < 1 giây ở cả kích thước nhỏ `16 px` lẫn biển hiệu mặt tiền lớn.
-4. **Phá vỡ lối mòn màu sắc ngành F&B (*Owning a colour*):** Trong thị trường cà phê & trà bị phủ kín bởi nâu, be và xanh lá, bộ màu **Xanh nước biển · Đen · Trắng** giúp **Chạm** tách biệt tức thì khỏi đám đông và tôn bật màu nâu cà phê cũng như sắc xanh matcha trong thực tế sử dụng.
-5. **Đen–trắng trước, màu sắc sau (*Black first*):** Khi bước sang Phase 4, mọi biến thể của Direction A vẫn được dựng và nghiệm thu trên **đen–trắng** trước để bảo đảm hình khối đủ vững trước khi áp màu xanh nước biển.
+1. **Nhận diện, không diễn giải (*Identify, don't explain*):** Không vẽ hạt cà phê, ly bốc khói, núi đồi hay lá trà. Tinh thần *thủ công chuẩn mực* và *tối giản* được truyền tải trực tiếp bằng **tỷ lệ chữ kiến trúc, khe thở stencil sắc nét và khoảng trắng rộng**.
+2. **Định nghĩa lại chữ "CHẠM" bằng hình học (*Concept over decoration*):** Các **khe cắt stencil mảnh có chủ đích** tại khớp nối của `C – H – Ạ – M` tạo hiệu ứng ánh sáng xuyên qua chữ — các nét đứng sát nhau ở **khoảnh khắc "sắp chạm"** (vừa diễn tả nghĩa từ *"Chạm"*, vừa gợi tinh thần khoảng thở *Ma — 間* của thẩm mỹ Nhật Bản).
+3. **Một điểm nhấn sở hữu duy nhất (*One ownable twist*):** Dấu nặng dưới chữ **`Ạ`** được điêu khắc thành **hình thoi / kim cương xoay 45° (Geometric Diamond)** màu **Xanh nước biển sâu** — sắc sảo, hiện đại và đồng điệu tuyệt đối với hệ góc cắt kiến trúc của chữ stencil.
+4. **Sở hữu màu sắc khác biệt ngành (*Owning Ocean Blue*):** Tách khỏi biển màu nâu/be/xanh lá của thị trường cà phê & trà bằng bảng màu **Xanh nước biển · Đen · Trắng** sạch, tĩnh tại và cực kỳ tôn màu đồ uống thật (cà phê đen đá, bạc xỉu, matcha latte).
+5. **Độc bản, không thể gõ lại bằng font có sẵn:** Cấu trúc stencil kết hợp dấu nặng hình thoi giúp logo có tính sở hữu cao, khó bị nhái và dễ nhớ chỉ sau một lần nhìn.
 
 ---
 
 ## 2. Phase 1 — Design Brief (Bản đã chốt)
 
-### 2.1. Hồ sơ thương hiệu & Yêu cầu thiết kế
-
 | Hạng mục | Nội dung đã chốt |
 |---|---|
 | **Tên thương hiệu chính thức** | **`Chạm Coffee & Tea`** |
-| **Tên nhận diện chính (Hero Wordmark)** | **`CHẠM`** *(viết IN HOA)* |
-| **Mô tả ngành hàng (Descriptor)** | **`COFFEE & TEA`** *(nhỏ hơn rõ rệt, in hoa, tracking thoáng)* |
-| **Sản phẩm cốt lõi** | **Cà phê thủ công từ Tây Nguyên** *(specialty / craft coffee)* & **Matcha Nhật Bản** *(ceremonial / artisanal matcha)* |
-| **Phong cách & Tính từ định vị** | `Tối giản (Minimalist)` · `Tinh tế (Refined)` · `Thủ công (Crafted)` · `Tĩnh tại (Serene)` · `Đương đại (Contemporary)` |
-| **Cảm giác cần tránh** | `Rối mắt / vẽ vời` · `Cliché cà phê – trà` · `Vintage cầu kỳ đại trà` · `Công nghiệp / ồn ào` · `Mỏng mảnh yếu ớt` |
-| **Lời hứa thương hiệu (Big Idea)** | *Điểm chạm tối giản giữa hương vị cà phê thủ công Tây Nguyên và sự thanh tĩnh, chuẩn mực của matcha Nhật Bản.* |
-| **Đối tượng mục tiêu** | Khách hàng trẻ – trưởng thành có gu thẩm mỹ tối giản (20–38 tuổi: dân văn phòng, giới sáng tạo, người yêu cà phê thủ công & matcha chất lượng cao); gặp logo tại mặt tiền quán, trên ly mang đi, bao bì cà phê/matcha, mạng xã hội và app giao đồ ăn. |
-| **Loại logo đã chốt** | **Direction A — "Điểm Chạm": Custom Wordmark (`CHẠM`)** làm chủ đạo + **Compact Letterform Icon (`C.`)** tỷ lệ 1:1 đi kèm từ ngày đầu. |
-| **Bảng màu đã chốt** | **Xanh dương (Xanh nước biển) · Đen · Trắng** *(chi tiết sắc độ & mã tái tạo ở Mục 6).* |
-| **Bắt buộc hoạt động tốt trên** | Ly nhựa trong (cả khi đựng cà phê đen đậm màu lẫn matcha latte/sữa sáng màu), ly giấy trắng/kraft, tem tròn niêm phong nắp ly, bao bì hạt cà phê Tây Nguyên & gói/hộp matcha, biển hiệu tối giản (chữ nổi/hộp đèn), tạp dề/đồng phục thêu, avatar 1:1 (Facebook/IG/TikTok/GrabFood/ShopeeFood) và favicon `16 px`. |
-| **Tiêu chí thành công** | (1) Đọc đúng **`CHẠM`** ngay trong < 1 giây kể cả với người chưa biết quán; (2) Nhận ra điểm nhấn dấu chạm rõ ràng ở bản 1 màu đen–trắng và ở cỡ nhỏ `24–32 px`; (3) Nổi bật rõ rệt trên kệ app giao đồ ăn & giữa phố (*Shelf Test*), không bị lẫn với các thương hiệu cà phê xanh dương khác (như Blue Bottle). |
-
-### 2.2. Hai điểm phụ (Tùy chọn — không chặn bước tiếp theo)
-
-- **Tagline / Slogan:** Hiện mặc định **không thêm tagline** vào logo chính để giữ tối đa sự tối giản (chỉ dùng `CHẠM` + `COFFEE & TEA`). Nếu quán muốn có một dòng ngắn dùng riêng trên bao bì/menu (vd: *Craft Coffee & Matcha*), sẽ xếp ở hệ thống typography phụ trợ chứ không nhồi vào logo.
-- **Trạng thái pháp lý:** `Trademark Status: Not searched` *(xem hướng dẫn tra cứu trước khi in ấn hàng loạt ở Mục 7.3).*
+| **Tên nhận diện chính (Hero Wordmark)** | **`CHẠM`** *(viết IN HOA, kiểu Architectural Stencil)* |
+| **Mô tả ngành hàng (Descriptor)** | **`COFFEE & TEA`** *(in hoa cỡ nhỏ, sans-serif Thụy Sĩ, tracking thoáng)* |
+| **Sản phẩm cốt lõi** | **Cà phê thủ công từ Tây Nguyên** *(craft / specialty coffee)* & **Matcha Nhật Bản** *(ceremonial / artisanal matcha)* |
+| **Trường phái thẩm mỹ đã chốt** | **Nordic / Swiss Editorial (Tối giản Bắc Âu & Thụy Sĩ)** — cảm hứng từ các thương hiệu specialty coffee Copenhagen/Oslo (*La Cabra, April Coffee, Tim Wendelboe*), hệ lưới Thụy Sĩ và tạp chí *Kinfolk* |
+| **Tính từ định vị (Brand Adjectives)** | `Tối giản (Minimalist)` · `Tinh tế (Refined)` · `Sắc sảo (Crisp)` · `Tĩnh tại (Serene)` · `Kiến trúc (Architectural)` |
+| **Cảm giác cần tránh** | `Font gõ sẵn đơn điệu` · `Vẽ vời / cliché cà phê – trà` · `Vintage rối mắt` · `Mềm oặt / thiếu cá tính` |
+| **Lời hứa thương hiệu (Big Idea)** | *Điểm chạm tinh khiết và chuẩn mực giữa cà phê thủ công Tây Nguyên và matcha Nhật Bản.* |
+| **Đối tượng mục tiêu** | Khách hàng có gu thẩm mỹ tối giản hiện đại (20–38 tuổi: dân văn phòng, giới sáng tạo, người yêu cà phê thủ công & matcha); tiếp xúc logo trên biển hiệu, ly mang đi, bao bì cà phê/matcha, mạng xã hội và app giao đồ ăn. |
+| **Loại logo đã chốt** | **Custom Stencil Wordmark (`CHẠM`)** chủ đạo + **Compact Icon 1:1 (`C◆` — chữ `C` stencil + dấu thoi xanh biển)** đi kèm cho kích thước nhỏ. |
+| **Bảng màu đã chốt** | **Xanh nước biển sâu (Ocean Blue) · Đen mực (Ink Black) · Trắng tinh khiết (Pure White)**. |
+| **Ứng dụng bắt buộc** | Ly nhựa trong (cà phê đen & matcha latte), ly giấy trắng/kraft, tem tròn nắp ly, bao bì hạt cà phê Tây Nguyên & hộp/gói matcha, biển hiệu mặt tiền (chữ nổi/hộp đèn/cắt CNC), đồng phục thêu, avatar 1:1 và favicon `16 px`. |
+| **Tiêu chí thành công** | (1) Đọc đúng **`CHẠM`** ngay trong < 1 giây; (2) Khe cắt stencil và dấu thoi xanh biển vẫn sắc nét, không bết mực khi in 1 màu và thu nhỏ; (3) Nổi bật hoàn toàn trên kệ app giao đồ ăn và mặt phố (*Shelf Test*). |
 
 ---
 
-## 3. Phase 2 — Nghiên cứu ngành, Chống Cliché & Giải phẫu chữ `CHẠM`
+## 3. Phase 2 — Giải phẫu chữ `CHẠM` theo cấu trúc Nordic Architectural Stencil
 
-### 3.1. Danh sách Cliché bị loại trừ hoàn toàn
+### 3.1. Chống Cliché ngành Coffee & Tea
 
-Từ khảo sát thư viện `logo-design` (4/4 logo liên quan cà phê như `java`, `coffeescript`, `caffe2`, `mocha` đều lặp lại tách cà phê bốc khói) và bối cảnh quán cà phê/matcha tại Việt Nam, các hình ảnh sau được đưa vào **danh sách cấm**:
+Toàn bộ lối mòn thị giác (tách cà phê bốc khói, hạt cà phê, núi non Tây Nguyên, lá trà, chổi chasen, khung triện cổ hay chữ viết tay rườm rà) đều bị loại bỏ hoàn toàn. Bản sắc nằm trọn trong **kỹ nghệ typography**.
 
-- ❌ Ly/tách cà phê bốc khói, hạt cà phê, núi đồi Tây Nguyên vẽ tả thực.
-- ❌ Lá trà, chổi chasen, bát matcha hay họa tiết sóng nước Nhật Bản (*Seigaiha*) vẽ rườm rà.
-- ❌ Khung dấu triện cổ hoặc huy hiệu vòng tròn nhiều viền rối mắt.
-- ❌ Font chữ viết tay mềm oặt hoặc font serif nét siêu mảnh (gãy nét khi in lụa lên ly nhựa và thêu tạp dề).
+### 3.2. Giải phẫu từng ký tự trong **`C – H – Ạ – M`** (Bám sát Mẫu 2 đã chốt)
 
-### 3.2. Giải phẫu cấu trúc chữ IN HOA `C – H – Ạ – M` (*Name Mechanics*)
-
-Việc chốt viết **IN HOA `CHẠM`** mở ra cấu trúc hình học cực kỳ đẹp cho phong cách tối giản tinh tế:
-
-| Ký tự | Cấu trúc hình học | Vai trò trong Direction A ("Điểm Chạm") |
+| Ký tự | Cấu trúc Stencil & Tỷ lệ | Ý đồ thị giác |
 |---|---|---|
-| **`C`** | Vòng cung mở (open geometric arc), tạo hướng dẫn mắt sang phải | Gương mặt đại diện cho **Icon rút gọn `C.`**: đường cong thanh thoát, hiện đại, có khoảng mở đủ rộng để "ôm" lấy chấm tròn xanh nước biển. |
-| **`H`** | Hai trụ dọc + một thanh ngang cân đối tuyệt đối | Tạo bộ khung kiến trúc vững chãi, mang tinh thần cân bằng và khoảng thở (*Ma — 間*) của thẩm mỹ tối giản Nhật Bản. |
-| **`Ạ`** (`A` + `.`) | **Trái tim thị giác của toàn bộ logo** | Chữ `A` in hoa có dáng đỉnh chóp hướng lên vững chãi, dẫn mắt đối xứng thẳng xuống **dấu nặng (`.`) đặt chính tâm bên dưới**. Dấu nặng không còn là chi tiết phụ phải "gánh" của tiếng Việt mà trở thành **Điểm Chạm duy nhất** — mang màu **Xanh nước biển** trên phiên bản signature. |
-| **`M`** | Khối kết vững chắc, hai đỉnh và hai chân đối xứng | Khép lại nhịp đọc của 4 chữ cái bằng sự chắc chắn, giúp toàn khối `CHẠM` cân bằng trái–phải mà không bị nghiêng trọng lượng về phía chữ `C`. |
+| **`C`** | Vòng cung mở rộng thanh thoát, có **2 khe cắt dọc mảnh ở đỉnh trên và đáy dưới** của vòng cung. | Tạo sự nhẹ bẫng, tinh khiết như nét cắt ánh sáng; đồng thời làm nền tảng cho **Icon rút gọn `C◆`**. |
+| **`H`** | Hai trụ dọc vững chãi với thanh ngang đặt cân đối, có **khe cắt dọc tách nhẹ đầu trái thanh ngang** khỏi trụ trái. | Giữ khung kiến trúc chuẩn Thụy Sĩ, tạo nhịp thở ngang đồng nhất với các chữ còn lại. |
+| **`Ạ`** (`A` + `◆`) | Chữ **`A`** có nét xiên phải đậm – nét xiên trái thanh hơn nhẹ, **khe cắt ở đỉnh nối trái và đầu phải thanh ngang**; ngay chính tâm bên dưới là **dấu nặng hình thoi xoay 45° (`◆`) màu Xanh nước biển sâu**. | **Tâm điểm của toàn bộ logo**: vừa là dấu nặng tiếng Việt chuẩn xác, vừa là *"Điểm Chạm"* duy nhất phá vỡ nền đen–trắng bằng sắc xanh đại dương. |
+| **`M`** | Dáng chữ vững, mở nhẹ, có **khe cắt chéo sắc nét tại khớp nối trái và đáy thung lũng giữa chữ `M`**. | Khép lại nhịp chuyển động của 4 chữ cái một cách dứt khoát, cân bằng trọng lượng trái–phải với chữ `C`. |
 
-### 3.3. Word Mapping — Giao điểm ngôn ngữ & hình thức
+### 3.3. Word Mapping — Liên kết ý niệm & hình thức
 
 ```text
 CHẠM — COFFEE & TEA (Cà phê thủ công Tây Nguyên × Matcha Nhật Bản)
-├── CHẠM (tên thương hiệu)
-│   ├── hình thái: dấu chấm tròn (dấu nặng của Ạ), điểm tiếp xúc, khoảng thở trước khi chạm
-│   └── cảm xúc: nhẹ nhàng, tinh tế, chân thật, một nhịp dừng vừa đủ
-├── CÀ PHÊ THỦ CÔNG TÂY NGUYÊN × MATCHA NHẬT BẢN
-│   ├── thủ công (craft): cấu trúc vững chãi, tỷ lệ chữ chuẩn xác, không màu mè thừa thãi
-│   ├── tinh thần Nhật Bản: tối giản (minimalism), khoảng trắng rộng (Ma), chuẩn mực quang học
-│   └── chiết xuất & pha chế: nước tinh khiết (xanh nước biển), sự hòa quyện của 2 nguồn nguyên liệu
-└── XANH NƯỚC BIỂN · ĐEN · TRẮNG
-    └── thanh sạch, đương đại, nổi bật tuyệt đối khi đặt cạnh màu nâu cà phê & xanh lá matcha
-
-GIAO ĐIỂM CHỐT (DIRECTION A):
-  • Chữ in hoa CHẠM mang cấu trúc tối giản, chuẩn mực kiến trúc
-  • Dấu nặng dưới chữ Ạ = "Điểm Chạm" duy nhất (hình tròn hoàn chỉnh, màu xanh nước biển)
-  • Tách chữ C + Điểm Chạm = Icon vuông 1:1 "C." đồng nhất 100% DNA
+├── KHE THỞ STENCIL (Architectural Gaps)
+│   ├── nghĩa trực tiếp: khoảnh khắc 2 nét đứng sát nhau, "vừa sắp chạm"
+│   ├── tinh thần Nhật Bản: khoảng trống có chủ đích (Ma — 間), tĩnh tại, chính xác
+│   └── tinh thần Bắc Âu: ánh sáng xuyên qua cấu trúc, sạch, lạnh, cao cấp
+├── DẤU THOI XANH NƯỚC BIỂN (Ocean Blue Diamond ◆)
+│   ├── vai trò ngôn ngữ: dấu nặng của chữ "Ạ" — bản sắc tiếng Việt không thể trộn lẫn
+│   ├── vai trò thị giác: "Điểm Chạm" hình học sắc cạnh (góc 45°), đồng điệu với nét cắt stencil
+│   └── vai trò màu sắc: giọt nước tinh khiết / đại dương sâu — tôn bật màu nâu cà phê & xanh matcha
+└── ĐEN MỰC · TRẮNG TINH KHIẾT
+    └── nền tối giản chuẩn triển lãm / tạp chí Kinfolk, làm nổi bật sản phẩm thật
 ```
 
 ---
 
-## 4. Phase 3 — Đặc tả sâu Direction A ("Điểm Chạm")
+## 4. Phase 3 — Đặc tả Kỹ thuật & Tỷ lệ Hình học (Chuẩn bị cho dựng Vector SVG)
 
-### 4.1. Tại sao chọn Direction A thay vì B và C
+### 4.1. Ý tưởng chủ đạo (1 câu chuẩn)
 
-- **So với Direction B (Stencil / cắt khe):** Direction A bền hơn nhiều ở kích thước siêu nhỏ (tem nắp ly, favicon `16 px`, thêu tạp dề) vì không phụ thuộc vào khe hở dễ bị bết mực; đồng thời vẫn giữ trọn vẹn sự tối giản hiện đại của chữ in hoa `CHẠM`.
-- **So với Direction C (Biểu tượng C hai cung rời):** Direction A không cần thêm một biểu tượng riêng tách biệt khỏi tên quán — toàn bộ bản sắc nằm ngay trong chữ **`CHẠM`**, rút gọn tự nhiên thành **`C.`**, đúng chuẩn tinh thần *"chữ cách điệu, không vẽ vời"*.
+> **Wordmark chữ in hoa `CHẠM` phong cách Nordic / Swiss Architectural Stencil với các khe cắt mảnh tạo cảm giác nét chữ "sắp chạm vào nhau", kết hợp dấu nặng hình thoi xoay 45° màu xanh nước biển sâu làm điểm chạm nhận diện duy nhất.**
 
-### 4.2. Ý tưởng chủ đạo (1 câu chuẩn)
+### 4.2. Quy chuẩn Hình học & Quang học Bắt buộc
 
-> **Wordmark chữ in hoa `CHẠM` tối giản mang tỷ lệ kiến trúc tinh tế, biến dấu nặng (`.`) dưới chữ `Ạ` thành một điểm chạm hình tròn hoàn chỉnh màu xanh nước biển — đồng thời ghép cùng chữ `C` tạo thành icon rút gọn `C.` đồng nhất cho mọi điểm chạm nhỏ.**
+1. **Hệ góc chuẩn (Strict Angle Discipline):**
+   - Toàn bộ khe cắt stencil và dấu thoi tuân thủ nghiêm ngặt các góc chuẩn (`0°`, `45°`, `90°` và góc nghiêng thống nhất của thân chữ `A`/`M`) — tuyệt đối không có góc lệch lỡ cỡ.
+2. **Độ tương phản nét tinh tế (Subtle Architectural Contrast):**
+   - Các trụ dọc và nét chính (`H`, nét phải `A`, nét xuống `M`) có độ dày vững chãi; các nét phụ và thanh ngang mảnh hơn nhẹ (~75–82% nét chính) để tạo cảm giác thanh thoát, sang kiểu editorial nhưng vẫn đủ khỏe khi in lụa lên ly nhựa.
+3. **Quy chuẩn độ rộng khe Stencil (Sống còn khi in ấn & thu nhỏ):**
+   - **Bản tiêu chuẩn (Master — biển hiệu, ly, menu, màn hình ≥ 96 px):** Độ rộng khe cắt stencil đồng nhất bằng **`~35% – 45%` độ dày nét chính** (đủ mảnh để tinh tế như Mẫu 2, nhưng đủ thoáng để không bị dính mực).
+   - **Bản cỡ nhỏ / Thêu (Small-size cut — `< 25 mm` bản in, `< 48 px` màn hình, thêu tạp dề):** Mở rộng khe stencil thêm **`~15% – 25%`** (hoặc giữ tối thiểu `≥ 0.8–1.0 mm` thực tế khi thêu/cắt decal) để khe sáng không bao giờ bị bết kín.
+4. **Quy chuẩn Dấu Thoi Xanh Nước Biển (`◆`):**
+   - Hình vuông xoay đúng `45°`, đặt chính tâm theo trục dọc của chữ `A`.
+   - Đường chéo của hình thoi bằng **`~1.4× – 1.6×` độ dày nét chính** của chữ `A`, cách đường chân chữ (*baseline*) một khoảng hở rõ ràng (`~0.5× – 0.65×` độ dày nét chính) để mắt đọc tức thì thành **`Ạ`**.
+5. **Hiệu chỉnh quang học (Optical Refinements):**
+   - Đỉnh tròn trên/dưới của chữ `C` overshoot `~1.5–2.5%` so với cap-height và baseline.
+   - Đỉnh chữ `A` và đáy thung lũng chữ `M` vát phẳng nhẹ (flat apex/vertex) chuẩn kiến trúc, tránh mũi nhọn gây gai mắt khi phóng lớn.
+   - Kerning quang học chặt tay giữa `C–H`, `H–Ạ`, `Ạ–M` để khoảng trống giữa các chữ đồng đều về diện tích thị giác.
 
-### 4.3. Ba sắc thái (Sub-variants) của Direction A để đối chiếu ở Phase 4
+### 4.3. Đặc tả Icon rút gọn 1:1 (`C◆`)
 
-Khi bước sang giai đoạn vẽ vector đen–trắng (Phase 4–6), thay vì vẽ lan man các hướng đã loại, ta sẽ phát triển **3 biến thể tinh chỉnh sâu ngay trong Direction A** để so sánh trực quan trên Concept Sheet:
-
-| Biến thể | Phong cách chữ `CHẠM` | Điểm tinh tế tạo sự sở hữu (*Ownable Detail*) | Khí chất truyền tải |
-|---|---|---|---|
-| **A1 — Pure Minimal (Tối giản chuẩn Nhật)** `← Ưu tiên số 1` | Sans-serif hình học tinh giản, nét đều có hiệu chỉnh quang học, đầu nét cắt phẳng sắc sảo. | Tỷ lệ chữ hơi thoáng ngang; khoảng mở chữ `C` chuẩn góc 45°; thanh ngang chữ `A` đặt hơi thấp tinh tế để mở khoảng thở cho **dấu nặng tròn hoàn hảo** bên dưới; đỉnh `A` & `M` vát phẳng nhẹ (flat apex) thay vì nhọn hoắt. | Sạch tuyệt đối, hiện đại, chuẩn mực *gallery minimalism*, tôn trọn tinh thần matcha Nhật & specialty coffee. |
-| **A2 — Crafted Minimal (Tối giản có hơi thở thủ công)** | Sans-serif pha chút hơi thở humanist, độ dày nét trung bình-đậm, góc giao và đầu nét bo nhẹ cực tiết chế (micro-radius). | Chữ `C` mở rộng ôm nhẹ hướng sang `H`; thanh ngang `H` hoặc chân chữ `A` có điểm tiết chế tinh tế tạo cảm giác ấm tay, không bị cứng lạnh kiểu công nghệ; dấu nặng tròn đầy đặn. | Tinh tế nhưng ấm áp và gần gũi hơn A1, dễ tạo thiện cảm rộng với khách uống hàng ngày. |
-| **A3 — Boutique Editorial (Thủ công cao cấp)** | Chữ in hoa *modulated sans* / bán-có-chân (*subtle flare*) có tương phản nét dày–mảnh nhẹ (tỷ lệ ~1 : 0.72, không quá mảnh để vẫn in ly bền). | Đầu nét chữ `C`, `H`, `M` loe rất nhẹ gợi nét chạm thủ công tinh xảo, kết hợp dấu nặng tròn sắc gọn làm điểm neo hiện đại. | Sang trọng, chiều sâu boutique, rất hợp đóng gói dòng cà phê Tây Nguyên & matcha Nhật cao cấp. |
-
-### 4.4. Đặc tả cấu trúc hình học sơ bộ *(Chuẩn bị cho Phase 4 — chưa code)*
-
-- **Hệ lưới & Tỷ lệ khung:**
-  - Icon `C.` dựng trên hệ quy chiếu vuông chuẩn (`256 × 256`), tỷ lệ hình vẽ gần vuông (`0.9 – 1.05 : 1`) để chịu được cắt tròn avatar không bị cấn mép.
-  - Lockup ngang giữ chiều cao chuẩn, tỷ lệ tổng thể `2.6:1 – 3.4:1`.
-- **Quy chuẩn nét & góc (Geometric Discipline):**
-  - Chỉ dùng các góc chuẩn (`0° / 30° / 45° / 90°`), không dùng góc lệch lỡ cỡ.
-  - Độ dày nét chính chọn mức **Medium đến SemiBold** (tỷ lệ độ dày nét / chiều cao chữ hoa khoảng `1 : 7` đến `1 : 8.5`) — đủ thanh mảnh để sang và tinh tế, nhưng đủ khỏe để không bao giờ mất nét khi in 1 màu lên ly nhựa trong hay cắt chữ nổi biển hiệu.
-  - **Hiệu chỉnh quang học bắt buộc:** nét ngang mảnh hơn nét dọc ~8–12%; vòng cung chữ `C` overshoot ~1.5–2.5% trên cap-height và dưới baseline; điều chỉnh kerning quang học cặp `C–H`, `H–Ạ`, `Ạ–M` (đặc biệt thu hẹp khoảng hở tự nhiên cạnh chân nghiêng chữ `A` để 4 chữ đứng đều nhịp).
-- **Quy chuẩn "Điểm Chạm" (Dấu nặng `.`):**
-  - Đường kính dấu nặng: bằng **`1.15× – 1.3×` độ dày nét dọc** của chữ `A` — đủ hiện diện để trở thành tâm điểm màu xanh nước biển và không bị mất tích ở cỡ nhỏ `24 px`.
-  - Vị trí: căn chính tâm theo trục dọc của chữ `A`, đặt **dưới đường baseline** một khoảng hở bằng **`0.45× – 0.6×` độ dày nét dọc** (đảm bảo đọc 100% là **`Ạ`** chuẩn tiếng Việt, không dính vào chân chữ khi in lụa/thêu).
-- **Quy chuẩn Icon rút gọn `C.` (1:1):**
-  - Lấy nguyên hình học chữ **`C`** từ wordmark `CHẠM`.
-  - Đặt **chấm tròn xanh nước biển** (cùng tỷ lệ với dấu nặng của `Ạ`) tại vùng mở bên phải của chữ `C` — thử nghiệm 2 vị trí chính khi dựng bản vẽ: (1) căn ngang trục giữa khe mở của `C` (*cảm giác điểm chạm hội tụ*), hoặc (2) đặt thấp gần đường baseline bên phải `C` (*gợi dấu chấm kết câu & sự vững chãi*). Chọn vị trí cân bằng quang học tốt nhất khi test ở `16 px` và khung tròn avatar.
+Vì logo chính có tỷ lệ ngang, cần khóa sẵn một **Icon vuông 1:1** đồng nhất 100% DNA cho avatar, favicon `16 px` và tem tròn nắp ly:
+- Lấy đúng chữ **`C` stencil** từ wordmark `CHẠM` (tăng nhẹ độ rộng khe cắt ở bản `16–32 px` để sắc nét).
+- Đặt **dấu thoi xanh nước biển (`◆`)** ngay tại khoảng mở bên phải của chữ `C` (căn chuẩn tâm quang học) — tạo thành dấu hiệu **`C◆`** cực gọn, chịu cắt tròn hoàn hảo.
 
 ---
 
@@ -131,101 +105,89 @@ Khi bước sang giai đoạn vẽ vector đen–trắng (Phase 4–6), thay vì
 
 ### 5.1. Quy tắc phối hợp `CHẠM` và `COFFEE & TEA`
 
-Vì `CHẠM` viết **in hoa** và có **dấu nặng thò xuống dưới baseline**, phần descriptor `COFFEE & TEA` cần xử lý thông minh để **không bao giờ va chạm hoặc làm loãng dấu nặng**:
-
-- **Tỷ lệ kích thước:** Chiều cao chữ `COFFEE & TEA` bằng khoảng **`20% – 26%`** chiều cao chữ `CHẠM`, nét nhẹ hơn 1–2 bậc (*Regular / Medium*), tracking thoáng (`+180` đến `+260`).
-- **Khoảng cách an toàn với dấu nặng:** Mép trên của dòng `COFFEE & TEA` đặt cách **đáy dấu nặng `.`** tối thiểu một khoảng bằng **`1.0×` đường kính dấu nặng** (để dấu nặng đứng độc lập thoáng đãng, không bị dính vào dòng chữ nhỏ bên dưới).
-- **Xử lý dấu `&`:** Dùng ký tự `&` gọn, hiện đại đồng bộ với kiểu chữ sans-serif của descriptor (tránh dấu `&` uốn lượn cổ điển nếu theo hướng A1/A2).
+- **Chiều cao descriptor:** `COFFEE & TEA` cao bằng **`~21% – 25%`** chiều cao chữ `CHẠM`, dùng kiểu sans-serif Thụy Sĩ trung tính (*Neo-grotesque / Geometric clean*), nét *Regular–Medium*, tracking rộng thoáng (`+200` đến `+280`).
+- **Khoảng cách với dấu thoi `◆`:** Mép trên của dòng `COFFEE & TEA` đặt cách **đỉnh dưới của dấu thoi xanh biển** một khoảng tối thiểu bằng **`0.8× – 1.0×` chiều cao dấu thoi**, giúp dấu nặng đứng độc lập thoáng đãng, không bị kéo dính xuống dòng phụ.
+- **Tỷ lệ ngang tổng thể:** Bề ngang dòng `COFFEE & TEA` nằm gọn trong khoảng `~65% – 75%` chiều ngang chữ `CHẠM` (tạo dáng tháp ngược nhẹ rất cân bằng theo bố cục Swiss Editorial).
 
 ### 5.2. Bộ 4 Lockup khóa cứng
 
-| # | Phiên bản Lockup | Bố cục | Ứng dụng thực tế |
+| # | Phiên bản Lockup | Cấu trúc | Ứng dụng thực tế |
 |---|---|---|---|
-| **1** | **Primary Lockup (Chính — Xếp tầng gọn)** | `CHẠM` ở trên + `COFFEE & TEA` căn giữa gọn bên dưới | Mặt trước ly nhựa/ly giấy, biển hiệu chính tỷ lệ chuẩn, menu, túi giấy, standee |
-| **2** | **Horizontal Lockup (Ngang dài)** | `[Icon C.]` + khoảng cách chuẩn + `CHẠM` / `COFFEE & TEA` (hoặc 1 dòng ngang `CHẠM  ·  COFFEE & TEA`) | Biển hiệu mặt tiền ngang dài hẹp chiều cao, header website, hóa đơn thanh toán, băng rôn |
-| **3** | **Wordmark-only (Chỉ chữ `CHẠM`)** | Duy nhất **`CHẠM`** *(lược bỏ `COFFEE & TEA`)* | Không gian nhỏ/hẹp: sleeve bọc ly nóng, khăn giấy, thêu ngực áo/tạp dề, tem hẹp, góc ảnh social |
-| **4** | **Compact Icon `C.` (Tỷ lệ 1:1)** | Chỉ chữ **`C.`** (có bản nền trắng, nền xanh nước biển, nền đen) | Avatar Facebook/IG/TikTok/GrabFood/ShopeeFood, tem tròn niêm phong nắp ly, con dấu, favicon `16 px` |
+| **1** | **Primary Lockup (Chính — Editorial Stack)** | `CHẠM` (stencil + dấu thoi xanh) ở trên + `COFFEE & TEA` căn giữa bên dưới | Mặt trước ly nhựa/ly giấy, biển hiệu chuẩn, menu, túi giấy, hộp matcha & gói cà phê Tây Nguyên |
+| **2** | **Horizontal Lockup (Ngang dài)** | `[Icon C◆]` + khoảng cách chuẩn + `CHẠM` / `COFFEE & TEA` (hoặc dàn ngang `CHẠM` kèm descriptor gọn bên phải) | Biển hiệu mặt tiền ngang dài hẹp chiều cao, header website, hóa đơn, băng rôn |
+| **3** | **Wordmark-only (`CHẠM`)** | Duy nhất **`CHẠM`** stencil + dấu thoi xanh *(lược bỏ `COFFEE & TEA`)* | Sleeve bọc ly nóng, khăn giấy, thêu ngực áo/tạp dề, tem hẹp, góc ảnh social |
+| **4** | **Compact Icon (`C◆` — Tỷ lệ 1:1)** | Chỉ chữ **`C`** stencil + dấu thoi xanh biển (bản nền trắng, nền xanh biển, nền đen) | Avatar Facebook/IG/TikTok/GrabFood/ShopeeFood, tem tròn nắp ly, con dấu, favicon `16 px` |
 
-> **Quy tắc kích thước ẩn descriptor:** Khi chiều ngang toàn logo nhỏ hơn **`96 px`** (màn hình) hoặc **`28 mm`** (in ấn), tự động chuyển sang dùng **Lockup 3 (`CHẠM`)** hoặc **Lockup 4 (`C.`)** — không cố thu nhỏ dòng `COFFEE & TEA`.
+> **Quy tắc ẩn descriptor:** Tự động bỏ dòng `COFFEE & TEA` (chuyển sang Lockup 3 hoặc 4) khi chiều ngang toàn logo nhỏ hơn **`96 px`** (màn hình) hoặc **`28 mm`** (bản in).
 
-### 5.3. Bộ Font phụ trợ cho Menu, Bao bì & Mạng xã hội
+### 5.3. Hệ thống Font phụ trợ cho Menu, Bao bì & Mạng xã hội
 
-*(Logo chính luôn là file vector đã convert thành đường path, không dùng font sống. Bộ font dưới đây dành cho nội dung menu, nhãn túi cà phê Tây Nguyên/matcha và bài đăng social — hỗ trợ đầy đủ dấu tiếng Việt, giấy phép mở SIL OFL dùng thương mại an toàn):*
+*(Logo chính luôn là vector path đã chuyển outline, không dùng font sống. Bộ font dưới đây hỗ trợ đầy đủ tiếng Việt, giấy phép mở SIL OFL dùng thương mại miễn phí — tối đa 2 họ font):*
 
-- **Font chính (Tiêu đề & Nội dung):** **Be Vietnam Pro** *(được thiết kế tối ưu riêng cho dấu tiếng Việt, cực sạch và hiện đại cho phong cách tối giản)* hoặc **Plus Jakarta Sans**.
-- **Font nhãn kỹ thuật / Thông số hạt cà phê & Matcha (tùy chọn):** **JetBrains Mono** hoặc **IBM Plex Mono** (cỡ nhỏ, dùng cho thông tin *Origin: Cầu Đất / Đắk Lắk · Roast Date · Uji Matcha* trên nhãn bao bì — tạo đúng chất specialty tối giản Nhật–Việt).
-- **Giới hạn hệ thống:** Tối đa **2 họ font** trong toàn bộ nhận diện.
+- **Font chính (Tiêu đề & Nội dung Menu):** **Be Vietnam Pro** hoặc **Inter** *(sạch, sắc nét, chuẩn tinh thần Swiss/Nordic Editorial và cực đẹp với dấu tiếng Việt)*.
+- **Font nhãn thông số (Origin / Spec Label trên bao bì):** **IBM Plex Mono** hoặc **JetBrains Mono** *(cỡ nhỏ, dùng ghi thông số thủ công như `ORIGIN: CAU DAT · 1,500M` hoặc `UJI MATCHA · FIRST HARVEST` — tăng mạnh cảm giác phòng lab cà phê/trà cao cấp)*.
 
 ---
 
 ## 6. Đặc tả Bảng màu Chính thức: Xanh Nước Biển · Đen · Trắng
 
-### 6.1. Chiến lược sở hữu màu sắc (*Owning Ocean Blue in Coffee & Matcha*)
+### 6.1. Thông số màu chuẩn (Screen & Print)
 
-- **Lợi thế cạnh tranh:** Hầu hết quán cà phê chọn nâu/be/cam, quán matcha chọn xanh lá. Việc **Chạm** chọn **Xanh nước biển – Đen – Trắng** giúp thương hiệu khác biệt ngay lập tức mà vẫn gợi đúng cảm giác **tinh khiết, mát lành, sâu lắng và tối giản**.
-- **Phân biệt rõ với Blue Bottle Coffee:** Blue Bottle sở hữu sắc *xanh cyan sáng* (`#00A3E0`). Để **Chạm** không bị cảm giác "nhang nhác" ở *Familiarity Test*, sắc xanh nước biển của Chạm được kéo về dải **Xanh Biển Sâu / Xanh Đại Dương hiện đại (Deep Ocean / Marine Blue)** — trầm hơn, tinh tế hơn, giàu chiều sâu thủ công hơn và **in CMYK chuẩn xác không bị xỉn màu** như xanh cyan/electric quá rực.
-
-### 6.2. Hai sắc độ Xanh nước biển đề xuất (Chọn 1 mã khóa ở Phase 7)
-
-| Vai trò | Tên màu | HEX | RGB | CMYK (In ấn) | Pantone (ước lượng*) | Ghi chú sử dụng |
+| Vai trò | Tên màu | HEX | RGB | CMYK (In ấn) | Pantone (ước lượng*) | Ứng dụng |
 |---|---|---|---|---|---|---|
-| **Primary Accent (Đề xuất ưu tiên)** | **Chạm Ocean Blue** *(Xanh Biển Sâu)* | `#0B4F8A` | `11 79 138` | `96 62 12 6` | `7687 C` / `301 C` | Tương phản > 8:1 trên trắng (chuẩn AAA); cực sang, tĩnh tại, in giấy/ly chuẩn màu. |
-| **Primary Accent (Phương án sáng hơn)** | **Chạm Marine Blue** *(Xanh Nước Biển Thanh)* | `#1466A8` | `20 102 168` | `90 50 5 0` | `7685 C` / `2935 C` | Tươi và trẻ hơn nhẹ; tương phản ~6:1 trên trắng; giữ sắc xanh biển rõ trên ly trong suốt. |
-| **Primary Dark** | **Ink Black** *(Đen Mực)* | `#111315` | `17 19 21` | `75 68 65 88` *(hoặc 0 0 0 100 khi in 1 màu)* | `Black 6 C` | Chữ `CHẠM` chính, chữ menu, bản 1 màu sắc nét. |
-| **Primary Light** | **Pure White** *(Trắng Tinh Khiết)* | `#FFFFFF` | `255 255 255` | `0 0 0 0` | — | Nền chính, logo đảo màu trên nền xanh/đen/ly cà phê đá. |
-| **Secondary Neutral (Nền phụ trợ)** | **Sea Mist** *(Trắng Xám Lạnh Nhẹ)* | `#F5F7FA` | `245 247 250` | `3 2 1 0` | — | Dùng làm nền phụ cho menu, web, ảnh social để dịu mắt hơn trắng gắt. |
+| **Signature Accent** | **Chạm Ocean Blue** *(Xanh Biển Sâu)* | `#0B4F8A` | `11 79 138` | `96 62 12 6` | `7687 C` / `301 C` | Dấu thoi `◆` điểm chạm, nền thương hiệu, bản in 1 màu lên ly matcha/sữa |
+| **Primary Dark** | **Ink Black** *(Đen Mực)* | `#111315` | `17 19 21` | `75 68 65 88` *(hoặc 0 0 0 100 khi in 1 màu)* | `Black 6 C` | Bộ chữ `CHẠM` stencil, `COFFEE & TEA`, chữ menu |
+| **Primary Light** | **Pure White** *(Trắng Tinh Khiết)* | `#FFFFFF` | `255 255 255` | `0 0 0 0` | — | Nền chính, logo đảo màu trên nền xanh biển/đen/ly cà phê đá |
+| **Secondary Neutral** | **Nordic Mist** *(Xám Lạnh Nhẹ)* | `#F4F6F8` | `244 246 248` | `3 2 1 0` | — | Nền phụ cho menu, web, bao bì giấy mỹ thuật |
 
-*\*Mã Pantone là giá trị đối chiếu gần nhất — cần so trên quạt màu Pantone vật lý tại xưởng in trước khi in ấn số lượng lớn.*
+*\*Mã Pantone là giá trị tham chiếu gần nhất — cần đối chiếu trên quạt màu Pantone vật lý tại xưởng in trước khi sản xuất hàng loạt.*  
+*\*Lưu ý định vị màu:* Sắc **Ocean Blue `#0B4F8A`** trầm, sâu và tinh khiết hơn hẳn xanh cyan sáng của Blue Bottle (`#00A3E0`), giúp tránh cảm giác nhầm lẫn và giữ màu ổn định khi in CMYK.
 
-### 6.3. Quy tắc ứng dụng màu theo 4 kịch bản thực tế của quán
+### 6.2. Quy tắc ứng dụng màu theo 4 kịch bản thực tế
 
-1. **Bản Signature — 2 màu trên nền Trắng (Biển hiệu trắng, ly giấy trắng, menu, hộp bao bì):**
-   - Chữ `C H A M` (và `COFFEE & TEA`) màu **Ink Black `#111315`** + duy nhất **dấu nặng `.`** màu **Chạm Ocean Blue `#0B4F8A`**.
-   - *(Hoặc phiên bản toàn chữ màu **Chạm Ocean Blue `#0B4F8A`** trên nền trắng tinh khiết — cực kỳ sạch và đồng bộ cho tem nhãn/bao bì).*
-2. **Bản Thương hiệu trên nền Xanh Nước Biển (Biển vẫy, túi cao cấp, avatar nổi bật, hộp matcha):**
-   - Nền **Chạm Ocean Blue `#0B4F8A`**, toàn bộ logo `CHẠM` / `C.` màu **Trắng `#FFFFFF`**.
-3. **Bản Đảo màu trên nền Đen & Ly nhựa trong đựng Cà phê đen đá / Cold Brew / Espresso:**
-   - Toàn bộ logo in 1 màu **Trắng `#FFFFFF`** (nét logo được tinh chỉnh mảnh nhẹ ~2–3% chống hiện tượng phình nét trên nền tối).
+1. **Bản Signature (Nền trắng — Biển hiệu trắng, ly giấy trắng, menu, hộp bao bì):**
+   - `CHẠM` & `COFFEE & TEA` màu **Ink Black `#111315`** + duy nhất dấu thoi **`◆`** màu **Chạm Ocean Blue `#0B4F8A`**.
+2. **Bản Thương hiệu trên nền Xanh Biển (Biển vẫy, túi cao cấp, hộp matcha, avatar nổi bật):**
+   - Nền **Chạm Ocean Blue `#0B4F8A`**, toàn bộ logo (`CHẠM` + dấu thoi `◆`) màu **Trắng `#FFFFFF`**.
+3. **Bản Đảo màu trên nền Đen & Ly nhựa trong đựng Cà phê đen đá / Cold Brew:**
+   - In 1 màu **Trắng `#FFFFFF`** (nét chữ được làm mảnh nhẹ ~2–3% để chống hiện tượng phình nét quang học *irradiation* trên nền tối).
 4. **Bản 1 màu trên Ly nhựa trong đựng Matcha Latte / Trà sữa / Bạc xỉu:**
-   - Toàn bộ logo in 1 màu **Chạm Ocean Blue `#0B4F8A`** (hoặc **Ink Black `#111315`**) — sắc xanh nước biển kết hợp trực tiếp với màu xanh lá matcha & lớp sữa trắng trong ly trong suốt tạo hiệu ứng thị giác tối giản, sạch và cực ăn ảnh khi khách check-in!
+   - In 1 màu **Chạm Ocean Blue `#0B4F8A`** (hoặc **Ink Black `#111315`**) — màu xanh biển sâu trên nền xanh matcha & trắng sữa tạo tổng thể tối giản cực sạch và ăn ảnh.
 
 ---
 
 ## 7. Tiêu chuẩn Kiểm thử, Brand Guidelines & Pháp lý
 
-### 7.1. Checklist Kiểm thử Bắt buộc (khi dựng vector ở Phase 4–6)
+### 7.1. Checklist Kiểm thử Bắt buộc (trước khi xuất file cuối)
 
-- [ ] **Scale Test:** Đọc sắc nét ở `16 px` (favicon icon `C.`), `32 px` (avatar app), `20 mm` (tem dán nắp ly) và phóng to lên biển hiệu mặt tiền không gãy nét.
-- [ ] **Letter Test:** Đưa 3–5 người chưa biết tên quán xem trong 1 giây — 100% đọc đúng **`CHẠM`** (không bị đọc nhầm thành `CHAM` thiếu dấu).
-- [ ] **One-colour & Reversed Test:** Đạt chuẩn trên cả bản đen trên trắng, trắng trên đen, trắng trên xanh biển và 1 màu xanh biển trên nền trắng/matcha.
-- [ ] **Optical & Junction Check:** Kiểm tra overshoot vòng cung `C`, độ đều nét ngang–dọc, kerning cặp `H–Ạ–M`, không có góc lệch lỡ cỡ hay điểm neo thừa (đạt chuẩn `svg_audit.py` ≥ 90, không lỗi `FAIL`).
-- [ ] **Context & Shelf Test:** Kiểm tra thực tế trên mockup đúng ngành (ly nhựa trong đựng cà phê đá + matcha latte, ly giấy nóng, túi hạt cà phê Tây Nguyên, biển hiệu tối giản) và đặt cạnh logo các chuỗi/quán specialty (bao gồm Blue Bottle, Katinat, Phúc Long, The Coffee House) để đảm bảo khác biệt rõ rệt.
+- [ ] **Scale & Stencil Gap Test:** Kiểm tra khe cắt stencil ở `16 px` (`C◆`), `32 px` (avatar), `20 mm` (tem tròn) và biển hiệu lớn — đảm bảo khe sáng không bị bết dính ở cỡ nhỏ và đường cong mượt tuyệt đối ở cỡ lớn.
+- [ ] **Letter Test:** Đưa 3–5 người chưa biết quán xem trong 1 giây — 100% đọc đúng ngay **`CHẠM`** (nhận rõ dấu nặng `◆` là chữ `Ạ`).
+- [ ] **One-colour & Reversed Test:** Hoạt động sắc nét ở cả 4 kịch bản màu (đặc biệt kiểm tra bản trắng trên nền đen và bản 1 màu xanh biển).
+- [ ] **Production & Craft Audit:** Không còn `<text>` sống, toàn bộ nét đã expand thành fill vector sạch, không có điểm neo thừa hay góc lệch (đạt `svg_audit.py` ≥ 90, không lỗi `FAIL`).
+- [ ] **Context & Shelf Test:** Kiểm tra trên mockup ly cà phê đá, ly matcha latte, túi hạt cà phê Tây Nguyên, biển hiệu mặt tiền và đặt cạnh logo đối thủ trên màn hình app giao đồ ăn.
 
-### 7.2. Khung Quy chuẩn Sử dụng (Brand Guidelines Blueprint)
+### 7.2. Quy chuẩn Sử dụng Tối thiểu (Brand Guidelines Blueprint)
 
-- **Vùng an toàn (Clear Space):** Tối thiểu **`1 × H`** ở cả 4 phía, trong đó `H` = **chiều rộng thân chữ `H`** (hoặc `2 × đường kính dấu nặng`) — co giãn tỷ lệ tự động theo kích thước logo.
+- **Vùng an toàn (Clear Space):** Tối thiểu **`1 × W`** ở cả 4 phía (`W` = chiều rộng trụ đứng chữ `H` hoặc `1.5 × đường chéo dấu thoi`) — tự động co giãn theo tỷ lệ logo.
 - **Kích thước tối thiểu (Minimum Size):**
   - Lockup đầy đủ (`CHẠM` + `COFFEE & TEA`): `≥ 96 px` (màn hình) · `≥ 28 mm` ngang (in ấn).
-  - Wordmark-only (`CHẠM`): `≥ 48 px` (màn hình) · `≥ 15 mm` ngang (in ấn / thêu).
-  - Icon `C.`: `≥ 16 px` (màn hình) · `≥ 6 mm` (in ấn).
-- **Quy tắc cấm (Don'ts):** Không kéo giãn/bóp méo tỷ lệ · Không tự đổi sắc xanh nước biển sang xanh khác · Không thêm viền, đổ bóng, gradient hay hiệu ứng 3D · Không tách rời hoặc tự thay đổi vị trí dấu nặng của chữ `Ạ` · Không tự gõ lại `CHẠM` bằng font khác · Không đặt logo chữ đen trực tiếp lên ly cà phê đen hoặc ảnh nền tối.
+  - Wordmark-only (`CHẠM`): `≥ 52 px` (màn hình) · `≥ 16 mm` ngang (in ấn / thêu — dùng bản *small-size cut* có khe stencil rộng hơn).
+  - Icon `C◆`: `≥ 16 px` (màn hình) · `≥ 6 mm` (in ấn).
+- **Các lỗi cấm sử dụng (Don'ts):** Không kéo giãn/bóp méo tỷ lệ · Không tự ý nối liền các khe cắt stencil · Không đổi dấu thoi `◆` sang hình khác hoặc đổi màu ngoài bảng màu chuẩn · Không xoay nghiêng, thêm viền, đổ bóng hay gradient · Không tự gõ lại `CHẠM` bằng font khác · Không đặt bản chữ đen lên ly cà phê đen hoặc nền tối.
 
 ### 7.3. Lưu ý Bản quyền & Tra cứu Nhãn hiệu
 
-1. **Tra cứu nhãn hiệu trước khi mở rộng in ấn lớn:** Công cụ thiết kế không thể khẳng định quyền độc quyền pháp lý. Chủ quán nên kiểm tra tên **"Chạm"** / **"Chạm Coffee & Tea"** trên cổng **Cục Sở hữu trí tuệ Việt Nam (IP Vietnam)** và **WIPO Global Brand Database** cho:
+1. **Tra cứu nhãn hiệu sớm:** Công cụ thiết kế không thay thế đánh giá pháp lý. Trước khi in ấn bao bì số lượng lớn hoặc mở rộng điểm bán, nên tra cứu tên **"Chạm"** / **"Chạm Coffee & Tea"** trên **Cục Sở hữu trí tuệ Việt Nam (IP Vietnam)** và **WIPO Global Brand Database** cho:
    - **Nhóm 43:** Dịch vụ quán cà phê, quán trà, dịch vụ ăn uống.
-   - **Nhóm 30:** Cà phê rang xay/hạt (cà phê thủ công Tây Nguyên) và trà/bột matcha đóng gói *(rất quan trọng nếu quán có kế hoạch bán lẻ mang về)*.
-2. **Bản quyền file master:** File bàn giao cuối cùng (`.svg`, `.pdf`, `.eps`) sẽ được vẽ hoàn toàn bằng đường vector thuần (*outlined paths*), không chứa `<text>` sống, đảm bảo quyền sử dụng thương mại sạch sẽ và không phụ thuộc file font khi gửi nhà in.
+   - **Nhóm 30:** Cà phê rang xay/hạt (cà phê thủ công Tây Nguyên) và trà/bột matcha đóng gói.
+2. **Bản quyền file master:** Toàn bộ file bàn giao cuối cùng (`.svg`, `.pdf`, `.eps`) sẽ là đường vector độc bản (*outlined paths*), không chứa font sống, đảm bảo sạch bản quyền thương mại.
 
 ---
 
 ## 8. Lộ trình triển khai tiếp theo
 
-Tài liệu đặc tả đã hoàn tất và khóa đủ toàn bộ đầu vào chiến lược. Khi bạn sẵn sàng bước sang phần hình ảnh/vector, quy trình tiếp theo theo đúng chuẩn skill `logo-design` sẽ gồm 2 chặng rõ ràng:
-
-1. **Chặng 1 — Phase 4 → Phase 6 (Concept Checkpoint):**
-   - Dựng file vector SVG đen–trắng cho 3 biến thể của Direction A (**A1 Pure Minimal · A2 Crafted Minimal · A3 Boutique Editorial**) kèm Icon **`C.`**.
-   - Chạy kiểm định kỹ thuật (`svg_audit.py` + `preview_sheet.py`) và gửi bạn **1 ảnh tổng quan Concept Sheet (đen–trắng + gợi ý nhỏ sắc xanh biển)** để bạn chọn 1 biến thể ưng ý nhất.
-2. **Chặng 2 — Phase 7 (Full Logo Kit — chỉ làm sau khi bạn duyệt 1 mẫu):**
-   - Hoàn thiện hiệu chỉnh quang học, áp bảng màu **Xanh nước biển – Đen – Trắng** chính thức.
-   - Xuất trọn bộ 4 lockup (SVG/PNG), bản đảo màu, bộ favicon/app-icon, bảng mockup quán cà phê & matcha thực tế và tài liệu Brand Guidelines 1 trang gửi nhà in.
+| Giai đoạn | Nội dung | Trạng thái |
+|---|---|---|
+| **Phase 1–3** | Chốt Brief, bảng màu Xanh nước biển – Đen – Trắng, thử nghiệm hình ảnh & chốt hướng **Mẫu 2 — Nordic / Swiss Editorial (Architectural Stencil)** | **Hoàn tất (Tài liệu này)** |
+| **Phase 4–6** | Dựng file vector SVG chuẩn hình học cho Mẫu 2 (wordmark `CHẠM` + icon `C◆` + bản *small-size cut* mở rộng khe stencil), chạy `svg_audit.py` & `preview_sheet.py` kiểm định ở `16/32/64 px` | **Bước tiếp theo (khi bạn yêu cầu)** |
+| **Phase 7** | Xuất trọn bộ **Logo Kit**: đủ 4 lockup (SVG/PNG), đủ 4 kịch bản màu, bộ favicon/app-icon, mockup ly cà phê/matcha & biển hiệu, và bản Brand Guidelines 1 trang gửi nhà in | Chờ duyệt vector master |
