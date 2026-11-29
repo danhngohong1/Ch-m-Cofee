@@ -95,19 +95,21 @@ Loại bỏ hoàn toàn ly cà phê bốc khói, hạt cà phê, núi non Tây N
 
 | Vai trò | Tên màu | HEX | RGB | CMYK (In ấn) | Pantone (ước lượng*) | Ứng dụng |
 |---|---|---|---|---|---|---|
-| **Primary Accent** | **Chạm Ocean Blue** *(Xanh Biển Sâu)* | `#0B4F8A` | `11 79 138` | `96 62 12 6` | `7687 C` / `301 C` | Chấm tròn "Điểm Chạm", nền icon/biển hiệu, bản 1 màu trên ly matcha/sữa |
+| **Primary Accent** | **Chạm Ocean Blue** *(Xanh Biển Sâu)* | `#0B4F8A` | `11 79 138` | `96 62 12 6` | `7687 C` / `301 C` | Chấm tròn "Điểm Chạm", nền icon/biển hiệu, bản 1 màu trên nền Matcha Mist & ly matcha/sữa |
+| **Signature Pairing Bg** | **Matcha Mist** *(Xanh Matcha Kem Dịu)* | `#DCE6C9` | `220 230 201` | `14 2 24 0` | `7485 U` / `5793 C` | Nền phối màu đặc trưng đi cùng logo `Ocean Blue #0B4F8A` (hộp matcha, menu, túi giấy, social, icon `C.`) |
 | **Primary Dark** | **Ink Black** *(Đen Mực)* | `#111315` | `17 19 21` | `75 68 65 88` *(hoặc 0 0 0 100 in 1 màu)* | `Black 6 C` | Chữ `CHẠM` chính, `COFFEE & TEA`, chữ menu, bản 1 màu đen |
 | **Primary Light** | **Pure White** *(Trắng Tinh Khiết)* | `#FFFFFF` | `255 255 255` | `0 0 0 0` | — | Nền chính, logo đảo màu trên nền xanh biển/đen/ly cà phê đá |
 | **Secondary Neutral** | **Sea Mist** *(Trắng Xám Lạnh Nhẹ)* | `#F5F7FA` | `245 247 250` | `3 2 1 0` | — | Nền phụ cho menu, web, ảnh mạng xã hội và bao bì giấy mỹ thuật |
 
 *\*Cần đối chiếu trên quạt màu Pantone vật lý tại xưởng in trước khi in ấn số lượng lớn.*
 
-### 6.2. 4 Kịch bản ứng dụng màu thực tế
+### 6.2. 5 Kịch bản ứng dụng màu thực tế
 
 1. **Bản Signature (Nền trắng — Biển hiệu trắng, ly giấy trắng, menu, hộp bao bì):** `CHẠM` & `COFFEE & TEA` màu **Ink Black `#111315`** + chấm tròn dấu nặng màu **Chạm Ocean Blue `#0B4F8A`**.
-2. **Bản Thương hiệu trên nền Xanh Biển (Biển vẫy, túi cao cấp, hộp matcha, avatar nổi bật):** Nền **Chạm Ocean Blue `#0B4F8A`**, toàn bộ logo màu **Trắng `#FFFFFF`**.
-3. **Bản Đảo màu trên nền Đen & Ly nhựa trong đựng Cà phê đen đá / Cold Brew:** In 1 màu **Trắng `#FFFFFF`** (nét tinh chỉnh mảnh nhẹ ~2–3%).
-4. **Bản 1 màu trên Ly nhựa trong đựng Matcha Latte / Trà sữa / Bạc xỉu:** In 1 màu **Chạm Ocean Blue `#0B4F8A`** (hoặc **Ink Black `#111315`**) — sắc xanh biển sâu trên nền xanh matcha & trắng sữa tạo tổng thể tối giản cực sạch và ăn ảnh.
+2. **Bản Phối màu Matcha Mist (Nền `#DCE6C9` + Logo `#0B4F8A`):** Toàn bộ logo màu **Chạm Ocean Blue `#0B4F8A`** trên nền **Matcha Mist `#DCE6C9`** *(độ tương phản ~6.7:1, đạt chuẩn WCAG AA+)* — kết nối trực tiếp tinh thần **Matcha Nhật Bản** với sắc xanh đặc trưng của quán (cực đẹp cho hộp matcha, menu, túi giấy, avatar và ấn phẩm social).
+3. **Bản Thương hiệu trên nền Xanh Biển (Biển vẫy, túi cao cấp, avatar nổi bật):** Nền **Chạm Ocean Blue `#0B4F8A`**, toàn bộ logo màu **Trắng `#FFFFFF`**.
+4. **Bản Đảo màu trên nền Đen & Ly nhựa trong đựng Cà phê đen đá / Cold Brew:** In 1 màu **Trắng `#FFFFFF`** (nét tinh chỉnh mảnh nhẹ ~2–3%).
+5. **Bản 1 màu trên Ly nhựa trong đựng Matcha Latte / Trà sữa / Bạc xỉu:** In 1 màu **Chạm Ocean Blue `#0B4F8A`** (hoặc **Ink Black `#111315`**) — sắc xanh biển sâu trên nền xanh matcha & trắng sữa tạo tổng thể tối giản cực sạch và ăn ảnh.
 
 ---
 
