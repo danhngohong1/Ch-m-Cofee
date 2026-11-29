@@ -111,6 +111,19 @@ Loại bỏ hoàn toàn ly cà phê bốc khói, hạt cà phê, núi non Tây N
 4. **Bản Đảo màu trên nền Đen & Ly nhựa trong đựng Cà phê đen đá / Cold Brew:** In 1 màu **Trắng `#FFFFFF`** (nét tinh chỉnh mảnh nhẹ ~2–3%).
 5. **Bản 1 màu trên Ly nhựa trong đựng Matcha Latte / Trà sữa / Bạc xỉu:** In 1 màu **Chạm Ocean Blue `#0B4F8A`** (hoặc **Ink Black `#111315`**) — sắc xanh biển sâu trên nền xanh matcha & trắng sữa tạo tổng thể tối giản cực sạch và ăn ảnh.
 
+### 6.3. Quy chuẩn Bao bì Ly PP Mờ & Giấy Lót Chống Tràn (`130 × 130 mm`)
+
+Đồng bộ trải nghiệm mang đi (*take-away*) cho cả hai dòng **Cà phê thủ công Tây Nguyên** và **Matcha Nhật Bản** với bộ đôi **ly PP mờ cao + nắp uống trực tiếp + giấy lót chống tràn in logo**:
+
+| Hạng mục | Quy chuẩn đặt in xưởng |
+|---|---|
+| **Loại ly & Nắp** | Ly PP mờ cao dung tích `500 ml` / `700 ml` (miệng `Ø90 – Ø95 mm`), nắp uống trực tiếp trong suốt (*sipper lid*). |
+| **In lụa trên thân ly** | In 1 màu **`Chạm Ocean Blue #0B4F8A`** (ly Matcha / trà sữa) hoặc **`Pure White #FFFFFF`** (ly cà phê đen / Cold Brew); chiều ngang logo chuẩn `60 – 65 mm`. |
+| **Chất liệu giấy chống tràn** | Giấy MG / giấy nến chống thấm thực phẩm định lượng `35 – 40 gsm`, mực gốc đậu nành an toàn thực phẩm. |
+| **Kích thước chuẩn** | Khổ vuông **`130 × 130 mm`** *(phủ kín miệng ly Ø95 mm và tạo phần viền rủ mềm 15–18 mm xung quanh vành nắp)*. |
+| **Bản 1 — Ocean Blue Band (1 màu)** | File gốc: [`anti-spill-paper-ocean-band-130mm.svg`](../assets/packaging/anti-spill-paper-ocean-band-130mm.svg) (`300 DPI PNG` đi kèm). Dải Xanh Biển `#0B4F8A` ở tâm hiện logo `CHẠM / COFFEE & TEA` trắng nổi bật qua nắp trong suốt; viền trắng trên/dưới in lặp icon `C.`. **Tối ưu chi phí vì chỉ in 1 màu.** |
+| **Bản 2 — Full Matcha Mist (2 màu)** | File gốc: [`anti-spill-paper-matcha-mist-130mm.svg`](../assets/packaging/anti-spill-paper-matcha-mist-130mm.svg) (`300 DPI PNG` đi kèm). Phủ nền `Matcha Mist #DCE6C9` toàn tờ + logo `CHẠM / COFFEE & TEA` màu `#0B4F8A` ở tâm + 4 góc đặt icon `C.` hiện rõ khi ép nắp. |
+
 ---
 
 ## 7. Tiêu chuẩn Kiểm thử, Brand Guidelines & Pháp lý

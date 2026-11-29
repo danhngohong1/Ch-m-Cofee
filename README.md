@@ -46,6 +46,21 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống logo vector chuẩ
 |---|---|
 | ![Mockup Ly Nhựa Trong](mockups/mockup-iced-cups.jpg) | ![Mockup Ly Giấy & Túi](mockups/mockup-hot-cup-bag.jpg) |
 
+### Mockup Ly PP Mờ Cao 500ml & Giấy Lót Chống Tràn (`130 × 130 mm`)
+
+- 🎨 **Xem bản tương tác (Vector HTML):** [`docs/cup-antispill-mockup.html`](docs/cup-antispill-mockup.html)
+
+<p align="center">
+  <img src="mockups/mockup-frosted-cup-antispill.png" alt="Chạm Coffee & Tea — Mockup Ly PP Mờ & Giấy Lót Chống Tràn 130x130mm" width="100%" />
+</p>
+
+| Bản 1 — Ocean Blue Band (In 1 màu · `130×130mm`) | Bản 2 — Full Matcha Mist (In 2 màu · `130×130mm`) |
+|---|---|
+| ![Giấy chống tràn Ocean Blue Band](assets/packaging/anti-spill-paper-ocean-band-130mm.png) | ![Giấy chống tràn Matcha Mist](assets/packaging/anti-spill-paper-matcha-mist-130mm.png) |
+| File in: [`.svg`](assets/packaging/anti-spill-paper-ocean-band-130mm.svg) · [`.png` (300 DPI)](assets/packaging/anti-spill-paper-ocean-band-130mm.png) | File in: [`.svg`](assets/packaging/anti-spill-paper-matcha-mist-130mm.svg) · [`.png` (300 DPI)](assets/packaging/anti-spill-paper-matcha-mist-130mm.png) |
+
+**Thông số đặt in giấy chống tràn:** Giấy MG / giấy nến thực phẩm `35–40 gsm` · Khổ vuông `130 × 130 mm` (chuẩn miệng ly Ø90–95 mm) · Mực gốc đậu nành an toàn thực phẩm.
+
 ---
 
 ## Cấu trúc Thư mục Tài sản
@@ -56,10 +71,12 @@ Ch-m-Cofee/
 ├── docs/
 │   ├── brand-guidelines.md                # Brand Guidelines & Đặc tả kỹ thuật đầy đủ
 │   ├── concept-sheet.html                 # Bảng Concept & Construction 7 mục (Vector HTML)
-│   └── concept-sheet.png                  # Ảnh xuất độ phân giải cao của Concept Sheet
+│   ├── concept-sheet.png                  # Ảnh xuất độ phân giải cao của Concept Sheet
+│   └── cup-antispill-mockup.html          # Bảng Mockup Ly PP mờ & Giấy chống tràn (Vector HTML)
 ├── mockups/
 │   ├── mockup-iced-cups.jpg               # Mockup ly nhựa trong (Cà phê Tây Nguyên & Matcha)
-│   └── mockup-hot-cup-bag.jpg             # Mockup ly giấy nóng, túi giấy & tem niêm phong C.
+│   ├── mockup-hot-cup-bag.jpg             # Mockup ly giấy nóng, túi giấy & tem niêm phong C.
+│   └── mockup-frosted-cup-antispill.png   # Bảng Mockup Ly PP mờ 500ml & Giấy chống tràn
 └── assets/
     ├── svg/                               # 21 file vector gốc (100% outlined paths, chuẩn in ấn)
     │   ├── primary/                       # 7 phiên bản Primary Lockup (CHẠM + COFFEE & TEA)
@@ -71,6 +88,9 @@ Ch-m-Cofee/
     │   ├── wordmark/
     │   ├── horizontal/
     │   └── icon/
+    ├── packaging/                         # File chuẩn in ấn bao bì (130×130mm, 300 DPI)
+    │   ├── anti-spill-paper-ocean-band-130mm.svg / .png
+    │   └── anti-spill-paper-matcha-mist-130mm.svg / .png
     └── web-icons/                         # Bộ biểu tượng sẵn sàng cho Website & App
         ├── favicon.ico
         ├── favicon-16x16.png
