@@ -1,81 +1,93 @@
-# 🚀 Google Antigravity & AI Agent Master Skills Hub
+# Chạm Coffee & Tea — Brand Identity & Logo Kit
 
-Kho lưu trữ hợp nhất toàn diện gồm **13 Plugins**, **3,079+ Skills chuyên sâu** và **Bộ phân loại ý định tiếng Việt tự nhiên (Intent Classifier)** dành riêng cho **Google Antigravity** và các AI Coding Agent hàng đầu.
+<p align="center">
+  <img src="assets/png/primary/cham-primary-signature.png" alt="Chạm Coffee & Tea — Primary Signature Logo" width="460" />
+</p>
 
-Được tối ưu hóa, chuẩn hóa và loại bỏ hoàn toàn các kỹ năng trùng lặp, giúp AI hoạt động mượt mà, chính xác và chuyên nghiệp theo chuẩn quốc tế ([agentskills.io](https://agentskills.io/)).
+<p align="center">
+  <strong>Cà phê thủ công Tây Nguyên × Matcha Nhật Bản</strong><br/>
+  <em>High-Fashion Modulated Sans · "Điểm Chạm" · Xanh Biển Sâu / Matcha Mist / Đen Mực / Trắng</em>
+</p>
 
 ---
 
-## 📂 Cấu Trúc Kho Lưu Trữ (Repository Structure)
+## Tổng quan Bộ Nhận Diện
+
+Kho lưu trữ chính thức chứa **toàn bộ hệ thống logo vector chuẩn in ấn (`.svg`), ảnh nền trong suốt độ phân giải cao (`.png`), bộ biểu tượng web (`favicon.ico` & app icons), mockup ứng dụng thực tế** và **tài liệu Brand Guidelines** của **Chạm Coffee & Tea**.
+
+- 📖 **Tài liệu Brand Guidelines đầy đủ:** [`docs/brand-guidelines.md`](docs/brand-guidelines.md)
+- 🎨 **Bảng Concept & Cấu trúc 7 mục (Vector HTML):** [`docs/concept-sheet.html`](docs/concept-sheet.html)
+
+---
+
+## Bảng Concept & Quy chuẩn 7 mục
+
+<p align="center">
+  <img src="docs/concept-sheet.png" alt="Chạm Coffee & Tea — 7-Section Logo Concept & Construction Sheet" width="100%" />
+</p>
+
+---
+
+## Bảng màu Chính thức
+
+| Tên màu | HEX | RGB | CMYK (In ấn) | Ứng dụng chính |
+|---|---|---|---|---|
+| **Chạm Ocean Blue** *(Xanh Biển Sâu)* | `#0B4F8A` | `11 79 138` | `96 62 12 6` | Chấm tròn "Điểm Chạm", nền thương hiệu, logo 1 màu trên Matcha Mist & ly matcha |
+| **Matcha Mist** *(Xanh Matcha Kem)* | `#DCE6C9` | `220 230 201` | `14 2 24 0` | Nền phối màu đặc trưng đi cùng logo `#0B4F8A` (hộp matcha, menu, túi giấy, social) |
+| **Ink Black** *(Đen Mực)* | `#111315` | `17 19 21` | `75 68 65 88` | Bộ chữ `CHẠM` & `COFFEE & TEA` bản Signature, chữ menu, bản 1 màu đen |
+| **Pure White** *(Trắng Tinh Khiết)* | `#FFFFFF` | `255 255 255` | `0 0 0 0` | Nền chính, logo đảo màu trên nền xanh biển / đen / ly cà phê đen đá |
+| **Sea Mist** *(Xám Lạnh Nhẹ)* | `#F5F7FA` | `245 247 250` | `3 2 1 0` | Nền phụ cho menu, website và ấn phẩm truyền thông |
+
+---
+
+## Mockup Ứng dụng Thực tế
+
+| Ly nhựa trong (Cà phê đen đá & Matcha Latte) | Ly giấy nóng & Túi mang đi + Tem `C.` |
+|---|---|
+| ![Mockup Ly Nhựa Trong](mockups/mockup-iced-cups.jpg) | ![Mockup Ly Giấy & Túi](mockups/mockup-hot-cup-bag.jpg) |
+
+---
+
+## Cấu trúc Thư mục Tài sản
 
 ```text
-antigravity-master-skills/
-├── plugins/                        # 13 gói Plugins hoàn chỉnh (3,069 skills)
-│   ├── antigravity-kit-plugin/     # Bộ công cụ lõi: Multi-agent, Debug 4 pha, QA
-│   ├── vietnam-agentic-skills/     # Kho 2,743 kỹ năng tinh hoa (Security, Cloud, DevOps, AI...)
-│   ├── developer-power-skills/     # Tài liệu văn phòng (Docx, Xlsx, Pptx, Pdf), Clean Code
-│   ├── elite-workflows-and-taste/  # Thẩm mỹ UI/UX cao cấp, chống AI slop, Logo vector
-│   ├── openspec-plugin/            # Quản lý thay đổi phần mềm theo chuẩn Spec
-│   ├── chrome-devtools-plugin/     # Tự động hóa & debug chuyên sâu trên Chrome
-│   ├── scientific-agent-skills/    # Phân tích dữ liệu khoa học, sinh học tính toán
-│   ├── social-media-skills/        # Chiến lược nội dung & thuật toán mạng xã hội
-│   ├── android-cli-plugin/         # Công cụ phát triển Android Native
-│   ├── firebase/                   # Tích hợp Firebase backend & serverless
-│   ├── google-antigravity-sdk/     # Bộ phát triển phần mềm Google Antigravity SDK
-│   ├── modern-web-guidance-plugin/ # Bộ quy chuẩn Web hiện đại
-│   └── science/                    # Nghiên cứu & trực quan hóa cấu trúc phân tử
-│
-├── skills/                         # Kỹ năng độc lập (Standalone Skills)
-│   └── web-development-roadmap/    # Bản đồ lộ trình Fullstack Web chuẩn (Front-End & Back-End)
-│
-├── rules/                          # Bộ quy tắc nhận diện ý định & linh hồn AI
-│   ├── AGENTS.md                   # 64+ ý định khẩu ngữ tiếng Việt tự nhiên
-│   └── SOUL.md                     # Tiêu chuẩn kỹ sư cấp Senior & nguyên lý phát triển
-│
-├── scripts/
-│   └── install-to-antigravity.ps1  # Script 1-click cài đặt & đồng bộ tự động
-│
-├── .gitignore
-└── README.md
+Ch-m-Cofee/
+├── README.md                              # Tổng quan bộ nhận diện thương hiệu
+├── docs/
+│   ├── brand-guidelines.md                # Brand Guidelines & Đặc tả kỹ thuật đầy đủ
+│   ├── concept-sheet.html                 # Bảng Concept & Construction 7 mục (Vector HTML)
+│   └── concept-sheet.png                  # Ảnh xuất độ phân giải cao của Concept Sheet
+├── mockups/
+│   ├── mockup-iced-cups.jpg               # Mockup ly nhựa trong (Cà phê Tây Nguyên & Matcha)
+│   └── mockup-hot-cup-bag.jpg             # Mockup ly giấy nóng, túi giấy & tem niêm phong C.
+└── assets/
+    ├── svg/                               # 21 file vector gốc (100% outlined paths, chuẩn in ấn)
+    │   ├── primary/                       # 7 phiên bản Primary Lockup (CHẠM + COFFEE & TEA)
+    │   ├── wordmark/                      # 4 phiên bản Wordmark-only (Chỉ chữ CHẠM)
+    │   ├── horizontal/                    # 2 phiên bản Horizontal Lockup (Icon C. + CHẠM)
+    │   └── icon/                          # 8 phiên bản Compact Icon C. (Tile, Avatar tròn, Bare)
+    ├── png/                               # 21 file PNG nền trong suốt độ phân giải cao (1024–2000 px)
+    │   ├── primary/
+    │   ├── wordmark/
+    │   ├── horizontal/
+    │   └── icon/
+    └── web-icons/                         # Bộ biểu tượng sẵn sàng cho Website & App
+        ├── favicon.ico
+        ├── favicon-16x16.png
+        ├── favicon-32x32.png
+        ├── apple-touch-icon.png
+        ├── icon-192.png
+        ├── icon-512.png
+        └── site.webmanifest
 ```
 
 ---
 
-## ⚡ Hướng Dẫn Cài Đặt 1-Click (Installation Guide)
+## Quy chuẩn sử dụng nhanh
 
-### Yêu cầu:
-* Hệ điều hành Windows 10/11
-* Đã cài đặt [Google Antigravity](https://antigravity.google)
-
-### Cách cài đặt:
-1. Mở PowerShell trong thư mục này (hoặc bấm chuột phải chọn **Open in Terminal**).
-2. Chạy lệnh cài đặt duy nhất:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\scripts\install-to-antigravity.ps1
-   ```
-3. Khởi động lại **Google Antigravity** (hoặc nhấn `Ctrl + R` trên cửa sổ ứng dụng) để hoàn tất kích hoạt.
-
----
-
-## 🎯 Điều Khiển AI Tự Nhiên Bằng Tiếng Việt
-
-Sau khi cài đặt, bạn không cần phải nhớ tên câu lệnh tiếng Anh. Chỉ cần nhắn tiếng Việt đời thường, AI sẽ tự động kích hoạt kỹ năng tương ứng:
-
-* *"Viết code sạch / gọn lại / dễ đọc"* ➔ Tự động gọi `clean-code`
-* *"Thiết kế bảng / database / csdl"* ➔ Tự động gọi `database-design`
-* *"Giao diện đẹp / làm lại UI / bảng màu"* ➔ Tự động gọi `ui-ux-pro-max`
-* *"Bị lỗi / tìm nguyên nhân / tại sao bị vậy"* ➔ Tự động gọi `systematic-debugging`
-* *"Tạo file word / xuất word"* ➔ Tự động gọi `docx`
-* *"Làm slide thuyết trình"* ➔ Tự động gọi `pptx`
-* *"Tính toán / xuất excel"* ➔ Tự động gọi `xlsx`
-* *"Ủy quyền agent con / chia việc đa agent"* ➔ Tự động gọi `subagent-driven-development`
-* *"Lập kế hoạch triển khai / chia nhỏ roadmap"* ➔ Tự động gọi `writing-plans`
-* *"Thiết kế logo / làm thương hiệu cho app"* ➔ Tự động gọi `logo-design`
-* *"Sửa bài viết này cho tự nhiên, khử giọng AI"* ➔ Tự động gọi `humanizer`
-
----
-
-## 📜 Giấy Phép & Tác Quyền (License)
-
-* Phát triển và tổng hợp cho cộng đồng lập trình viên Việt Nam.
-* Tuân thủ chuẩn mở mã nguồn mở MIT License.
+- **Vùng an toàn (Clear Space):** Tối thiểu **`1X`** ở cả 4 phía (`X` = đường kính chấm tròn dưới chữ `Ạ`).
+- **Kích thước tối thiểu:**
+  - **Primary Lockup (`CHẠM + COFFEE & TEA`):** `≥ 96 px` (màn hình) · `≥ 28 mm` ngang (in ấn).
+  - **Wordmark-Only (`CHẠM`):** `≥ 48 px` (màn hình) · `≥ 15 mm` ngang (in ấn / thêu).
+  - **Compact Icon (`C.`):** `≥ 16 px` (màn hình) · `≥ 6 mm` (in ấn).
+- **Nguyên tắc file:** Luôn dùng `.svg` cho in ấn, biển hiệu, cắt CNC/decal và thiết kế đồ họa; dùng `.png` nền trong suốt cho mạng xã hội, slide và ấn phẩm số.
