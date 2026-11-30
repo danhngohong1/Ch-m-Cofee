@@ -18,10 +18,11 @@ Theo nguyên lý thiết kế nhận diện chuyên nghiệp, **logo là dấu h
 ### 1.2. Tagline & Câu chuyện Thương hiệu (Brand Story)
 
 - **Tagline ngắn (Primary Tagline):** **`Sống là Chạm.`**
-- **Tagline mở rộng có vần điệu (Website / Menu / Bìa):** **`Sống là Chạm — Chạm vị đậm, chậm nhịp yên.`** *(điệp vần Chạm – đậm – chậm, nối trọn cà phê Đắk Lắk đậm đà với nhịp sống chậm tối giản)*
+- **Tagline mở rộng 1 (Chính — Hero Website / Bìa Menu / Ấn phẩm chính):** **`Sống là Chạm — Chạm hương nguyên bản, chạm khoảng bình an.`**
+- **Tagline mở rộng 2 (Phụ — Bio / Bao bì / Truyền thông vị đồ uống):** **`Sống là Chạm — Chạm vị đậm, chậm nhịp yên.`**
 - **Bản song ngữ (English — dùng trên nhãn bao bì / nhãn kỹ thuật):** **`To Live is to Touch.`** *(hoặc `Touch of Craft. Moment of Stillness.`)*
 - **Bản 1 câu (Bio Facebook / Instagram / TikTok / Google Maps):**
-  > **Sống là Chạm.** Cà phê thủ công Đắk Lắk & Matcha Nhật Bản — chạm vị đậm, chậm nhịp yên giữa ngày bận rộn.
+  > **Sống là Chạm.** Cà phê thủ công Đắk Lắk & Matcha Nhật Bản — chạm vị đậm, chậm nhịp yên.
 
 - **Câu chuyện thương hiệu (Bản đầy đủ — Website & Ấn phẩm giới thiệu):**
   > Với chúng tôi, **Sống là Chạm** — không phải đi qua thật nhanh, mà là biết dừng lại để thực sự chạm vào những điều chân thật nhất trong từng khoảnh khắc thường ngày.
