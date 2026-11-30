@@ -79,6 +79,12 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống logo vector chuẩ
   <img src="mockups/digital-kit.png" alt="Chạm Coffee & Tea — Pure Minimal Digital Kit" width="100%" />
 </p>
 
+### Mockup Bảng Hiệu Mặt Bằng Thực Tế (Tối Ưu Chi Phí · Biểu Tượng `C.` + Hộp Đèn `CHẠM`)
+
+| Phương án 1 — Bảng đứng `C.` Xanh Biển · Hộp đèn Matcha Mist | Phương án 2 — Bảng đứng `C.` Matcha Mist · Hộp đèn Xanh Biển |
+|---|---|
+| ![Mockup Bảng Hiệu Ocean Blue](mockups/mockup-storefront-night-ocean-c.jpg) | ![Mockup Bảng Hiệu Matcha Mist](mockups/mockup-storefront-night-matcha-c.jpg) |
+
 ---
 
 ## Cấu trúc Thư mục Tài sản
