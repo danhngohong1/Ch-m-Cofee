@@ -61,6 +61,14 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống logo vector chuẩ
 
 **Thông số đặt in giấy chống tràn:** Giấy MG / giấy nến thực phẩm `35–40 gsm` · Khổ vuông `130 × 130 mm` (chuẩn miệng ly Ø90–95 mm) · Mực gốc đậu nành an toàn thực phẩm.
 
+### Khung Menu Quầy (A3 Ngang) & Menu Cầm Tay (A5 Đứng)
+
+- 🎨 **Mở file Vector HTML (chỉnh trực tiếp món/giá & xuất PDF in ấn):** [`docs/menu-system.html`](docs/menu-system.html)
+
+<p align="center">
+  <img src="mockups/menu-system.png" alt="Chạm Coffee & Tea — Khung Menu Quầy A3 & Menu Cầm Tay A5" width="100%" />
+</p>
+
 ---
 
 ## Cấu trúc Thư mục Tài sản
@@ -72,11 +80,13 @@ Ch-m-Cofee/
 │   ├── brand-guidelines.md                # Brand Guidelines & Đặc tả kỹ thuật đầy đủ
 │   ├── concept-sheet.html                 # Bảng Concept & Construction 7 mục (Vector HTML)
 │   ├── concept-sheet.png                  # Ảnh xuất độ phân giải cao của Concept Sheet
-│   └── cup-antispill-mockup.html          # Bảng Mockup Ly PP mờ & Giấy chống tràn (Vector HTML)
+│   ├── cup-antispill-mockup.html          # Bảng Mockup Ly PP mờ & Giấy chống tràn (Vector HTML)
+│   └── menu-system.html                   # Khung Menu Quầy (A3) & Menu Cầm Tay (A5) (Vector HTML)
 ├── mockups/
 │   ├── mockup-iced-cups.jpg               # Mockup ly nhựa trong (Cà phê Tây Nguyên & Matcha)
 │   ├── mockup-hot-cup-bag.jpg             # Mockup ly giấy nóng, túi giấy & tem niêm phong C.
-│   └── mockup-frosted-cup-antispill.png   # Bảng Mockup Ly PP mờ 500ml & Giấy chống tràn
+│   ├── mockup-frosted-cup-antispill.png   # Bảng Mockup Ly PP mờ 500ml & Giấy chống tràn
+│   └── menu-system.png                    # Bản xem trước Khung Menu Quầy (A3) & Cầm Tay (A5)
 └── assets/
     ├── svg/                               # 21 file vector gốc (100% outlined paths, chuẩn in ấn)
     │   ├── primary/                       # 7 phiên bản Primary Lockup (CHẠM + COFFEE & TEA)
