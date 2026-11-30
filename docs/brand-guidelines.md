@@ -15,6 +15,23 @@ Theo nguyên lý thiết kế nhận diện chuyên nghiệp, **logo là dấu h
 4. **Một điểm nhấn sở hữu duy nhất (*One ownable twist*):** Dấu nặng (`.`) dưới chữ **`Ạ`** là một **chấm tròn hoàn hảo màu Xanh nước biển sâu (`#0B4F8A`)** — giữ trọn bản sắc tiếng Việt và rút gọn tự nhiên thành **Icon `C.`** tỷ lệ `1:1`.
 5. **Sở hữu bảng màu khác biệt ngành (*Owning Ocean Blue*):** **Xanh nước biển sâu · Đen mực · Trắng tinh khiết** tách khỏi biển màu nâu/be/xanh lá của ngành F&B, đồng thời tôn bật màu nâu cà phê Tây Nguyên và sắc xanh matcha Nhật Bản trên ly thật.
 
+### 1.2. Tagline & Câu chuyện Thương hiệu (Brand Story)
+
+- **Tagline chính (Primary Tagline):** **`Chạm vị nguyên bản.`**
+- **Tagline mở rộng (Menu / Website / Bao bì):** **`Chạm vị nguyên bản — giữ trọn một nhịp yên.`**
+- **Bản song ngữ (English — dùng trên nhãn bao bì / nhãn kỹ thuật):** **`Touch of Craft. Moment of Stillness.`**
+- **Bản 1 câu (Bio Facebook / Instagram / TikTok / Google Maps):**
+  > **Chạm Coffee & Tea** — nơi cà phê thủ công Tây Nguyên gặp gỡ matcha Nhật Bản trong một không gian tối giản, vừa đủ cho một nhịp dừng nhẹ nhàng mỗi ngày.
+
+- **Câu chuyện thương hiệu (Bản đầy đủ — Website & Ấn phẩm giới thiệu):**
+  > Giữa nhịp sống vội vã, đôi khi điều ta cần chỉ là một khoảnh khắc nhỏ để dừng lại — và thực sự **chạm** vào những gì chân thật nhất.
+  >
+  > **Chạm Coffee & Tea** ra đời từ niềm yêu thích hai dòng nguyên liệu tưởng chừng khác biệt nhưng lại gặp nhau ở sự tỉ mỉ của người làm nghề: **hạt cà phê rang thủ công từ cao nguyên Cầu Đất – Đắk Lắk** đậm đà, sạch vị; và **bột matcha Uji Nhật Bản** thu hoạch vụ xuân, đánh tay bằng chổi Chasen cho từng ly để giữ trọn sắc xanh ngọc cùng hậu ngọt *umami* thanh tao.
+  >
+  > Chúng tôi chọn cách làm tối giản: bỏ đi những chi tiết rườm rà, không dùng hương liệu lấn át nguyên bản, chỉ giữ lại nguyên liệu chuẩn mực, công thức cân bằng và sự chỉn chu từ lúc pha chế đến khi trao tận tay bạn. Để mỗi ly đồ uống tại Chạm — dù thưởng thức chậm rãi tại quán hay mang đi giữa giờ làm — đều là một **điểm chạm vừa đủ, nhẹ nhàng và đáng nhớ**.
+
+- **Giọng điệu truyền thông (Brand Voice):** `Tinh giản` · `Chân thành` · `Ấm áp` · `Không hô hào phóng đại` *(ưu tiên câu văn ngắn, rõ nguồn gốc nguyên liệu và cảm giác thực tế thay vì mỹ từ sáo rỗng)*.
+
 ---
 
 ## 2. Phase 1 — Design Brief (Bản đã chốt)
