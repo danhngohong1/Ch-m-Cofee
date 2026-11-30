@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cham.info.vn/sitemap.xml
