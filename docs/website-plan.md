@@ -74,8 +74,8 @@ Với mô hình quán cà phê & trà thủ công giai đoạn khai trương, c�
 - **Bố cục (2 cột cân đối trên Desktop · Xếp dọc thoáng trên Mobile):**
   - **Cột trái (Nội dung):**
     - *Eyebrow (Mono):* `TÂY NGUYÊN CRAFT COFFEE · UJI JAPANESE MATCHA`
-    - *Headline (H1):* **Một điểm chạm tối giản giữa Cà phê Tây Nguyên và Matcha Nhật Bản.**
-    - *Subheadline:* Hạt rang thủ công từ Cầu Đất & Đắk Lắk, kết hợp bột Matcha Uji đánh tay mỗi ly — pha mới khi bạn gọi, giữ trọn vị nguyên bản.
+    - *Headline (H1):* **Sống là Chạm — Chạm vị đậm, chậm nhịp yên.**
+    - *Subheadline:* Hạt rang thủ công từ vùng đất đỏ Đắk Lắk, kết hợp bột Matcha Uji đánh tay mỗi ly — pha mới khi bạn gọi, giữ trọn vị nguyên bản.
     - *Cụm 2 nút CTA:*
       - Nút chính (`#0B4F8A` chữ trắng): **`Xem Menu`** *(cuộn mượt xuống Section 4)*
       - Nút phụ (viền mảnh `#111315`): **`Chỉ đường Google Maps`** *(mở thẳng bản đồ quán)*
@@ -90,7 +90,7 @@ Với mô hình quán cà phê & trà thủ công giai đoạn khai trương, c�
   - *Eyebrow:* `01 · CÂU CHUYỆN NGUYÊN BẢN`
   - *Tiêu đề (H2):* **Tối giản mọi thứ thừa thãi, chỉ giữ lại hương vị chạm tới cảm xúc.**
   - **Card A — Cà Phê Thủ Công Tây Nguyên:**
-    - *Tag Mono:* `ORIGIN: CẦU ĐẤT · ĐẮK LẮK · 1,500M`
+    - *Tag Mono:* `ORIGIN: ĐẮK LẮK · TÂY NGUYÊN`
     - *Nội dung:* Chọn lọc từ những mẻ rang nhỏ (*small-batch*) Fine Robusta và Arabica Tây Nguyên — giữ độ đậm đà quen thuộc của phin Việt nhưng sạch vị, hậu ngọt dịu và thơm nốt cacao, hạt dẻ.
   - **Card B — Matcha Nhật Bản Thượng Hạng:**
     - *Tag Mono:* `ORIGIN: UJI, KYOTO · FIRST HARVEST`
@@ -102,7 +102,7 @@ Với mô hình quán cà phê & trà thủ công giai đoạn khai trương, c�
 - **Mục tiêu:** Trình diễn **3–4 món đinh (Best-sellers)** khiến khách nhìn là muốn thử ngay.
 - **Bố cục:** Lưới **3 cột** (hoặc 4 thẻ ngang trượt mượt trên Mobile), mỗi thẻ gồm: ảnh chụp sạch cùng 1 ánh sáng + chấm tròn `●` + tên món + 1 dòng *tasting note* + giá dạng mono:
   1. **Matcha Oat Latte** — `65K` · *Matcha Uji đánh lạnh cùng sữa yến mạch Oatside, béo mịn thanh nhẹ.*
-  2. **Cold Brew Nguyên Bản** — `55K` · *Ủ lạnh 18 giờ từ Arabica Cầu Đất, hương cam vàng và trà đen.*
+  2. **Cold Brew Nguyên Bản** — `55K` · *Ủ lạnh 18 giờ từ hạt tuyển chọn Đắk Lắk, hương cam vàng và trà đen.*
   3. **Bạc Xỉu Chạm** — `45K` · *Tỷ lệ sữa tươi – sữa đặc – cốt phin đậm cân bằng riêng của Chạm.*
   4. **Usucha (Matcha Đánh Tay)** — `58K` · *Matcha nguyên bản đánh chổi Chasen, hậu ngọt umami sâu.*
 - **Mini CTA cuối chương:** Nút text gọn có mũi tên mảnh → `Khám phá toàn bộ thực đơn ↓`

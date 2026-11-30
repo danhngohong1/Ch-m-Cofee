@@ -17,16 +17,16 @@ Theo nguyên lý thiết kế nhận diện chuyên nghiệp, **logo là dấu h
 
 ### 1.2. Tagline & Câu chuyện Thương hiệu (Brand Story)
 
-- **Tagline chính (Primary Tagline):** **`Chạm vị nguyên bản.`**
-- **Tagline mở rộng (Menu / Website / Bao bì):** **`Chạm vị nguyên bản — giữ trọn một nhịp yên.`**
-- **Bản song ngữ (English — dùng trên nhãn bao bì / nhãn kỹ thuật):** **`Touch of Craft. Moment of Stillness.`**
+- **Tagline ngắn (Primary Tagline):** **`Sống là Chạm.`**
+- **Tagline mở rộng có vần điệu (Website / Menu / Bìa):** **`Sống là Chạm — Chạm vị đậm, chậm nhịp yên.`** *(điệp vần Chạm – đậm – chậm, nối trọn cà phê Đắk Lắk đậm đà với nhịp sống chậm tối giản)*
+- **Bản song ngữ (English — dùng trên nhãn bao bì / nhãn kỹ thuật):** **`To Live is to Touch.`** *(hoặc `Touch of Craft. Moment of Stillness.`)*
 - **Bản 1 câu (Bio Facebook / Instagram / TikTok / Google Maps):**
-  > **Chạm Coffee & Tea** — nơi cà phê thủ công Tây Nguyên gặp gỡ matcha Nhật Bản trong một không gian tối giản, vừa đủ cho một nhịp dừng nhẹ nhàng mỗi ngày.
+  > **Sống là Chạm.** Cà phê thủ công Đắk Lắk & Matcha Nhật Bản — chạm vị đậm, chậm nhịp yên giữa ngày bận rộn.
 
 - **Câu chuyện thương hiệu (Bản đầy đủ — Website & Ấn phẩm giới thiệu):**
-  > Giữa nhịp sống vội vã, đôi khi điều ta cần chỉ là một khoảnh khắc nhỏ để dừng lại — và thực sự **chạm** vào những gì chân thật nhất.
+  > Với chúng tôi, **Sống là Chạm** — không phải đi qua thật nhanh, mà là biết dừng lại để thực sự chạm vào những điều chân thật nhất trong từng khoảnh khắc thường ngày.
   >
-  > **Chạm Coffee & Tea** ra đời từ niềm yêu thích hai dòng nguyên liệu tưởng chừng khác biệt nhưng lại gặp nhau ở sự tỉ mỉ của người làm nghề: **hạt cà phê rang thủ công từ cao nguyên Cầu Đất – Đắk Lắk** đậm đà, sạch vị; và **bột matcha Uji Nhật Bản** thu hoạch vụ xuân, đánh tay bằng chổi Chasen cho từng ly để giữ trọn sắc xanh ngọc cùng hậu ngọt *umami* thanh tao.
+  > **Chạm Coffee & Tea** ra đời từ niềm yêu thích hai dòng nguyên liệu tưởng chừng khác biệt nhưng lại gặp nhau ở sự tỉ mỉ của người làm nghề: **hạt cà phê rang thủ công từ vùng đất đỏ Đắk Lắk** đậm đà, sạch vị; và **bột matcha Uji Nhật Bản** thu hoạch vụ xuân, đánh tay bằng chổi Chasen cho từng ly để giữ trọn sắc xanh ngọc cùng hậu ngọt *umami* thanh tao.
   >
   > Chúng tôi chọn cách làm tối giản: bỏ đi những chi tiết rườm rà, không dùng hương liệu lấn át nguyên bản, chỉ giữ lại nguyên liệu chuẩn mực, công thức cân bằng và sự chỉn chu từ lúc pha chế đến khi trao tận tay bạn. Để mỗi ly đồ uống tại Chạm — dù thưởng thức chậm rãi tại quán hay mang đi giữa giờ làm — đều là một **điểm chạm vừa đủ, nhẹ nhàng và đáng nhớ**.
 
