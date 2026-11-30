@@ -17,6 +17,7 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống logo vector chuẩ
 
 - 📖 **Tài liệu Brand Guidelines đầy đủ:** [`docs/brand-guidelines.md`](docs/brand-guidelines.md)
 - 🎨 **Bảng Concept & Cấu trúc 7 mục (Vector HTML):** [`docs/concept-sheet.html`](docs/concept-sheet.html)
+- 🌐 **Tài liệu Website & Hướng dẫn Deploy Cloudflare Pages + Mắt Bão:** [`docs/website-plan.md`](docs/website-plan.md) · [`docs/deploy-cloudflare-matbao.md`](docs/deploy-cloudflare-matbao.md) · [`web/index.html`](web/index.html)
 
 ---
 
