@@ -69,6 +69,15 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống logo vector chuẩ
   <img src="mockups/menu-system.png" alt="Chạm Coffee & Tea — Khung Menu Quầy A3 & Menu Cầm Tay A5" width="100%" />
 </p>
 
+### Bộ Digital Kit Thuần Thương Hiệu (Facebook · Google Maps · GrabFood · ShopeeFood)
+
+- 🎨 **Xem bản trình bày tương tác (HTML):** [`docs/digital-kit.html`](docs/digital-kit.html)
+- 📥 **File PNG đúng kích thước chuẩn tải lên ngay:** [`facebook-cover-1640x624.png`](assets/digital/facebook-cover-1640x624.png) · [`google-maps-cover-1024x576.png`](assets/digital/google-maps-cover-1024x576.png) · [`grabfood-banner-1200x675.png`](assets/digital/grabfood-banner-1200x675.png) · [`shopeefood-banner-1200x600.png`](assets/digital/shopeefood-banner-1200x600.png)
+
+<p align="center">
+  <img src="mockups/digital-kit.png" alt="Chạm Coffee & Tea — Pure Minimal Digital Kit" width="100%" />
+</p>
+
 ---
 
 ## Cấu trúc Thư mục Tài sản
@@ -81,12 +90,14 @@ Ch-m-Cofee/
 │   ├── concept-sheet.html                 # Bảng Concept & Construction 7 mục (Vector HTML)
 │   ├── concept-sheet.png                  # Ảnh xuất độ phân giải cao của Concept Sheet
 │   ├── cup-antispill-mockup.html          # Bảng Mockup Ly PP mờ & Giấy chống tràn (Vector HTML)
-│   └── menu-system.html                   # Khung Menu Quầy (A3) & Menu Cầm Tay (A5) (Vector HTML)
+│   ├── menu-system.html                   # Khung Menu Quầy (A3) & Menu Cầm Tay (A5) (Vector HTML)
+│   └── digital-kit.html                   # Bảng tổng hợp Digital Kit thuần thương hiệu (HTML)
 ├── mockups/
 │   ├── mockup-iced-cups.jpg               # Mockup ly nhựa trong (Cà phê Tây Nguyên & Matcha)
 │   ├── mockup-hot-cup-bag.jpg             # Mockup ly giấy nóng, túi giấy & tem niêm phong C.
 │   ├── mockup-frosted-cup-antispill.png   # Bảng Mockup Ly PP mờ 500ml & Giấy chống tràn
-│   └── menu-system.png                    # Bản xem trước Khung Menu Quầy (A3) & Cầm Tay (A5)
+│   ├── menu-system.png                    # Bản xem trước Khung Menu Quầy (A3) & Cầm Tay (A5)
+│   └── digital-kit.png                    # Bản xem trước Bộ Digital Kit 4 nền tảng
 └── assets/
     ├── svg/                               # 21 file vector gốc (100% outlined paths, chuẩn in ấn)
     │   ├── primary/                       # 7 phiên bản Primary Lockup (CHẠM + COFFEE & TEA)
@@ -101,6 +112,11 @@ Ch-m-Cofee/
     ├── packaging/                         # File chuẩn in ấn bao bì (130×130mm, 300 DPI)
     │   ├── anti-spill-paper-ocean-band-130mm.svg / .png
     │   └── anti-spill-paper-matcha-mist-130mm.svg / .png
+    ├── digital/                           # 4 banner PNG đúng chuẩn Facebook, Google Maps, GrabFood, ShopeeFood
+    │   ├── facebook-cover-1640x624.png
+    │   ├── google-maps-cover-1024x576.png
+    │   ├── grabfood-banner-1200x675.png
+    │   └── shopeefood-banner-1200x600.png
     └── web-icons/                         # Bộ biểu tượng sẵn sàng cho Website & App
         ├── favicon.ico
         ├── favicon-16x16.png
