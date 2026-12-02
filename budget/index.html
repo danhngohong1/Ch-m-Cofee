@@ -700,6 +700,157 @@
     white-space: nowrap;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive Layout Wrappers (Mobile default = vertical stack) */
+  .hero-grid, .dash-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .desktop-cta { display: none; }
+
+  /* Desktop Dashboard (>= 900px) */
+  @media (min-width: 900px) {
+    body {
+      padding-bottom: 48px;
+    }
+    .app {
+      max-width: 1120px;
+    }
+    .topbar {
+      padding: 16px 28px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .brand svg { width: 84px; }
+    .top-actions { gap: 8px; }
+    .desktop-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 150ms ease;
+    }
+    .desktop-cta.expense {
+      background: var(--ocean);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(11, 79, 138, 0.22);
+    }
+    .desktop-cta.expense:hover { background: var(--ocean-dark); }
+    .desktop-cta.deposit {
+      background: var(--matcha);
+      color: var(--ocean);
+      border: 1px solid rgba(11, 79, 138, 0.14);
+    }
+    .desktop-cta.deposit:hover { background: #CFE0B8; }
+
+    .content {
+      padding: 6px 28px 28px;
+      gap: 20px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .wallet-card {
+      padding: 26px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wallet-balance { font-size: 36px; margin-bottom: 20px; }
+    .people-strip {
+      gap: 14px;
+      height: 100%;
+    }
+    .person-card {
+      padding: 20px 18px;
+      justify-content: space-between;
+      border-radius: 20px;
+    }
+    .person-avatar { font-size: 15px; gap: 10px; }
+    .avatar-dot { width: 32px; height: 32px; font-size: 13px; }
+    .p-row { font-size: 13px; padding-top: 6px; border-top: 1px solid var(--mist); }
+
+    .filter-section {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+    .pill-scroll {
+      display: flex;
+      gap: 6px;
+    }
+    .p-pill {
+      padding: 0 15px;
+      font-size: 12.5px;
+    }
+    .sub-filters {
+      display: flex;
+      gap: 8px;
+    }
+    .mini-select {
+      min-width: 170px;
+      background-color: var(--mist);
+    }
+    .custom-date-box.show {
+      order: 3;
+      width: 100%;
+      max-width: 360px;
+      padding: 6px 10px;
+      background: var(--mist);
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .dash-grid > .card:first-child {
+      position: sticky;
+      top: 86px;
+    }
+    .card {
+      padding: 22px;
+      border-radius: 20px;
+    }
+    .tx-item {
+      padding: 13px 16px;
+    }
+
+    /* Hide mobile floating dock on desktop */
+    .bottom-dock { display: none; }
+
+    /* Center modal dialog on desktop instead of bottom sheet */
+    .sheet-backdrop {
+      align-items: center;
+      padding: 24px;
+    }
+    .sheet {
+      max-width: 480px;
+      border-radius: 24px;
+      padding: 24px 26px 26px;
+      transform: translateY(16px) scale(0.98);
+      box-shadow: 0 24px 60px rgba(17, 19, 21, 0.24);
+    }
+    .sheet-backdrop.open .sheet {
+      transform: translateY(0) scale(1);
+    }
+    .sheet-handle { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -739,53 +890,63 @@
         <button type="button" class="icon-btn" id="exportCsvBtn" aria-label="Xuất file Excel CSV" title="Xuất CSV">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
+        <button type="button" class="desktop-cta deposit" onclick="openSheet('deposit')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
+          Nạp quỹ
+        </button>
+        <button type="button" class="desktop-cta expense" onclick="openSheet('expense')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ghi chi tiêu
+        </button>
       </div>
     </div>
   </header>
 
   <main class="content">
-    <!-- WALLET HERO CARD -->
-    <section class="wallet-card">
-      <div class="wallet-top">
-        <span class="wallet-label mono">Số dư quỹ chung</span>
-        <span class="wallet-period mono" id="periodBadge">TẤT CẢ</span>
-      </div>
-      <div class="wallet-balance mono" id="kpiBalance">0 ₫</div>
-      <div class="wallet-split">
-        <div class="w-stat">
-          <div class="k">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#DCE6C9" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
-            Đã nạp (<span id="kpiDepositCount">0</span>)
-          </div>
-          <div class="v pos mono" id="kpiDeposit">0 ₫</div>
+    <div class="hero-grid">
+      <!-- WALLET HERO CARD -->
+      <section class="wallet-card">
+        <div class="wallet-top">
+          <span class="wallet-label mono">Số dư quỹ chung</span>
+          <span class="wallet-period mono" id="periodBadge">TẤT CẢ</span>
         </div>
-        <div class="w-stat">
-          <div class="k">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
-            Đã chi (<span id="kpiExpenseCount">0</span>)
+        <div class="wallet-balance mono" id="kpiBalance">0 ₫</div>
+        <div class="wallet-split">
+          <div class="w-stat">
+            <div class="k">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#DCE6C9" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+              Đã nạp (<span id="kpiDepositCount">0</span>)
+            </div>
+            <div class="v pos mono" id="kpiDeposit">0 ₫</div>
           </div>
-          <div class="v mono" id="kpiExpense">0 ₫</div>
+          <div class="w-stat">
+            <div class="k">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FCA5A5" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+              Đã chi (<span id="kpiExpenseCount">0</span>)
+            </div>
+            <div class="v mono" id="kpiExpense">0 ₫</div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- NHUNG & ĐỨC SUMMARY -->
-    <section class="people-strip">
-      <div class="person-card">
-        <div class="person-head">
-          <span class="person-avatar"><span class="avatar-dot">N</span>Nhung</span>
+      <!-- NHUNG & ĐỨC SUMMARY -->
+      <section class="people-strip">
+        <div class="person-card">
+          <div class="person-head">
+            <span class="person-avatar"><span class="avatar-dot">N</span>Nhung</span>
+          </div>
+          <div class="p-row"><span>Nạp quỹ</span><strong class="mono" id="nhungDep">0 ₫</strong></div>
+          <div class="p-row"><span>Đã chi</span><strong class="mono" id="nhungExp">0 ₫</strong></div>
         </div>
-        <div class="p-row"><span>Nạp quỹ</span><strong class="mono" id="nhungDep">0 ₫</strong></div>
-        <div class="p-row"><span>Đã chi</span><strong class="mono" id="nhungExp">0 ₫</strong></div>
-      </div>
-      <div class="person-card">
-        <div class="person-head">
-          <span class="person-avatar"><span class="avatar-dot duc">Đ</span>Đức</span>
+        <div class="person-card">
+          <div class="person-head">
+            <span class="person-avatar"><span class="avatar-dot duc">Đ</span>Đức</span>
+          </div>
+          <div class="p-row"><span>Nạp quỹ</span><strong class="mono" id="ducDep">0 ₫</strong></div>
+          <div class="p-row"><span>Đã chi</span><strong class="mono" id="ducExp">0 ₫</strong></div>
         </div>
-        <div class="p-row"><span>Nạp quỹ</span><strong class="mono" id="ducDep">0 ₫</strong></div>
-        <div class="p-row"><span>Đã chi</span><strong class="mono" id="ducExp">0 ₫</strong></div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- FILTERS -->
     <section class="filter-section">
@@ -820,29 +981,31 @@
       </div>
     </section>
 
-    <!-- CATEGORY BREAKDOWN CARD -->
-    <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">Cơ cấu chi tiêu</h2>
-        <span class="card-sub mono" id="topCatLabel">6 danh mục</span>
-      </div>
-      <div class="bar-list" id="categoryBars"></div>
-    </section>
+    <div class="dash-grid">
+      <!-- CATEGORY BREAKDOWN CARD -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Cơ cấu chi tiêu</h2>
+          <span class="card-sub mono" id="topCatLabel">6 danh mục</span>
+        </div>
+        <div class="bar-list" id="categoryBars"></div>
+      </section>
 
-    <!-- TRANSACTION FEED CARD -->
-    <section class="card">
-      <div class="card-head">
-        <h2 class="card-title">Lịch sử giao dịch</h2>
-        <span class="card-sub mono"><span id="txCount">0</span> mục</span>
-      </div>
+      <!-- TRANSACTION FEED CARD -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Lịch sử giao dịch</h2>
+          <span class="card-sub mono"><span id="txCount">0</span> mục</span>
+        </div>
 
-      <div class="search-box">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="searchInput" placeholder="Tìm khoản chi, mục chi, người chi..." />
-      </div>
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Tìm khoản chi, mục chi, người chi..." />
+        </div>
 
-      <div class="tx-list" id="txList"></div>
-    </section>
+        <div class="tx-list" id="txList"></div>
+      </section>
+    </div>
   </main>
 </div>
 
@@ -1204,7 +1367,7 @@
     document.getElementById("txCount").textContent = list.length;
     const listEl = document.getElementById("txList");
     if (!list.length) {
-      listEl.innerHTML = '<div class="empty-state">Chưa có giao dịch nào.<br/>Bấm <strong>+ Ghi chi tiêu</strong> hoặc <strong>Nạp quỹ</strong> ở thanh dưới để bắt đầu.</div>';
+      listEl.innerHTML = '<div class="empty-state">Chưa có giao dịch nào.<br/>Bấm <strong>+ Ghi chi tiêu</strong> hoặc <strong>Nạp quỹ</strong> để bắt đầu.</div>';
       return;
     }
     listEl.innerHTML = list.map(tx => {
