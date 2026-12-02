@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chạm Budget — Quản Lý Quỹ &amp; Chi Tiêu Quán</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0B4F8A" />
+<link rel="icon" href="./favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ocean: #0B4F8A;
+    --ocean-hover: #083D6B;
+    --matcha: #DCE6C9;
+    --matcha-soft: #EEF3E5;
+    --ink: #111315;
+    --white: #FFFFFF;
+    --mist: #F5F7FA;
+    --border: #E5EBF1;
+    --muted: #667384;
+    --danger: #C53030;
+    --danger-bg: #FFF5F5;
+    --success: #1B7A4B;
+    --success-bg: #EDF9F2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--mist);
+    color: var(--ink);
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 56px;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+  button, input, select { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--ocean);
+    outline-offset: 2px;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand svg { width: 82px; height: auto; display: block; }
+  .brand-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    background: rgba(11, 79, 138, 0.08);
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    background: var(--mist);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    border-radius: 99px;
+  }
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ocean);
+  }
+  .sync-dot.cloud { background: var(--success); }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 160ms ease;
+  }
+  .btn-sm:hover { border-color: var(--ocean); color: var(--ocean); }
+
+  /* Layout */
+  .container {
+    max-width: 1120px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Filter Bar */
+  .filter-bar {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .period-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .p-tab {
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--mist);
+    border: 1px solid transparent;
+    transition: all 160ms ease;
+  }
+  .p-tab:hover { color: var(--ink); border-color: var(--border); }
+  .p-tab.active {
+    background: var(--ocean);
+    color: var(--white);
+  }
+  .custom-dates {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .custom-dates.show { display: inline-flex; }
+  .custom-dates input[type="date"], .filter-select {
+    min-height: 38px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+  .filter-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .kpi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kpi-card.balance {
+    background: var(--ocean);
+    border-color: var(--ocean);
+    color: var(--white);
+  }
+  .kpi-card.people {
+    background: var(--matcha-soft);
+    border-color: #D2DFBC;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kpi-card.balance .kpi-label { color: #DCE6C9; }
+  .kpi-val {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .kpi-card.balance .kpi-val { color: var(--white); }
+  .kpi-val.in { color: var(--success); }
+  .kpi-val.out { color: var(--danger); }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .kpi-card.balance .kpi-sub { color: rgba(255,255,255,0.78); }
+
+  /* Main 2-column workspace: Forms (left) + Chart & People (right) */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .panel-title {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* Mode Switcher inside Form Panel */
+  .mode-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--mist);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .mode-btn {
+    min-height: 40px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all 160ms ease;
+  }
+  .mode-btn.active-expense {
+    background: var(--white);
+    color: var(--danger);
+    box-shadow: 0 1px 4px rgba(17,19,21,0.08);
+  }
+  .mode-btn.active-deposit {
+    background: var(--white);
+    color: var(--success);
+    box-shadow: 0 1px 4px rgba(17,19,21,0.08);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .field input, .field select {
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 1px solid #D5DEE8;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    transition: border-color 150ms ease;
+  }
+  .field input:focus, .field select:focus { border-color: var(--ocean); }
+  .amount-input {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 16px !important;
+  }
+  .submit-btn {
+    min-height: 46px;
+    border-radius: 10px;
+    background: var(--ocean);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    width: 100%;
+    transition: background 180ms ease;
+  }
+  .submit-btn:hover { background: var(--ocean-hover); }
+  .submit-btn.deposit-mode { background: var(--success); }
+  .submit-btn.deposit-mode:hover { background: #14623B; }
+
+  /* Breakdown Chart */
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+  }
+  .bar-meta .cat { font-weight: 600; color: var(--ink); }
+  .bar-meta .amt { color: var(--muted); }
+  .bar-track {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--mist);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--ocean);
+    transition: width 260ms ease;
+  }
+
+  /* Person Summary */
+  .person-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .person-box {
+    background: var(--mist);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .person-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ocean);
+  }
+  .person-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .person-line strong { color: var(--ink); }
+
+  /* Transactions Table */
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th {
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+  .type-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .type-badge.expense { background: var(--danger-bg); color: var(--danger); }
+  .type-badge.deposit { background: var(--success-bg); color: var(--success); }
+  .cat-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--mist);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .del-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .del-btn:hover { background: var(--danger-bg); color: var(--danger); }
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .sync-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <g id="cham-letters" transform="scale(0.3333333) translate(0.000000,687.000000) scale(0.100000,-0.100000)">
+        <path d="M2850 6558 c-30 -4 -93 -12 -138 -17 -46 -5 -89 -14 -95 -20 -6 -6 -34 -11 -61 -11 -28 0 -64 -7 -80 -15 -15 -8 -40 -15 -54 -15 -30 0 -169 -36 -194 -50 -10 -6 -28 -10 -41 -10 -12 0 -31 -6 -42 -14 -11 -7 -31 -16 -45 -19 -41 -9 -100 -33 -112 -45 -7 -7 -20 -12 -29 -12 -9 0 -22 -7 -29 -15 -7 -8 -20 -15 -30 -15 -10 0 -23 -7 -30 -15 -7 -8 -20 -15 -30 -15 -10 0 -23 -7 -30 -15 -7 -8 -20 -15 -30 -15 -10 0 -23 -7 -30 -15 -7 -8 -20 -15 -30 -15 -10 0 -23 -7 -30 -15 -7 -8 -18 -15 -24 -15 -6 0 -27 -13 -46 -29 -19 -15 -44 -31 -55 -34 -11 -4 -32 -18 -47 -32 -15 -14 -31 -25 -36 -25 -5 0 -44 -29 -87 -65 -43 -36 -81 -65 -85 -65 -16 0 -284 -277 -345 -355 -56 -73 -125 -170 -150 -213 -5 -10 -20 -32 -33 -50 -32 -43 -204 -385 -227 -447 -9 -27 -24 -64 -31 -82 -8 -17 -14 -39 -14 -50 0 -10 -7 -27 -15 -37 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -30 -15 -42 0 -12 -7 -38 -15 -57 -8 -20 -15 -49 -15 -65 0 -15 -4 -32 -9 -37 -9 -11 -23 -75 -45 -220 -8 -49 -17 -97 -21 -107 -4 -9 -10 -67 -15 -130 -5 -62 -14 -147 -19 -188 -12 -95 -12 -498 0 -610 5 -47 14 -132 19 -190 5 -57 14 -116 19 -130 5 -14 12 -58 16 -99 4 -40 10 -81 15 -90 4 -9 13 -45 19 -81 20 -118 29 -158 40 -179 6 -11 11 -30 11 -43 0 -13 6 -32 14 -43 7 -11 16 -31 19 -45 9 -42 66 -193 77 -204 5 -5 10 -18 10 -28 0 -22 65 -154 80 -163 5 -3 10 -14 10 -24 0 -10 7 -24 15 -31 8 -7 15 -20 15 -30 0 -9 13 -36 30 -58 16 -23 30 -48 30 -56 0 -7 7 -19 15 -26 8 -7 15 -18 15 -24 0 -7 24 -45 53 -85 28 -40 61 -88 72 -107 19 -32 136 -170 240 -283 97 -105 310 -279 423 -346 10 -5 33 -21 52 -35 46 -33 72 -49 90 -56 8 -3 22 -10 30 -15 8 -5 22 -12 30 -15 8 -3 22 -9 30 -14 21 -13 152 -77 170 -84 8 -3 22 -10 30 -15 27 -17 88 -41 103 -41 8 0 28 -7 43 -15 16 -8 36 -15 45 -15 9 0 33 -7 52 -15 20 -8 49 -15 64 -15 15 0 37 -7 47 -15 11 -8 38 -15 60 -15 23 0 50 -7 60 -15 12 -9 42 -15 76 -15 31 0 61 -5 67 -11 5 -5 52 -13 104 -16 52 -3 102 -10 112 -15 17 -9 486 -11 542 -2 17 2 79 8 138 13 59 5 120 13 135 19 15 6 54 13 86 16 32 2 64 10 69 15 6 6 29 11 52 11 23 0 50 7 61 15 10 8 35 15 54 15 19 0 48 7 64 15 15 8 37 15 47 15 10 0 60 14 111 31 84 28 122 44 168 70 8 5 22 12 30 15 8 3 22 10 30 15 8 5 22 12 30 15 8 3 22 10 30 15 8 5 22 12 30 15 8 3 22 10 30 15 8 5 22 12 30 15 8 3 22 10 30 15 8 5 26 14 40 20 14 6 39 21 57 35 17 13 35 24 38 24 4 0 24 14 45 30 21 17 41 30 45 30 33 0 215 185 215 220 0 6 7 22 16 35 13 19 15 47 12 137 -3 101 -6 119 -31 168 -29 57 -129 160 -156 160 -8 0 -22 6 -30 13 -42 36 -197 55 -224 28 -6 -6 -22 -11 -36 -11 -15 0 -54 -18 -88 -39 -49 -32 -72 -56 -118 -126 -31 -47 -74 -106 -96 -131 -21 -25 -43 -54 -49 -64 -11 -20 -198 -210 -206 -210 -3 0 -31 -19 -62 -43 -54 -41 -157 -107 -167 -107 -2 0 -35 -14 -72 -31 -128 -59 -159 -69 -265 -89 -26 -5 -55 -13 -65 -18 -28 -15 -306 -23 -423 -12 -133 11 -228 28 -262 46 -14 8 -37 14 -50 14 -12 0 -32 7 -42 15 -11 8 -32 15 -47 15 -14 0 -32 7 -39 15 -7 8 -17 15 -23 15 -15 0 -96 40 -103 51 -3 5 -12 9 -19 9 -8 0 -50 27 -94 60 -44 33 -84 60 -88 60 -14 0 -259 242 -290 286 -15 22 -43 61 -61 85 -52 69 -122 181 -122 195 0 7 -4 15 -9 19 -13 8 -141 265 -141 282 0 15 -21 68 -46 115 -8 14 -14 35 -14 45 0 11 -7 28 -15 39 -8 10 -15 29 -15 42 0 13 -6 33 -12 45 -7 12 -18 45 -24 72 -7 28 -19 79 -28 115 -22 87 -45 200 -57 285 -5 38 -14 74 -19 79 -6 6 -10 35 -10 66 -1 30 -6 75 -11 100 -26 111 -40 517 -29 805 7 154 16 292 21 306 6 14 14 66 19 115 4 49 13 107 19 129 6 22 11 60 11 86 0 25 4 49 9 55 8 8 13 29 45 194 7 36 18 78 24 93 7 16 12 35 12 43 0 9 5 25 12 37 6 12 15 35 19 52 10 40 28 89 55 150 12 28 26 64 30 80 9 36 147 308 200 394 21 35 57 87 79 115 22 28 53 70 68 92 36 53 256 269 282 277 11 4 32 18 47 32 15 14 31 25 36 25 5 0 28 14 50 30 23 17 46 30 51 30 5 0 14 6 20 14 6 7 25 16 41 20 17 3 54 17 84 31 29 14 62 25 73 25 10 0 28 7 39 15 10 8 35 15 54 15 19 0 47 6 61 13 14 8 62 17 106 21 44 3 94 11 111 17 57 20 378 -7 449 -37 17 -8 46 -14 65 -14 18 0 42 -7 52 -15 11 -8 32 -15 47 -15 14 0 32 -7 39 -15 7 -8 18 -15 25 -15 6 0 32 -11 56 -25 24 -14 51 -28 59 -32 77 -35 249 -176 330 -269 47 -54 92 -105 100 -114 9 -9 25 -31 37 -50 12 -19 43 -56 70 -81 44 -42 70 -59 157 -100 18 -9 63 -14 116 -14 53 0 98 5 116 14 88 42 113 58 157 99 26 26 50 55 53 67 4 11 12 27 18 35 7 8 20 39 30 68 21 62 19 210 -4 252 -7 14 -17 32 -21 40 -5 8 -15 29 -22 45 -16 34 -81 95 -101 95 -8 0 -16 6 -19 13 -2 7 -24 23 -48 35 -24 13 -57 32 -74 42 -53 34 -164 90 -179 90 -7 0 -19 7 -26 15 -7 8 -23 15 -35 15 -12 0 -28 7 -35 15 -7 8 -20 15 -29 15 -9 0 -25 7 -35 15 -11 8 -31 15 -45 15 -14 0 -35 7 -45 15 -11 8 -32 15 -47 15 -15 0 -30 4 -34 9 -3 6 -27 13 -53 16 -26 3 -59 13 -74 21 -14 8 -42 14 -61 14 -19 0 -48 7 -63 15 -16 8 -52 15 -79 15 -28 0 -56 5 -62 11 -6 6 -49 15 -95 20 -45 5 -119 13 -163 18 -99 12 -590 11 -665 -1z" fill="currentColor" />
+        <path d="M13030 6550 c-8 -5 -29 -10 -46 -10 -17 0 -37 -7 -44 -15 -7 -8 -23 -15 -35 -15 -12 0 -28 -7 -35 -15 -7 -8 -16 -15 -21 -15 -18 0 -99 -63 -127 -98 -42 -54 -92 -147 -92 -174 0 -13 -7 -32 -15 -42 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -32 -15 -46 0 -14 -5 -31 -12 -38 -12 -12 -36 -71 -45 -112 -3 -14 -12 -34 -19 -45 -8 -11 -14 -31 -14 -45 0 -14 -7 -34 -15 -44 -8 -11 -15 -30 -15 -42 0 -12 -7 -35 -15 -50 -8 -16 -15 -38 -15 -49 0 -11 -7 -29 -15 -39 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -29 -15 -41 0 -12 -7 -30 -15 -41 -8 -10 -15 -33 -15 -50 0 -17 -6 -37 -14 -43 -8 -6 -16 -24 -19 -39 -11 -55 -30 -118 -43 -144 -8 -14 -14 -37 -14 -50 0 -12 -7 -32 -15 -42 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -24 -15 -37 0 -14 -7 -37 -15 -51 -8 -15 -28 -70 -46 -122 -17 -52 -37 -109 -45 -127 -8 -17 -14 -39 -14 -50 0 -10 -7 -27 -15 -37 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -27 -15 -44 0 -17 -7 -40 -15 -50 -8 -11 -15 -30 -15 -42 0 -12 -7 -35 -15 -50 -8 -16 -15 -36 -15 -45 0 -9 -7 -30 -15 -45 -8 -16 -15 -38 -15 -49 0 -11 -7 -29 -15 -39 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -24 -15 -37 0 -14 -7 -37 -15 -51 -8 -15 -37 -94 -64 -177 -64 -195 -71 -215 -87 -247 -8 -14 -14 -37 -14 -51 0 -13 -7 -30 -15 -37 -8 -7 -15 -27 -15 -44 0 -17 -7 -40 -15 -50 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -25 -15 -39 0 -15 -7 -36 -15 -47 -8 -10 -15 -32 -15 -48 0 -16 -6 -37 -13 -45 -16 -19 -47 -115 -47 -146 0 -12 -7 -28 -15 -35 -8 -7 -15 -27 -15 -44 0 -18 -5 -37 -12 -44 -12 -12 -36 -71 -45 -112 -3 -14 -12 -34 -19 -45 -8 -11 -14 -31 -14 -45 0 -14 -7 -34 -15 -44 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -30 -15 -42 0 -12 -7 -35 -15 -50 -8 -16 -15 -38 -15 -49 0 -11 -7 -29 -15 -39 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -24 -15 -37 0 -14 -7 -37 -15 -51 -20 -37 -75 -208 -75 -235 0 -12 -7 -31 -15 -41 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -25 -15 -40 0 -15 -7 -33 -15 -40 -8 -7 -15 -19 -15 -27 0 -16 -85 -274 -106 -320 -8 -17 -14 -39 -14 -50 0 -10 -7 -27 -15 -37 -8 -11 -15 -32 -15 -46 0 -14 -5 -31 -11 -37 -11 -11 -20 -46 -39 -146 -8 -41 -6 -55 12 -90 26 -50 65 -86 95 -87 12 0 34 -5 48 -12 25 -11 62 -5 133 23 30 12 122 98 122 114 0 7 7 18 15 25 8 7 15 22 15 34 0 12 4 26 9 31 13 14 51 125 51 150 0 11 7 29 15 39 8 11 15 32 15 47 0 14 7 32 15 39 8 7 15 24 15 37 0 14 7 37 15 51 20 36 105 298 105 325 0 12 7 31 15 41 8 11 15 32 15 47 0 14 7 32 15 39 8 7 15 24 15 39 0 15 6 35 13 46 8 11 28 67 46 125 18 58 39 122 47 143 8 20 14 47 14 60 0 12 7 31 15 41 8 11 15 28 15 39 0 10 6 31 14 45 25 47 46 111 46 141 0 16 7 34 15 41 8 7 15 25 15 39 0 15 9 46 20 69 l20 42 1145 0 1145 0 20 -40 c11 -21 20 -46 20 -53 0 -8 7 -20 15 -27 8 -7 15 -24 15 -39 0 -15 6 -35 13 -46 7 -11 23 -54 36 -95 12 -41 26 -84 31 -95 5 -11 16 -45 26 -75 10 -30 24 -64 31 -75 7 -11 13 -29 13 -40 0 -11 6 -29 14 -40 7 -11 16 -31 19 -45 13 -56 95 -282 106 -293 6 -6 11 -23 11 -37 0 -14 6 -34 14 -45 7 -11 16 -31 19 -45 8 -37 31 -96 43 -111 6 -8 14 -33 18 -57 6 -43 8 -49 39 -110 9 -19 17 -40 17 -49 0 -8 6 -29 14 -46 8 -18 16 -41 19 -52 12 -43 34 -96 45 -107 7 -7 12 -23 12 -36 0 -33 63 -135 98 -158 40 -27 65 -42 82 -49 8 -4 27 -13 41 -21 48 -25 468 -39 586 -19 23 4 47 13 54 21 6 8 17 14 24 14 19 0 75 68 75 91 0 11 7 30 15 43 17 25 12 121 -6 132 -5 3 -9 18 -9 33 0 15 -7 36 -15 47 -8 10 -15 28 -15 39 0 11 -7 33 -15 49 -8 15 -15 35 -15 43 0 8 -6 29 -14 46 -8 18 -22 57 -32 87 -10 30 -24 62 -31 71 -7 8 -13 27 -13 40 0 14 -7 34 -15 45 -8 10 -15 27 -15 37 0 11 -6 33 -14 50 -8 18 -29 77 -47 132 -18 55 -38 107 -45 115 -6 8 -14 26 -17 40 -9 41 -33 100 -45 112 -7 7 -12 21 -12 33 0 25 -38 136 -51 150 -5 5 -9 21 -9 35 0 14 -7 35 -15 46 -8 10 -15 27 -15 36 0 10 -13 47 -30 81 -16 35 -30 70 -30 76 0 7 -6 27 -14 44 -8 18 -28 75 -45 127 -18 52 -38 107 -46 122 -8 14 -15 35 -15 45 0 10 -6 27 -14 38 -7 11 -16 31 -19 45 -9 41 -33 100 -45 112 -7 7 -12 24 -12 38 0 14 -7 35 -15 46 -8 10 -15 31 -15 45 0 14 -7 34 -15 45 -8 10 -15 27 -15 36 0 17 -20 69 -46 120 -8 14 -14 35 -14 45 0 11 -7 28 -15 39 -8 10 -15 28 -15 39 0 11 -7 33 -15 49 -8 15 -15 35 -15 43 0 8 -6 29 -14 46 -8 18 -22 57 -32 87 -10 30 -24 62 -31 71 -7 8 -13 27 -13 40 0 14 -4 29 -9 35 -5 5 -21 45 -36 89 -29 87 -39 115 -61 158 -8 16 -14 39 -14 51 0 12 -7 31 -15 42 -8 10 -15 30 -15 42 0 13 -7 38 -16 55 -39 75 -44 86 -44 104 0 11 -7 28 -15 39 -8 10 -15 28 -15 39 0 11 -6 32 -14 47 -8 15 -17 42 -21 60 -4 18 -10 38 -14 43 -4 6 -15 37 -26 70 -10 33 -25 67 -32 76 -7 8 -13 26 -13 38 0 13 -7 35 -15 49 -8 15 -35 90 -61 167 -25 77 -52 149 -58 160 -7 11 -15 31 -19 45 -9 41 -33 100 -45 112 -7 7 -12 21 -12 33 0 11 -7 33 -15 49 -8 15 -15 36 -15 45 0 9 -7 29 -15 45 -8 15 -15 34 -15 42 0 14 -22 68 -46 116 -8 14 -14 35 -14 45 0 10 -6 27 -14 38 -7 11 -16 31 -19 45 -10 43 -67 194 -77 204 -5 5 -10 22 -10 36 0 14 -7 35 -15 46 -8 10 -15 27 -15 36 0 17 -19 67 -46 121 -8 16 -14 36 -14 46 0 9 -7 26 -15 37 -8 10 -15 27 -15 37 0 11 -6 33 -14 50 -8 18 -22 57 -32 87 -10 30 -24 62 -31 71 -7 8 -13 25 -13 36 0 11 -7 26 -15 33 -8 7 -15 19 -15 26 0 18 -136 154 -154 154 -7 0 -19 7 -26 15 -7 8 -23 15 -35 15 -12 0 -28 6 -34 14 -21 25 -251 46 -281 26z m-160 -959 c0 -9 7 -26 15 -37 8 -10 15 -31 15 -45 0 -15 7 -32 15 -39 8 -7 15 -25 15 -39 0 -15 7 -36 15 -47 8 -10 15 -31 15 -45 0 -14 7 -34 15 -45 8 -10 15 -30 15 -44 0 -14 6 -34 14 -45 7 -11 16 -31 19 -45 9 -41 33 -100 45 -112 7 -7 12 -24 12 -38 0 -14 7 -35 15 -46 8 -10 15 -31 15 -45 0 -14 7 -34 15 -45 8 -10 15 -31 15 -45 0 -14 7 -34 15 -45 8 -10 15 -31 15 -45 0 -14 7 -34 15 -45 8 -10 15 -29 15 -40 0 -12 7 -27 15 -34 8 -7 15 -22 15 -34 0 -12 7 -31 15 -42 8 -10 15 -27 15 -37 0 -11 6 -33 14 -50 8 -18 28 -75 45 -127 18 -52 38 -107 46 -122 8 -14 15 -35 15 -45 0 -11 7 -28 15 -39 8 -10 15 -28 15 -39 0 -11 7 -33 15 -49 8 -15 15 -36 15 -45 0 -9 7 -29 15 -45 8 -15 15 -36 15 -45 0 -9 7 -29 15 -45 8 -15 15 -34 15 -42 0 -14 22 -68 46 -116 8 -14 14 -35 14 -45 0 -11 7 -28 15 -39 8 -10 15 -28 15 -39 0 -11 6 -32 14 -47 8 -15 17 -42 21 -60 4 -18 10 -37 14 -43 4 -5 15 -37 26 -70 10 -33 25 -67 32 -76 7 -8 13 -26 13 -40 0 -13 7 -33 15 -43 8 -11 15 -27 15 -37 0 -9 7 -22 15 -29 8 -7 15 -23 15 -36 0 -27 84 -284 107 -330 35 -69 112 -64 -990 -64 -1093 0 -1035 -3 -1003 58 9 17 18 49 22 73 4 24 13 53 20 64 8 11 14 31 14 45 0 14 7 34 15 44 8 11 15 32 15 47 0 14 7 32 15 39 8 7 15 24 15 37 0 14 7 37 15 51 21 38 105 299 105 327 0 12 7 28 15 35 8 7 15 25 15 40 0 15 7 33 15 40 8 7 15 19 15 27 0 7 36 120 80 251 99 297 100 300 117 339 7 17 13 38 13 47 0 9 4 24 9 34 5 9 28 73 50 142 56 174 62 191 77 222 8 14 14 37 14 50 0 12 7 32 15 42 8 11 15 30 15 43 0 13 4 31 9 41 5 9 28 73 50 142 49 152 60 186 78 227 7 17 13 38 13 46 0 8 7 28 15 43 8 16 15 39 15 51 0 12 4 24 9 27 5 3 12 21 15 40 4 20 13 48 21 63 8 15 15 35 15 44 0 8 9 34 20 57 20 42 40 48 40 13z" fill="currentColor" />
+        <path d="M5950 6490 c-8 -5 -25 -10 -37 -10 -40 0 -122 -50 -167 -103 -25 -28 -46 -56 -46 -61 0 -5 -6 -17 -13 -25 -8 -9 -21 -40 -30 -70 -16 -49 -17 -259 -17 -2772 0 -2652 0 -2721 19 -2774 29 -81 114 -194 147 -195 7 0 14 -7 18 -15 3 -8 14 -15 24 -15 11 0 25 -6 31 -14 17 -20 86 -28 241 -29 197 0 269 19 355 94 43 38 95 114 95 138 0 10 7 24 15 31 13 11 15 172 15 1335 0 1268 1 1323 18 1338 17 16 119 17 1260 17 982 0 1243 -3 1249 -12 4 -7 10 -607 13 -1333 5 -1437 1 -1314 52 -1405 4 -8 12 -24 17 -35 14 -30 80 -90 137 -123 62 -36 112 -44 269 -44 149 0 231 10 246 28 6 8 20 14 30 14 24 0 159 135 159 159 0 10 6 24 14 30 8 7 17 31 21 54 12 67 17 5469 5 5481 -5 5 -10 24 -10 42 0 17 -7 37 -15 44 -8 7 -15 21 -15 32 0 23 -133 158 -156 158 -10 0 -25 6 -33 13 -9 8 -35 19 -57 25 -51 15 -340 16 -349 2 -3 -5 -21 -10 -39 -10 -19 0 -39 -7 -46 -15 -7 -8 -21 -15 -31 -15 -28 0 -133 -113 -165 -177 l-29 -58 -3 -1225 c-2 -674 -6 -1228 -10 -1231 -10 -9 -2461 -23 -2501 -14 l-31 7 0 1233 c0 1083 -2 1234 -15 1245 -8 7 -15 23 -15 35 0 12 -7 28 -15 35 -8 7 -15 18 -15 26 0 19 -110 124 -130 124 -10 0 -23 7 -30 15 -7 8 -27 15 -46 15 -18 0 -36 5 -39 10 -8 13 -325 13 -345 0z" fill="currentColor" />
+        <path d="M16555 6488 c-60 -21 -121 -50 -146 -71 -43 -36 -108 -131 -115 -168 -4 -19 -12 -40 -18 -48 -8 -10 -12 -786 -14 -2828 -2 -3154 -10 -2852 72 -2916 60 -48 145 -73 161 -47 3 6 20 10 37 10 42 0 118 75 118 117 0 16 6 35 13 41 9 10 13 520 14 2470 2 1351 3 2460 3 2465 0 4 7 7 15 7 8 0 15 -9 15 -20 0 -11 13 -48 29 -82 16 -35 32 -74 36 -88 4 -14 18 -47 31 -74 13 -28 24 -55 24 -62 0 -6 7 -17 15 -24 8 -7 15 -23 15 -35 0 -12 7 -28 15 -35 8 -7 15 -19 15 -26 0 -8 13 -42 29 -76 16 -35 32 -74 36 -88 4 -14 18 -47 31 -74 13 -28 24 -55 24 -62 0 -6 7 -17 15 -24 8 -7 15 -23 15 -35 0 -12 7 -28 15 -35 8 -7 15 -19 15 -26 0 -8 13 -42 29 -76 15 -35 39 -91 51 -126 12 -34 27 -65 31 -68 5 -3 9 -13 9 -23 0 -10 7 -24 15 -31 8 -7 15 -23 15 -35 0 -12 7 -28 15 -35 8 -7 15 -19 15 -26 0 -8 13 -42 29 -76 15 -35 39 -91 51 -126 12 -34 27 -65 31 -68 5 -3 9 -16 9 -28 0 -13 7 -29 15 -36 8 -7 15 -19 15 -26 0 -8 14 -43 30 -77 17 -35 30 -67 30 -71 0 -4 9 -28 21 -54 11 -26 25 -58 31 -72 6 -14 17 -37 24 -52 8 -14 14 -31 14 -37 0 -6 14 -40 30 -74 17 -35 30 -69 30 -74 0 -6 7 -16 15 -23 8 -7 15 -21 15 -31 0 -11 14 -48 30 -82 17 -35 30 -69 30 -76 0 -6 20 -53 45 -104 25 -52 45 -98 45 -104 0 -6 7 -16 15 -23 8 -7 15 -22 15 -34 0 -11 7 -34 15 -50 8 -15 15 -34 15 -41 0 -7 7 -18 15 -25 8 -7 15 -21 15 -31 0 -11 14 -48 30 -82 17 -35 30 -69 30 -74 0 -6 7 -16 15 -23 8 -7 15 -21 15 -31 0 -11 14 -48 30 -82 17 -35 30 -69 30 -76 0 -7 20 -54 45 -105 25 -52 45 -98 45 -104 0 -5 7 -15 15 -22 8 -7 15 -21 15 -31 0 -11 14 -48 30 -82 17 -35 30 -69 30 -74 0 -6 6 -16 14 -22 8 -6 16 -24 19 -39 7 -36 30 -96 43 -113 6 -8 14 -27 18 -42 4 -16 17 -51 30 -77 13 -27 27 -61 30 -76 8 -29 50 -128 67 -154 5 -8 12 -22 15 -30 3 -8 12 -27 20 -42 8 -14 14 -31 14 -37 0 -6 13 -39 29 -73 15 -35 39 -91 51 -126 12 -34 27 -65 31 -68 5 -3 9 -13 9 -23 0 -10 7 -24 15 -31 8 -7 15 -23 15 -35 0 -12 7 -28 15 -35 8 -7 15 -19 15 -26 0 -8 14 -43 30 -77 17 -35 30 -68 30 -72 0 -20 67 -154 96 -193 40 -53 112 -112 138 -112 11 0 28 -7 38 -16 27 -25 289 -25 316 -1 10 9 26 17 34 17 9 0 21 7 28 15 7 8 18 15 25 15 17 0 105 79 105 95 0 7 7 18 14 25 8 6 23 33 32 58 9 26 27 70 39 97 13 28 26 61 30 75 4 14 27 67 51 117 24 51 44 102 44 112 0 11 4 22 9 25 4 3 18 34 31 68 12 35 28 75 36 90 8 14 14 35 14 46 0 11 7 25 15 32 8 7 15 19 15 27 0 8 6 27 14 41 23 42 63 135 70 162 4 14 11 34 16 45 40 90 50 115 50 123 0 4 13 34 29 66 17 32 38 79 47 104 21 61 43 113 54 134 6 10 10 23 10 31 0 7 9 29 20 50 11 20 20 45 20 56 0 10 7 24 15 31 8 7 15 23 15 35 0 12 7 28 15 35 8 7 15 18 15 24 0 6 11 34 25 61 13 28 25 57 25 65 0 8 9 33 20 55 11 22 19 50 20 61 0 12 7 27 15 34 8 7 15 20 15 30 0 10 7 23 15 30 8 7 15 20 15 29 0 9 7 25 15 35 8 11 15 32 15 47 0 14 7 32 15 39 8 7 15 18 15 25 0 7 7 26 15 41 8 16 15 36 15 45 0 8 14 42 30 74 17 32 30 66 30 76 0 9 7 22 15 29 8 7 15 23 15 35 0 12 7 28 15 35 8 7 15 19 15 26 0 8 4 22 10 32 22 40 80 195 80 213 0 9 7 22 15 29 8 7 15 17 15 23 0 5 14 39 30 74 17 34 30 69 30 76 0 6 14 39 30 72 16 33 30 70 30 81 0 12 7 27 15 34 8 7 15 18 15 24 0 7 14 39 30 71 17 32 30 69 30 81 0 12 7 27 15 34 8 7 15 21 15 31 0 10 4 20 9 24 5 3 12 20 16 38 4 17 20 60 36 95 16 34 29 67 29 73 0 6 6 23 14 37 37 70 76 161 76 179 0 11 7 26 15 33 8 7 15 18 15 25 0 7 7 26 15 41 8 16 15 39 15 50 0 12 7 27 15 34 8 7 15 20 15 29 0 9 7 25 15 35 8 11 15 30 15 42 0 12 7 27 15 34 8 7 15 23 15 36 0 12 4 25 9 28 4 3 19 34 31 68 12 35 36 91 51 126 16 34 29 66 29 71 0 5 7 22 15 38 30 58 75 164 75 176 0 6 11 35 25 62 13 28 25 57 25 66 0 19 24 42 33 32 4 -3 7 -1083 7 -2399 0 -2548 -2 -2409 41 -2484 5 -8 15 -28 22 -45 19 -40 84 -98 148 -131 48 -24 66 -26 223 -33 94 -4 179 -4 188 1 9 4 32 8 51 8 19 0 40 6 46 14 7 8 23 17 36 20 14 4 25 11 25 16 0 6 5 10 11 10 36 0 120 111 150 197 19 51 19 139 17 2795 -2 2030 -6 2748 -14 2763 -7 11 -20 37 -30 58 -44 90 -116 149 -230 187 -52 17 -87 20 -291 20 -127 0 -234 -4 -237 -9 -3 -4 -26 -11 -51 -13 -27 -3 -59 -16 -79 -32 -19 -14 -39 -26 -45 -26 -33 0 -191 -248 -191 -302 0 -7 -11 -35 -25 -63 -13 -27 -25 -56 -25 -63 0 -7 -16 -47 -35 -88 -19 -41 -35 -83 -35 -93 0 -10 -7 -24 -15 -31 -8 -7 -15 -21 -15 -31 0 -10 -4 -20 -9 -23 -4 -3 -18 -34 -31 -68 -12 -35 -33 -87 -47 -117 -13 -30 -27 -67 -30 -82 -3 -16 -12 -34 -19 -40 -8 -6 -14 -16 -14 -22 0 -5 -13 -39 -30 -74 -16 -34 -30 -72 -30 -82 0 -11 -4 -22 -9 -25 -4 -3 -19 -34 -31 -68 -12 -35 -36 -91 -51 -126 -16 -34 -29 -67 -29 -73 0 -6 -6 -23 -14 -37 -27 -50 -64 -137 -72 -167 -4 -17 -13 -39 -20 -50 -8 -11 -14 -29 -14 -41 0 -12 -7 -27 -15 -34 -8 -7 -15 -23 -15 -35 0 -12 -7 -28 -15 -35 -8 -7 -15 -18 -15 -24 0 -6 -14 -38 -30 -71 -16 -33 -30 -70 -30 -82 0 -12 -4 -24 -9 -27 -4 -3 -19 -34 -31 -68 -12 -35 -35 -90 -51 -123 -16 -33 -29 -70 -29 -81 0 -12 -7 -27 -15 -34 -8 -7 -15 -21 -15 -31 0 -10 -4 -20 -9 -24 -5 -3 -12 -20 -16 -38 -4 -17 -20 -60 -36 -95 -16 -34 -29 -70 -29 -81 0 -10 -7 -24 -15 -31 -8 -7 -15 -17 -15 -23 0 -5 -13 -39 -30 -74 -16 -34 -30 -69 -30 -76 0 -6 -14 -39 -30 -72 -16 -33 -30 -70 -30 -81 0 -12 -7 -27 -15 -34 -8 -7 -15 -18 -15 -24 0 -7 -13 -39 -30 -71 -16 -32 -30 -69 -30 -81 0 -12 -7 -27 -15 -34 -8 -7 -15 -21 -15 -31 0 -10 -4 -20 -9 -24 -5 -3 -12 -20 -16 -38 -4 -17 -20 -60 -36 -95 -16 -34 -29 -70 -29 -81 0 -10 -7 -24 -15 -31 -8 -7 -15 -17 -15 -23 0 -5 -13 -39 -30 -74 -16 -34 -30 -68 -30 -75 0 -6 -11 -35 -25 -64 -14 -30 -28 -67 -31 -84 -4 -16 -13 -35 -20 -41 -8 -6 -14 -17 -14 -23 0 -7 -13 -39 -30 -71 -16 -32 -30 -69 -30 -81 0 -12 -7 -27 -15 -34 -8 -7 -15 -21 -15 -31 0 -10 -4 -20 -9 -24 -5 -3 -12 -20 -16 -38 -4 -17 -20 -60 -36 -95 -16 -34 -29 -67 -29 -73 0 -6 -6 -23 -14 -37 -23 -42 -63 -135 -70 -162 -4 -14 -11 -34 -16 -45 -39 -88 -50 -115 -50 -121 0 -4 -13 -36 -30 -71 -16 -34 -30 -69 -30 -76 0 -7 -7 -22 -15 -33 -8 -10 -15 -27 -15 -36 0 -22 -40 -25 -40 -3 0 14 -42 114 -61 145 -5 8 -12 22 -15 30 -3 8 -12 27 -20 42 -8 14 -14 31 -14 37 0 6 -13 39 -29 73 -15 35 -39 91 -51 126 -12 34 -27 65 -31 68 -5 3 -9 16 -9 28 0 13 -7 29 -15 36 -8 7 -15 19 -15 26 0 8 -13 42 -29 76 -15 35 -39 91 -51 126 -12 34 -27 65 -31 68 -5 3 -9 13 -9 23 0 10 -7 24 -15 31 -8 7 -15 21 -15 31 0 11 -13 48 -30 82 -16 35 -30 69 -30 74 0 6 -7 16 -15 23 -8 7 -15 21 -15 31 0 11 -13 48 -30 82 -16 35 -30 69 -30 75 0 7 -13 41 -30 75 -16 35 -30 69 -30 74 0 6 -6 16 -14 22 -7 6 -16 25 -20 41 -3 17 -16 54 -30 83 -13 28 -27 67 -31 84 -4 18 -11 35 -16 38 -5 4 -9 14 -9 24 0 10 -7 24 -15 31 -8 7 -15 20 -15 30 0 10 -7 23 -15 30 -8 7 -15 20 -15 30 0 10 -6 23 -14 29 -8 6 -16 24 -19 39 -7 39 -32 101 -45 114 -7 7 -12 20 -12 30 0 10 -13 47 -30 81 -16 35 -30 69 -30 74 0 6 -7 16 -15 23 -8 7 -15 21 -15 31 0 9 -7 24 -15 33 -8 8 -15 24 -15 36 0 12 -6 34 -14 48 -8 15 -24 55 -36 90 -13 34 -27 65 -31 68 -5 3 -9 16 -9 28 0 13 -7 29 -15 36 -8 7 -15 19 -15 26 0 8 -13 42 -29 76 -15 35 -39 91 -51 126 -12 34 -27 65 -31 68 -5 3 -9 13 -9 23 0 10 -7 24 -15 31 -8 7 -15 23 -15 35 0 12 -7 28 -15 35 -8 7 -15 20 -15 29 0 10 -13 44 -30 76 -16 32 -30 65 -30 72 0 7 -13 42 -30 76 -16 35 -30 69 -30 76 0 7 -20 54 -44 104 -24 51 -53 120 -66 155 -12 34 -27 65 -31 68 -5 3 -9 14 -9 25 0 17 -49 134 -71 169 -5 8 -12 22 -15 30 -3 8 -12 27 -20 42 -8 14 -14 31 -14 37 0 6 -13 40 -30 74 -16 35 -30 69 -30 75 0 7 -13 41 -30 75 -16 35 -30 69 -30 74 0 6 -6 16 -14 22 -7 6 -16 24 -19 40 -4 16 -17 52 -30 79 -14 28 -28 63 -31 78 -4 16 -19 53 -33 84 -42 92 -51 114 -57 130 -4 8 -15 29 -26 45 -10 17 -27 45 -36 62 -33 65 -123 127 -235 162 -45 14 -502 13 -544 -1z" fill="currentColor" />
+    </g>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 760 256" style="color:#111315" aria-label="Chạm Coffee & Tea">
+        <use href="#cham-letters"/><circle cx="431" cy="220" r="22" fill="#0B4F8A"/>
+      </svg>
+      <span class="brand-badge mono">BUDGET</span>
+    </div>
+    <div class="topbar-right">
+      <div class="sync-pill mono" id="syncStatus"><span class="sync-dot" id="syncDot"></span><span id="syncText">Lưu cục bộ</span></div>
+      <button type="button" class="btn-sm" id="exportCsvBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Xuất CSV
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- FILTER BAR -->
+  <section class="filter-bar" aria-label="Bộ lọc thời gian và danh mục">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="period-tabs" id="periodTabs">
+        <button type="button" class="p-tab active" data-period="all">Tất cả</button>
+        <button type="button" class="p-tab" data-period="week">Tuần này</button>
+        <button type="button" class="p-tab" data-period="month">Tháng này</button>
+        <button type="button" class="p-tab" data-period="custom">Ngày tự chọn</button>
+      </div>
+      <div class="custom-dates" id="customDates">
+        <input type="date" id="dateFrom" aria-label="Từ ngày" />
+        <span style="font-size:12px;color:var(--muted);">→</span>
+        <input type="date" id="dateTo" aria-label="Đến ngày" />
+      </div>
+    </div>
+
+    <div class="filter-right">
+      <select class="filter-select" id="filterPerson" aria-label="Lọc theo người">
+        <option value="all">Tất cả người (Nhung &amp; Đức)</option>
+        <option value="Nhung">Nhung</option>
+        <option value="Đức">Đức</option>
+      </select>
+      <select class="filter-select" id="filterCategory" aria-label="Lọc theo mục chi">
+        <option value="all">Tất cả mục chi</option>
+        <option value="Mặt bằng">Mặt bằng</option>
+        <option value="Nguyên liệu">Nguyên liệu</option>
+        <option value="Thiết bị">Thiết bị</option>
+        <option value="Chi phí duy trì">Chi phí duy trì</option>
+        <option value="Nhân sự">Nhân sự</option>
+        <option value="Khác">Khác</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- KPI CARDS -->
+  <section class="kpi-grid">
+    <div class="kpi-card balance">
+      <span class="kpi-label mono">Số dư quỹ (theo lọc)</span>
+      <span class="kpi-val mono" id="kpiBalance">0 ₫</span>
+      <span class="kpi-sub" id="kpiBalanceSub">Nạp quỹ trừ tổng chi</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label mono">Tổng nạp vào quỹ</span>
+      <span class="kpi-val in mono" id="kpiDeposit">0 ₫</span>
+      <span class="kpi-sub" id="kpiDepositCount">0 lần nạp</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label mono">Tổng đã chi</span>
+      <span class="kpi-val out mono" id="kpiExpense">0 ₫</span>
+      <span class="kpi-sub" id="kpiExpenseCount">0 khoản chi</span>
+    </div>
+    <div class="kpi-card people">
+      <span class="kpi-label mono">Tỷ trọng chi nhiều nhất</span>
+      <span class="kpi-val" id="kpiTopCat" style="font-size:18px;">—</span>
+      <span class="kpi-sub mono" id="kpiTopCatVal">Chưa có khoản chi</span>
+    </div>
+  </section>
+
+  <!-- WORKSPACE: ENTRY FORM + DASHBOARD BREAKDOWN -->
+  <section class="main-grid">
+    <!-- FORM PANEL -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Ghi nhận giao dịch mới</h2>
+      </div>
+
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active-expense" id="modeExpenseBtn">Ghi nhận Chi tiêu</button>
+        <button type="button" class="mode-btn" id="modeDepositBtn">Nạp vào Quỹ chung</button>
+      </div>
+
+      <form id="txForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="amountInput">Số tiền (VNĐ)</label>
+            <input type="text" inputmode="numeric" id="amountInput" class="amount-input" placeholder="Ví dụ: 1,500,000" required />
+          </div>
+
+          <div class="field full" id="descField">
+            <label for="descInput" id="descLabel">Chi gì?</label>
+            <input type="text" id="descInput" placeholder="Ví dụ: Cọc mặt bằng, Mua máy xay, Nhập Matcha Uji..." required />
+          </div>
+
+          <div class="field" id="categoryField">
+            <label for="categorySelect">Mục chi</label>
+            <select id="categorySelect">
+              <option value="Mặt bằng">Mặt bằng</option>
+              <option value="Nguyên liệu">Nguyên liệu</option>
+              <option value="Thiết bị">Thiết bị</option>
+              <option value="Chi phí duy trì">Chi phí duy trì</option>
+              <option value="Nhân sự">Nhân sự</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="personSelect" id="personLabel">Người chi tiêu</label>
+            <select id="personSelect">
+              <option value="Nhung">Nhung</option>
+              <option value="Đức">Đức</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="dateInput">Ngày ghi nhận</label>
+            <input type="date" id="dateInput" required />
+          </div>
+
+          <div class="field full" style="margin-top:4px;">
+            <button type="submit" class="submit-btn" id="submitBtn">Lưu khoản chi</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- DASHBOARD BREAKDOWN PANEL -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Cơ cấu chi tiêu theo hạng mục</h2>
+        <span class="mono" style="font-size:11px;color:var(--muted);" id="periodSummaryLabel">TẤT CẢ</span>
+      </div>
+
+      <div class="bar-list" id="categoryBars"></div>
+
+      <div class="person-grid">
+        <div class="person-box">
+          <span class="person-name">Nhung</span>
+          <div class="person-line"><span>Đã nạp quỹ</span><strong class="mono" id="nhungDep">0 ₫</strong></div>
+          <div class="person-line"><span>Đã chi ra</span><strong class="mono" id="nhungExp">0 ₫</strong></div>
+        </div>
+        <div class="person-box">
+          <span class="person-name">Đức</span>
+          <div class="person-line"><span>Đã nạp quỹ</span><strong class="mono" id="ducDep">0 ₫</strong></div>
+          <div class="person-line"><span>Đã chi ra</span><strong class="mono" id="ducExp">0 ₫</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSACTION HISTORY -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Lịch sử thu – chi (<span id="txCount">0</span>)</h2>
+      <input type="search" id="searchInput" class="filter-select" placeholder="Tìm nội dung chi..." style="min-width:210px;" />
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th>
+            <th>Loại</th>
+            <th>Nội dung</th>
+            <th>Mục chi</th>
+            <th>Người thực hiện</th>
+            <th style="text-align:right;">Số tiền</th>
+            <th style="width:44px;"></th>
+          </tr>
+        </thead>
+        <tbody id="txTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+  const CATEGORIES = ["Mặt bằng", "Nguyên liệu", "Thiết bị", "Chi phí duy trì", "Nhân sự", "Khác"];
+  const STORAGE_KEY = "cham_budget_transactions_v1";
+  let mode = "expense"; // 'expense' | 'deposit'
+  let period = "all";   // 'all' | 'week' | 'month' | 'custom'
+  let useCloud = false;
+  let transactions = [];
+
+  const todayISO = () => {
+    const d = new Date();
+    const off = d.getTimezoneOffset();
+    return new Date(d.getTime() - off * 60000).toISOString().slice(0, 10);
+  };
+
+  const fmtVND = (n) => new Intl.NumberFormat("vi-VN").format(Math.round(n || 0)) + " ₫";
+
+  const parseAmount = (str) => parseInt(String(str || "").replace(/[^0-9]/g, ""), 10) || 0;
+
+  // Format amount input live with commas
+  const amountInput = document.getElementById("amountInput");
+  amountInput.addEventListener("input", () => {
+    const num = parseAmount(amountInput.value);
+    amountInput.value = num ? new Intl.NumberFormat("en-US").format(num) : "";
+  });
+
+  // Set default dates
+  const dateInput = document.getElementById("dateInput");
+  const dateFrom = document.getElementById("dateFrom");
+  const dateTo = document.getElementById("dateTo");
+  dateInput.value = todayISO();
+  dateFrom.value = todayISO().slice(0, 8) + "01";
+  dateTo.value = todayISO();
+
+  // Mode toggle (Expense vs Deposit)
+  const modeExpenseBtn = document.getElementById("modeExpenseBtn");
+  const modeDepositBtn = document.getElementById("modeDepositBtn");
+  const categoryField = document.getElementById("categoryField");
+  const descLabel = document.getElementById("descLabel");
+  const descInput = document.getElementById("descInput");
+  const personLabel = document.getElementById("personLabel");
+  const submitBtn = document.getElementById("submitBtn");
+
+  function setMode(next) {
+    mode = next;
+    if (mode === "expense") {
+      modeExpenseBtn.className = "mode-btn active-expense";
+      modeDepositBtn.className = "mode-btn";
+      categoryField.style.display = "flex";
+      descLabel.textContent = "Chi gì?";
+      descInput.placeholder = "Ví dụ: Cọc mặt bằng, Mua máy xay, Nhập Matcha Uji...";
+      descInput.required = true;
+      personLabel.textContent = "Người chi tiêu";
+      submitBtn.textContent = "Lưu khoản chi";
+      submitBtn.className = "submit-btn";
+    } else {
+      modeExpenseBtn.className = "mode-btn";
+      modeDepositBtn.className = "mode-btn active-deposit";
+      categoryField.style.display = "none";
+      descLabel.textContent = "Ghi chú nạp quỹ (tùy chọn)";
+      descInput.placeholder = "Ví dụ: Nạp vốn đợt 1, Bổ sung quỹ tháng 12...";
+      descInput.required = false;
+      personLabel.textContent = "Người nạp quỹ";
+      submitBtn.textContent = "Xác nhận nạp vào quỹ";
+      submitBtn.className = "submit-btn deposit-mode";
+    }
+  }
+  modeExpenseBtn.addEventListener("click", () => setMode("expense"));
+  modeDepositBtn.addEventListener("click", () => setMode("deposit"));
+
+  // Period tabs
+  const periodTabs = document.querySelectorAll(".p-tab");
+  const customDates = document.getElementById("customDates");
+  periodTabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      period = btn.dataset.period;
+      periodTabs.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      customDates.classList.toggle("show", period === "custom");
+      render();
+    });
+  });
+
+  [dateFrom, dateTo, document.getElementById("filterPerson"), document.getElementById("filterCategory"), document.getElementById("searchInput")]
+    .forEach(el => el.addEventListener("input", render));
+
+  // Storage layer (Auto-detect Cloudflare D1 API, fallback to localStorage)
+  async function loadData() {
+    try {
+      const res = await fetch("/api/transactions");
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          useCloud = true;
+          transactions = data;
+          document.getElementById("syncDot").classList.add("cloud");
+          document.getElementById("syncText").textContent = "Đồng bộ Cloud (D1)";
+          render();
+          return;
+        }
+      }
+    } catch (_) {}
+    // Fallback to localStorage
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try { transactions = JSON.parse(saved); } catch (_) { transactions = []; }
+    } else {
+      // Seed 3 clean sample rows on very first local preview so user sees dashboard immediately
+      const t = todayISO();
+      transactions = [
+        { id: "seed-1", type: "deposit", amount: 50000000, description: "Góp quỹ chung đợt 1", category: "Nạp quỹ", person: "Nhung", date: t },
+        { id: "seed-2", type: "deposit", amount: 50000000, description: "Góp quỹ chung đợt 1", category: "Nạp quỹ", person: "Đức", date: t },
+        { id: "seed-3", type: "expense", amount: 18000000, description: "Cọc mặt bằng quán Chạm", category: "Mặt bằng", person: "Đức", date: t },
+        { id: "seed-4", type: "expense", amount: 6500000, description: "Nhập hạt cà phê Đắk Lắk & Matcha Uji", category: "Nguyên liệu", person: "Nhung", date: t },
+      ];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    }
+    render();
+  }
+
+  async function addTransaction(tx) {
+    if (useCloud) {
+      const res = await fetch("/api/transactions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(tx),
+      });
+      if (res.ok) {
+        const created = await res.json();
+        transactions.unshift(created);
+        render();
+        return;
+      }
+    }
+    transactions.unshift(tx);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    render();
+  }
+
+  async function deleteTransaction(id) {
+    if (!confirm("Xóa giao dịch này?")) return;
+    if (useCloud) {
+      await fetch("/api/transactions?id=" + encodeURIComponent(id), { method: "DELETE" });
+    }
+    transactions = transactions.filter(t => String(t.id) !== String(id));
+    if (!useCloud) localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    render();
+  }
+
+  document.getElementById("txForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const amount = parseAmount(amountInput.value);
+    if (!amount || amount <= 0) {
+      amountInput.focus();
+      return;
+    }
+    const tx = {
+      id: "tx-" + Date.now(),
+      type: mode,
+      amount,
+      description: descInput.value.trim() || (mode === "deposit" ? "Nạp vào quỹ chung" : "Chi tiêu quán"),
+      category: mode === "expense" ? document.getElementById("categorySelect").value : "Nạp quỹ",
+      person: document.getElementById("personSelect").value,
+      date: dateInput.value || todayISO(),
+    };
+    await addTransaction(tx);
+    amountInput.value = "";
+    descInput.value = "";
+  });
+
+  function inSelectedPeriod(dateStr) {
+    if (period === "all") return true;
+    const now = new Date();
+    const d = new Date(dateStr + "T00:00:00");
+    if (period === "week") {
+      const day = now.getDay() || 7; // Mon=1..Sun=7
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day + 1);
+      const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 23, 59, 59);
+      return d >= start && d <= end;
+    }
+    if (period === "month") {
+      return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+    }
+    if (period === "custom") {
+      const f = dateFrom.value;
+      const t = dateTo.value;
+      if (f && dateStr < f) return false;
+      if (t && dateStr > t) return false;
+      return true;
+    }
+    return true;
+  }
+
+  function getFiltered() {
+    const pFilter = document.getElementById("filterPerson").value;
+    const cFilter = document.getElementById("filterCategory").value;
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    return transactions.filter(tx => {
+      if (!inSelectedPeriod(tx.date)) return false;
+      if (pFilter !== "all" && tx.person !== pFilter) return false;
+      if (cFilter !== "all" && tx.type === "expense" && tx.category !== cFilter) return false;
+      if (cFilter !== "all" && tx.type === "deposit") return false;
+      if (q && !(tx.description.toLowerCase().includes(q) || tx.category.toLowerCase().includes(q) || tx.person.toLowerCase().includes(q))) return false;
+      return true;
+    }).sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
+  }
+
+  function render() {
+    const list = getFiltered();
+    let totalDep = 0, depCount = 0, totalExp = 0, expCount = 0;
+    const byCat = Object.fromEntries(CATEGORIES.map(c => [c, 0]));
+    const byPerson = { Nhung: { dep: 0, exp: 0 }, "Đức": { dep: 0, exp: 0 } };
+
+    list.forEach(tx => {
+      if (tx.type === "deposit") {
+        totalDep += tx.amount;
+        depCount++;
+        if (byPerson[tx.person]) byPerson[tx.person].dep += tx.amount;
+      } else {
+        totalExp += tx.amount;
+        expCount++;
+        if (byCat[tx.category] !== undefined) byCat[tx.category] += tx.amount;
+        else byCat["Khác"] += tx.amount;
+        if (byPerson[tx.person]) byPerson[tx.person].exp += tx.amount;
+      }
+    });
+
+    document.getElementById("kpiBalance").textContent = fmtVND(totalDep - totalExp);
+    document.getElementById("kpiDeposit").textContent = fmtVND(totalDep);
+    document.getElementById("kpiDepositCount").textContent = `${depCount} lần nạp quỹ`;
+    document.getElementById("kpiExpense").textContent = fmtVND(totalExp);
+    document.getElementById("kpiExpenseCount").textContent = `${expCount} khoản chi`;
+
+    // Top category
+    const sortedCats = CATEGORIES.map(c => [c, byCat[c]]).sort((a, b) => b[1] - a[1]);
+    if (sortedCats[0][1] > 0) {
+      const pct = Math.round((sortedCats[0][1] / totalExp) * 100);
+      document.getElementById("kpiTopCat").textContent = sortedCats[0][0];
+      document.getElementById("kpiTopCatVal").textContent = `${fmtVND(sortedCats[0][1])} (${pct}%)`;
+    } else {
+      document.getElementById("kpiTopCat").textContent = "—";
+      document.getElementById("kpiTopCatVal").textContent = "Chưa có khoản chi";
+    }
+
+    // Period label
+    const pLabels = { all: "TẤT CẢ", week: "TUẦN NÀY", month: "THÁNG NÀY", custom: `${dateFrom.value || "..."} → ${dateTo.value || "..."}` };
+    document.getElementById("periodSummaryLabel").textContent = pLabels[period];
+
+    // Category bars
+    const barsEl = document.getElementById("categoryBars");
+    barsEl.innerHTML = CATEGORIES.map(cat => {
+      const val = byCat[cat];
+      const pct = totalExp > 0 ? Math.round((val / totalExp) * 100) : 0;
+      return `
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span class="cat">${cat}</span>
+            <span class="amt mono">${fmtVND(val)} · ${pct}%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+    }).join("");
+
+    // Person stats
+    document.getElementById("nhungDep").textContent = fmtVND(byPerson["Nhung"].dep);
+    document.getElementById("nhungExp").textContent = fmtVND(byPerson["Nhung"].exp);
+    document.getElementById("ducDep").textContent = fmtVND(byPerson["Đức"].dep);
+    document.getElementById("ducExp").textContent = fmtVND(byPerson["Đức"].exp);
+
+    // Table
+    document.getElementById("txCount").textContent = list.length;
+    const tbody = document.getElementById("txTableBody");
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Chưa có giao dịch nào trong khoảng thời gian đã chọn.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(tx => {
+      const isExp = tx.type === "expense";
+      const safeDesc = tx.description.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return `
+        <tr>
+          <td class="mono" style="white-space:nowrap;color:var(--muted);">${tx.date}</td>
+          <td><span class="type-badge ${isExp ? "expense" : "deposit"}">${isExp ? "Chi tiêu" : "Nạp quỹ"}</span></td>
+          <td style="font-weight:500;">${safeDesc}</td>
+          <td><span class="cat-chip">${tx.category}</span></td>
+          <td style="font-weight:600;">${tx.person}</td>
+          <td class="mono" style="text-align:right;font-weight:600;color:${isExp ? "var(--danger)" : "var(--success)"};white-space:nowrap;">${isExp ? "−" : "+"}${fmtVND(tx.amount)}</td>
+          <td>
+            <button type="button" class="del-btn" onclick="deleteTransaction('${tx.id}')" aria-label="Xóa giao dịch">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            </button>
+          </td>
+        </tr>`;
+    }).join("");
+  }
+
+  // Export CSV
+  document.getElementById("exportCsvBtn").addEventListener("click", () => {
+    const list = getFiltered();
+    const header = ["Ngay", "Loai", "Noi dung", "Muc chi", "Nguoi thuc hien", "So tien (VND)"];
+    const rows = list.map(t => [
+      t.date,
+      t.type === "expense" ? "Chi tieu" : "Nap quy",
+      `"${t.description.replace(/"/g, '""')}"`,
+      t.category,
+      t.person,
+      t.type === "expense" ? -t.amount : t.amount
+    ]);
+    const csv = "\uFEFF" + [header, ...rows].map(r => r.join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `cham-budget-${todayISO()}.csv`;
+    a.click();
+  });
+
+  window.deleteTransaction = deleteTransaction;
+  loadData();
+</script>
+</body>
+</html>
