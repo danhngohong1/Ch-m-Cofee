@@ -495,6 +495,10 @@
     </div>
     <div class="topbar-right">
       <div class="sync-pill mono" id="syncStatus"><span class="sync-dot" id="syncDot"></span><span id="syncText">Lưu cục bộ</span></div>
+      <button type="button" class="btn-sm" id="refreshBtn" onclick="loadData()" title="Tải lại dữ liệu mới nhất">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Làm mới
+      </button>
       <button type="button" class="btn-sm" id="exportCsvBtn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Xuất CSV
@@ -757,14 +761,15 @@
   // Storage layer (Auto-detect Cloudflare D1 API, fallback to localStorage)
   async function loadData() {
     try {
-      const res = await fetch("/api/transactions");
+      const res = await fetch("/api/transactions", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) {
           useCloud = true;
           transactions = data;
           document.getElementById("syncDot").classList.add("cloud");
-          document.getElementById("syncText").textContent = "Đồng bộ Cloud (D1)";
+          document.getElementById("syncDot").style.background = "";
+          document.getElementById("syncText").textContent = "Đã đồng bộ Cloud (D1)";
           render();
           return;
         }
@@ -773,18 +778,15 @@
     // Fallback to localStorage
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      try { transactions = JSON.parse(saved); } catch (_) { transactions = []; }
+      try {
+        const parsed = JSON.parse(saved);
+        transactions = Array.isArray(parsed) ? parsed.filter(t => !String(t.id || "").startsWith("seed-")) : [];
+      } catch (_) { transactions = []; }
     } else {
-      // Seed 3 clean sample rows on very first local preview so user sees dashboard immediately
-      const t = todayISO();
-      transactions = [
-        { id: "seed-1", type: "deposit", amount: 50000000, description: "Góp quỹ chung đợt 1", category: "Nạp quỹ", person: "Nhung", date: t },
-        { id: "seed-2", type: "deposit", amount: 50000000, description: "Góp quỹ chung đợt 1", category: "Nạp quỹ", person: "Đức", date: t },
-        { id: "seed-3", type: "expense", amount: 18000000, description: "Cọc mặt bằng quán Chạm", category: "Mặt bằng", person: "Đức", date: t },
-        { id: "seed-4", type: "expense", amount: 6500000, description: "Nhập hạt cà phê Đắk Lắk & Matcha Uji", category: "Nguyên liệu", person: "Nhung", date: t },
-      ];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+      transactions = [];
     }
+    document.getElementById("syncDot").style.background = "#D97706";
+    document.getElementById("syncText").textContent = "Chưa nối D1 (Lưu riêng máy)";
     render();
   }
 
