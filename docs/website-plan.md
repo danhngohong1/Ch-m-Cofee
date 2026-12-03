@@ -134,9 +134,9 @@ Với mô hình quán cà phê & trà thủ công giai đoạn khai trương, c�
   - **Cột trái — Thông tin ghé quán:**
     - *Eyebrow (Matcha Mist `#DCE6C9`):* `VISIT CHẠM COFFEE & TEA`
     - *Tiêu đề:* **Ghé Chạm thưởng thức một ly cà phê hay matcha vừa pha.**
-    - **Địa chỉ:** `[Điền địa chỉ chính xác mặt bằng quán]`
+    - **Địa chỉ (Google Maps):** `https://maps.app.goo.gl/YosGfyzdZkzPy4S47`
     - **Giờ mở cửa:** `Thứ 2 – Chủ Nhật · 07:00 – 22:00`
-    - **Hotline / Zalo:** `[Điền số điện thoại quán]`
+    - **Hotline / Zalo:** `0777 447 110` (`https://zalo.me/0777447110`)
     - *Nút hành động:* **`Mở Google Maps`** · **`Đặt GrabFood`** · **`Đặt ShopeeFood`**
   - **Cột phải:** Khung nhúng bản đồ Google Maps (hoặc ảnh mặt tiền thực tế của quán sau khi gắn bảng hiệu để khách đi tới nhận ra ngay!).
 
