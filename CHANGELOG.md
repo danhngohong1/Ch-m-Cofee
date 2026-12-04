@@ -1,0 +1,48 @@
+# CHANGELOG & Nhật ký Quyết định — Chạm Coffee & Tea
+
+Tài liệu ghi lại toàn bộ **lịch sử phát triển** và **các quyết định đã chốt / đã loại bỏ** để bất kỳ ai tiếp nhận dự án đều hiểu rõ bối cảnh và không lặp lại các phương án đã bác bỏ.
+
+---
+
+## 1. Bảng Quyết định Quan trọng (Decision & Rejection Log)
+
+| Hạng mục | Quyết định CHỐT (Phải theo) | Phương án ĐÃ LOẠI BỎ (Không làm lại) |
+|---|---|---|
+| **Logo chữ** | `CHẠM / COFFEE & TEA` — High-Fashion Modulated Sans, đuôi chữ micro-rounded, dấu chấm tròn Ocean Blue dưới `Ạ` | Font stock đơn giản; Stencil kiến trúc có khe hở |
+| **Biểu tượng phụ** | Icon **`C.`** | Các biểu tượng phức tạp / hình ly cà phê / lá trà sáo mòn |
+| **Bảng màu** | 5 màu chuẩn: `#0B4F8A`, `#DCE6C9`, `#111315`, `#FFFFFF`, `#F5F7FA` | Tông nâu/be cà phê truyền thống đại trà |
+| **Nguồn cà phê** | **Đắk Lắk** (Tây Nguyên) + **Matcha Uji** Nhật Bản | ❌ **Cầu Đất** *(đã xóa sạch toàn bộ)* |
+| **Tagline** | Chính: **`Sống là Chạm.`** · Mở rộng 1 & 2 trong `AGENTS.md` | Các slogan dài dòng, không gắn từ "Chạm" |
+| **Digital Kit Banner** | Thuần thương hiệu tối giản (chữ + màu thương hiệu) | ❌ Banner ghép nhiều ly nước rối mắt |
+| **Bảng hiệu mặt tiền** | **Chỉ 1 hộp đèn `CHẠM`**, các biển còn lại dùng **`C.`**, kích thước trải sát tới cây | ❌ Lặp lại chữ `CHẠM` trên tất cả các bảng hiệu |
+| **Sổ Quỹ — Dữ liệu khởi tạo** | Bắt đầu sạch tại **`0 ₫`**, không có dữ liệu mẫu | ❌ Seed/sample data giả định trong `localStorage` |
+| **Sổ Quỹ — Đồng bộ** | Cloudflare D1 qua `/functions/api/transactions.js` ở **root repo** + `cache: "no-store"` + nút Refresh | ❌ Chỉ lưu `localStorage` cục bộ hoặc đặt Function sai thư mục khiến mỗi điện thoại thấy dữ liệu khác nhau |
+| **Sổ Quỹ — Giao diện** | Responsive 2 chế độ: **Mobile-first** (app tài chính + bottom dock + bottom sheet) & **Desktop dashboard** (topbar CTA + lưới 2 cột + modal) | ❌ Bảng HTML chỉ dành cho desktop hoặc chỉ ép 1 cột hẹp trên màn hình máy tính |
+
+---
+
+## 2. Lịch sử Phát triển Chi tiết (Chronological History)
+
+### Giai đoạn 4 — App Sổ Quỹ Nội Bộ `budget.cham.info.vn` & Cập nhật Thông tin Chính thức
+- **`c2139a11`** *(Cập nhật liên hệ chính thức)*: Cập nhật link Google Maps mới **`https://maps.app.goo.gl/YosGfyzdZkzPy4S47`** và Hotline/Zalo chính thức **`0777 447 110`** trên `web/index.html` (JSON-LD, Hero, Ghé Quán, Footer, Modal Đặt hàng), `docs/brand-guidelines.md`, `docs/website-plan.md`, `docs/website-preview.html`.
+- **`3de6082d`** *(Responsive Desktop + Mobile cho Sổ Quỹ)*: Giữ trọn giao diện mobile-first dưới `900px` đồng thời bổ sung bố cục Dashboard máy tính (`>= 900px`, khung `1120px`, nút CTA ở topbar, lưới 2 cột, Modal căn giữa).
+- **`59addc4c`** *(Chau chuốt Mobile-first cho Sổ Quỹ)*: Thiết kế lại `budget/index.html` theo phong cách app tài chính mobile — thẻ ví Ocean Blue, 2 thẻ Nhung & Đức, 4 nút lọc thời gian xếp gọn 1 hàng trên màn hình `390px`, danh sách giao dịch dạng thẻ, thanh thao tác nổi dưới đáy và Bottom Sheet có chip cộng tiền nhanh (`+50K` → `+5Tr`).
+- **`9217fd7b`** *(Sửa lỗi đồng bộ đa thiết bị & xóa data mẫu)*: Đưa Pages Function lên đúng đường dẫn gốc repo `/functions/api/transactions.js` để Cloudflare Pages tự nhận binding D1 `DB`; thêm `cache: "no-store"` và nút Refresh; xóa toàn bộ dữ liệu mẫu (`seed-*`) để sổ quỹ bắt đầu sạch ở `0 ₫`.
+- **`d0dd9529`** *(Khởi tạo Chạm Budget)*: Xây dựng web quản lý ngân sách cho `https://budget.cham.info.vn` với đầy đủ chức năng ghi chi tiêu (6 mục chi, 2 người Nhung/Đức), nạp quỹ chung, dashboard lọc theo tuần/tháng/ngày tự chọn, xuất CSV, schema D1 (`budget/schema.sql`) và tài liệu deploy (`docs/deploy-budget-subdomain.md`).
+
+### Giai đoạn 3 — Website Chính `cham.info.vn`, Bảng hiệu & Quy chuẩn In ấn Khai trương
+- **`8adf716d`** *(Quy chuẩn In ấn Khai trương)*: Bổ sung Mục 6.4 vào `docs/brand-guidelines.md` gồm đầy đủ thông số kích thước, bleed, giấy in, mã QR và checklist CMYK cho **Standee**, **Tờ rơi A5** và **Visit Card**.
+- **`c1b05217`** *(Gắn Google Maps)*: Gắn link Google Maps xuyên suốt `web/index.html` (sau đó được cập nhật sang link mới tại commit `c2139a11`).
+- **`5466bf23`** *(Mockup Bảng hiệu Đêm)*: Hoàn thiện 2 phương án mockup bảng hiệu mặt tiền thực tế ban đêm (`mockup-storefront-night-ocean-c.jpg`, `mockup-storefront-night-matcha-c.jpg`) đúng yêu cầu 1 logo `CHẠM` + biển `C.` kéo sát tới cây.
+- **`5370347d` · `3667470f` · `967534f1`** *(Tagline & Nguồn gốc Đắk Lắk)*: Chốt Tagline chính **`Sống là Chạm.`** cùng 2 bản mở rộng và chuẩn hóa 100% nguồn gốc cà phê sang **Đắk Lắk** (loại bỏ hoàn toàn "Cầu Đất").
+- **`62e4f398` · `ebd87c7b`** *(Website Production `cham.info.vn`)*: Dựng bộ web production trong `web/` kèm SEO (`canonical`, Open Graph, `robots.txt`, `sitemap.xml`, `_headers`, JSON-LD) và hướng dẫn deploy Cloudflare Pages + tên miền Mắt Bão (`docs/deploy-cloudflare-matbao.md`).
+
+### Giai đoạn 2 — Bao bì, Hệ thống Menu & Digital Kit
+- **`f85dcfec`** *(Digital Kit Thuần Thương Hiệu)*: Xuất 4 banner chuẩn kích thước trong `assets/digital/` (`Facebook Cover`, `Google Maps`, `GrabFood`, `ShopeeFood`) theo phong cách tối giản thuần thương hiệu.
+- **`6338a300`** *(Hệ thống Menu)*: Thiết kế Khung Menu Quầy A3 ngang và Menu Cầm Tay A5 đứng (`docs/menu-system.html`, `mockups/menu-system.png`).
+- **`2a1d6695`** *(Bao bì Ly PP Mờ & Giấy Chống Tràn)*: Xuất file in `130×130 mm` 300 DPI + SVG cho giấy lót chống tràn 2 phiên bản (`Ocean Band` và `Matcha Mist`) trong `assets/packaging/` và mockup `mockup-frosted-cup-antispill.png`.
+- **`368955a5`** *(Sửa Mockup Ly Đá)*: Bổ sung đầy đủ dòng descriptor `COFFEE & TEA` trên mockup ly nhựa trong (`mockups/mockup-iced-cups.jpg`).
+
+### Giai đoạn 1 — Khởi tạo & Hoàn thiện Hệ thống Nhận diện Thương hiệu
+- **`022d30e8`** *(Xuất trọn bộ 21 SVG + 21 PNG + Web Icons & Dọn sạch Repo)*: Xuất toàn bộ logo vector 100% outlined paths (`primary/`, `wordmark/`, `horizontal/`, `icon/`), PNG nền trong suốt độ phân giải cao, bộ favicon/app icons (`assets/web-icons/`) và dọn bỏ toàn bộ các thư mục mẫu không liên quan khỏi repo.
+- **`8573f94d` · `1a57b623` · `d3d640ff` · `f207d3f2`** *(Thiết kế & Chốt Concept Logo)*: Hoàn thiện quy chuẩn logo **High-Fashion Modulated Sans**, hệ màu **Ocean Blue + Matcha Mist**, và bảng concept 7 mục (`docs/concept-sheet.html`, `docs/concept-sheet.png`, `docs/brand-guidelines.md`).
