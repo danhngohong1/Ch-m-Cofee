@@ -3,8 +3,7 @@
   <title>Chạm Coffee &amp; Tea — Vertical Banner 200x400cm (Ocean Blue #0B4F8A · CMYK 96 62 12 6)</title>
   <defs>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&amp;display=swap');
-      .tagline { font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; font-weight: 700; }
+      .tagline { font-family: 'Cham Optima', 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif; font-weight: 400; }
     </style>
   </defs>
   <!-- Background: Chạm Ocean Blue (#0B4F8A / CMYK 96 62 12 6) -->
@@ -18,6 +17,6 @@
     <circle cx="204" cy="128" r="25" fill="#FFFFFF"/>
   </g>
 
-  <!-- Official Tagline -->
-  <text x="1000" y="3480" text-anchor="middle" fill="#FFFFFF" class="tagline" font-size="136" letter-spacing="18">SỐNG LÀ CHẠM.</text>
+  <!-- Official Tagline in Cham Optima -->
+  <text x="1000" y="3460" text-anchor="middle" fill="#FFFFFF" class="tagline" font-size="162" letter-spacing="16">SỐNG LÀ CHẠM.</text>
 </svg>

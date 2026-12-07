@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chạm Coffee &amp; Tea — Hồ sơ In ấn Visit Card &amp; Thẻ Tích Điểm (90×54 mm)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ocean: #0B4F8A;
+      --matcha: #DCE6C9;
+      --ink: #111315;
+      --white: #FFFFFF;
+      --mist: #F5F7FA;
+      --border: #E2E8F0;
+      --muted: #52606D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--mist);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 32px 20px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: var(--ocean);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--matcha);
+      border: 1px solid rgba(220, 230, 201, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    header p { color: rgba(255,255,255,0.86); font-size: 14px; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+    .panel h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .card-stage {
+      background: #E8EEF5;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .vc-preview {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(17, 19, 21, 0.18);
+      border: 1px solid rgba(17, 19, 21, 0.06);
+    }
+    .vc-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform: scale(1.045); /* Crop 2mm bleed visually to preview 90x54mm finished trim */
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 8px;
+    }
+    .btn-primary { background: var(--ocean); color: var(--white); }
+    .btn-secondary { background: var(--mist); color: var(--ink); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { width: 240px; color: var(--muted); font-weight: 500; }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+    @media (max-width: 780px) {
+      .card-grid { grid-template-columns: 1fr; }
+      th { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">PRINT READY · 90 × 54 MM (+2 MM BLEED = 94 × 58 MM) · 300 DPI</div>
+      <h1>Hồ sơ In ấn Visit Card &amp; Thẻ Tích Điểm — Chạm Coffee &amp; Tea</h1>
+      <p>Tuân thủ Brand Guidelines Mục 6.4 · Mã QR Google Maps thật (≥ 18.5 × 18.5 mm) · Dùng bộ font Cham Optima + Be Vietnam Pro + IBM Plex Mono</p>
+    </header>
+
+    <div class="panel">
+      <h2>1. Mặt trước (Brand Face — Dùng chung cho cả 2 bản mặt sau)</h2>
+      <p class="sub">Nền Chạm Ocean Blue #0B4F8A · Logo vector gốc CHẠM / COFFEE &amp; TEA trắng · Viền chân Matcha Mist #DCE6C9 · Bo góc R3.5 mm</p>
+      <div class="card-stage">
+        <div class="vc-preview">
+          <img src="../assets/print/visit-card-front-94x58mm-ocean.png" alt="Visit Card Mặt trước Chạm Ocean Blue" />
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="../assets/print/visit-card-front-94x58mm-ocean.svg" target="_blank">Mở Vector (.SVG)</a>
+        <a class="btn btn-secondary" href="../assets/print/visit-card-front-94x58mm-ocean.png" target="_blank">Mở PNG 300 DPI (1110×685px)</a>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="panel" style="margin-bottom:0;">
+        <h2>2A. Mặt sau — Bản Danh thiếp Chuẩn</h2>
+        <p class="sub">Tối giản sang trọng · Hotline/Zalo · Giờ mở cửa · Website · QR Google Maps 20×20 mm</p>
+        <div class="card-stage">
+          <div class="vc-preview">
+            <img src="../assets/print/visit-card-back-info-94x58mm.png" alt="Visit Card Mặt sau Bản Thông Tin" />
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../assets/print/visit-card-back-info-94x58mm.svg" target="_blank">Mở Vector (.SVG)</a>
+          <a class="btn btn-secondary" href="../assets/print/visit-card-back-info-94x58mm.png" target="_blank">Mở PNG 300 DPI</a>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0;">
+        <h2>2B. Mặt sau — Bản Kiêm Thẻ Tích Điểm</h2>
+        <p class="sub">6 ô tròn (5 dấu Chạm tặng 1 ly) · Thông tin quán · QR Google Maps 18.5×18.5 mm</p>
+        <div class="card-stage">
+          <div class="vc-preview">
+            <img src="../assets/print/visit-card-back-loyalty-94x58mm.png" alt="Visit Card Mặt sau Bản Thẻ Tích Điểm" />
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="../assets/print/visit-card-back-loyalty-94x58mm.svg" target="_blank">Mở Vector (.SVG)</a>
+          <a class="btn btn-secondary" href="../assets/print/visit-card-back-loyalty-94x58mm.png" target="_blank">Mở PNG 300 DPI</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>3. Thông số gửi xưởng in (Brand Guidelines Mục 6.4)</h2>
+      <table>
+        <tr><th>Kích thước thành phẩm</th><td class="mono">90 × 54 mm (chuẩn hộp danh thiếp VN)</td></tr>
+        <tr><th>Kích thước file xuất (Bleed)</th><td class="mono">94 × 58 mm (đã chừa tràn lề 2 mm mỗi cạnh · 1110 × 685 px @ 300 DPI)</td></tr>
+        <tr><th>Vùng an toàn chữ &amp; QR</th><td>Cách mép cắt thành phẩm ≥ 5 mm (cách mép file xuất ≥ 7 mm)</td></tr>
+        <tr><th>Chất liệu khuyên dùng</th><td><strong>Bản 2A (Danh thiếp):</strong> Giấy Couche 300 gsm cán màng mờ 2 mặt.<br/><strong>Bản 2B (Thẻ tích điểm):</strong> Giấy mỹ thuật / giấy Fort 300 gsm <strong>KHÔNG cán màng mặt sau</strong> để đóng dấu mộc không bị lem mực.</td></tr>
+        <tr><th>Gia công góc</th><td>Bo 4 góc <span class="mono">R3 – R4 mm</span></td></tr>
+        <tr><th>Hệ màu CMYK</th><td class="mono">Ocean Blue: C96 M62 Y12 K6 · Matcha Mist: C14 M2 Y24 K0 · Chữ đen nhỏ: C0 M0 Y0 K100</td></tr>
+        <tr><th>Mã QR Google Maps</th><td class="mono">https://maps.app.goo.gl/YosGfyzdZkzPy4S47 (20×20 mm &amp; 18.5×18.5 mm)</td></tr>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
