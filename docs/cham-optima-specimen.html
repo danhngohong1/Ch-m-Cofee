@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cham Optima — Bộ Font Thương hiệu Chạm Coffee &amp; Tea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Cham Optima';
+      src: url('../assets/fonts/ChamOptima-Regular.woff') format('woff'),
+           url('../assets/fonts/ChamOptima-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --ocean: #0B4F8A;
+      --matcha: #DCE6C9;
+      --ink: #111315;
+      --white: #FFFFFF;
+      --mist: #F5F7FA;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--mist);
+      color: var(--ink);
+      padding: 32px 20px 64px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .hero {
+      background: var(--ocean);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 40px 40px 36px;
+      margin-bottom: 24px;
+    }
+    .tag {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--matcha);
+      border: 1px solid rgba(220, 230, 201, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero-word {
+      font-family: 'Cham Optima', sans-serif;
+      font-size: clamp(54px, 9vw, 108px);
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      font-family: 'Cham Optima', sans-serif;
+      font-size: clamp(24px, 3.2vw, 38px);
+      color: var(--matcha);
+      letter-spacing: 0.04em;
+      margin-bottom: 22px;
+    }
+    .hero-meta {
+      font-size: 14px;
+      color: rgba(255,255,255,0.86);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+    .btn-light { background: var(--white); color: var(--ocean); }
+    .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.45); }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ocean);
+      margin-bottom: 16px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .compare-box {
+      background: var(--mist);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    .compare-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: #52606D;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .compare-box img { height: 84px; width: auto; }
+    .compare-font {
+      font-family: 'Cham Optima', sans-serif;
+      font-size: 86px;
+      line-height: 1.05;
+      color: var(--ocean);
+      letter-spacing: 0.04em;
+    }
+    .tester {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      font-family: 'Cham Optima', sans-serif;
+      font-size: 44px;
+      line-height: 1.35;
+      color: var(--ink);
+      background: var(--mist);
+      outline: none;
+    }
+    .tester:focus { border-color: var(--ocean); background: var(--white); }
+    .specimen-line {
+      font-family: 'Cham Optima', sans-serif;
+      font-size: 42px;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      word-break: break-word;
+    }
+    .specimen-lower {
+      font-family: 'Cham Optima', sans-serif;
+      font-size: 38px;
+      line-height: 1.5;
+      color: #334155;
+    }
+    .specimen-vn {
+      font-family: 'Cham Optima', sans-serif;
+      font-size: 32px;
+      line-height: 1.65;
+      letter-spacing: 0.02em;
+    }
+    .pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .pair-box { border-radius: 12px; padding: 26px; }
+    .pair-matcha { background: var(--matcha); color: var(--ocean); }
+    .pair-ink { background: var(--ink); color: var(--white); }
+    .pair-title {
+      font-family: 'Cham Optima', sans-serif;
+      font-size: 40px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .pair-sub {
+      font-family: 'Cham Optima', sans-serif;
+      font-size: 22px;
+      opacity: 0.9;
+    }
+    @media (max-width: 720px) {
+      .compare-grid, .pair-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="tag">CHAM OPTIMA REGULAR v1.0 · SIL OFL 1.1 · 2,438 GLYPHS</div>
+      <div class="hero-word">SỐNG LÀ CHẠM.</div>
+      <div class="hero-sub">Cà phê thủ công Đắk Lắk · Matcha Uji Nhật Bản</div>
+      <div class="hero-meta">
+        <span>Cấu trúc Optima (nét dày–mỏng không chân) kết hợp trực tiếp vector gốc C · H · A · M từ logo CHẠM</span>
+        <div class="btn-row">
+          <a class="btn btn-light" href="../assets/fonts/ChamOptima-Regular.ttf" download>Tải ChamOptima-Regular.ttf (Windows / Mac / Canva)</a>
+          <a class="btn btn-outline" href="../assets/fonts/ChamOptima-Regular.woff" download>Tải .WOFF (Web)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>1. Đối chiếu Trực tiếp: Logo Vector Gốc vs. Gõ chữ "CHẠM" bằng Font Cham Optima</h2>
+      <div class="compare-grid">
+        <div class="compare-box">
+          <div class="compare-label">Logo vector gốc (assets/svg/wordmark)</div>
+          <img src="../assets/svg/wordmark/cham-wordmark-ocean-blue.svg" alt="Logo CHẠM gốc" />
+        </div>
+        <div class="compare-box">
+          <div class="compare-label">Gõ trực tiếp bằng font Cham Optima</div>
+          <div class="compare-font">CHẠM</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Gõ thử trực tiếp (hỗ trợ đủ chữ HOA, chữ thường, dấu tiếng Việt &amp; kerning chuẩn)</h2>
+      <input class="tester" type="text" value="CHẠM COFFEE &amp; TEA — Chạm hương nguyên bản, chạm khoảng bình an." aria-label="Gõ thử font Cham Optima" />
+    </section>
+
+    <section class="card">
+      <h2>3. Bảng chữ cái HOA, chữ thường &amp; Chữ số</h2>
+      <div class="specimen-line">A B C D Đ E F G H I J K L M N O P Q R S T U V W X Y Z</div>
+      <div class="specimen-lower">a b c d đ e f g h i j k l m n o p q r s t u v w x y z</div>
+      <div class="specimen-line" style="color: var(--ocean); margin-top: 6px;">0 1 2 3 4 5 6 7 8 9 · &amp; + % ₫ / ( ) : – — @ #</div>
+    </section>
+
+    <section class="card">
+      <h2>4. Kiểm tra Trọn bộ Dấu Tiếng Việt (HOA &amp; thường)</h2>
+      <div class="specimen-vn">Á À Ả Ã Ạ · Ă Ắ Ằ Ẳ Ẵ Ặ · Â Ấ Ầ Ẩ Ẫ Ậ · É È Ẻ Ẽ Ẹ · Ê Ế Ề Ể Ễ Ệ</div>
+      <div class="specimen-vn">Í Ì Ỉ Ĩ Ị · Ó Ò Ỏ Õ Ọ · Ô Ố Ồ Ổ Ỗ Ộ · Ơ Ớ Ờ Ở Ỡ Ợ · Ú Ù Ủ Ũ Ụ · Ư Ứ Ừ Ử Ữ Ự · Ý Ỳ Ỷ Ỹ Ỵ</div>
+      <div class="specimen-vn" style="color:#334155;">á à ả ã ạ · ă ắ ằ ẳ ẵ ặ · â ấ ầ ẩ ẫ ậ · é è ẻ ẽ ẹ · ê ế ề ể ễ ệ · ơ ớ ờ ở ỡ ợ · ư ứ ừ ử ữ ự</div>
+    </section>
+
+    <section class="pair-grid">
+      <div class="pair-box pair-matcha">
+        <div class="pair-title">CHẠM VỊ ĐẬM,<br/>CHẬM NHỊP YÊN.</div>
+        <div class="pair-sub">Cà phê Đắk Lắk · Matcha Uji · 07:00 – 22:00</div>
+      </div>
+      <div class="pair-box pair-ink">
+        <div class="pair-title">BẠC XỈU 35.000₫<br/>MATCHA LATTE 45.000₫</div>
+        <div class="pair-sub">Hotline / Zalo: 0777 447 110 · cham.info.vn</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

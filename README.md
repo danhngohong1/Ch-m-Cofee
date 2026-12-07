@@ -112,6 +112,15 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 |---|---|
 | ![Mockup Mặt Tiền PA A](mockups/mockup-storefront-day-pa-a.jpg) | ![Mockup Decal Quầy PA A](mockups/mockup-counter-decal-pa-a.jpg) |
 
+### Bộ Font Thương Hiệu Riêng — `Cham Optima` (`.ttf` / `.woff` · SIL OFL 1.1)
+
+- 🔤 **Trang đối chiếu logo gốc & gõ thử trực tiếp:** [`docs/cham-optima-specimen.html`](docs/cham-optima-specimen.html)
+- 📥 **Tải & cài đặt ngay:** [`ChamOptima-Regular.ttf`](assets/fonts/ChamOptima-Regular.ttf) *(Windows / macOS / Canva / Photoshop / Illustrator / Word)* · [`ChamOptima-Regular.woff`](assets/fonts/ChamOptima-Regular.woff) *(Web)* · [`OFL.txt`](assets/fonts/OFL.txt)
+
+<p align="center">
+  <img src="mockups/cham-optima-specimen.png" alt="Chạm Coffee & Tea — Bộ Font Cham Optima Regular" width="100%" />
+</p>
+
 ---
 
 ## Cấu trúc Thư mục Dự án
@@ -143,16 +152,19 @@ Ch-m-Cofee/
 │   ├── cup-antispill-mockup.html          # Bảng Mockup Ly PP mờ & Giấy chống tràn (Vector HTML)
 │   ├── menu-system.html                   # Khung Menu Quầy (A3) & Menu Cầm Tay (A5) (Vector HTML)
 │   ├── digital-kit.html                   # Bảng tổng hợp Digital Kit thuần thương hiệu (HTML)
-│   └── signage-spec.html                  # Hồ sơ thiết kế & thông số in bảng hiệu + decal quầy (PA A)
+│   ├── signage-spec.html                  # Hồ sơ thiết kế & thông số in bảng hiệu + decal quầy (PA A)
+│   └── cham-optima-specimen.html          # Trang đối chiếu logo & gõ thử bộ font Cham Optima
 ├── mockups/
 │   ├── mockup-iced-cups.jpg               # Mockup ly nhựa trong (Cà phê Đắk Lắk & Matcha)
 │   ├── mockup-hot-cup-bag.jpg             # Mockup ly giấy nóng, túi giấy & tem niêm phong C.
 │   ├── mockup-frosted-cup-antispill.png   # Bảng Mockup Ly PP mờ 500ml & Giấy chống tràn
 │   ├── mockup-storefront-night-ocean-c.jpg / matcha-c.jpg  # Mockup bảng hiệu thực tế ban đêm (chốt)
 │   ├── mockup-storefront-day-pa-a.jpg / mockup-counter-decal-pa-a.jpg # Mockup chốt PA A mặt tiền & decal quầy
+│   ├── cham-optima-specimen.png           # Bản xem trước trọn bộ font Cham Optima tiếng Việt
 │   ├── menu-system.png                    # Bản xem trước Khung Menu Quầy (A3) & Cầm Tay (A5)
 │   └── digital-kit.png                    # Bản xem trước Bộ Digital Kit 4 nền tảng
 └── assets/
+    ├── fonts/                             # Bộ font thương hiệu riêng Cham Optima (.ttf, .woff, OFL.txt)
     ├── svg/                               # 21 file vector gốc (100% outlined paths, chuẩn in ấn)
     │   ├── primary/                       # 7 phiên bản Primary Lockup (CHẠM + COFFEE & TEA)
     │   ├── wordmark/                      # 4 phiên bản Wordmark-only (Chỉ chữ CHẠM)
