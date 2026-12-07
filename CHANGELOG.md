@@ -14,7 +14,7 @@ Tài liệu ghi lại toàn bộ **lịch sử phát triển** và **các quyế
 | **Nguồn cà phê** | **Đắk Lắk** (Tây Nguyên) + **Matcha Uji** Nhật Bản | ❌ **Cầu Đất** *(đã xóa sạch toàn bộ)* |
 | **Tagline** | Chính: **`Sống là Chạm.`** · Mở rộng 1 & 2 trong `AGENTS.md` | Các slogan dài dòng, không gắn từ "Chạm" |
 | **Digital Kit Banner** | Thuần thương hiệu tối giản (chữ + màu thương hiệu) | ❌ Banner ghép nhiều ly nước rối mắt |
-| **Bảng hiệu mặt tiền** | **Chỉ 1 hộp đèn `CHẠM`**, các biển còn lại dùng **`C.`**, kích thước trải sát tới cây | ❌ Lặp lại chữ `CHẠM` trên tất cả các bảng hiệu |
+| **Bảng hiệu mặt tiền** | **Chốt Phương án A**: Bạt đứng Hiflex mờ `200×400 cm` nền Ocean Blue `#0B4F8A` (`C.` + `SỐNG LÀ CHẠM.`) kéo sát mép bồn chậu cây; bảng phụ `300×60 cm` nền Matcha Mist `#DCE6C9` (`CHẠM / COFFEE & TEA`); decal quầy `156×86 cm` nền Ocean Blue `#0B4F8A` | ❌ Lặp lại chữ `CHẠM` trên nhiều bảng; khung sắt/alu nặng cho bảng lớn; màu thử nghiệm Aqua Splash 2027 (đã loại) |
 | **Sổ Quỹ — Dữ liệu khởi tạo** | Bắt đầu sạch tại **`0 ₫`**, không có dữ liệu mẫu | ❌ Seed/sample data giả định trong `localStorage` |
 | **Sổ Quỹ — Đồng bộ** | Cloudflare D1 qua `/functions/api/transactions.js` ở **root repo** + `cache: "no-store"` + nút Refresh | ❌ Chỉ lưu `localStorage` cục bộ hoặc đặt Function sai thư mục khiến mỗi điện thoại thấy dữ liệu khác nhau |
 | **Sổ Quỹ — Giao diện** | Responsive 2 chế độ: **Mobile-first** (app tài chính + bottom dock + bottom sheet) & **Desktop dashboard** (topbar CTA + lưới 2 cột + modal) | ❌ Bảng HTML chỉ dành cho desktop hoặc chỉ ép 1 cột hẹp trên màn hình máy tính |
@@ -23,7 +23,8 @@ Tài liệu ghi lại toàn bộ **lịch sử phát triển** và **các quyế
 
 ## 2. Lịch sử Phát triển Chi tiết (Chronological History)
 
-### Giai đoạn 4 — App Sổ Quỹ Nội Bộ `budget.cham.info.vn` & Cập nhật Thông tin Chính thức
+### Giai đoạn 4 — App Sổ Quỹ Nội Bộ `budget.cham.info.vn`, Hồ sơ In Bảng hiệu (PA A) & Cập nhật Thông tin Chính thức
+- ***(Hồ sơ in ấn bảng hiệu & decal quầy PA A)***: Xuất trọn bộ 3 file thiết kế gốc tỷ lệ 1:1 (`.svg` + `.png` độ phân giải cao) trong `assets/print/` cho **Bạt đứng `200×400 cm`** (Ocean Blue, bạt Hiflex mờ sát bồn cây), **Bảng phụ `300×60 cm`** (Matcha Mist, logo `CHẠM / COFFEE & TEA`), và **Decal quầy `156×86 cm`** (Ocean Blue), kèm hồ sơ kỹ thuật `docs/signage-spec.html` và 2 ảnh mockup ban ngày chốt (`mockups/mockup-storefront-day-pa-a.jpg`, `mockups/mockup-counter-decal-pa-a.jpg`).
 - **`c2139a11`** *(Cập nhật liên hệ chính thức)*: Cập nhật link Google Maps mới **`https://maps.app.goo.gl/YosGfyzdZkzPy4S47`** và Hotline/Zalo chính thức **`0777 447 110`** trên `web/index.html` (JSON-LD, Hero, Ghé Quán, Footer, Modal Đặt hàng), `docs/brand-guidelines.md`, `docs/website-plan.md`, `docs/website-preview.html`.
 - **`3de6082d`** *(Responsive Desktop + Mobile cho Sổ Quỹ)*: Giữ trọn giao diện mobile-first dưới `900px` đồng thời bổ sung bố cục Dashboard máy tính (`>= 900px`, khung `1120px`, nút CTA ở topbar, lưới 2 cột, Modal căn giữa).
 - **`59addc4c`** *(Chau chuốt Mobile-first cho Sổ Quỹ)*: Thiết kế lại `budget/index.html` theo phong cách app tài chính mobile — thẻ ví Ocean Blue, 2 thẻ Nhung & Đức, 4 nút lọc thời gian xếp gọn 1 hàng trên màn hình `390px`, danh sách giao dịch dạng thẻ, thanh thao tác nổi dưới đáy và Bottom Sheet có chip cộng tiền nhanh (`+50K` → `+5Tr`).

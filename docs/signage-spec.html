@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chạm Coffee &amp; Tea — Hồ sơ Thiết kế &amp; Thông số In ấn Bảng hiệu · Decal Quầy (Phương án A)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ocean: #0B4F8A;
+      --matcha: #DCE6C9;
+      --ink: #111315;
+      --white: #FFFFFF;
+      --mist: #F5F7FA;
+      --border: #E2E8F0;
+      --muted: #52606D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--mist);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 32px 20px 64px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: var(--ocean);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(220, 230, 201, 0.18);
+      color: var(--matcha);
+      border: 1px solid rgba(220, 230, 201, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    header p { color: rgba(255, 255, 255, 0.85); font-size: 14px; }
+    .palette-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+    }
+    .swatch-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 19px; font-weight: 700; color: var(--ink); }
+    .dim-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ocean);
+      background: #EBF3FA;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+    .preview-box {
+      background: #E9EEF5;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .preview-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 10px 28px rgba(17, 19, 21, 0.14);
+    }
+    .preview-box.tall img { max-height: 480px; width: auto; }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .spec-table th, .spec-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .spec-table th {
+      width: 220px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary { background: var(--ocean); color: var(--white); }
+    .btn-secondary { background: var(--mist); color: var(--ink); border: 1px solid var(--border); }
+    .mockup-img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+    .note-box {
+      background: #F2F7EC;
+      border-left: 4px solid var(--ocean);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 14px;
+    }
+    .note-box h3 { font-size: 15px; margin-bottom: 8px; color: var(--ocean); }
+    .note-box ul { padding-left: 20px; }
+    .note-box li { margin-bottom: 4px; }
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      header { padding: 24px 20px; }
+      .spec-table th { width: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badge">PHƯƠNG ÁN A · ĐÃ CHỐT THI CÔNG</div>
+        <h1>Hồ sơ In ấn Bảng hiệu &amp; Decal Quầy — Chạm Coffee &amp; Tea</h1>
+        <p>Bộ 3 file vector gốc tỷ lệ 1:1 (mm) &amp; PNG độ phân giải cao · Chuẩn Brand Rules Chạm Coffee &amp; Tea</p>
+      </div>
+      <div class="palette-bar">
+        <div class="swatch">
+          <span class="swatch-dot" style="background:#0B4F8A;"></span>
+          <div><strong>#0B4F8A</strong><br/>CMYK 96 62 12 6</div>
+        </div>
+        <div class="swatch">
+          <span class="swatch-dot" style="background:#DCE6C9;"></span>
+          <div><strong>#DCE6C9</strong><br/>CMYK 14 2 24 0</div>
+        </div>
+        <div class="swatch">
+          <span class="swatch-dot" style="background:#FFFFFF;"></span>
+          <div><strong>#FFFFFF</strong><br/>CMYK 0 0 0 0</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-head">
+          <h2>Mockup Mặt tiền Thực tế (PA A)</h2>
+          <span class="dim-tag">200×400 + 300×60 cm</span>
+        </div>
+        <img class="mockup-img" src="../mockups/mockup-storefront-day-pa-a.jpg" alt="Mockup mặt tiền ban ngày Phương án A" />
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-head">
+          <h2>Mockup Decal Quầy Thực tế (PA A)</h2>
+          <span class="dim-tag">156×86 cm</span>
+        </div>
+        <img class="mockup-img" src="../mockups/mockup-counter-decal-pa-a.jpg" alt="Mockup decal quầy Phương án A" />
+      </div>
+    </div>
+
+    <!-- Hạng mục 1: Bạt đứng 200 x 400 cm -->
+    <section class="card">
+      <div class="card-head">
+        <h2>1. Bạt đứng cao nhất — Biểu tượng C. &amp; Tagline</h2>
+        <span class="dim-tag">200 × 400 cm (2000 × 4000 mm)</span>
+      </div>
+      <div class="preview-box tall">
+        <img src="../assets/print/banner-vertical-200x400cm-ocean.png" alt="Bạt đứng 200x400cm Chạm Ocean Blue" />
+      </div>
+      <table class="spec-table">
+        <tr><th>Kích thước thành phẩm</th><td class="mono">200 × 400 cm (viewBox 1:1 = 2000 × 4000 mm)</td></tr>
+        <tr><th>Vị trí lắp đặt</th><td>Tầng 2–3, kéo sát mép phải bồn chậu cây tới hết mép phải ban công</td></tr>
+        <tr><th>Chất liệu đề xuất</th><td><strong>Bạt Hiflex mờ ngoài trời (3.6 – 3.8 dem)</strong>, không khung sắt / không tấm alu</td></tr>
+        <tr><th>Gia công xưởng in</th><td>Chừa biên nền <span class="mono">#0B4F8A</span> thêm <strong>+5 cm mỗi cạnh</strong> để gấp mép ép biên &amp; đóng khoen buộc dây căng phẳng vào lan can</td></tr>
+        <tr><th>Hệ màu CMYK</th><td class="mono">Nền Ocean Blue: C96 M62 Y12 K6 · Đồ họa &amp; chữ: C0 M0 Y0 K0</td></tr>
+      </table>
+      <div class="actions">
+        <a class="btn btn-primary" href="../assets/print/banner-vertical-200x400cm-ocean.svg" target="_blank">Mở file Vector (.SVG)</a>
+        <a class="btn btn-secondary" href="../assets/print/banner-vertical-200x400cm-ocean.png" target="_blank">Mở file PNG độ phân giải cao (2400×4800px)</a>
+      </div>
+    </section>
+
+    <!-- Hạng mục 2: Bảng hiệu phụ 300 x 60 cm -->
+    <section class="card">
+      <div class="card-head">
+        <h2>2. Bảng hiệu phụ phía dưới — Logo CHẠM / COFFEE &amp; TEA</h2>
+        <span class="dim-tag">300 × 60 cm (3000 × 600 mm)</span>
+      </div>
+      <div class="preview-box">
+        <img src="../assets/print/sign-fascia-300x60cm-matcha.png" alt="Bảng hiệu phụ 300x60cm Matcha Mist" />
+      </div>
+      <table class="spec-table">
+        <tr><th>Kích thước thành phẩm</th><td class="mono">300 × 60 cm (viewBox 1:1 = 3000 × 600 mm)</td></tr>
+        <tr><th>Vị trí lắp đặt</th><td>Ngang ngay trên cửa xếp tầng trệt (che dải gỗ cũ) · Bảng <span class="mono">CHẠM</span> duy nhất mặt tiền</td></tr>
+        <tr><th>Chất liệu đề xuất</th><td>Hộp đèn bạt xuyên sáng 3M / mặt Mica dán decal mờ hoặc bạt căng khung mỏng nền Matcha Mist</td></tr>
+        <tr><th>Logo vector</th><td>100% Outlined Paths lấy trực tiếp từ <span class="mono">assets/svg/primary/cham-primary-ocean-blue.svg</span> (không dùng font rời)</td></tr>
+        <tr><th>Hệ màu CMYK</th><td class="mono">Nền Matcha Mist: C14 M2 Y24 K0 · Logo Ocean Blue: C96 M62 Y12 K6</td></tr>
+      </table>
+      <div class="actions">
+        <a class="btn btn-primary" href="../assets/print/sign-fascia-300x60cm-matcha.svg" target="_blank">Mở file Vector (.SVG)</a>
+        <a class="btn btn-secondary" href="../assets/print/sign-fascia-300x60cm-matcha.png" target="_blank">Mở file PNG độ phân giải cao (3000×600px)</a>
+      </div>
+    </section>
+
+    <!-- Hạng mục 3: Decal quầy 156 x 86 cm -->
+    <section class="card">
+      <div class="card-head">
+        <h2>3. Decal dán mặt trước quầy — Icon C. &amp; Thông tin Quán</h2>
+        <span class="dim-tag">156 × 86 cm (1560 × 860 mm)</span>
+      </div>
+      <div class="preview-box">
+        <img src="../assets/print/decal-counter-156x86cm-ocean.png" alt="Decal quầy 156x86cm Chạm Ocean Blue" />
+      </div>
+      <table class="spec-table">
+        <tr><th>Kích thước thành phẩm</th><td class="mono">156 × 86 cm (viewBox 1:1 = 1560 × 860 mm)</td></tr>
+        <tr><th>Chất liệu đề xuất</th><td><strong>Decal sữa PVC / Decal PP có keo, cán màng mờ chống trầy &amp; chống nước</strong></td></tr>
+        <tr><th>Gia công xưởng in</th><td>Chừa tràn nền <span class="mono">#0B4F8A</span> thêm <strong>+1 cm mỗi cạnh</strong> để thợ dán cắt mép ôm sát cạnh quầy không hở viền trắng</td></tr>
+        <tr><th>Nội dung chính thức</th><td><span class="mono">SỐNG LÀ CHẠM. · CÀ PHÊ ĐẮK LẮK · MATCHA UJI · 07:00 – 22:00 · 0777 447 110 · CHAM.INFO.VN</span></td></tr>
+        <tr><th>Hệ màu CMYK</th><td class="mono">Nền Ocean Blue: C96 M62 Y12 K6 · Trắng: C0 M0 Y0 K0 · Matcha Mist: C14 M2 Y24 K0</td></tr>
+      </table>
+      <div class="actions">
+        <a class="btn btn-primary" href="../assets/print/decal-counter-156x86cm-ocean.svg" target="_blank">Mở file Vector (.SVG)</a>
+        <a class="btn btn-secondary" href="../assets/print/decal-counter-156x86cm-ocean.png" target="_blank">Mở file PNG độ phân giải cao (3120×1720px)</a>
+      </div>
+    </section>
+
+    <div class="note-box">
+      <h3>Checklist gửi xưởng in (bắt buộc nhắc thợ in)</h3>
+      <ul>
+        <li>Chuyển file sang <strong>hệ màu CMYK</strong> đúng thông số chuẩn (<span class="mono">Ocean Blue: C96 M62 Y12 K6</span> · <span class="mono">Matcha Mist: C14 M2 Y24 K0</span>), test 1 mẫu nhỏ màu xanh biển &amp; matcha trước khi chạy khổ lớn.</li>
+        <li>Nếu mở file <span class="mono">.svg</span> bằng Illustrator/CorelDRAW để in bạt &amp; decal quầy, cài sẵn font <strong>Be Vietnam Pro</strong> &amp; <strong>IBM Plex Mono</strong> (hoặc dùng trực tiếp bản <span class="mono">.png</span> độ phân giải cao đã render chuẩn font). Riêng bảng phụ <span class="mono">300×60 cm</span> đã 100% Outlined Paths, mở bất kỳ máy nào không bị nhảy font.</li>
+        <li>Kiểm tra lại kích thước thực tế khi căng bạt <span class="mono">200×400 cm</span>: chừa biên gấp mép <strong>+5 cm</strong> 4 cạnh để không bị mất chữ <span class="mono">SỐNG LÀ CHẠM.</span> khi đóng khoen.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

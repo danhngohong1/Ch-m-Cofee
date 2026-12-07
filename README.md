@@ -100,6 +100,18 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 |---|---|
 | ![Mockup Bảng Hiệu Ocean Blue](mockups/mockup-storefront-night-ocean-c.jpg) | ![Mockup Bảng Hiệu Matcha Mist](mockups/mockup-storefront-night-matcha-c.jpg) |
 
+### Hồ sơ In ấn Bảng hiệu & Decal Quầy Đã Chốt (Phương án A)
+
+- 📐 **Hồ sơ kỹ thuật & thông số xưởng in (HTML):** [`docs/signage-spec.html`](docs/signage-spec.html)
+- 📥 **File thiết kế gốc chuẩn kích thước 1:1 (`assets/print/`):**
+  - **Bạt đứng cao nhất (`200 × 400 cm` · Ocean Blue `#0B4F8A` · bạt Hiflex mờ sát bồn cây):** [`.svg`](assets/print/banner-vertical-200x400cm-ocean.svg) · [`.png`](assets/print/banner-vertical-200x400cm-ocean.png)
+  - **Bảng hiệu phụ phía dưới (`300 × 60 cm` · Matcha Mist `#DCE6C9` · logo `CHẠM / COFFEE & TEA`):** [`.svg`](assets/print/sign-fascia-300x60cm-matcha.svg) · [`.png`](assets/print/sign-fascia-300x60cm-matcha.png)
+  - **Decal quầy (`156 × 86 cm` · Ocean Blue `#0B4F8A` · decal PVC cán mờ):** [`.svg`](assets/print/decal-counter-156x86cm-ocean.svg) · [`.png`](assets/print/decal-counter-156x86cm-ocean.png)
+
+| Mặt tiền ban ngày (Bạt `200×400` + Bảng phụ `300×60` · PA A) | Decal quầy (`156×86 cm` · PA A) |
+|---|---|
+| ![Mockup Mặt Tiền PA A](mockups/mockup-storefront-day-pa-a.jpg) | ![Mockup Decal Quầy PA A](mockups/mockup-counter-decal-pa-a.jpg) |
+
 ---
 
 ## Cấu trúc Thư mục Dự án
@@ -130,12 +142,14 @@ Ch-m-Cofee/
 │   ├── concept-sheet.html / .png          # Bảng Concept & Construction 7 mục (Vector HTML & PNG)
 │   ├── cup-antispill-mockup.html          # Bảng Mockup Ly PP mờ & Giấy chống tràn (Vector HTML)
 │   ├── menu-system.html                   # Khung Menu Quầy (A3) & Menu Cầm Tay (A5) (Vector HTML)
-│   └── digital-kit.html                   # Bảng tổng hợp Digital Kit thuần thương hiệu (HTML)
+│   ├── digital-kit.html                   # Bảng tổng hợp Digital Kit thuần thương hiệu (HTML)
+│   └── signage-spec.html                  # Hồ sơ thiết kế & thông số in bảng hiệu + decal quầy (PA A)
 ├── mockups/
 │   ├── mockup-iced-cups.jpg               # Mockup ly nhựa trong (Cà phê Đắk Lắk & Matcha)
 │   ├── mockup-hot-cup-bag.jpg             # Mockup ly giấy nóng, túi giấy & tem niêm phong C.
 │   ├── mockup-frosted-cup-antispill.png   # Bảng Mockup Ly PP mờ 500ml & Giấy chống tràn
 │   ├── mockup-storefront-night-ocean-c.jpg / matcha-c.jpg  # Mockup bảng hiệu thực tế ban đêm (chốt)
+│   ├── mockup-storefront-day-pa-a.jpg / mockup-counter-decal-pa-a.jpg # Mockup chốt PA A mặt tiền & decal quầy
 │   ├── menu-system.png                    # Bản xem trước Khung Menu Quầy (A3) & Cầm Tay (A5)
 │   └── digital-kit.png                    # Bản xem trước Bộ Digital Kit 4 nền tảng
 └── assets/
@@ -146,6 +160,7 @@ Ch-m-Cofee/
     │   └── icon/                          # 8 phiên bản Compact Icon C. (Tile, Avatar tròn, Bare)
     ├── png/                               # 21 file PNG nền trong suốt độ phân giải cao (1024–2000 px)
     ├── packaging/                         # File chuẩn in ấn giấy chống tràn (130×130mm, 300 DPI)
+    ├── print/                             # File chuẩn in ấn bảng hiệu (200×400, 300×60) & decal quầy (156×86)
     ├── digital/                           # 4 banner PNG chuẩn Facebook, Google Maps, GrabFood, ShopeeFood
     └── web-icons/                         # Bộ biểu tượng sẵn sàng cho Website & App
 ```
