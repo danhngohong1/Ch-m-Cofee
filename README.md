@@ -78,6 +78,15 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 
 **Thông số đặt in giấy chống tràn:** Giấy MG / giấy nến thực phẩm `35–40 gsm` · Khổ vuông `130 × 130 mm` (chuẩn miệng ly Ø90–95 mm) · Mực gốc đậu nành an toàn thực phẩm.
 
+### Menu Ảnh A3 Ngang — 17 Món Chính Thức (`420 × 297 mm` · Font `Cham Optima`)
+
+- 🎨 **Mở file HTML chỉnh giá trực tiếp & xuất PDF A3:** [`docs/menu-visual-a3.html`](docs/menu-visual-a3.html)
+- 🖨️ **File ảnh in độ phân giải cao (`3360 × 2376 px`):** [`assets/print/menu-visual-a3.png`](assets/print/menu-visual-a3.png) · **17 ảnh ly tách nền PNG:** [`assets/menu-cups/`](assets/menu-cups/)
+
+<p align="center">
+  <img src="assets/print/menu-visual-a3.png" alt="Chạm Coffee & Tea — Menu Ảnh A3 Ngang 17 Món" width="100%" />
+</p>
+
 ### Khung Menu Quầy (A3 Ngang) & Menu Cầm Tay (A5 Đứng)
 
 - 🎨 **Mở file Vector HTML (chỉnh trực tiếp món/giá & xuất PDF in ấn):** [`docs/menu-system.html`](docs/menu-system.html)
