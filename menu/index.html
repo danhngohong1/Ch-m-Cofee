@@ -7,6 +7,8 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#0B4F8A" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Chạm POS" />
 <link rel="icon" href="./favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
@@ -189,12 +191,27 @@
   .drink-price { font-size: 14.5px; font-weight: 700; color: var(--ocean); }
   .drink-price.unset { color: var(--warn); font-size: 12px; }
 
-  /* Cart Panel */
+  /* Cart Panel (Mobile = Slide-up Bottom Sheet; Tablet/Desktop = Sticky Right Column) */
+  .cart-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 19, 21, 0.48);
+    backdrop-filter: blur(3px);
+    z-index: 60;
+  }
+  .cart-backdrop.open { display: block; }
   .cart-panel {
     background: var(--white); border: 1px solid var(--border); border-radius: 20px;
     padding: 18px; display: flex; flex-direction: column; gap: 14px;
   }
-  .cart-head { display: flex; align-items: center; justify-content: space-between; }
+  .cart-handle {
+    display: none;
+    width: 40px; height: 4px; border-radius: 99px;
+    background: #D0D8E2; margin: -6px auto 2px;
+  }
+  .cart-close-mobile { display: none; }
+  .cart-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .cart-head h2 { font-size: 16px; font-weight: 700; }
   .cart-clear { font-size: 12px; font-weight: 600; color: var(--danger); }
   .cart-items { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; }
@@ -209,19 +226,19 @@
   .cart-row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .cart-item-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
   .cart-item-sub { font-size: 11.5px; color: var(--muted); }
-  .cart-row-bot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .cart-row-bot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .qty-ctrl { display: inline-flex; align-items: center; gap: 8px; background: var(--white); border: 1px solid var(--border); border-radius: 9px; padding: 3px; }
-  .qty-btn { width: 26px; height: 26px; border-radius: 7px; background: var(--mist); font-weight: 700; font-size: 14px; color: var(--ink); }
-  .qty-val { font-size: 13px; font-weight: 700; min-width: 18px; text-align: center; }
+  .qty-btn { width: 32px; height: 32px; border-radius: 7px; background: var(--mist); font-weight: 700; font-size: 15px; color: var(--ink); }
+  .qty-val { font-size: 13.5px; font-weight: 700; min-width: 20px; text-align: center; }
   .note-chips { display: flex; gap: 4px; flex-wrap: wrap; }
   .n-chip {
-    font-size: 10.5px; font-weight: 600; padding: 3px 7px; border-radius: 6px;
+    font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 7px;
     background: var(--white); border: 1px solid var(--border); color: var(--muted);
   }
   .n-chip.active { background: var(--matcha); color: var(--ocean); border-color: rgba(11,79,138,0.25); }
 
   .pay-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--mist); padding: 4px; border-radius: 12px; }
-  .pay-btn { height: 38px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .pay-btn { height: 40px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
   .pay-btn.active { background: var(--white); color: var(--ocean); box-shadow: 0 2px 8px rgba(17,19,21,0.08); }
 
   .cart-total-box {
@@ -231,12 +248,44 @@
   .cart-total-box span { font-size: 13px; color: var(--muted); font-weight: 600; }
   .cart-total-box strong { font-size: 24px; font-weight: 700; color: var(--ocean); }
 
-  /* Mobile Floating Cart Bar */
+  /* Mobile Floating Cart Bar (< 768px) */
   .mobile-cart-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
     padding: 10px 14px calc(10px + var(--safe-bottom));
-    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 24px rgba(17, 19, 21, 0.08);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+
+  /* Mobile-specific Slide-up Cart Sheet (< 768px) */
+  @media (max-width: 767px) {
+    .topbar { padding: 10px 12px 8px; }
+    .brand svg { width: 64px; }
+    .user-chip { padding: 4px 9px; font-size: 11px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-tab { height: 38px; padding: 0 12px; font-size: 12.5px; }
+    .main { padding: 12px 12px 24px; }
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .drink-card { padding: 12px; min-height: 96px; border-radius: 14px; }
+    .drink-name { font-size: 13.5px; }
+    .cart-handle { display: block; }
+    .cart-close-mobile { display: inline-flex; }
+    .cart-panel {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 70;
+      border-radius: 24px 24px 0 0;
+      border: none;
+      max-height: 86dvh;
+      padding: 16px 16px calc(18px + var(--safe-bottom));
+      box-shadow: 0 -16px 40px rgba(17, 19, 21, 0.22);
+      transform: translateY(105%);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cart-panel.open { transform: translateY(0); }
+    .cart-items { max-height: 42dvh; }
+    .price-row { grid-template-columns: 1fr 78px 98px; gap: 6px; }
+    .hp-val { font-size: 26px; }
   }
 
   /* ===== MODAL / QR SHEET ===== */
@@ -318,16 +367,27 @@
     padding: 0 10px; font-size: 13.5px; font-weight: 600; text-align: right; background: var(--mist); width: 100%;
   }
 
-  @media (min-width: 900px) {
-    .app { padding-bottom: 32px; }
-    .topbar { padding: 14px 28px 12px; }
-    .main { padding: 18px 28px 32px; }
-    .pos-layout { grid-template-columns: 1fr 380px; gap: 20px; }
-    .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .cart-panel { position: sticky; top: 118px; }
-    .mobile-cart-bar { display: none; }
+  /* Tablet Portrait & Landscape (768px - 1099px: Split-Screen Counter POS!) */
+  @media (min-width: 768px) {
+    .app { padding-bottom: 28px; }
+    .topbar { padding: 12px 20px 10px; }
+    .main { padding: 16px 20px 28px; }
+    .pos-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; }
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .cart-panel { position: sticky; top: 114px; }
+    .mobile-cart-bar, .cart-backdrop { display: none !important; }
     .backdrop { align-items: center; padding: 24px; }
     .modal { border-radius: 24px; padding: 24px; }
+    .hp-grid { grid-template-columns: repeat(2, 1fr); }
+    .cashflow-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Desktop & Large Tablet Landscape (>= 1024px) */
+  @media (min-width: 1024px) {
+    .topbar { padding: 14px 28px 12px; }
+    .main { padding: 18px 28px 32px; }
+    .pos-layout { grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; }
+    .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .hp-grid { grid-template-columns: repeat(4, 1fr); }
     .cashflow-grid { grid-template-columns: repeat(4, 1fr); }
     .cf-item.highlight { grid-column: auto; }
@@ -439,10 +499,17 @@
           <div class="menu-grid" id="menuGrid"></div>
         </div>
 
+        <div class="cart-backdrop" id="cartBackdrop" onclick="closeCartSheet()"></div>
         <aside class="cart-panel" id="cartPanel">
+          <div class="cart-handle"></div>
           <div class="cart-head">
             <h2>Đơn hiện tại (<span id="cartCupCount">0</span> ly)</h2>
-            <button type="button" class="cart-clear" onclick="clearCart()">Xóa đơn</button>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" class="cart-clear" onclick="clearCart()">Xóa đơn</button>
+              <button type="button" class="icon-btn cart-close-mobile" onclick="closeCartSheet()" aria-label="Đóng giỏ hàng" style="width:32px;height:32px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
           </div>
           <div class="cart-items" id="cartItems"></div>
 
@@ -629,12 +696,12 @@
 
   <!-- MOBILE STICKY CART BAR -->
   <div class="mobile-cart-bar" id="mobileCartBar">
-    <div>
-      <div style="font-size:11px;color:var(--muted);">Đơn hiện tại (<span id="mCartCups">0</span> ly)</div>
-      <strong class="mono" style="font-size:17px;color:var(--ocean);" id="mCartTotal">0 ₫</strong>
+    <div onclick="openCartSheet()" style="cursor:pointer;">
+      <div style="font-size:11.5px;color:var(--muted);">Đơn hiện tại · <strong style="color:var(--ink);"><span id="mCartCups">0</span> ly</strong></div>
+      <strong class="mono" style="font-size:18px;color:var(--ocean);" id="mCartTotal">0 ₫</strong>
     </div>
-    <button type="button" class="btn-primary" style="width:auto;padding:0 18px;height:42px;" onclick="scrollToCart()">
-      Xem đơn &amp; Thanh toán
+    <button type="button" class="btn-primary" style="width:auto;padding:0 18px;height:44px;" onclick="openCartSheet()">
+      Xem đơn &amp; QR
     </button>
   </div>
 </div>
@@ -973,9 +1040,15 @@
     }).join("");
   }
 
-  function scrollToCart() {
-    document.getElementById("cartPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  function openCartSheet() {
+    document.getElementById("cartPanel").classList.add("open");
+    document.getElementById("cartBackdrop").classList.add("open");
   }
+  function closeCartSheet() {
+    document.getElementById("cartPanel").classList.remove("open");
+    document.getElementById("cartBackdrop").classList.remove("open");
+  }
+  function scrollToCart() { openCartSheet(); }
 
   // ===== CHECKOUT & VIETQR =====
   function buildVietQrUrl(amount, memo) {
@@ -1040,6 +1113,7 @@
       });
       localStorage.setItem("cham_pos_orders_local", JSON.stringify(localOrders));
       closeQrModal();
+      closeCartSheet();
       clearCart();
       btn.disabled = false;
       showToast(`Đã lưu đơn ${payload.orderCode} (${fmtVND(totalRevenue)})`);
@@ -1312,6 +1386,8 @@
   window.toggleNoteChip = toggleNoteChip;
   window.clearCart = clearCart;
   window.scrollToCart = scrollToCart;
+  window.openCartSheet = openCartSheet;
+  window.closeCartSheet = closeCartSheet;
   window.startCheckout = startCheckout;
   window.closeQrModal = closeQrModal;
   window.confirmOrderPayment = confirmOrderPayment;
