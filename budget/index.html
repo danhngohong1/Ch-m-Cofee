@@ -193,6 +193,11 @@
     padding-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
   }
+  .w-stat.sales-span {
+    grid-column: 1 / -1;
+    background: rgba(220, 230, 201, 0.16);
+    border: 1px solid rgba(220, 230, 201, 0.25);
+  }
   .w-stat {
     background: rgba(255, 255, 255, 0.10);
     border-radius: 13px;
@@ -1404,6 +1409,16 @@
             </div>
             <div class="v mono" id="kpiExpense">0 ₫</div>
           </div>
+          <div class="w-stat sales-span">
+            <div class="k" style="justify-content:space-between;">
+              <span style="display:inline-flex;align-items:center;gap:5px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#DCE6C9" stroke-width="2.4" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                Doanh thu bán hàng POS (<span id="kpiSalesCount">0</span> đơn)
+              </span>
+              <span class="mono" style="color:var(--matcha);font-weight:600;" id="kpiSalesProfit">Lãi: 0 ₫</span>
+            </div>
+            <div class="v pos mono" id="kpiSalesRev">+0 ₫</div>
+          </div>
         </div>
       </section>
 
@@ -1787,6 +1802,7 @@
   let period = "all";
   let useCloud = false;
   let transactions = [];
+  let posOrders = [];
 
   const todayISO = () => {
     const d = new Date();
@@ -2027,11 +2043,22 @@
       }
     });
 
-    document.getElementById("kpiBalance").textContent = fmtVND(totalDep - totalExp);
+    let totalSalesRev = 0, totalSalesProfit = 0, salesCount = 0;
+    posOrders.forEach(o => {
+      if (!inSelectedPeriod(o.orderDate)) return;
+      totalSalesRev += Number(o.totalRevenue) || 0;
+      totalSalesProfit += Number(o.profit) || 0;
+      salesCount++;
+    });
+
+    document.getElementById("kpiBalance").textContent = fmtVND(totalDep + totalSalesRev - totalExp);
     document.getElementById("kpiDeposit").textContent = fmtVND(totalDep);
     document.getElementById("kpiDepositCount").textContent = depCount;
     document.getElementById("kpiExpense").textContent = fmtVND(totalExp);
     document.getElementById("kpiExpenseCount").textContent = expCount;
+    document.getElementById("kpiSalesRev").textContent = "+" + fmtVND(totalSalesRev);
+    document.getElementById("kpiSalesCount").textContent = salesCount;
+    document.getElementById("kpiSalesProfit").textContent = `Lãi sau cost: ${fmtVND(totalSalesProfit)}`;
 
     const pLabels = { all: "TẤT CẢ", week: "TUẦN NÀY", month: "THÁNG NÀY", custom: `${dateFrom.value.slice(5) || ".."} → ${dateTo.value.slice(5) || ".."}` };
     document.getElementById("periodBadge").textContent = pLabels[period];
@@ -2860,10 +2887,26 @@
     budgetLogoutBtn.classList.add("hidden-view");
   }
 
+  async function loadPosOrders() {
+    try {
+      const res = await fetch("/api/pos/orders", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          posOrders = data;
+          render();
+          return;
+        }
+      }
+    } catch (_) {}
+    posOrders = [];
+    render();
+  }
+
   const _origLoadData = loadData;
   async function loadAllData(notify = false) {
     await _origLoadData(notify);
-    await loadCostingData();
+    await Promise.all([loadCostingData(), loadPosOrders()]);
   }
 
   window.deleteTransaction = deleteTransaction;
