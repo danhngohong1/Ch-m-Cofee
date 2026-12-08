@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Chạm POS — Order · VietQR · Lợi nhuận</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0B4F8A" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="icon" href="./favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ocean: #0B4F8A;
+    --ocean-dark: #073B68;
+    --matcha: #DCE6C9;
+    --matcha-soft: #EEF4E4;
+    --ink: #111315;
+    --white: #FFFFFF;
+    --mist: #F5F7FA;
+    --border: #E4EAF0;
+    --muted: #647282;
+    --danger: #C83232;
+    --danger-bg: #FEF2F2;
+    --success: #16794B;
+    --success-bg: #ECF9F2;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--mist);
+    color: var(--ink);
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+  button, input, select { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--ocean); outline-offset: 2px; }
+  .hidden { display: none !important; }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-16px);
+    background: var(--ink); color: var(--white); font-size: 13px; font-weight: 600;
+    padding: 10px 18px; border-radius: 99px; opacity: 0; pointer-events: none;
+    transition: all 200ms ease; z-index: 200; box-shadow: 0 10px 28px rgba(17,19,21,0.22);
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== LOGIN VIEW ===== */
+  .login-wrap {
+    min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: linear-gradient(160deg, var(--mist) 0%, #E7EFF7 100%);
+  }
+  .login-card {
+    width: 100%; max-width: 400px; background: var(--white);
+    border: 1px solid var(--border); border-radius: 24px; padding: 32px 26px;
+    box-shadow: 0 20px 50px rgba(11, 79, 138, 0.10);
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .login-logo { display: flex; align-items: center; justify-content: space-between; }
+  .login-logo svg { width: 92px; height: auto; }
+  .tag-pill {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ocean); background: var(--matcha); padding: 4px 10px; border-radius: 99px;
+  }
+  .login-head h1 { font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .login-head p { font-size: 13px; color: var(--muted); }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .field input, .field select {
+    height: 44px; border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 0 13px; font-size: 14px; color: var(--ink); background: var(--mist);
+    width: 100%; min-width: 0;
+  }
+  .field input:focus, .field select:focus { background: var(--white); border-color: var(--ocean); }
+  .btn-primary {
+    height: 46px; border-radius: 13px; background: var(--ocean); color: var(--white);
+    font-size: 14.5px; font-weight: 700; display: inline-flex; align-items: center;
+    justify-content: center; gap: 8px; transition: all 150ms ease; width: 100%;
+  }
+  .btn-primary:hover { background: var(--ocean-dark); }
+  .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-matcha {
+    height: 44px; border-radius: 12px; background: var(--matcha); color: var(--ocean);
+    font-size: 13.5px; font-weight: 700; display: inline-flex; align-items: center;
+    justify-content: center; gap: 6px; padding: 0 16px;
+  }
+  .btn-ghost {
+    height: 40px; border-radius: 11px; background: var(--white); border: 1px solid var(--border);
+    color: var(--ink); font-size: 13px; font-weight: 600; display: inline-flex;
+    align-items: center; justify-content: center; gap: 6px; padding: 0 12px;
+  }
+  .login-error {
+    background: var(--danger-bg); color: var(--danger); font-size: 12.5px; font-weight: 600;
+    padding: 10px 12px; border-radius: 10px; display: none;
+  }
+  .login-error.show { display: block; }
+  .demo-box {
+    border-top: 1px dashed var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .demo-box p { font-size: 11.5px; color: var(--muted); }
+  .demo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* ===== APP SHELL ===== */
+  .app { max-width: 1200px; margin: 0 auto; padding-bottom: calc(92px + var(--safe-bottom)); }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(245, 247, 250, 0.94); backdrop-filter: blur(14px);
+    padding: 12px 16px 10px; border-bottom: 1px solid var(--border);
+  }
+  .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; }
+  .brand svg { width: 72px; height: auto; }
+  .user-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--ink);
+  }
+  .role-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+  .role-dot.staff { background: var(--ocean); }
+  .top-right { display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--white);
+    border: 1px solid var(--border); color: var(--ink);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-btn:hover { border-color: var(--ocean); color: var(--ocean); }
+
+  .nav-tabs {
+    display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    height: 36px; padding: 0 14px; border-radius: 10px; background: var(--white);
+    border: 1px solid var(--border); font-size: 12.5px; font-weight: 600; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;
+  }
+  .nav-tab.active { background: var(--ocean); color: var(--white); border-color: var(--ocean); }
+
+  .main { padding: 14px 16px 24px; }
+
+  /* ===== POS ORDER VIEW ===== */
+  .pos-layout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+  .pos-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+  .search-wrap {
+    display: flex; align-items: center; gap: 8px; background: var(--white);
+    border: 1px solid var(--border); border-radius: 12px; padding: 0 12px; height: 42px;
+  }
+  .search-wrap input { border: none; background: transparent; width: 100%; font-size: 13.5px; outline: none; }
+  .cat-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .cat-pills::-webkit-scrollbar { display: none; }
+  .c-pill {
+    height: 34px; padding: 0 13px; border-radius: 99px; background: var(--white);
+    border: 1px solid var(--border); font-size: 12.5px; font-weight: 600; color: var(--muted);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .c-pill.active { background: var(--matcha); color: var(--ocean); border-color: rgba(11,79,138,0.2); }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .drink-card {
+    background: var(--white); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 13px; text-align: left; display: flex; flex-direction: column;
+    justify-content: space-between; gap: 10px; min-height: 102px;
+    transition: all 140ms ease; position: relative;
+  }
+  .drink-card:hover { border-color: var(--ocean); transform: translateY(-1px); }
+  .drink-card:active { transform: scale(0.98); }
+  .drink-card.in-cart { border-color: var(--ocean); background: #F5F9FD; }
+  .drink-badge {
+    position: absolute; top: 10px; right: 10px; min-width: 22px; height: 22px;
+    border-radius: 99px; background: var(--ocean); color: var(--white);
+    font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 6px;
+  }
+  .drink-group { font-size: 10.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .drink-name { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; padding-right: 22px; }
+  .drink-price { font-size: 14.5px; font-weight: 700; color: var(--ocean); }
+  .drink-price.unset { color: var(--warn); font-size: 12px; }
+
+  /* Cart Panel */
+  .cart-panel {
+    background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+    padding: 18px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .cart-head { display: flex; align-items: center; justify-content: space-between; }
+  .cart-head h2 { font-size: 16px; font-weight: 700; }
+  .cart-clear { font-size: 12px; font-weight: 600; color: var(--danger); }
+  .cart-items { display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto; }
+  .cart-empty {
+    text-align: center; padding: 28px 12px; color: var(--muted); font-size: 13px;
+    background: var(--mist); border-radius: 14px;
+  }
+  .cart-row {
+    background: var(--mist); border-radius: 13px; padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .cart-row-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .cart-item-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .cart-item-sub { font-size: 11.5px; color: var(--muted); }
+  .cart-row-bot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .qty-ctrl { display: inline-flex; align-items: center; gap: 8px; background: var(--white); border: 1px solid var(--border); border-radius: 9px; padding: 3px; }
+  .qty-btn { width: 26px; height: 26px; border-radius: 7px; background: var(--mist); font-weight: 700; font-size: 14px; color: var(--ink); }
+  .qty-val { font-size: 13px; font-weight: 700; min-width: 18px; text-align: center; }
+  .note-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+  .n-chip {
+    font-size: 10.5px; font-weight: 600; padding: 3px 7px; border-radius: 6px;
+    background: var(--white); border: 1px solid var(--border); color: var(--muted);
+  }
+  .n-chip.active { background: var(--matcha); color: var(--ocean); border-color: rgba(11,79,138,0.25); }
+
+  .pay-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--mist); padding: 4px; border-radius: 12px; }
+  .pay-btn { height: 38px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .pay-btn.active { background: var(--white); color: var(--ocean); box-shadow: 0 2px 8px rgba(17,19,21,0.08); }
+
+  .cart-total-box {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .cart-total-box span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .cart-total-box strong { font-size: 24px; font-weight: 700; color: var(--ocean); }
+
+  /* Mobile Floating Cart Bar */
+  .mobile-cart-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+    padding: 10px 14px calc(10px + var(--safe-bottom));
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+
+  /* ===== MODAL / QR SHEET ===== */
+  .backdrop {
+    position: fixed; inset: 0; background: rgba(17,19,21,0.52); backdrop-filter: blur(4px);
+    z-index: 100; display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 180ms ease;
+  }
+  .backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal {
+    width: 100%; max-width: 460px; background: var(--white);
+    border-radius: 24px 24px 0 0; padding: 22px 20px calc(22px + var(--safe-bottom));
+    max-height: 92dvh; overflow-y: auto;
+    transform: translateY(24px); transition: transform 200ms ease;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .backdrop.open .modal { transform: translateY(0); }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; }
+  .modal-head h3 { font-size: 17px; font-weight: 700; }
+  .qr-stage {
+    background: var(--mist); border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .qr-stage img {
+    width: 100%; max-width: 280px; height: auto; border-radius: 12px;
+    background: var(--white); box-shadow: 0 8px 24px rgba(11,79,138,0.12);
+  }
+  .qr-amount { font-size: 26px; font-weight: 700; color: var(--ocean); }
+  .qr-memo {
+    font-size: 12.5px; color: var(--ink); background: var(--matcha);
+    padding: 5px 12px; border-radius: 8px; font-weight: 600;
+  }
+
+  /* ===== DASHBOARD & ORDERS ===== */
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .card-title { font-size: 15.5px; font-weight: 700; }
+
+  .hero-profit {
+    background: var(--ocean); color: var(--white); border-radius: 22px; padding: 22px 20px;
+    margin-bottom: 14px; box-shadow: 0 14px 32px rgba(11,79,138,0.20);
+  }
+  .hp-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--matcha); font-weight: 600; }
+  .hp-val { font-size: 32px; font-weight: 700; margin: 4px 0 16px; }
+  .hp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .hp-box { background: rgba(255,255,255,0.11); border-radius: 13px; padding: 11px 12px; }
+  .hp-box .k { font-size: 11px; color: rgba(255,255,255,0.78); }
+  .hp-box .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .hp-box .v.pos { color: var(--matcha); }
+
+  .cashflow-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cf-item { background: var(--mist); border-radius: 13px; padding: 12px; }
+  .cf-item.highlight { background: var(--matcha-soft); border: 1px solid rgba(11,79,138,0.18); grid-column: 1 / -1; }
+  .cf-item .k { font-size: 11.5px; color: var(--muted); }
+  .cf-item .v { font-size: 16px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+  .cf-item.highlight .v { font-size: 22px; color: var(--ocean); }
+
+  .order-item {
+    border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px;
+    display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;
+  }
+  .order-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pay-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+  .pay-tag.vietqr { background: #EBF3FA; color: var(--ocean); }
+  .pay-tag.cash { background: var(--matcha); color: var(--ocean); }
+
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-size: 11.5px; font-weight: 600; text-transform: uppercase; }
+  td.num, th.num { text-align: right; }
+
+  .price-row {
+    display: grid; grid-template-columns: 1fr 90px 115px; gap: 8px; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--border);
+  }
+  .price-row input {
+    height: 36px; border: 1px solid var(--border); border-radius: 9px;
+    padding: 0 10px; font-size: 13.5px; font-weight: 600; text-align: right; background: var(--mist); width: 100%;
+  }
+
+  @media (min-width: 900px) {
+    .app { padding-bottom: 32px; }
+    .topbar { padding: 14px 28px 12px; }
+    .main { padding: 18px 28px 32px; }
+    .pos-layout { grid-template-columns: 1fr 380px; gap: 20px; }
+    .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .cart-panel { position: sticky; top: 118px; }
+    .mobile-cart-bar { display: none; }
+    .backdrop { align-items: center; padding: 24px; }
+    .modal { border-radius: 24px; padding: 24px; }
+    .hp-grid { grid-template-columns: repeat(4, 1fr); }
+    .cashflow-grid { grid-template-columns: repeat(4, 1fr); }
+    .cf-item.highlight { grid-column: auto; }
+    .admin-two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <g id="cham-letters" transform="scale(0.3333333) translate(0.000000,687.000000) scale(0.100000,-0.100000)">
+      <path d="M2850 6558 c-30 -4 -93 -12 -138 -17 -46 -5 -89 -14 -95 -20 -6 -6 -34 -11 -61 -11 -28 0 -64 -7 -80 -15 -15 -8 -40 -15 -54 -15 -30 0 -169 -36 -194 -50 -10 -6 -28 -10 -41 -10 -12 0 -31 -6 -42 -14 -11 -7 -31 -16 -45 -19 -41 -9 -100 -33 -112 -45 -7 -7 -20 -12 -29 -12 -9 0 -22 -7 -29 -15 -7 -8 -20 -15 -30 -15 -10 0 -23 -7 -30 -15 -7 -8 -20 -15 -30 -15 -10 0 -23 -7 -30 -15 -7 -8 -20 -15 -30 -15 -10 0 -23 -7 -30 -15 -7 -8 -20 -15 -30 -15 -10 0 -23 -7 -30 -15 -7 -8 -18 -15 -24 -15 -6 0 -27 -13 -46 -29 -19 -15 -44 -31 -55 -34 -11 -4 -32 -18 -47 -32 -15 -14 -31 -25 -36 -25 -5 0 -44 -29 -87 -65 -43 -36 -81 -65 -85 -65 -16 0 -284 -277 -345 -355 -56 -73 -125 -170 -150 -213 -5 -10 -20 -32 -33 -50 -32 -43 -204 -385 -227 -447 -9 -27 -24 -64 -31 -82 -8 -17 -14 -39 -14 -50 0 -10 -7 -27 -15 -37 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -30 -15 -42 0 -12 -7 -38 -15 -57 -8 -20 -15 -49 -15 -65 0 -15 -4 -32 -9 -37 -9 -11 -23 -75 -45 -220 -8 -49 -17 -97 -21 -107 -4 -9 -10 -67 -15 -130 -5 -62 -14 -147 -19 -188 -12 -95 -12 -498 0 -610 5 -47 14 -132 19 -190 5 -57 14 -116 19 -130 5 -14 12 -58 16 -99 4 -40 10 -81 15 -90 4 -9 13 -45 19 -81 20 -118 29 -158 40 -179 6 -11 11 -30 11 -43 0 -13 6 -32 14 -43 7 -11 16 -31 19 -45 9 -42 66 -193 77 -204 5 -5 10 -18 10 -28 0 -22 65 -154 80 -163 5 -3 10 -14 10 -24 0 -10 7 -24 15 -31 8 -7 15 -20 15 -30 0 -9 13 -36 30 -58 16 -23 30 -48 30 -56 0 -7 7 -19 15 -26 8 -7 15 -18 15 -24 0 -7 24 -45 53 -85 28 -40 61 -88 72 -107 19 -32 136 -170 240 -283 97 -105 310 -279 423 -346 10 -5 33 -21 52 -35 46 -33 72 -49 90 -56 8 -3 22 -10 30 -15 8 -5 22 -12 30 -15 8 -3 22 -9 30 -14 21 -13 152 -77 170 -84 8 -3 22 -10 30 -15 27 -17 88 -41 103 -41 8 0 28 -7 43 -15 16 -8 36 -15 45 -15 9 0 33 -7 52 -15 20 -8 49 -15 64 -15 15 0 37 -7 47 -15 11 -8 38 -15 60 -15 23 0 50 -7 60 -15 12 -9 42 -15 76 -15 31 0 61 -5 67 -11 5 -5 52 -13 104 -16 52 -3 102 -10 112 -15 17 -9 486 -11 542 -2 17 2 79 8 138 13 59 5 120 13 135 19 15 6 54 13 86 16 32 2 64 10 69 15 6 6 29 11 52 11 23 0 50 7 61 15 10 8 35 15 54 15 19 0 48 7 64 15 15 8 37 15 47 15 10 0 60 14 111 31 84 28 122 44 168 70 8 5 22 12 30 15 8 3 22 10 30 15 8 5 22 12 30 15 8 3 22 10 30 15 8 5 22 12 30 15 8 3 22 10 30 15 8 5 22 12 30 15 8 3 22 10 30 15 8 5 26 14 40 20 14 6 39 21 57 35 17 13 35 24 38 24 4 0 24 14 45 30 21 17 41 30 45 30 33 0 215 185 215 220 0 6 7 22 16 35 13 19 15 47 12 137 -3 101 -6 119 -31 168 -29 57 -129 160 -156 160 -8 0 -22 6 -30 13 -42 36 -197 55 -224 28 -6 -6 -22 -11 -36 -11 -15 0 -54 -18 -88 -39 -49 -32 -72 -56 -118 -126 -31 -47 -74 -106 -96 -131 -21 -25 -43 -54 -49 -64 -11 -20 -198 -210 -206 -210 -3 0 -31 -19 -62 -43 -54 -41 -157 -107 -167 -107 -2 0 -35 -14 -72 -31 -128 -59 -159 -69 -265 -89 -26 -5 -55 -13 -65 -18 -28 -15 -306 -23 -423 -12 -133 11 -228 28 -262 46 -14 8 -37 14 -50 14 -12 0 -32 7 -42 15 -11 8 -32 15 -47 15 -14 0 -32 7 -39 15 -7 8 -17 15 -23 15 -15 0 -96 40 -103 51 -3 5 -12 9 -19 9 -8 0 -50 27 -94 60 -44 33 -84 60 -88 60 -14 0 -259 242 -290 286 -15 22 -43 61 -61 85 -52 69 -122 181 -122 195 0 7 -4 15 -9 19 -13 8 -141 265 -141 282 0 15 -21 68 -46 115 -8 14 -14 35 -14 45 0 11 -7 28 -15 39 -8 10 -15 29 -15 42 0 13 -6 33 -12 45 -7 12 -18 45 -24 72 -7 28 -19 79 -28 115 -22 87 -45 200 -57 285 -5 38 -14 74 -19 79 -6 6 -10 35 -10 66 -1 30 -6 75 -11 100 -26 111 -40 517 -29 805 7 154 16 292 21 306 6 14 14 66 19 115 4 49 13 107 19 129 6 22 11 60 11 86 0 25 4 49 9 55 8 8 13 29 45 194 7 36 18 78 24 93 7 16 12 35 12 43 0 9 5 25 12 37 6 12 15 35 19 52 10 40 28 89 55 150 12 28 26 64 30 80 9 36 147 308 200 394 21 35 57 87 79 115 22 28 53 70 68 92 36 53 256 269 282 277 11 4 32 18 47 32 15 14 31 25 36 25 5 0 28 14 50 30 23 17 46 30 51 30 5 0 14 6 20 14 6 7 25 16 41 20 17 3 54 17 84 31 29 14 62 25 73 25 10 0 28 7 39 15 10 8 35 15 54 15 19 0 47 6 61 13 14 8 62 17 106 21 44 3 94 11 111 17 57 20 378 -7 449 -37 17 -8 46 -14 65 -14 18 0 42 -7 52 -15 11 -8 32 -15 47 -15 14 0 32 -7 39 -15 7 -8 18 -15 25 -15 6 0 32 -11 56 -25 24 -14 51 -28 59 -32 77 -35 249 -176 330 -269 47 -54 92 -105 100 -114 9 -9 25 -31 37 -50 12 -19 43 -56 70 -81 44 -42 70 -59 157 -100 18 -9 63 -14 116 -14 53 0 98 5 116 14 88 42 113 58 157 99 26 26 50 55 53 67 4 11 12 27 18 35 7 8 20 39 30 68 21 62 19 210 -4 252 -7 14 -17 32 -21 40 -5 8 -15 29 -22 45 -16 34 -81 95 -101 95 -8 0 -16 6 -19 13 -2 7 -24 23 -48 35 -24 13 -57 32 -74 42 -53 34 -164 90 -179 90 -7 0 -19 7 -26 15 -7 8 -23 15 -35 15 -12 0 -28 7 -35 15 -7 8 -20 15 -29 15 -9 0 -25 7 -35 15 -11 8 -31 15 -45 15 -14 0 -35 7 -45 15 -11 8 -32 15 -47 15 -15 0 -30 4 -34 9 -3 6 -27 13 -53 16 -26 3 -59 13 -74 21 -14 8 -42 14 -61 14 -19 0 -48 7 -63 15 -16 8 -52 15 -79 15 -28 0 -56 5 -62 11 -6 6 -49 15 -95 20 -45 5 -119 13 -163 18 -99 12 -590 11 -665 -1z" fill="currentColor" />
+      <path d="M13030 6550 c-8 -5 -29 -10 -46 -10 -17 0 -37 -7 -44 -15 -7 -8 -23 -15 -35 -15 -12 0 -28 -7 -35 -15 -7 -8 -16 -15 -21 -15 -18 0 -99 -63 -127 -98 -42 -54 -92 -147 -92 -174 0 -13 -7 -32 -15 -42 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -32 -15 -46 0 -14 -5 -31 -12 -38 -12 -12 -36 -71 -45 -112 -3 -14 -12 -34 -19 -45 -8 -11 -14 -31 -14 -45 0 -14 -7 -34 -15 -44 -8 -11 -15 -30 -15 -42 0 -12 -7 -35 -15 -50 -8 -16 -15 -38 -15 -49 0 -11 -7 -29 -15 -39 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -29 -15 -41 0 -12 -7 -30 -15 -41 -8 -10 -15 -33 -15 -50 0 -17 -6 -37 -14 -43 -8 -6 -16 -24 -19 -39 -11 -55 -30 -118 -43 -144 -8 -14 -14 -37 -14 -50 0 -12 -7 -32 -15 -42 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -24 -15 -37 0 -14 -7 -37 -15 -51 -8 -15 -28 -70 -46 -122 -17 -52 -37 -109 -45 -127 -8 -17 -14 -39 -14 -50 0 -10 -7 -27 -15 -37 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -27 -15 -44 0 -17 -7 -40 -15 -50 -8 -11 -15 -30 -15 -42 0 -12 -7 -35 -15 -50 -8 -16 -15 -36 -15 -45 0 -9 -7 -30 -15 -45 -8 -16 -15 -38 -15 -49 0 -11 -7 -29 -15 -39 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -24 -15 -37 0 -14 -7 -37 -15 -51 -8 -15 -37 -94 -64 -177 -64 -195 -71 -215 -87 -247 -8 -14 -14 -37 -14 -51 0 -13 -7 -30 -15 -37 -8 -7 -15 -27 -15 -44 0 -17 -7 -40 -15 -50 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -25 -15 -39 0 -15 -7 -36 -15 -47 -8 -10 -15 -32 -15 -48 0 -16 -6 -37 -13 -45 -16 -19 -47 -115 -47 -146 0 -12 -7 -28 -15 -35 -8 -7 -15 -27 -15 -44 0 -18 -5 -37 -12 -44 -12 -12 -36 -71 -45 -112 -3 -14 -12 -34 -19 -45 -8 -11 -14 -31 -14 -45 0 -14 -7 -34 -15 -44 -8 -11 -15 -31 -15 -45 0 -14 -7 -35 -15 -45 -8 -11 -15 -30 -15 -42 0 -12 -7 -35 -15 -50 -8 -16 -15 -38 -15 -49 0 -11 -7 -29 -15 -39 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -24 -15 -37 0 -14 -7 -37 -15 -51 -20 -37 -75 -208 -75 -235 0 -12 -7 -31 -15 -41 -8 -11 -15 -32 -15 -47 0 -14 -7 -32 -15 -39 -8 -7 -15 -25 -15 -40 0 -15 -7 -33 -15 -40 -8 -7 -15 -19 -15 -27 0 -16 -85 -274 -106 -320 -8 -17 -14 -39 -14 -50 0 -10 -7 -27 -15 -37 -8 -11 -15 -32 -15 -46 0 -14 -5 -31 -11 -37 -11 -11 -20 -46 -39 -146 -8 -41 -6 -55 12 -90 26 -50 65 -86 95 -87 12 0 34 -5 48 -12 25 -11 62 -5 133 23 30 12 122 98 122 114 0 7 7 18 15 25 8 7 15 22 15 34 0 12 4 26 9 31 13 14 51 125 51 150 0 11 7 29 15 39 8 11 15 32 15 47 0 14 7 32 15 39 8 7 15 24 15 37 0 14 7 37 15 51 20 36 105 298 105 325 0 12 7 31 15 41 8 11 15 32 15 47 0 14 7 32 15 39 8 7 15 24 15 39 0 15 6 35 13 46 8 11 28 67 46 125 18 58 39 122 47 143 8 20 14 47 14 60 0 12 7 31 15 41 8 11 15 28 15 39 0 10 6 31 14 45 25 47 46 111 46 141 0 16 7 34 15 41 8 7 15 25 15 39 0 15 9 46 20 69 l20 42 1145 0 1145 0 20 -40 c11 -21 20 -46 20 -53 0 -8 7 -20 15 -27 8 -7 15 -24 15 -39 0 -15 6 -35 13 -46 7 -11 23 -54 36 -95 12 -41 26 -84 31 -95 5 -11 16 -45 26 -75 10 -30 24 -64 31 -75 7 -11 13 -29 13 -40 0 -11 6 -29 14 -40 7 -11 16 -31 19 -45 13 -56 95 -282 106 -293 6 -6 11 -23 11 -37 0 -14 6 -34 14 -45 7 -11 16 -31 19 -45 8 -37 31 -96 43 -111 6 -8 14 -33 18 -57 6 -43 8 -49 39 -110 9 -19 17 -40 17 -49 0 -8 6 -29 14 -46 8 -18 16 -41 19 -52 12 -43 34 -96 45 -107 7 -7 12 -23 12 -36 0 -33 63 -135 98 -158 40 -27 65 -42 82 -49 8 -4 27 -13 41 -21 48 -25 468 -39 586 -19 23 4 47 13 54 21 6 8 17 14 24 14 19 0 75 68 75 91 0 11 7 30 15 43 17 25 12 121 -6 132 -5 3 -9 18 -9 33 0 15 -7 36 -15 47 -8 10 -15 28 -15 39 0 11 -7 33 -15 49 -8 15 -15 35 -15 43 0 8 -6 29 -14 46 -8 18 -22 57 -32 87 -10 30 -24 62 -31 71 -7 8 -13 27 -13 40 0 14 -7 34 -15 45 -8 10 -15 27 -15 37 0 11 -6 33 -14 50 -8 18 -29 77 -47 132 -18 55 -38 107 -45 115 -6 8 -14 26 -17 40 -9 41 -33 100 -45 112 -7 7 -12 21 -12 33 0 25 -38 136 -51 150 -5 5 -9 21 -9 35 0 14 -7 35 -15 46 -8 10 -15 27 -15 36 0 10 -13 47 -30 81 -16 35 -30 70 -30 76 0 7 -6 27 -14 44 -8 18 -28 75 -45 127 -18 52 -38 107 -46 122 -8 14 -15 35 -15 45 0 10 -6 27 -14 38 -7 11 -16 31 -19 45 -9 41 -33 100 -45 112 -7 7 -12 24 -12 38 0 14 -7 35 -15 46 -8 10 -15 31 -15 45 0 14 -7 34 -15 45 -8 10 -15 27 -15 36 0 17 -20 69 -46 120 -8 14 -14 35 -14 45 0 11 -7 28 -15 39 -8 10 -15 28 -15 39 0 11 -7 33 -15 49 -8 15 -15 35 -15 43 0 8 -6 29 -14 46 -8 18 -22 57 -32 87 -10 30 -24 62 -31 71 -7 8 -13 27 -13 40 0 14 -4 29 -9 35 -5 5 -21 45 -36 89 -29 87 -39 115 -61 158 -8 16 -14 39 -14 51 0 12 -7 31 -15 42 -8 10 -15 30 -15 42 0 13 -7 38 -16 55 -39 75 -44 86 -44 104 0 11 -7 28 -15 39 -8 10 -15 28 -15 39 0 11 -6 32 -14 47 -8 15 -17 42 -21 60 -4 18 -10 38 -14 43 -4 6 -15 37 -26 70 -10 33 -25 67 -32 76 -7 8 -13 26 -13 38 0 13 -7 35 -15 49 -8 15 -35 90 -61 167 -25 77 -52 149 -58 160 -7 11 -15 31 -19 45 -9 41 -33 100 -45 112 -7 7 -12 21 -12 33 0 11 -7 33 -15 49 -8 15 -15 36 -15 45 0 9 -7 29 -15 45 -8 15 -15 34 -15 42 0 14 -22 68 -46 116 -8 14 -14 35 -14 45 0 10 -6 27 -14 38 -7 11 -16 31 -19 45 -10 43 -67 194 -77 204 -5 5 -10 22 -10 36 0 14 -7 35 -15 46 -8 10 -15 27 -15 36 0 17 -19 67 -46 121 -8 16 -14 36 -14 46 0 9 -7 26 -15 37 -8 10 -15 27 -15 37 0 11 -6 33 -14 50 -8 18 -22 57 -32 87 -10 30 -24 62 -31 71 -7 8 -13 25 -13 36 0 11 -7 26 -15 33 -8 7 -15 19 -15 26 0 18 -136 154 -154 154 -7 0 -19 7 -26 15 -7 8 -23 15 -35 15 -12 0 -28 6 -34 14 -21 25 -251 46 -281 26z m-160 -959 c0 -9 7 -26 15 -37 8 -10 15 -31 15 -45 0 -15 7 -32 15 -39 8 -7 15 -25 15 -39 0 -15 7 -36 15 -47 8 -10 15 -31 15 -45 0 -14 7 -34 15 -45 8 -10 15 -30 15 -44 0 -14 6 -34 14 -45 7 -11 16 -31 19 -45 9 -41 33 -100 45 -112 7 -7 12 -24 12 -38 0 -14 7 -35 15 -46 8 -10 15 -31 15 -45 0 -14 7 -34 15 -45 8 -10 15 -31 15 -45 0 -14 7 -34 15 -45 8 -10 15 -31 15 -45 0 -14 7 -34 15 -45 8 -10 15 -29 15 -40 0 -12 7 -27 15 -34 8 -7 15 -22 15 -34 0 -12 7 -31 15 -42 8 -10 15 -27 15 -37 0 -11 6 -33 14 -50 8 -18 28 -75 45 -127 18 -52 38 -107 46 -122 8 -14 15 -35 15 -45 0 -11 7 -28 15 -39 8 -10 15 -28 15 -39 0 -11 7 -33 15 -49 8 -15 15 -36 15 -45 0 -9 7 -29 15 -45 8 -15 15 -36 15 -45 0 -9 7 -29 15 -45 8 -15 15 -34 15 -42 0 -14 22 -68 46 -116 8 -14 14 -35 14 -45 0 -11 7 -28 15 -39 8 -10 15 -28 15 -39 0 -11 6 -32 14 -47 8 -15 17 -42 21 -60 4 -18 10 -37 14 -43 4 -5 15 -37 26 -70 10 -33 25 -67 32 -76 7 -8 13 -26 13 -40 0 -13 7 -33 15 -43 8 -11 15 -27 15 -37 0 -9 7 -22 15 -29 8 -7 15 -23 15 -36 0 -27 84 -284 107 -330 35 -69 112 -64 -990 -64 -1093 0 -1035 -3 -1003 58 9 17 18 49 22 73 4 24 13 53 20 64 8 11 14 31 14 45 0 14 7 34 15 44 8 11 15 32 15 47 0 14 7 32 15 39 8 7 15 24 15 37 0 14 7 37 15 51 21 38 105 299 105 327 0 12 7 28 15 35 8 7 15 25 15 40 0 15 7 33 15 40 8 7 15 19 15 27 0 7 36 120 80 251 99 297 100 300 117 339 7 17 13 38 13 47 0 9 4 24 9 34 5 9 28 73 50 142 56 174 62 191 77 222 8 14 14 37 14 50 0 12 7 32 15 42 8 11 15 30 15 43 0 13 4 31 9 41 5 9 28 73 50 142 49 152 60 186 78 227 7 17 13 38 13 46 0 8 7 28 15 43 8 16 15 39 15 51 0 12 4 24 9 27 5 3 12 21 15 40 4 20 13 48 21 63 8 15 15 35 15 44 0 8 9 34 20 57 20 42 40 48 40 13z" fill="currentColor" />
+      <path d="M5950 6490 c-8 -5 -25 -10 -37 -10 -40 0 -122 -50 -167 -103 -25 -28 -46 -56 -46 -61 0 -5 -6 -17 -13 -25 -8 -9 -21 -40 -30 -70 -16 -49 -17 -259 -17 -2772 0 -2652 0 -2721 19 -2774 29 -81 114 -194 147 -195 7 0 14 -7 18 -15 3 -8 14 -15 24 -15 11 0 25 -6 31 -14 17 -20 86 -28 241 -29 197 0 269 19 355 94 43 38 95 114 95 138 0 10 7 24 15 31 13 11 15 172 15 1335 0 1268 1 1323 18 1338 17 16 119 17 1260 17 982 0 1243 -3 1249 -12 4 -7 10 -607 13 -1333 5 -1437 1 -1314 52 -1405 4 -8 12 -24 17 -35 14 -30 80 -90 137 -123 62 -36 112 -44 269 -44 149 0 231 10 246 28 6 8 20 14 30 14 24 0 159 135 159 159 0 10 6 24 14 30 8 7 17 31 21 54 12 67 17 5469 5 5481 -5 5 -10 24 -10 42 0 17 -7 37 -15 44 -8 7 -15 21 -15 32 0 23 -133 158 -156 158 -10 0 -25 6 -33 13 -9 8 -35 19 -57 25 -51 15 -340 16 -349 2 -3 -5 -21 -10 -39 -10 -19 0 -39 -7 -46 -15 -7 -8 -21 -15 -31 -15 -28 0 -133 -113 -165 -177 l-29 -58 -3 -1225 c-2 -674 -6 -1228 -10 -1231 -10 -9 -2461 -23 -2501 -14 l-31 7 0 1233 c0 1083 -2 1234 -15 1245 -8 7 -15 23 -15 35 0 12 -7 28 -15 35 -8 7 -15 18 -15 26 0 19 -110 124 -130 124 -10 0 -23 7 -30 15 -7 8 -27 15 -46 15 -18 0 -36 5 -39 10 -8 13 -325 13 -345 0z" fill="currentColor" />
+      <path d="M16555 6488 c-60 -21 -121 -50 -146 -71 -43 -36 -108 -131 -115 -168 -4 -19 -12 -40 -18 -48 -8 -10 -12 -786 -14 -2828 -2 -3154 -10 -2852 72 -2916 60 -48 145 -73 161 -47 3 6 20 10 37 10 42 0 118 75 118 117 0 16 6 35 13 41 9 10 13 520 14 2470 2 1351 3 2460 3 2465 0 4 7 7 15 7 8 0 15 -9 15 -20 0 -11 13 -48 29 -82 16 -35 32 -74 36 -88 4 -14 18 -47 31 -74 13 -28 24 -55 24 -62 0 -6 7 -17 15 -24 8 -7 15 -23 15 -35 0 -12 7 -28 15 -35 8 -7 15 -19 15 -26 0 -8 13 -42 29 -76 16 -35 32 -74 36 -88 4 -14 18 -47 31 -74 13 -28 24 -55 24 -62 0 -6 7 -17 15 -24 8 -7 15 -23 15 -35 0 -12 7 -28 15 -35 8 -7 15 -19 15 -26 0 -8 13 -42 29 -76 15 -35 39 -91 51 -126 12 -34 27 -65 31 -68 5 -3 9 -13 9 -23 0 -10 7 -24 15 -31 8 -7 15 -23 15 -35 0 -12 7 -28 15 -35 8 -7 15 -19 15 -26 0 -8 13 -42 29 -76 15 -35 39 -91 51 -126 12 -34 27 -65 31 -68 5 -3 9 -16 9 -28 0 -13 7 -29 15 -36 8 -7 15 -19 15 -26 0 -8 14 -43 30 -77 17 -35 30 -67 30 -71 0 -4 9 -28 21 -54 11 -26 25 -58 31 -72 6 -14 17 -37 24 -52 8 -14 14 -31 14 -37 0 -6 14 -40 30 -74 17 -35 30 -69 30 -74 0 -6 7 -16 15 -23 8 -7 15 -21 15 -31 0 -11 14 -48 30 -82 17 -35 30 -69 30 -76 0 -6 20 -53 45 -104 25 -52 45 -98 45 -104 0 -6 7 -16 15 -23 8 -7 15 -22 15 -34 0 -11 7 -34 15 -50 8 -15 15 -34 15 -41 0 -7 7 -18 15 -25 8 -7 15 -21 15 -31 0 -11 14 -48 30 -82 17 -35 30 -69 30 -74 0 -6 7 -16 15 -23 8 -7 15 -21 15 -31 0 -11 14 -48 30 -82 17 -35 30 -69 30 -76 0 -7 20 -54 45 -105 25 -52 45 -98 45 -104 0 -5 7 -15 15 -22 8 -7 15 -21 15 -31 0 -11 14 -48 30 -82 17 -35 30 -69 30 -74 0 -6 6 -16 14 -22 8 -6 16 -24 19 -39 7 -36 30 -96 43 -113 6 -8 14 -27 18 -42 4 -16 17 -51 30 -77 13 -27 27 -61 30 -76 8 -29 50 -128 67 -154 5 -8 12 -22 15 -30 3 -8 12 -27 20 -42 8 -14 14 -31 14 -37 0 -6 13 -39 29 -73 15 -35 39 -91 51 -126 12 -34 27 -65 31 -68 5 -3 9 -13 9 -23 0 -10 7 -24 15 -31 8 -7 15 -23 15 -35 0 -12 7 -28 15 -35 8 -7 15 -19 15 -26 0 -8 14 -43 30 -77 17 -35 30 -68 30 -72 0 -20 67 -154 96 -193 40 -53 112 -112 138 -112 11 0 28 -7 38 -16 27 -25 289 -25 316 -1 10 9 26 17 34 17 9 0 21 7 28 15 7 8 18 15 25 15 17 0 105 79 105 95 0 7 7 18 14 25 8 6 23 33 32 58 9 26 27 70 39 97 13 28 26 61 30 75 4 14 27 67 51 117 24 51 44 102 44 112 0 11 4 22 9 25 4 3 18 34 31 68 12 35 28 75 36 90 8 14 14 35 14 46 0 11 7 25 15 32 8 7 15 19 15 27 0 8 6 27 14 41 23 42 63 135 70 162 4 14 11 34 16 45 40 90 50 115 50 123 0 4 13 34 29 66 17 32 38 79 47 104 21 61 43 113 54 134 6 10 10 23 10 31 0 7 9 29 20 50 11 20 20 45 20 56 0 10 7 24 15 31 8 7 15 23 15 35 0 12 7 28 15 35 8 7 15 18 15 24 0 6 11 34 25 61 13 28 25 57 25 65 0 8 9 33 20 55 11 22 19 50 20 61 0 12 7 27 15 34 8 7 15 20 15 30 0 10 7 23 15 30 8 7 15 20 15 29 0 9 7 25 15 35 8 11 15 32 15 47 0 14 7 32 15 39 8 7 15 18 15 25 0 7 7 26 15 41 8 16 15 36 15 45 0 8 14 42 30 74 17 32 30 66 30 76 0 9 7 22 15 29 8 7 15 23 15 35 0 12 7 28 15 35 8 7 15 19 15 26 0 8 4 22 10 32 22 40 80 195 80 213 0 9 7 22 15 29 8 7 15 17 15 23 0 5 14 39 30 74 17 34 30 69 30 76 0 6 14 39 30 72 16 33 30 70 30 81 0 12 7 27 15 34 8 7 15 18 15 24 0 7 14 39 30 71 17 32 30 69 30 81 0 12 7 27 15 34 8 7 15 21 15 31 0 10 4 20 9 24 5 3 12 20 16 38 4 17 20 60 36 95 16 34 29 67 29 73 0 6 6 23 14 37 37 70 76 161 76 179 0 11 7 26 15 33 8 7 15 18 15 25 0 7 7 26 15 41 8 16 15 39 15 50 0 12 7 27 15 34 8 7 15 20 15 29 0 9 7 25 15 35 8 11 15 30 15 42 0 12 7 27 15 34 8 7 15 23 15 36 0 12 4 25 9 28 4 3 19 34 31 68 12 35 36 91 51 126 16 34 29 66 29 71 0 5 7 22 15 38 30 58 75 164 75 176 0 6 11 35 25 62 13 28 25 57 25 66 0 19 24 42 33 32 4 -3 7 -1083 7 -2399 0 -2548 -2 -2409 41 -2484 5 -8 15 -28 22 -45 19 -40 84 -98 148 -131 48 -24 66 -26 223 -33 94 -4 179 -4 188 1 9 4 32 8 51 8 19 0 40 6 46 14 7 8 23 17 36 20 14 4 25 11 25 16 0 6 5 10 11 10 36 0 120 111 150 197 19 51 19 139 17 2795 -2 2030 -6 2748 -14 2763 -7 11 -20 37 -30 58 -44 90 -116 149 -230 187 -52 17 -87 20 -291 20 -127 0 -234 -4 -237 -9 -3 -4 -26 -11 -51 -13 -27 -3 -59 -16 -79 -32 -19 -14 -39 -26 -45 -26 -33 0 -191 -248 -191 -302 0 -7 -11 -35 -25 -63 -13 -27 -25 -56 -25 -63 0 -7 -16 -47 -35 -88 -19 -41 -35 -83 -35 -93 0 -10 -7 -24 -15 -31 -8 -7 -15 -21 -15 -31 0 -10 -4 -20 -9 -23 -4 -3 -18 -34 -31 -68 -12 -35 -33 -87 -47 -117 -13 -30 -27 -67 -30 -82 -3 -16 -12 -34 -19 -40 -8 -6 -14 -16 -14 -22 0 -5 -13 -39 -30 -74 -16 -34 -30 -72 -30 -82 0 -11 -4 -22 -9 -25 -4 -3 -19 -34 -31 -68 -12 -35 -36 -91 -51 -126 -16 -34 -29 -67 -29 -73 0 -6 -6 -23 -14 -37 -27 -50 -64 -137 -72 -167 -4 -17 -13 -39 -20 -50 -8 -11 -14 -29 -14 -41 0 -12 -7 -27 -15 -34 -8 -7 -15 -23 -15 -35 0 -12 -7 -28 -15 -35 -8 -7 -15 -18 -15 -24 0 -6 -14 -38 -30 -71 -16 -33 -30 -70 -30 -82 0 -12 -4 -24 -9 -27 -4 -3 -19 -34 -31 -68 -12 -35 -35 -90 -51 -123 -16 -33 -29 -70 -29 -81 0 -12 -7 -27 -15 -34 -8 -7 -15 -21 -15 -31 0 -10 -4 -20 -9 -24 -5 -3 -12 -20 -16 -38 -4 -17 -20 -60 -36 -95 -16 -34 -29 -70 -29 -81 0 -10 -7 -24 -15 -31 -8 -7 -15 -17 -15 -23 0 -5 -13 -39 -30 -74 -16 -34 -30 -69 -30 -76 0 -6 -14 -39 -30 -72 -16 -33 -30 -70 -30 -81 0 -12 -7 -27 -15 -34 -8 -7 -15 -18 -15 -24 0 -7 -13 -39 -30 -71 -16 -32 -30 -69 -30 -81 0 -12 -7 -27 -15 -34 -8 -7 -15 -21 -15 -31 0 -10 -4 -20 -9 -24 -5 -3 -12 -20 -16 -38 -4 -17 -20 -60 -36 -95 -16 -34 -29 -70 -29 -81 0 -10 -7 -24 -15 -31 -8 -7 -15 -17 -15 -23 0 -5 -13 -39 -30 -74 -16 -34 -30 -68 -30 -75 0 -6 -11 -35 -25 -64 -14 -30 -28 -67 -31 -84 -4 -16 -13 -35 -20 -41 -8 -6 -14 -17 -14 -23 0 -7 -13 -39 -30 -71 -16 -32 -30 -69 -30 -81 0 -12 -7 -27 -15 -34 -8 -7 -15 -21 -15 -31 0 -10 -4 -20 -9 -24 -5 -3 -12 -20 -16 -38 -4 -17 -20 -60 -36 -95 -16 -34 -29 -67 -29 -73 0 -6 -6 -23 -14 -37 -23 -42 -63 -135 -70 -162 -4 -14 -11 -34 -16 -45 -39 -88 -50 -115 -50 -121 0 -4 -13 -36 -30 -71 -16 -34 -30 -69 -30 -76 0 -7 -7 -22 -15 -33 -8 -10 -15 -27 -15 -36 0 -22 -40 -25 -40 -3 0 14 -42 114 -61 145 -5 8 -12 22 -15 30 -3 8 -12 27 -20 42 -8 14 -14 31 -14 37 0 6 -13 39 -29 73 -15 35 -39 91 -51 126 -12 34 -27 65 -31 68 -5 3 -9 16 -9 28 0 13 -7 29 -15 36 -8 7 -15 19 -15 26 0 8 -13 42 -29 76 -15 35 -39 91 -51 126 -12 34 -27 65 -31 68 -5 3 -9 13 -9 23 0 10 -7 24 -15 31 -8 7 -15 21 -15 31 0 11 -13 48 -30 82 -16 35 -30 69 -30 74 0 6 -7 16 -15 23 -8 7 -15 21 -15 31 0 11 -13 48 -30 82 -16 35 -30 69 -30 75 0 7 -13 41 -30 75 -16 35 -30 69 -30 74 0 6 -6 16 -14 22 -7 6 -16 25 -20 41 -3 17 -16 54 -30 83 -13 28 -27 67 -31 84 -4 18 -11 35 -16 38 -5 4 -9 14 -9 24 0 10 -7 24 -15 31 -8 7 -15 20 -15 30 0 10 -7 23 -15 30 -8 7 -15 20 -15 30 0 10 -6 23 -14 29 -8 6 -16 24 -19 39 -7 39 -32 101 -45 114 -7 7 -12 20 -12 30 0 10 -13 47 -30 81 -16 35 -30 69 -30 74 0 6 -7 16 -15 23 -8 7 -15 21 -15 31 0 9 -7 24 -15 33 -8 8 -15 24 -15 36 0 12 -6 34 -14 48 -8 15 -24 55 -36 90 -13 34 -27 65 -31 68 -5 3 -9 16 -9 28 0 13 -7 29 -15 36 -8 7 -15 19 -15 26 0 8 -13 42 -29 76 -15 35 -39 91 -51 126 -12 34 -27 65 -31 68 -5 3 -9 13 -9 23 0 10 -7 24 -15 31 -8 7 -15 23 -15 35 0 12 -7 28 -15 35 -8 7 -15 20 -15 29 0 10 -13 44 -30 76 -16 32 -30 65 -30 72 0 7 -13 42 -30 76 -16 35 -30 69 -30 76 0 7 -20 54 -44 104 -24 51 -53 120 -66 155 -12 34 -27 65 -31 68 -5 3 -9 14 -9 25 0 17 -49 134 -71 169 -5 8 -12 22 -15 30 -3 8 -12 27 -20 42 -8 14 -14 31 -14 37 0 6 -13 40 -30 74 -16 35 -30 69 -30 75 0 7 -13 41 -30 75 -16 35 -30 69 -30 74 0 6 -6 16 -14 22 -7 6 -16 24 -19 40 -4 16 -17 52 -30 79 -14 28 -28 63 -31 78 -4 16 -19 53 -33 84 -42 92 -51 114 -57 130 -4 8 -15 29 -26 45 -10 17 -27 45 -36 62 -33 65 -123 127 -235 162 -45 14 -502 13 -544 -1z" fill="currentColor" />
+    </g>
+  </defs>
+</svg>
+
+<div class="toast" id="toast">Đã lưu</div>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div class="login-wrap" id="loginView">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 760 256" style="color:#111315" aria-label="Chạm Coffee &amp; Tea">
+        <use href="#cham-letters"/><circle cx="431" cy="220" r="22" fill="#0B4F8A"/>
+      </svg>
+      <span class="tag-pill mono">POS · MENU</span>
+    </div>
+    <div class="login-head">
+      <h1>Đăng nhập hệ thống Order</h1>
+      <p>Dùng tài khoản <strong>nhung</strong>, <strong>duc</strong> (Quản trị) hoặc <strong>nhanvien</strong> (Order &amp; QR).</p>
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <form id="loginForm" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="field">
+        <label for="loginUser">Tài khoản</label>
+        <input type="text" id="loginUser" placeholder="nhung / duc / nhanvien" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="loginPass">Mật khẩu</label>
+        <input type="password" id="loginPass" placeholder="Nhập mật khẩu..." autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn-primary" id="loginSubmitBtn">Đăng nhập</button>
+    </form>
+    <div class="demo-box hidden" id="localPreviewBox">
+      <p>Đang mở file cục bộ (chưa nối Cloudflare Pages API). Chọn vai trò để xem thử giao diện:</p>
+      <div class="demo-btns">
+        <button type="button" class="btn-matcha" onclick="enterLocalMode('admin')">Xem Admin (Nhung)</button>
+        <button type="button" class="btn-ghost" onclick="enterLocalMode('staff')">Xem Nhân viên</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN POS APP (AFTER AUTH) ===== -->
+<div class="app hidden" id="appShell">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <svg viewBox="0 0 760 256" style="color:#111315" aria-label="Chạm Coffee &amp; Tea">
+          <use href="#cham-letters"/><circle cx="431" cy="220" r="22" fill="#0B4F8A"/>
+        </svg>
+        <span class="tag-pill mono">POS</span>
+      </div>
+      <div class="top-right">
+        <span class="user-chip">
+          <span class="role-dot" id="roleDot"></span>
+          <span id="userLabel">Nhung</span>
+        </span>
+        <button type="button" class="icon-btn" onclick="refreshAll(true)" title="Làm mới" aria-label="Làm mới">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button type="button" class="icon-btn" onclick="logout()" title="Đăng xuất" aria-label="Đăng xuất">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="navTabs">
+      <button type="button" class="nav-tab active" data-tab="order">Order &amp; VietQR</button>
+      <button type="button" class="nav-tab" data-tab="orders">Đơn hôm nay</button>
+      <button type="button" class="nav-tab admin-only" data-tab="profit">Lợi nhuận &amp; Sổ Quỹ</button>
+      <button type="button" class="nav-tab admin-only" data-tab="settings">Cài đặt QR &amp; Giá</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- TAB 1: ORDER & VIETQR -->
+    <section id="tab-order">
+      <div class="pos-layout">
+        <div>
+          <div class="pos-controls">
+            <div class="search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#647282" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="menuSearch" placeholder="Tìm nhanh món trong menu..." />
+            </div>
+            <div class="cat-pills" id="catPills">
+              <button type="button" class="c-pill active" data-cat="all">Tất cả</button>
+              <button type="button" class="c-pill" data-cat="Trà trái cây">Trà trái cây</button>
+              <button type="button" class="c-pill" data-cat="Trà sữa">Trà sữa</button>
+              <button type="button" class="c-pill" data-cat="Matcha">Matcha</button>
+              <button type="button" class="c-pill" data-cat="Sữa &amp; Cacao">Sữa &amp; Cacao</button>
+              <button type="button" class="c-pill" data-cat="Cà phê">Cà phê</button>
+            </div>
+          </div>
+          <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <aside class="cart-panel" id="cartPanel">
+          <div class="cart-head">
+            <h2>Đơn hiện tại (<span id="cartCupCount">0</span> ly)</h2>
+            <button type="button" class="cart-clear" onclick="clearCart()">Xóa đơn</button>
+          </div>
+          <div class="cart-items" id="cartItems"></div>
+
+          <div class="pay-toggle">
+            <button type="button" class="pay-btn active" data-pay="vietqr">Chuyển khoản VietQR</button>
+            <button type="button" class="pay-btn" data-pay="cash">Tiền mặt</button>
+          </div>
+
+          <div class="cart-total-box">
+            <span>Tổng thanh toán</span>
+            <strong class="mono" id="cartTotal">0 ₫</strong>
+          </div>
+
+          <button type="button" class="btn-primary" id="checkoutBtn" onclick="startCheckout()" disabled>
+            Tạo mã VietQR &amp; Thu tiền
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: TODAY ORDERS -->
+    <section id="tab-orders" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Lịch sử đơn hàng</h2>
+          <input type="date" id="ordersDateFilter" style="height:36px;border:1px solid var(--border);border-radius:10px;padding:0 10px;font-size:13px;" />
+        </div>
+        <div id="ordersFeed"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ADMIN PROFIT & CASHFLOW -->
+    <section id="tab-profit" class="hidden admin-only">
+      <div class="card" style="padding:12px 14px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+          <div class="cat-pills" id="profitPeriodPills">
+            <button type="button" class="c-pill active" data-pp="today">Hôm nay</button>
+            <button type="button" class="c-pill" data-pp="week">Tuần này</button>
+            <button type="button" class="c-pill" data-pp="month">Tháng này</button>
+            <button type="button" class="c-pill" data-pp="all">Tất cả</button>
+          </div>
+          <a href="https://budget.cham.info.vn" target="_blank" class="btn-ghost" style="text-decoration:none;height:34px;font-size:12px;">
+            Mở Sổ Quỹ &amp; Cost ↗
+          </a>
+        </div>
+      </div>
+
+      <section class="hero-profit">
+        <div class="hp-label mono" id="profitPeriodTitle">LỢI NHUẬN GỘP · HÔM NAY</div>
+        <div class="hp-val mono" id="kpiGrossProfit">0 ₫</div>
+        <div class="hp-grid">
+          <div class="hp-box">
+            <div class="k">Doanh thu (<span id="kpiOrderCount">0</span> đơn · <span id="kpiCupsCount">0</span> ly)</div>
+            <div class="v pos mono" id="kpiRevenue">0 ₫</div>
+          </div>
+          <div class="hp-box">
+            <div class="k">Tự trừ Cost nguyên liệu</div>
+            <div class="v mono" id="kpiCost">0 ₫</div>
+          </div>
+          <div class="hp-box">
+            <div class="k">Chuyển khoản VietQR</div>
+            <div class="v mono" id="kpiQrRev">0 ₫</div>
+          </div>
+          <div class="hp-box">
+            <div class="k">Tiền mặt tại quầy</div>
+            <div class="v mono" id="kpiCashRev">0 ₫</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Tổng dòng tiền (Doanh thu + Sổ Quỹ)</h2>
+          <span class="tag-pill mono" id="kpiMarginBadge">BIÊN LÃI 0%</span>
+        </div>
+        <div class="cashflow-grid">
+          <div class="cf-item">
+            <div class="k">Nạp quỹ (Sổ Quỹ)</div>
+            <div class="v mono" id="cfDeposits">0 ₫</div>
+          </div>
+          <div class="cf-item">
+            <div class="k">Doanh thu bán hàng</div>
+            <div class="v mono" style="color:var(--success);" id="cfRevenue">+0 ₫</div>
+          </div>
+          <div class="cf-item">
+            <div class="k">Chi tiêu (Sổ Quỹ)</div>
+            <div class="v mono" style="color:var(--danger);" id="cfExpenses">−0 ₫</div>
+          </div>
+          <div class="cf-item highlight">
+            <div class="k">TỔNG DÒNG TIỀN THỰC TẾ</div>
+            <div class="v mono" id="cfNet">0 ₫</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="admin-two-col">
+        <section class="card">
+          <div class="card-head"><h2 class="card-title">Doanh thu &amp; Lợi nhuận theo ngày</h2></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Ngày</th><th class="num">Đơn/Ly</th><th class="num">Doanh thu</th><th class="num">Cost trừ</th><th class="num">Lãi ngày</th></tr>
+              </thead>
+              <tbody id="dailyProfitBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2 class="card-title">Top món bán chạy</h2></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Tên món</th><th class="num">SL</th><th class="num">Doanh thu</th><th class="num">Lãi gộp</th></tr>
+              </thead>
+              <tbody id="topItemsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 4: ADMIN SETTINGS (VIETQR + MENU PRICES) -->
+    <section id="tab-settings" class="hidden admin-only">
+      <div class="admin-two-col">
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Cài đặt tài khoản VietQR</h2>
+            <span class="tag-pill mono">LƯU TRONG D1</span>
+          </div>
+          <form id="qrSettingsForm" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field">
+              <label for="bankIdSelect">Ngân hàng nhận tiền</label>
+              <select id="bankIdSelect" required>
+                <option value="">-- Chọn ngân hàng --</option>
+                <option value="VCB">Vietcombank (VCB)</option>
+                <option value="TCB">Techcombank (TCB)</option>
+                <option value="MB">MB Bank (MB)</option>
+                <option value="ACB">ACB</option>
+                <option value="BIDV">BIDV</option>
+                <option value="VPB">VPBank (VPB)</option>
+                <option value="TPB">TPBank (TPB)</option>
+                <option value="ICB">VietinBank (ICB)</option>
+                <option value="STB">Sacombank (STB)</option>
+                <option value="VIB">VIB</option>
+                <option value="OCB">OCB</option>
+                <option value="MSB">MSB</option>
+                <option value="SHB">SHB</option>
+                <option value="HDB">HDBank (HDB)</option>
+                <option value="LPB">LPBank (LPB)</option>
+                <option value="EIB">Eximbank (EIB)</option>
+                <option value="CAKE">CAKE by VPBank</option>
+                <option value="TIMO">Timo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="accountNoInput">Số tài khoản</label>
+              <input type="text" id="accountNoInput" class="mono" placeholder="Ví dụ: 1903xxxxxxx" required />
+            </div>
+            <div class="field">
+              <label for="accountNameInput">Tên chủ tài khoản (không dấu)</label>
+              <input type="text" id="accountNameInput" placeholder="Ví dụ: NGUYEN THI NHUNG" required />
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="submit" class="btn-primary">Lưu tài khoản VietQR</button>
+              <button type="button" class="btn-matcha" onclick="previewTestQR()" style="white-space:nowrap;">Test QR</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">Bảng giá bán Menu (đồng bộ Budget)</h2>
+            <button type="button" class="btn-matcha" style="height:34px;font-size:12px;" onclick="saveAllPrices()">Lưu giá bán</button>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+            Hiển thị sẵn giá Cost tự tính từ công thức để bạn đặt giá bán chuẩn biên lợi nhuận.
+          </div>
+          <div id="priceEditorList"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE STICKY CART BAR -->
+  <div class="mobile-cart-bar" id="mobileCartBar">
+    <div>
+      <div style="font-size:11px;color:var(--muted);">Đơn hiện tại (<span id="mCartCups">0</span> ly)</div>
+      <strong class="mono" style="font-size:17px;color:var(--ocean);" id="mCartTotal">0 ₫</strong>
+    </div>
+    <button type="button" class="btn-primary" style="width:auto;padding:0 18px;height:42px;" onclick="scrollToCart()">
+      Xem đơn &amp; Thanh toán
+    </button>
+  </div>
+</div>
+
+<!-- VIETQR PAYMENT MODAL -->
+<div class="backdrop" id="qrBackdrop" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="qrModalTitle">Quét VietQR thanh toán</h3>
+      <button type="button" class="icon-btn" onclick="closeQrModal()" aria-label="Đóng">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="qr-stage">
+      <div class="qr-amount mono" id="qrModalAmount">0 ₫</div>
+      <img id="qrModalImg" alt="Mã VietQR thanh toán" />
+      <div class="qr-memo mono" id="qrModalMemo">Nội dung: CHAM0001</div>
+      <div style="font-size:12px;color:var(--muted);" id="qrModalBankInfo"></div>
+    </div>
+    <button type="button" class="btn-primary" id="confirmOrderBtn" onclick="confirmOrderPayment()">
+      Xác nhận đã nhận tiền &amp; Lưu đơn
+    </button>
+  </div>
+</div>
+
+<script>
+  const FALLBACK_MENU = [
+    { id: "rec-tra-dao",      name: "Trà đào",                    group: "Trà trái cây", sellPrice: 28000, unitCost: 8860 },
+    { id: "rec-tra-buoi",     name: "Trà bưởi",                   group: "Trà trái cây", sellPrice: 28000, unitCost: 9114 },
+    { id: "rec-tra-dau",      name: "Trà dâu",                    group: "Trà trái cây", sellPrice: 28000, unitCost: 5092 },
+    { id: "rec-tra-nhan",     name: "Trà nhãn",                   group: "Trà trái cây", sellPrice: 32000, unitCost: 15471 },
+    { id: "rec-tra-vai",      name: "Trà vải hoa hồng",           group: "Trà trái cây", sellPrice: 32000, unitCost: 15729 },
+    { id: "rec-ts-chuoi",     name: "Trà sữa chuối",              group: "Trà sữa",      sellPrice: 28000, unitCost: 7493 },
+    { id: "rec-hts",          name: "Hồng trà sữa",               group: "Trà sữa",      sellPrice: 25000, unitCost: 6841 },
+    { id: "rec-sua-chuoi",    name: "Sữa chuối",                  group: "Sữa & Cacao",  sellPrice: 30000, unitCost: 12198 },
+    { id: "rec-sua-bo",       name: "Sữa tươi bơ",                group: "Sữa & Cacao",  sellPrice: 30000, unitCost: 7298 },
+    { id: "rec-sua-cacao",    name: "Sữa tươi cacao",             group: "Sữa & Cacao",  sellPrice: 28000, unitCost: 8160 },
+    { id: "rec-sua-oreo",     name: "Sữa tươi oreo phô mai dằm",  group: "Sữa & Cacao",  sellPrice: 35000, unitCost: 14045 },
+    { id: "rec-matcha-latte", name: "Matcha latte",               group: "Matcha",       sellPrice: 39000, unitCost: 18317 },
+    { id: "rec-matcha-chuoi", name: "Matcha latte chuối",         group: "Matcha",       sellPrice: 42000, unitCost: 20638 },
+  ];
+
+  let isLocalMode = false;
+  let currentUser = null; // { user, name, role }
+  let menuItems = [];
+  let vietqrConfig = { bankId: "", accountNo: "", accountName: "", template: "compact2" };
+  let cart = []; // { id, name, unitPrice, unitCost, qty, note }
+  let paymentMethod = "vietqr";
+  let activeCat = "all";
+  let activeTab = "order";
+  let profitPeriod = "today";
+  let pendingOrderCode = "";
+
+  const fmtVND = (n) => new Intl.NumberFormat("vi-VN").format(Math.round(n || 0)) + " ₫";
+  const parseNum = (s) => parseInt(String(s || "").replace(/[^0-9]/g, ""), 10) || 0;
+  const todayISO = () => {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  };
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  // ===== AUTHENTICATION =====
+  async function initAuth() {
+    try {
+      const res = await fetch("/api/pos/auth", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.authenticated) {
+          onLoginSuccess(data);
+          return;
+        }
+        if (!data.configured) {
+          showLoginErr("Chưa cài đặt mật khẩu trong Cloudflare Pages (POS_ADMIN_PASSWORD & POS_STAFF_PASSWORD).");
+        }
+        return;
+      }
+    } catch (_) {
+      // Running locally (file://) without Pages Functions
+      document.getElementById("localPreviewBox").classList.remove("hidden");
+    }
+  }
+
+  function showLoginErr(msg) {
+    const el = document.getElementById("loginError");
+    el.textContent = msg;
+    el.classList.toggle("show", Boolean(msg));
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showLoginErr("");
+    const username = document.getElementById("loginUser").value.trim().toLowerCase();
+    const password = document.getElementById("loginPass").value;
+    const btn = document.getElementById("loginSubmitBtn");
+    btn.disabled = true; btn.textContent = "Đang xác thực...";
+    try {
+      const res = await fetch("/api/pos/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showLoginErr(data.error || "Sai tài khoản hoặc mật khẩu.");
+      } else {
+        onLoginSuccess(data);
+      }
+    } catch (_) {
+      showLoginErr("Không kết nối được máy chủ đăng nhập.");
+      document.getElementById("localPreviewBox").classList.remove("hidden");
+    } finally {
+      btn.disabled = false; btn.textContent = "Đăng nhập";
+    }
+  });
+
+  function enterLocalMode(role) {
+    isLocalMode = true;
+    onLoginSuccess({
+      user: role === "admin" ? "nhung" : "nhanvien",
+      name: role === "admin" ? "Nhung (Local)" : "Nhân viên (Local)",
+      role,
+    });
+  }
+
+  function onLoginSuccess(user) {
+    currentUser = user;
+    document.getElementById("loginView").classList.add("hidden");
+    document.getElementById("appShell").classList.remove("hidden");
+    document.getElementById("userLabel").textContent = `${user.name} · ${user.role === "admin" ? "Admin" : "Order"}`;
+    document.getElementById("roleDot").classList.toggle("staff", user.role !== "admin");
+    document.querySelectorAll(".admin-only").forEach(el => {
+      el.classList.toggle("hidden", user.role !== "admin");
+    });
+    document.getElementById("ordersDateFilter").value = todayISO();
+    switchTab("order");
+    refreshAll(false);
+  }
+
+  async function logout() {
+    if (!isLocalMode) {
+      try { await fetch("/api/pos/auth", { method: "DELETE" }); } catch (_) {}
+    }
+    currentUser = null;
+    cart = [];
+    document.getElementById("appShell").classList.add("hidden");
+    document.getElementById("loginView").classList.remove("hidden");
+    document.getElementById("loginPass").value = "";
+  }
+
+  // ===== TABS =====
+  function switchTab(tab) {
+    if ((tab === "profit" || tab === "settings") && currentUser?.role !== "admin") return;
+    activeTab = tab;
+    document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    ["order", "orders", "profit", "settings"].forEach(id => {
+      const el = document.getElementById("tab-" + id);
+      if (el) el.classList.toggle("hidden", id !== tab);
+    });
+    document.getElementById("mobileCartBar").classList.toggle("hidden", tab !== "order");
+    if (tab === "orders") loadOrders();
+    if (tab === "profit") loadProfitSummary();
+    if (tab === "settings") renderSettings();
+  }
+  document.querySelectorAll(".nav-tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+  // ===== DATA LOADING =====
+  async function refreshAll(notify = false) {
+    if (isLocalMode) {
+      const savedQr = localStorage.getItem("cham_pos_vietqr_local");
+      if (savedQr) try { vietqrConfig = JSON.parse(savedQr); } catch (_) {}
+      const savedMenu = localStorage.getItem("cham_pos_menu_local");
+      menuItems = savedMenu ? JSON.parse(savedMenu) : JSON.parse(JSON.stringify(FALLBACK_MENU));
+      renderMenu();
+      if (activeTab === "orders") loadOrders();
+      if (activeTab === "profit") loadProfitSummary();
+      if (activeTab === "settings") renderSettings();
+      if (notify) showToast("Đã làm mới dữ liệu cục bộ");
+      return;
+    }
+    try {
+      const res = await fetch("/api/pos/settings", { cache: "no-store" });
+      if (res.status === 401) { logout(); return; }
+      if (res.ok) {
+        const data = await res.json();
+        vietqrConfig = data.vietqr || vietqrConfig;
+        menuItems = (data.menu && data.menu.length) ? data.menu : JSON.parse(JSON.stringify(FALLBACK_MENU));
+      }
+    } catch (_) {
+      menuItems = JSON.parse(JSON.stringify(FALLBACK_MENU));
+    }
+    renderMenu();
+    if (activeTab === "orders") loadOrders();
+    if (activeTab === "profit") loadProfitSummary();
+    if (activeTab === "settings") renderSettings();
+    if (notify) showToast("Đã đồng bộ dữ liệu mới nhất");
+  }
+
+  // ===== MENU & CART =====
+  document.querySelectorAll("#catPills .c-pill").forEach(p => {
+    p.addEventListener("click", () => {
+      activeCat = p.dataset.cat;
+      document.querySelectorAll("#catPills .c-pill").forEach(b => b.classList.toggle("active", b === p));
+      renderMenu();
+    });
+  });
+  document.getElementById("menuSearch").addEventListener("input", renderMenu);
+
+  function renderMenu() {
+    const q = (document.getElementById("menuSearch").value || "").trim().toLowerCase();
+    const list = menuItems.filter(m => {
+      if (activeCat !== "all" && m.group !== activeCat) return false;
+      if (q && !m.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const grid = document.getElementById("menuGrid");
+    if (!list.length) {
+      grid.innerHTML = '<div class="cart-empty" style="grid-column:1/-1;">Không tìm thấy món phù hợp.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(m => {
+      const inCart = cart.filter(c => c.id === m.id).reduce((s, c) => s + c.qty, 0);
+      const safeName = m.name.replace(/</g, "&lt;");
+      const hasPrice = Number(m.sellPrice) > 0;
+      return `
+        <button type="button" class="drink-card ${inCart ? "in-cart" : ""}" onclick="addToCart('${m.id}')">
+          ${inCart ? `<span class="drink-badge mono">${inCart}</span>` : ""}
+          <div>
+            <div class="drink-group">${m.group}</div>
+            <div class="drink-name">${safeName}</div>
+          </div>
+          <div class="drink-price mono ${hasPrice ? "" : "unset"}">
+            ${hasPrice ? fmtVND(m.sellPrice) : "Chưa đặt giá"}
+          </div>
+        </button>`;
+    }).join("");
+    renderCart();
+  }
+
+  function addToCart(id) {
+    const item = menuItems.find(m => m.id === id);
+    if (!item) return;
+    if (!item.sellPrice || item.sellPrice <= 0) {
+      if (currentUser?.role === "admin") {
+        showToast("Món chưa có giá bán — vào Cài đặt QR & Giá để nhập");
+        switchTab("settings");
+      } else {
+        showToast("Món này chưa có giá bán, vui lòng báo quản lý");
+      }
+      return;
+    }
+    const existing = cart.find(c => c.id === id && !c.note);
+    if (existing) existing.qty++;
+    else cart.push({ id: item.id, name: item.name, unitPrice: Number(item.sellPrice), unitCost: Number(item.unitCost) || 0, qty: 1, note: "" });
+    renderMenu();
+  }
+
+  function changeQty(idx, delta) {
+    if (!cart[idx]) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    renderMenu();
+  }
+
+  function toggleNoteChip(idx, tag) {
+    if (!cart[idx]) return;
+    const parts = cart[idx].note ? cart[idx].note.split(", ").filter(Boolean) : [];
+    const i = parts.indexOf(tag);
+    if (i >= 0) parts.splice(i, 1);
+    else parts.push(tag);
+    cart[idx].note = parts.join(", ");
+    renderCart();
+  }
+
+  function clearCart() { cart = []; renderMenu(); }
+
+  document.querySelectorAll(".pay-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      paymentMethod = b.dataset.pay;
+      document.querySelectorAll(".pay-btn").forEach(x => x.classList.toggle("active", x === b));
+      updateCheckoutBtn();
+    });
+  });
+
+  function updateCheckoutBtn() {
+    const total = cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
+    const btn = document.getElementById("checkoutBtn");
+    btn.disabled = total <= 0;
+    btn.textContent = paymentMethod === "vietqr"
+      ? `Tạo mã VietQR (${fmtVND(total)})`
+      : `Xác nhận thu Tiền mặt (${fmtVND(total)})`;
+  }
+
+  function renderCart() {
+    const cups = cart.reduce((s, c) => s + c.qty, 0);
+    const total = cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
+    document.getElementById("cartCupCount").textContent = cups;
+    document.getElementById("cartTotal").textContent = fmtVND(total);
+    document.getElementById("mCartCups").textContent = cups;
+    document.getElementById("mCartTotal").textContent = fmtVND(total);
+    updateCheckoutBtn();
+
+    const box = document.getElementById("cartItems");
+    if (!cart.length) {
+      box.innerHTML = '<div class="cart-empty">Chạm vào món bên trái để thêm vào đơn.</div>';
+      return;
+    }
+    const quickTags = ["Ít đá", "Ít ngọt", "Không đá"];
+    box.innerHTML = cart.map((c, idx) => {
+      const chips = quickTags.map(t => {
+        const active = (c.note || "").includes(t);
+        return `<button type="button" class="n-chip ${active ? "active" : ""}" onclick="toggleNoteChip(${idx}, '${t}')">${t}</button>`;
+      }).join("");
+      return `
+        <div class="cart-row">
+          <div class="cart-row-top">
+            <div>
+              <div class="cart-item-name">${c.name.replace(/</g, "&lt;")}</div>
+              <div class="cart-item-sub mono">${fmtVND(c.unitPrice)} / ly</div>
+            </div>
+            <strong class="mono" style="color:var(--ocean);font-size:14px;">${fmtVND(c.unitPrice * c.qty)}</strong>
+          </div>
+          <div class="cart-row-bot">
+            <div class="note-chips">${chips}</div>
+            <div class="qty-ctrl">
+              <button type="button" class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+              <span class="qty-val mono">${c.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function scrollToCart() {
+    document.getElementById("cartPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ===== CHECKOUT & VIETQR =====
+  function buildVietQrUrl(amount, memo) {
+    const bank = encodeURIComponent(vietqrConfig.bankId || "");
+    const acc = encodeURIComponent(vietqrConfig.accountNo || "");
+    const tpl = encodeURIComponent(vietqrConfig.template || "compact2");
+    const name = encodeURIComponent(vietqrConfig.accountName || "");
+    const info = encodeURIComponent(memo);
+    return `https://img.vietqr.io/image/${bank}-${acc}-${tpl}.png?amount=${Math.round(amount)}&addInfo=${info}&accountName=${name}`;
+  }
+
+  function startCheckout() {
+    if (!cart.length) return;
+    const total = cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
+    pendingOrderCode = "CHAM" + String(Date.now()).slice(-4);
+    if (paymentMethod === "cash") {
+      confirmOrderPayment();
+      return;
+    }
+    if (!vietqrConfig.bankId || !vietqrConfig.accountNo) {
+      showToast("Chưa cài đặt tài khoản ngân hàng VietQR!");
+      if (currentUser?.role === "admin") switchTab("settings");
+      return;
+    }
+    document.getElementById("qrModalTitle").textContent = "Quét mã VietQR tại quầy";
+    document.getElementById("qrModalAmount").textContent = fmtVND(total);
+    document.getElementById("qrModalMemo").textContent = `Nội dung CK: ${pendingOrderCode}`;
+    document.getElementById("qrModalBankInfo").textContent = `${vietqrConfig.bankId} · ${vietqrConfig.accountNo} · ${vietqrConfig.accountName}`;
+    document.getElementById("qrModalImg").src = buildVietQrUrl(total, pendingOrderCode);
+    document.getElementById("confirmOrderBtn").classList.remove("hidden");
+    document.getElementById("qrBackdrop").classList.add("open");
+  }
+
+  function closeQrModal() { document.getElementById("qrBackdrop").classList.remove("open"); }
+  document.getElementById("qrBackdrop").addEventListener("click", e => { if (e.target.id === "qrBackdrop") closeQrModal(); });
+
+  async function confirmOrderPayment() {
+    const btn = document.getElementById("confirmOrderBtn");
+    btn.disabled = true;
+    const payload = {
+      orderCode: pendingOrderCode || ("CHAM" + String(Date.now()).slice(-4)),
+      items: cart.map(c => ({ id: c.id, name: c.name, qty: c.qty, unitPrice: c.unitPrice, unitCost: c.unitCost, note: c.note })),
+      paymentMethod,
+      orderDate: todayISO(),
+    };
+
+    if (isLocalMode) {
+      const localOrders = JSON.parse(localStorage.getItem("cham_pos_orders_local") || "[]");
+      const totalRevenue = payload.items.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const totalCost = payload.items.reduce((s, i) => s + i.unitCost * i.qty, 0);
+      localOrders.unshift({
+        id: "ord-" + Date.now(),
+        orderCode: payload.orderCode,
+        items: payload.items,
+        cupsCount: payload.items.reduce((s, i) => s + i.qty, 0),
+        totalRevenue,
+        totalCost,
+        profit: totalRevenue - totalCost,
+        paymentMethod: payload.paymentMethod,
+        staff: currentUser.name,
+        orderDate: payload.orderDate,
+      });
+      localStorage.setItem("cham_pos_orders_local", JSON.stringify(localOrders));
+      closeQrModal();
+      clearCart();
+      btn.disabled = false;
+      showToast(`Đã lưu đơn ${payload.orderCode} (${fmtVND(totalRevenue)})`);
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/pos/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        const created = await res.json();
+        closeQrModal();
+        clearCart();
+        showToast(`Đã lưu đơn ${created.orderCode} (${fmtVND(created.totalRevenue)})`);
+      } else {
+        const err = await res.json().catch(() => ({}));
+        showToast(err.error || "Lỗi khi lưu đơn");
+      }
+    } catch (_) {
+      showToast("Lỗi mạng khi lưu đơn");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // ===== ORDERS FEED =====
+  document.getElementById("ordersDateFilter").addEventListener("change", loadOrders);
+  async function loadOrders() {
+    const date = document.getElementById("ordersDateFilter").value || todayISO();
+    let list = [];
+    if (isLocalMode) {
+      const all = JSON.parse(localStorage.getItem("cham_pos_orders_local") || "[]");
+      list = all.filter(o => o.orderDate === date);
+    } else {
+      try {
+        const res = await fetch(`/api/pos/orders?date=${encodeURIComponent(date)}`, { cache: "no-store" });
+        if (res.ok) list = await res.json();
+      } catch (_) {}
+    }
+    const feed = document.getElementById("ordersFeed");
+    if (!list.length) {
+      feed.innerHTML = '<div class="cart-empty">Chưa có đơn hàng nào trong ngày này.</div>';
+      return;
+    }
+    const isAdmin = currentUser?.role === "admin";
+    feed.innerHTML = list.map(o => {
+      const itemsText = (o.items || []).map(it => `${it.name} ×${it.qty}${it.note ? ` (${it.note})` : ""}`).join(" · ");
+      const adminLine = isAdmin
+        ? `<div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px dashed var(--border);">
+             <span class="mono">Cost: ${fmtVND(o.totalCost)} · <strong style="color:var(--success);">Lãi: ${fmtVND(o.profit)}</strong></span>
+             <button type="button" onclick="deleteOrder('${o.id}')" style="color:var(--danger);font-size:11.5px;font-weight:600;">Xóa đơn</button>
+           </div>`
+        : "";
+      return `
+        <div class="order-item">
+          <div class="order-top">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong class="mono">${o.orderCode}</strong>
+              <span class="pay-tag ${o.paymentMethod}">${o.paymentMethod === "cash" ? "Tiền mặt" : "VietQR"}</span>
+              <span style="font-size:11.5px;color:var(--muted);">${o.staff}</span>
+            </div>
+            <strong class="mono" style="color:var(--ocean);font-size:15px;">${fmtVND(o.totalRevenue)}</strong>
+          </div>
+          <div style="font-size:13px;color:var(--ink);">${itemsText.replace(/</g, "&lt;")}</div>
+          ${adminLine}
+        </div>`;
+    }).join("");
+  }
+
+  async function deleteOrder(id) {
+    if (!confirm("Xóa đơn hàng này?")) return;
+    if (isLocalMode) {
+      const all = JSON.parse(localStorage.getItem("cham_pos_orders_local") || "[]").filter(o => o.id !== id);
+      localStorage.setItem("cham_pos_orders_local", JSON.stringify(all));
+      loadOrders();
+      showToast("Đã xóa đơn");
+      return;
+    }
+    await fetch("/api/pos/orders?id=" + encodeURIComponent(id), { method: "DELETE" });
+    loadOrders();
+    showToast("Đã xóa đơn");
+  }
+
+  // ===== ADMIN PROFIT & CASHFLOW =====
+  document.querySelectorAll("#profitPeriodPills .c-pill").forEach(p => {
+    p.addEventListener("click", () => {
+      profitPeriod = p.dataset.pp;
+      document.querySelectorAll("#profitPeriodPills .c-pill").forEach(b => b.classList.toggle("active", b === p));
+      loadProfitSummary();
+    });
+  });
+
+  function getPeriodRange(p) {
+    const today = todayISO();
+    if (p === "today") return { from: today, to: today, label: "HÔM NAY" };
+    if (p === "month") return { from: today.slice(0, 8) + "01", to: today, label: "THÁNG NÀY" };
+    if (p === "week") {
+      const now = new Date();
+      const day = now.getDay() || 7;
+      const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day + 1);
+      const from = new Date(mon.getTime() - mon.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      return { from, to: today, label: "TUẦN NÀY" };
+    }
+    return { from: "", to: "", label: "TẤT CẢ" };
+  }
+
+  async function loadProfitSummary() {
+    if (currentUser?.role !== "admin") return;
+    const range = getPeriodRange(profitPeriod);
+    document.getElementById("profitPeriodTitle").textContent = `LỢI NHUẬN GỘP · ${range.label}`;
+
+    let data = { revenue: 0, cashRevenue: 0, qrRevenue: 0, orderCount: 0, cupsCount: 0, totalCost: 0, grossProfit: 0, profitMarginPct: 0, fundDeposits: 0, fundExpenses: 0, netCashflow: 0, dailyBreakdown: [], topItems: [] };
+    if (isLocalMode) {
+      const all = JSON.parse(localStorage.getItem("cham_pos_orders_local") || "[]");
+      const filtered = all.filter(o => (!range.from || o.orderDate >= range.from) && (!range.to || o.orderDate <= range.to));
+      const dMap = new Map(), tMap = new Map();
+      filtered.forEach(o => {
+        data.revenue += o.totalRevenue; data.totalCost += o.totalCost; data.cupsCount += o.cupsCount; data.orderCount++;
+        if (o.paymentMethod === "cash") data.cashRevenue += o.totalRevenue; else data.qrRevenue += o.totalRevenue;
+        if (!dMap.has(o.orderDate)) dMap.set(o.orderDate, { date: o.orderDate, orders: 0, cups: 0, revenue: 0, cost: 0, profit: 0 });
+        const dm = dMap.get(o.orderDate); dm.orders++; dm.cups += o.cupsCount; dm.revenue += o.totalRevenue; dm.cost += o.totalCost; dm.profit += o.profit;
+        (o.items || []).forEach(it => {
+          if (!tMap.has(it.name)) tMap.set(it.name, { name: it.name, qty: 0, revenue: 0, cost: 0 });
+          const tm = tMap.get(it.name); tm.qty += it.qty; tm.revenue += it.unitPrice * it.qty; tm.cost += it.unitCost * it.qty;
+        });
+      });
+      data.grossProfit = data.revenue - data.totalCost;
+      data.profitMarginPct = data.revenue > 0 ? Math.round((data.grossProfit / data.revenue) * 100) : 0;
+      data.netCashflow = data.revenue;
+      data.dailyBreakdown = [...dMap.values()];
+      data.topItems = [...tMap.values()].sort((a, b) => b.qty - a.qty);
+    } else {
+      try {
+        const qs = range.from ? `?from=${range.from}&to=${range.to}` : "";
+        const res = await fetch("/api/pos/summary" + qs, { cache: "no-store" });
+        if (res.ok) data = await res.json();
+      } catch (_) {}
+    }
+
+    document.getElementById("kpiGrossProfit").textContent = fmtVND(data.grossProfit);
+    document.getElementById("kpiRevenue").textContent = fmtVND(data.revenue);
+    document.getElementById("kpiOrderCount").textContent = data.orderCount;
+    document.getElementById("kpiCupsCount").textContent = data.cupsCount;
+    document.getElementById("kpiCost").textContent = "−" + fmtVND(data.totalCost);
+    document.getElementById("kpiQrRev").textContent = fmtVND(data.qrRevenue);
+    document.getElementById("kpiCashRev").textContent = fmtVND(data.cashRevenue);
+    document.getElementById("kpiMarginBadge").textContent = `BIÊN LÃI ${data.profitMarginPct}%`;
+
+    document.getElementById("cfDeposits").textContent = fmtVND(data.fundDeposits);
+    document.getElementById("cfRevenue").textContent = "+" + fmtVND(data.revenue);
+    document.getElementById("cfExpenses").textContent = "−" + fmtVND(data.fundExpenses);
+    document.getElementById("cfNet").textContent = fmtVND(data.netCashflow);
+
+    document.getElementById("dailyProfitBody").innerHTML = data.dailyBreakdown.length
+      ? data.dailyBreakdown.map(d => `
+          <tr>
+            <td class="mono">${d.date}</td>
+            <td class="num mono">${d.orders}/${d.cups}</td>
+            <td class="num mono">${fmtVND(d.revenue)}</td>
+            <td class="num mono" style="color:var(--muted);">−${fmtVND(d.cost)}</td>
+            <td class="num mono" style="color:var(--success);font-weight:700;">${fmtVND(d.profit)}</td>
+          </tr>`).join("")
+      : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">Chưa có đơn hàng trong giai đoạn này.</td></tr>';
+
+    document.getElementById("topItemsBody").innerHTML = data.topItems.length
+      ? data.topItems.map(it => `
+          <tr>
+            <td><strong>${it.name.replace(/</g, "&lt;")}</strong></td>
+            <td class="num mono">${it.qty}</td>
+            <td class="num mono">${fmtVND(it.revenue)}</td>
+            <td class="num mono" style="color:var(--success);font-weight:700;">${fmtVND(it.revenue - it.cost)}</td>
+          </tr>`).join("")
+      : '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px;">Chưa có dữ liệu món bán.</td></tr>';
+  }
+
+  // ===== ADMIN SETTINGS =====
+  function renderSettings() {
+    document.getElementById("bankIdSelect").value = vietqrConfig.bankId || "";
+    document.getElementById("accountNoInput").value = vietqrConfig.accountNo || "";
+    document.getElementById("accountNameInput").value = vietqrConfig.accountName || "";
+    document.getElementById("priceEditorList").innerHTML = menuItems.map(m => `
+      <div class="price-row">
+        <div>
+          <div style="font-size:13.5px;font-weight:700;">${m.name.replace(/</g, "&lt;")}</div>
+          <div style="font-size:11px;color:var(--muted);">${m.group}</div>
+        </div>
+        <div class="mono" style="font-size:11.5px;color:var(--muted);text-align:right;">Cost ${fmtVND(m.unitCost || 0)}</div>
+        <input type="text" inputmode="numeric" class="mono price-inp" data-id="${m.id}" value="${m.sellPrice ? new Intl.NumberFormat('en-US').format(m.sellPrice) : ''}" placeholder="Giá bán" />
+      </div>`).join("");
+    document.querySelectorAll(".price-inp").forEach(inp => {
+      inp.addEventListener("input", () => {
+        const n = parseNum(inp.value);
+        inp.value = n ? new Intl.NumberFormat("en-US").format(n) : "";
+      });
+    });
+  }
+
+  document.getElementById("qrSettingsForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    vietqrConfig = {
+      bankId: document.getElementById("bankIdSelect").value,
+      accountNo: document.getElementById("accountNoInput").value.trim().replace(/\s+/g, ""),
+      accountName: document.getElementById("accountNameInput").value.trim().toUpperCase(),
+      template: "compact2",
+    };
+    if (isLocalMode) {
+      localStorage.setItem("cham_pos_vietqr_local", JSON.stringify(vietqrConfig));
+      showToast("Đã lưu tài khoản VietQR");
+      return;
+    }
+    const res = await fetch("/api/pos/settings", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ vietqr: vietqrConfig }),
+    });
+    showToast(res.ok ? "Đã lưu tài khoản VietQR lên Cloud D1" : "Lỗi khi lưu cài đặt");
+  });
+
+  function previewTestQR() {
+    const bankId = document.getElementById("bankIdSelect").value;
+    const accountNo = document.getElementById("accountNoInput").value.trim().replace(/\s+/g, "");
+    const accountName = document.getElementById("accountNameInput").value.trim().toUpperCase();
+    if (!bankId || !accountNo) { showToast("Hãy chọn ngân hàng và nhập số tài khoản trước"); return; }
+    vietqrConfig = { bankId, accountNo, accountName, template: "compact2" };
+    document.getElementById("qrModalTitle").textContent = "Xem thử mã VietQR (10.000 ₫)";
+    document.getElementById("qrModalAmount").textContent = "10.000 ₫";
+    document.getElementById("qrModalMemo").textContent = "Nội dung CK: CHAM TEST";
+    document.getElementById("qrModalBankInfo").textContent = `${bankId} · ${accountNo} · ${accountName}`;
+    document.getElementById("qrModalImg").src = buildVietQrUrl(10000, "CHAM TEST");
+    document.getElementById("confirmOrderBtn").classList.add("hidden");
+    document.getElementById("qrBackdrop").classList.add("open");
+  }
+
+  async function saveAllPrices() {
+    const priceUpdates = {};
+    document.querySelectorAll(".price-inp").forEach(inp => {
+      const id = inp.dataset.id;
+      const val = parseNum(inp.value);
+      priceUpdates[id] = val;
+      const m = menuItems.find(x => x.id === id);
+      if (m) m.sellPrice = val;
+    });
+    if (isLocalMode) {
+      localStorage.setItem("cham_pos_menu_local", JSON.stringify(menuItems));
+      renderMenu();
+      showToast("Đã cập nhật bảng giá bán");
+      return;
+    }
+    const res = await fetch("/api/pos/settings", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ priceUpdates }),
+    });
+    if (res.ok) {
+      renderMenu();
+      showToast("Đã lưu giá bán & đồng bộ với Budget");
+    } else {
+      showToast("Lỗi khi lưu giá bán");
+    }
+  }
+
+  window.enterLocalMode = enterLocalMode;
+  window.logout = logout;
+  window.refreshAll = refreshAll;
+  window.addToCart = addToCart;
+  window.changeQty = changeQty;
+  window.toggleNoteChip = toggleNoteChip;
+  window.clearCart = clearCart;
+  window.scrollToCart = scrollToCart;
+  window.startCheckout = startCheckout;
+  window.closeQrModal = closeQrModal;
+  window.confirmOrderPayment = confirmOrderPayment;
+  window.deleteOrder = deleteOrder;
+  window.previewTestQR = previewTestQR;
+  window.saveAllPrices = saveAllPrices;
+
+  initAuth();
+</script>
+</body>
+</html>

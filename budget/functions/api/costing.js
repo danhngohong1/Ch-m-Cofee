@@ -1,5 +1,16 @@
-// Cloudflare Pages Function — Drink Costing & Ingredients API (backed by Cloudflare D1 binding: DB)
+// Cloudflare Pages Function — Drink Costing & Ingredients API (backed by Cloudflare D1 binding: DB, protected by Admin Auth)
+import { getConfiguredUsers, requireAuth } from "./pos/_auth.js";
+
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
+
+async function guardAdmin(request, env) {
+  const users = getConfiguredUsers(env);
+  if (Object.keys(users).length > 0) {
+    const auth = await requireAuth(request, env, "admin");
+    if (auth.error) return auth.error;
+  }
+  return null;
+}
 
 async function ensureTable(db) {
   await db.prepare(
@@ -7,7 +18,9 @@ async function ensureTable(db) {
   ).run();
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
+  const denied = await guardAdmin(request, env);
+  if (denied) return denied;
   if (!env.DB) {
     return new Response(JSON.stringify({ error: "D1 database not bound" }), { status: 503, headers: JSON_HEADERS });
   }
@@ -20,6 +33,8 @@ export async function onRequestGet({ env }) {
 }
 
 export async function onRequestPut({ request, env }) {
+  const denied = await guardAdmin(request, env);
+  if (denied) return denied;
   if (!env.DB) {
     return new Response(JSON.stringify({ error: "D1 database not bound" }), { status: 503, headers: JSON_HEADERS });
   }

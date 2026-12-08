@@ -1,7 +1,21 @@
-// Cloudflare Pages Function — Shared Budget API (backed by Cloudflare D1 binding: DB)
+// Cloudflare Pages Function — Shared Budget API (backed by Cloudflare D1 binding: DB, protected by Admin Auth)
+import { getConfiguredUsers, requireAuth } from "./pos/_auth.js";
+
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
 
-export async function onRequestGet({ env }) {
+async function guardAdmin(request, env) {
+  // Enforce Admin auth whenever POS_ADMIN_PASSWORD / POS_USERS_JSON is configured in Cloudflare
+  const users = getConfiguredUsers(env);
+  if (Object.keys(users).length > 0) {
+    const auth = await requireAuth(request, env, "admin");
+    if (auth.error) return auth.error;
+  }
+  return null;
+}
+
+export async function onRequestGet({ request, env }) {
+  const denied = await guardAdmin(request, env);
+  if (denied) return denied;
   if (!env.DB) {
     return new Response(JSON.stringify({ error: "D1 database not bound" }), { status: 503, headers: JSON_HEADERS });
   }
@@ -12,6 +26,8 @@ export async function onRequestGet({ env }) {
 }
 
 export async function onRequestPost({ request, env }) {
+  const denied = await guardAdmin(request, env);
+  if (denied) return denied;
   if (!env.DB) {
     return new Response(JSON.stringify({ error: "D1 database not bound" }), { status: 503, headers: JSON_HEADERS });
   }
@@ -39,6 +55,8 @@ export async function onRequestPost({ request, env }) {
 }
 
 export async function onRequestDelete({ request, env }) {
+  const denied = await guardAdmin(request, env);
+  if (denied) return denied;
   if (!env.DB) {
     return new Response(JSON.stringify({ error: "D1 database not bound" }), { status: 503, headers: JSON_HEADERS });
   }

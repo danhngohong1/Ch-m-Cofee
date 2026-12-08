@@ -26,7 +26,8 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 | Hạng mục | Thông tin |
 |---|---|
 | **Website chính** | `https://cham.info.vn` · mã nguồn [`web/`](web/) · hướng dẫn [`docs/deploy-cloudflare-matbao.md`](docs/deploy-cloudflare-matbao.md) |
-| **App Sổ Quỹ nội bộ** | `https://budget.cham.info.vn` · mã nguồn [`budget/`](budget/) + [`functions/`](functions/) · hướng dẫn [`docs/deploy-budget-subdomain.md`](docs/deploy-budget-subdomain.md) |
+| **App Sổ Quỹ & Giá Cost** | `https://budget.cham.info.vn` · mã nguồn [`budget/`](budget/) + [`functions/`](functions/) · hướng dẫn [`docs/deploy-budget-subdomain.md`](docs/deploy-budget-subdomain.md) |
+| **Web POS Order & VietQR** | `https://menu.cham.info.vn` · mã nguồn [`menu/`](menu/) + [`functions/api/pos/`](functions/api/pos/) · hướng dẫn [`docs/deploy-menu-subdomain.md`](docs/deploy-menu-subdomain.md) |
 | **Google Maps** | `https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9` |
 | **Hotline / Zalo** | `0777 447 110` (`https://zalo.me/0777447110`) |
 | **Giờ mở cửa** | `Thứ 2 – Chủ Nhật · 07:00 – 22:00` |

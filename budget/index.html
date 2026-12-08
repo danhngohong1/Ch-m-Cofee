@@ -882,6 +882,102 @@
   }
   .hidden-view { display: none !important; }
 
+  /* ===== ADMIN LOGIN GATE (PRIVATE BUDGET) ===== */
+  .auth-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: linear-gradient(160deg, var(--mist) 0%, #E6EEF7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 396px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 30px 26px;
+    box-shadow: 0 20px 50px rgba(11, 79, 138, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .auth-head { display: flex; align-items: center; justify-content: space-between; }
+  .auth-head svg { width: 88px; height: auto; }
+  .auth-err {
+    display: none;
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .auth-err.show { display: block; }
+
+  /* Inline Selling Price Sync Row on Drink Card */
+  .sell-price-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .sell-price-bar label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .sell-price-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sell-inp {
+    width: 104px;
+    height: 32px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--ocean);
+    background: var(--mist);
+  }
+  .sell-inp:focus { background: var(--white); border-color: var(--ocean); }
+  .sell-save-btn {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--matcha);
+    color: var(--ocean);
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .order-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 11px;
+    background: var(--matcha-soft);
+    border: 1px solid rgba(11, 79, 138, 0.16);
+    color: var(--ocean);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .order-link-pill:hover { background: var(--matcha); }
+
   .cost-hero-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1197,6 +1293,34 @@
 
 <div class="toast" id="toast">Đã lưu giao dịch</div>
 
+<!-- ADMIN LOGIN GATE FOR PRIVATE BUDGET -->
+<div class="auth-gate hidden-view" id="budgetLoginView">
+  <div class="auth-card">
+    <div class="auth-head">
+      <svg viewBox="0 0 760 256" style="color:#111315" aria-label="Chạm Coffee &amp; Tea">
+        <use href="#cham-letters"/><circle cx="431" cy="220" r="22" fill="#0B4F8A"/>
+      </svg>
+      <span class="brand-tag mono">QUỸ · QUẢN TRỊ</span>
+    </div>
+    <div>
+      <h1 style="font-size:19px;font-weight:700;margin-bottom:4px;">Đăng nhập Sổ Quỹ &amp; Giá Cost</h1>
+      <p style="font-size:13px;color:var(--muted);">Khu vực riêng tư — chỉ dành cho tài khoản quản trị (<strong>nhung</strong>, <strong>duc</strong>).</p>
+    </div>
+    <div class="auth-err" id="budgetAuthErr"></div>
+    <form id="budgetLoginForm" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="field">
+        <label for="bLoginUser">Tài khoản quản trị</label>
+        <input type="text" id="bLoginUser" placeholder="nhung hoặc duc" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="bLoginPass">Mật khẩu</label>
+        <input type="password" id="bLoginPass" placeholder="Nhập mật khẩu..." autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="submit-sheet-btn" id="bLoginBtn">Đăng nhập quản trị</button>
+    </form>
+  </div>
+</div>
+
 <div class="app">
   <!-- TOPBAR -->
   <header class="topbar">
@@ -1209,6 +1333,9 @@
       </div>
 
       <div class="top-actions">
+        <a href="https://menu.cham.info.vn" target="_blank" class="order-link-pill" title="Mở Web Order &amp; VietQR">
+          Order ↗
+        </a>
         <div class="sync-chip mono" title="Trạng thái đồng bộ">
           <span class="sync-dot" id="syncDot"></span>
           <span id="syncText">Đang nối...</span>
@@ -1218,6 +1345,9 @@
         </button>
         <button type="button" class="icon-btn" id="exportCsvBtn" aria-label="Xuất file Excel CSV" title="Xuất CSV">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button type="button" class="icon-btn hidden-view" id="budgetLogoutBtn" onclick="budgetLogout()" aria-label="Đăng xuất" title="Đăng xuất">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </button>
         <button type="button" class="desktop-cta deposit budget-only" onclick="openSheet('deposit')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
@@ -2396,6 +2526,13 @@
             </div>
             <div class="recipe-ings">${ingTags}</div>
             ${noteHtml}
+            <div class="sell-price-bar">
+              <label for="sp-${r.id}">Giá bán → <a href="https://menu.cham.info.vn" target="_blank" style="color:var(--ocean);text-decoration:none;font-weight:700;">menu.cham.info.vn</a></label>
+              <div class="sell-price-ctrl">
+                <input type="text" inputmode="numeric" id="sp-${r.id}" class="sell-inp mono" value="${r.sellPrice ? new Intl.NumberFormat('en-US').format(r.sellPrice) : ''}" placeholder="Giá bán" onkeydown="if(event.key==='Enter'){event.preventDefault();quickSaveSellPrice('${r.id}');}" />
+                <button type="button" class="sell-save-btn" onclick="quickSaveSellPrice('${r.id}')">Lưu giá</button>
+              </div>
+            </div>
           </article>`;
       }).join("") + `
         <button type="button" class="recipe-card" onclick="openRecipeModal()" style="border:1.5px dashed rgba(11,79,138,0.32);background:rgba(11,79,138,0.03);align-items:center;justify-content:center;min-height:140px;color:var(--ocean);font-weight:700;font-size:14px;gap:8px;">
@@ -2638,6 +2775,91 @@
     if (e.key === "Escape") { closeRecipeModal(); closeIngredientModal(); }
   });
 
+  async function quickSaveSellPrice(id) {
+    const rec = costingState.recipes.find(r => r.id === id);
+    const inp = document.getElementById("sp-" + id);
+    if (!rec || !inp) return;
+    const val = parseAmount(inp.value);
+    rec.sellPrice = val;
+    await saveCostingData(`Đã cập nhật giá bán ${rec.name}: ${fmtVND(val)} (đồng bộ menu.cham.info.vn)`);
+  }
+
+  // ===== PRIVATE ADMIN AUTH GATE FOR BUDGET.CHAM.INFO.VN =====
+  const budgetLoginView = document.getElementById("budgetLoginView");
+  const budgetAuthErr = document.getElementById("budgetAuthErr");
+  const budgetLogoutBtn = document.getElementById("budgetLogoutBtn");
+
+  function showBudgetAuthErr(msg) {
+    budgetAuthErr.textContent = msg;
+    budgetAuthErr.classList.toggle("show", Boolean(msg));
+  }
+
+  async function checkBudgetAuthAndLoad() {
+    try {
+      const res = await fetch("/api/pos/auth", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.configured) {
+          if (data.authenticated && data.role === "admin") {
+            budgetLoginView.classList.add("hidden-view");
+            budgetLogoutBtn.classList.remove("hidden-view");
+            await loadAllData();
+            return;
+          }
+          // Auth is enabled on Cloudflare -> require Admin login
+          budgetLoginView.classList.remove("hidden-view");
+          budgetLogoutBtn.classList.add("hidden-view");
+          if (data.authenticated && data.role !== "admin") {
+            showBudgetAuthErr("Tài khoản nhân viên không có quyền xem Sổ Quỹ. Vui lòng đăng nhập tài khoản quản trị (nhung / duc).");
+          }
+          return;
+        }
+      }
+    } catch (_) {}
+    // Local file preview or auth not configured yet -> load normally
+    budgetLoginView.classList.add("hidden-view");
+    await loadAllData();
+  }
+
+  document.getElementById("budgetLoginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showBudgetAuthErr("");
+    const username = document.getElementById("bLoginUser").value.trim().toLowerCase();
+    const password = document.getElementById("bLoginPass").value;
+    const btn = document.getElementById("bLoginBtn");
+    btn.disabled = true; btn.textContent = "Đang xác thực...";
+    try {
+      const res = await fetch("/api/pos/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showBudgetAuthErr(data.error || "Sai tài khoản hoặc mật khẩu.");
+      } else if (data.role !== "admin") {
+        await fetch("/api/pos/auth", { method: "DELETE" });
+        showBudgetAuthErr("Chỉ tài khoản quản trị (nhung, duc) mới được truy cập Sổ Quỹ & Giá Cost.");
+      } else {
+        budgetLoginView.classList.add("hidden-view");
+        budgetLogoutBtn.classList.remove("hidden-view");
+        document.getElementById("bLoginPass").value = "";
+        await loadAllData();
+        showToast(`Xin chào ${data.name}!`);
+      }
+    } catch (_) {
+      showBudgetAuthErr("Không kết nối được máy chủ xác thực.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Đăng nhập quản trị";
+    }
+  });
+
+  async function budgetLogout() {
+    try { await fetch("/api/pos/auth", { method: "DELETE" }); } catch (_) {}
+    budgetLoginView.classList.remove("hidden-view");
+    budgetLogoutBtn.classList.add("hidden-view");
+  }
+
   const _origLoadData = loadData;
   async function loadAllData(notify = false) {
     await _origLoadData(notify);
@@ -2654,8 +2876,10 @@
   window.openIngredientModal = openIngredientModal;
   window.closeIngredientModal = closeIngredientModal;
   window.deleteIngredient = deleteIngredient;
+  window.quickSaveSellPrice = quickSaveSellPrice;
+  window.budgetLogout = budgetLogout;
   if (location.hash === "#costing") switchView("costing");
-  loadAllData();
+  checkBudgetAuthAndLoad();
 </script>
 </body>
 </html>
