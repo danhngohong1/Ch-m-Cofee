@@ -35,6 +35,11 @@
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
   body {
     background: var(--mist);
     color: var(--ink);
@@ -115,7 +120,7 @@
   .demo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
   /* ===== APP SHELL ===== */
-  .app { max-width: 1200px; margin: 0 auto; padding-bottom: calc(92px + var(--safe-bottom)); }
+  .app { width: 100%; max-width: 1200px; margin: 0 auto; padding-bottom: calc(92px + var(--safe-bottom)); overflow-x: clip; }
   .topbar {
     position: sticky; top: 0; z-index: 40;
     background: rgba(245, 247, 250, 0.94); backdrop-filter: blur(14px);
@@ -154,14 +159,16 @@
   .main { padding: 14px 16px 24px; }
 
   /* ===== POS ORDER VIEW ===== */
-  .pos-layout { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-  .pos-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+  .pos-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; width: 100%; }
+  .pos-layout > * { min-width: 0; max-width: 100%; }
+  .pos-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; min-width: 0; max-width: 100%; }
   .search-wrap {
     display: flex; align-items: center; gap: 8px; background: var(--white);
     border: 1px solid var(--border); border-radius: 12px; padding: 0 12px; height: 42px;
+    width: 100%; min-width: 0;
   }
-  .search-wrap input { border: none; background: transparent; width: 100%; font-size: 13.5px; outline: none; }
-  .cat-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .search-wrap input { border: none; background: transparent; width: 100%; min-width: 0; font-size: 13.5px; outline: none; }
+  .cat-pills { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; width: 100%; max-width: 100%; min-width: 0; -webkit-overflow-scrolling: touch; }
   .cat-pills::-webkit-scrollbar { display: none; }
   .c-pill {
     height: 34px; padding: 0 13px; border-radius: 99px; background: var(--white);
@@ -174,7 +181,7 @@
   .drink-card {
     background: var(--white); border: 1.5px solid var(--border); border-radius: 16px;
     padding: 13px; text-align: left; display: flex; flex-direction: column;
-    justify-content: space-between; gap: 10px; min-height: 102px;
+    justify-content: space-between; gap: 10px; min-height: 102px; min-width: 0; width: 100%;
     transition: all 140ms ease; position: relative;
   }
   .drink-card:hover { border-color: var(--ocean); transform: translateY(-1px); }
