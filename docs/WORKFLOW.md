@@ -86,7 +86,7 @@ Khi nhận repo `danhngohong1/Ch-m-Cofee`, thực hiện đúng 4 bước sau tr
    - Hotline / Zalo: **`0777 447 110`**
    - Giờ mở cửa: **`07:00 – 22:00`**
    - Website: **`cham.info.vn`**
-   - Mã QR Google Maps: trỏ chính xác về **`https://maps.app.goo.gl/YosGfyzdZkzPy4S47`**
+   - Mã QR Google Maps: trỏ chính xác về **`https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9`**
    - Nguồn cà phê: **Đắk Lắk** (tuyệt đối không ghi Cầu Đất).
 4. Trước khi giao xưởng in:
    - Chuyển sang hệ màu CMYK đúng mã trong Brand Guidelines.
@@ -118,7 +118,7 @@ Trước khi chạy `git push origin main`, kiểm tra đủ 5 mục sau:
 Những hạng mục còn chờ thông tin từ chủ quán hoặc sẵn sàng triển khai ở giai đoạn tiếp theo:
 
 1. **Xuất file thiết kế sẵn in** cho bộ ấn phẩm khai trương (đã có quy chuẩn tại `docs/brand-guidelines.md` Mục 6.4):
-   - Standee `60×160 cm` (có sẵn mã QR `https://maps.app.goo.gl/YosGfyzdZkzPy4S47` & Hotline/Zalo `0777 447 110`)
+   - Standee `60×160 cm` (có sẵn mã QR `https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9` & Hotline/Zalo `0777 447 110`)
    - Tờ rơi `A5` 2 mặt
    - Visit Card `90×54 mm` 2 mặt (có thể tích hợp thẻ tích điểm icon `C.`)
 2. **Cập nhật Menu & Giá bán chính thức** trên cả `web/index.html` và `docs/menu-system.html` khi chủ quán chốt bảng giá cuối.

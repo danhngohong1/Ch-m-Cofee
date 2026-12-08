@@ -11,3 +11,9 @@ CREATE TABLE IF NOT EXISTS transactions (
 
 CREATE INDEX IF NOT EXISTS idx_tx_date ON transactions(date DESC);
 CREATE INDEX IF NOT EXISTS idx_tx_person ON transactions(person);
+
+CREATE TABLE IF NOT EXISTS costing_state (
+  key TEXT PRIMARY KEY,
+  payload TEXT NOT NULL,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

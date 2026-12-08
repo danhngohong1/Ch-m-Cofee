@@ -27,7 +27,7 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 |---|---|
 | **Website chính** | `https://cham.info.vn` · mã nguồn [`web/`](web/) · hướng dẫn [`docs/deploy-cloudflare-matbao.md`](docs/deploy-cloudflare-matbao.md) |
 | **App Sổ Quỹ nội bộ** | `https://budget.cham.info.vn` · mã nguồn [`budget/`](budget/) + [`functions/`](functions/) · hướng dẫn [`docs/deploy-budget-subdomain.md`](docs/deploy-budget-subdomain.md) |
-| **Google Maps** | `https://maps.app.goo.gl/YosGfyzdZkzPy4S47` |
+| **Google Maps** | `https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9` |
 | **Hotline / Zalo** | `0777 447 110` (`https://zalo.me/0777447110`) |
 | **Giờ mở cửa** | `Thứ 2 – Chủ Nhật · 07:00 – 22:00` |
 | **Tagline chính** | **`Sống là Chạm.`** *(Mở rộng 1: `Chạm hương nguyên bản, chạm khoảng bình an.` · Mở rộng 2: `Chạm vị đậm, chậm nhịp yên.`)* |

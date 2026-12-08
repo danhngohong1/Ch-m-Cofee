@@ -851,6 +851,335 @@
     }
     .sheet-handle { display: none; }
   }
+
+  /* ===== TAB SWITCHER & COSTING MODULE ===== */
+  .view-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 4px;
+    margin-top: 10px;
+  }
+  .view-tab {
+    height: 36px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 150ms ease;
+  }
+  .view-tab.active {
+    background: var(--ocean);
+    color: var(--white);
+    box-shadow: 0 3px 10px rgba(11, 79, 138, 0.18);
+  }
+  .hidden-view { display: none !important; }
+
+  .cost-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .overhead-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .overhead-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .overhead-title { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .overhead-sub { font-size: 11.5px; color: var(--muted); }
+  .overhead-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+  }
+  .overhead-input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 40px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--mist);
+    color: var(--ink);
+  }
+  .overhead-apply {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    background: var(--matcha);
+    color: var(--ocean);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .overhead-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .o-chip {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: var(--mist);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .o-chip:hover { border-color: var(--ocean); color: var(--ocean); }
+
+  .cost-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sub-tab-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+  }
+  .sub-tab {
+    height: 36px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .sub-tab.active {
+    background: var(--matcha);
+    color: var(--ocean);
+  }
+  .cost-filter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 124px;
+    gap: 8px;
+  }
+  .cost-filter-row > * { min-width: 0; }
+  .cost-filter-row .mini-select { min-width: 0; width: 100%; }
+  .cost-hero-grid > * { min-width: 0; }
+
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .recipe-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 150ms ease;
+  }
+  .recipe-card:hover { border-color: rgba(11, 79, 138, 0.35); }
+  .recipe-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .recipe-name { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+  .recipe-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .r-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--mist);
+    color: var(--muted);
+  }
+  .r-badge.warn { background: #FEF3C7; color: #B45309; }
+  .r-badge.good { background: var(--success-bg); color: var(--success); }
+  .r-badge.high { background: var(--danger-bg); color: var(--danger); }
+
+  .recipe-actions { display: flex; gap: 4px; flex-shrink: 0; }
+  .mini-act {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--mist);
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mini-act:hover { color: var(--ocean); background: #EBF3FA; }
+  .mini-act.del:hover { color: var(--danger); background: var(--danger-bg); }
+
+  .cost-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: var(--mist);
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .cb-col { display: flex; flex-direction: column; gap: 2px; }
+  .cb-k { font-size: 10.5px; color: var(--muted); }
+  .cb-v { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .cb-v.total { color: var(--ocean); font-size: 14.5px; }
+
+  .recipe-ings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ing-tag {
+    font-size: 11.5px;
+    color: var(--ink);
+    background: var(--mist);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px 8px;
+  }
+  .ing-tag.missing { border-color: #F59E0B; background: #FFFBEB; color: #B45309; }
+
+  .ing-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ing-row-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ing-row-card.missing { border-color: #F59E0B; background: #FFFDF5; }
+  .ing-main { min-width: 0; }
+  .ing-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .ing-spec { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .ing-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .ing-unit-price {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ocean);
+  }
+  .ing-unit-price.missing { color: #B45309; }
+
+  /* Recipe Builder inside Sheet/Modal */
+  .sheet.wide { max-height: 90dvh; overflow-y: auto; }
+  .recipe-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .rec-line {
+    display: grid;
+    grid-template-columns: 1fr 78px 64px 32px;
+    gap: 6px;
+    align-items: center;
+    background: var(--mist);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 8px;
+  }
+  .rec-line select, .rec-line input {
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    padding: 0 8px;
+    font-size: 12.5px;
+    color: var(--ink);
+    min-width: 0;
+  }
+  .rec-line-cost {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ocean);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .add-line-btn {
+    height: 36px;
+    border-radius: 10px;
+    border: 1.5px dashed rgba(11, 79, 138, 0.35);
+    color: var(--ocean);
+    font-size: 12.5px;
+    font-weight: 700;
+    background: rgba(11, 79, 138, 0.04);
+  }
+  .live-summary {
+    background: var(--ocean);
+    color: var(--white);
+    border-radius: 14px;
+    padding: 13px 15px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .ls-k { font-size: 10.5px; color: rgba(255,255,255,0.76); }
+  .ls-v { font-size: 14.5px; font-weight: 700; margin-top: 2px; }
+  .ls-v.hi { color: var(--matcha); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  @media (min-width: 900px) {
+    .view-tabs {
+      max-width: 360px;
+      margin-top: 12px;
+    }
+    .cost-hero-grid {
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+    .cost-toolbar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+    .sub-tab-row { width: 320px; background: var(--mist); border: none; flex-shrink: 0; }
+    .cost-filter-row { width: 420px; grid-template-columns: minmax(0, 1fr) 150px; }
+    .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .ing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .sheet.wide { max-width: 580px; }
+  }
 </style>
 </head>
 <body>
@@ -890,19 +1219,38 @@
         <button type="button" class="icon-btn" id="exportCsvBtn" aria-label="Xuất file Excel CSV" title="Xuất CSV">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
-        <button type="button" class="desktop-cta deposit" onclick="openSheet('deposit')">
+        <button type="button" class="desktop-cta deposit budget-only" onclick="openSheet('deposit')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
           Nạp quỹ
         </button>
-        <button type="button" class="desktop-cta expense" onclick="openSheet('expense')">
+        <button type="button" class="desktop-cta expense budget-only" onclick="openSheet('expense')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Ghi chi tiêu
         </button>
+        <button type="button" class="desktop-cta deposit costing-only hidden-view" onclick="openIngredientModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nguyên liệu
+        </button>
+        <button type="button" class="desktop-cta expense costing-only hidden-view" onclick="openRecipeModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Thêm món
+        </button>
       </div>
     </div>
+
+    <nav class="view-tabs" aria-label="Chuyển mục quản lý">
+      <button type="button" class="view-tab active" data-view="budget">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Sổ Quỹ
+      </button>
+      <button type="button" class="view-tab" data-view="costing">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        Giá Cost Món
+      </button>
+    </nav>
   </header>
 
-  <main class="content">
+  <main class="content" id="budgetView">
     <div class="hero-grid">
       <!-- WALLET HERO CARD -->
       <section class="wallet-card">
@@ -1007,11 +1355,84 @@
       </section>
     </div>
   </main>
+
+  <!-- ===== COSTING VIEW (GIÁ COST CÁC MÓN) ===== -->
+  <main class="content hidden-view" id="costingView">
+    <div class="cost-hero-grid">
+      <section class="wallet-card">
+        <div class="wallet-top">
+          <span class="wallet-label mono">Cost trung bình / ly</span>
+          <span class="wallet-period mono" id="costDishCount">0 MÓN</span>
+        </div>
+        <div class="wallet-balance mono" id="kpiAvgCost">0 ₫</div>
+        <div class="wallet-split">
+          <div class="w-stat">
+            <div class="k">Tiền nguyên liệu TB</div>
+            <div class="v pos mono" id="kpiAvgIng">0 ₫</div>
+          </div>
+          <div class="w-stat">
+            <div class="k">Nguyên liệu (<span id="costIngCount">0</span>)</div>
+            <div class="v mono" id="kpiMissingCount">Đủ giá</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="overhead-card">
+        <div class="overhead-head">
+          <div>
+            <div class="overhead-title">Chi phí khác mặc định / 1 ly</div>
+            <div class="overhead-sub">Nhân công, điện, nước, ly, nắp, ống hút, đá...</div>
+          </div>
+        </div>
+        <div class="overhead-row">
+          <input type="text" inputmode="numeric" class="overhead-input mono" id="defaultOverheadInput" placeholder="0" aria-label="Chi phí khác mặc định mỗi ly" />
+          <button type="button" class="overhead-apply" id="applyOverheadAllBtn">Áp tất cả món</button>
+        </div>
+        <div class="overhead-chips">
+          <button type="button" class="o-chip mono" data-oh="0">0 ₫</button>
+          <button type="button" class="o-chip mono" data-oh="3000">3.000 ₫</button>
+          <button type="button" class="o-chip mono" data-oh="5000">5.000 ₫</button>
+          <button type="button" class="o-chip mono" data-oh="7000">7.000 ₫</button>
+          <button type="button" class="o-chip mono" data-oh="10000">10.000 ₫</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="cost-toolbar">
+      <div class="sub-tab-row">
+        <button type="button" class="sub-tab active" data-costtab="recipes" id="subTabRecipes">Bảng Cost Món</button>
+        <button type="button" class="sub-tab" data-costtab="ingredients" id="subTabIngredients">Kho Nguyên Liệu</button>
+      </div>
+      <div class="cost-filter-row">
+        <div class="search-box" style="margin-bottom:0;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="costSearchInput" placeholder="Tìm món hoặc nguyên liệu..." />
+        </div>
+        <select class="mini-select" id="costGroupFilter" aria-label="Lọc nhóm món">
+          <option value="all">Tất cả nhóm</option>
+          <option value="Trà trái cây">Trà trái cây</option>
+          <option value="Trà sữa">Trà sữa</option>
+          <option value="Matcha">Matcha</option>
+          <option value="Sữa &amp; Cacao">Sữa &amp; Cacao</option>
+          <option value="Cà phê">Cà phê</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="recipesPane">
+      <div class="recipe-grid" id="recipeList"></div>
+    </section>
+
+    <section id="ingredientsPane" class="hidden-view">
+      <div class="ing-list" id="ingredientList"></div>
+    </section>
+  </main>
 </div>
 
 <!-- FIXED BOTTOM ACTION BAR -->
 <div class="bottom-dock">
-  <div class="dock-inner">
+  <div class="dock-inner budget-only">
     <button type="button" class="dock-btn expense" id="openExpenseSheet">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       Ghi chi tiêu
@@ -1019,6 +1440,16 @@
     <button type="button" class="dock-btn deposit" id="openDepositSheet">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>
       Nạp quỹ
+    </button>
+  </div>
+  <div class="dock-inner costing-only hidden-view">
+    <button type="button" class="dock-btn expense" onclick="openRecipeModal()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Thêm món
+    </button>
+    <button type="button" class="dock-btn deposit" onclick="openIngredientModal()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Nguyên liệu
     </button>
   </div>
 </div>
@@ -1081,6 +1512,140 @@
       </div>
 
       <button type="submit" class="submit-sheet-btn" id="submitBtn">Lưu khoản chi</button>
+    </form>
+  </div>
+</div>
+
+<!-- RECIPE ADD/EDIT SHEET -->
+<div class="sheet-backdrop" id="recipeBackdrop" role="dialog" aria-modal="true">
+  <div class="sheet wide">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 id="recipeModalTitle">Thêm món &amp; tính cost</h2>
+      <button type="button" class="sheet-close" onclick="closeRecipeModal()" aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <form id="recipeForm" autocomplete="off" style="display:flex;flex-direction:column;gap:12px;">
+      <input type="hidden" id="recIdInput" />
+      <div class="two-col">
+        <div class="field">
+          <label for="recNameInput">Tên món</label>
+          <input type="text" id="recNameInput" placeholder="Ví dụ: Matcha Latte" required />
+        </div>
+        <div class="field">
+          <label for="recGroupInput">Nhóm món</label>
+          <select id="recGroupInput">
+            <option value="Trà trái cây">Trà trái cây</option>
+            <option value="Trà sữa">Trà sữa</option>
+            <option value="Matcha">Matcha</option>
+            <option value="Sữa &amp; Cacao">Sữa &amp; Cacao</option>
+            <option value="Cà phê">Cà phê</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <label style="margin:0;">Công thức từ nguyên liệu</label>
+          <button type="button" onclick="openIngredientModal('', true)" style="font-size:11.5px;font-weight:700;color:var(--ocean);">+ Tạo nguyên liệu mới</button>
+        </div>
+        <div class="recipe-rows" id="recLinesBox"></div>
+        <button type="button" class="add-line-btn" onclick="addRecipeLine()">+ Thêm dòng nguyên liệu</button>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="recOverheadInput">+ Chi phí khác (nhân công, điện, nước...)</label>
+          <input type="text" inputmode="numeric" id="recOverheadInput" class="mono" placeholder="0" />
+        </div>
+        <div class="field">
+          <label for="recPriceInput">Giá bán dự kiến (tùy chọn)</label>
+          <input type="text" inputmode="numeric" id="recPriceInput" class="mono" placeholder="Ví dụ: 35,000" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="recNoteInput">Ghi chú pha chế (tùy chọn)</label>
+        <input type="text" id="recNoteInput" placeholder="Ví dụ: 2-3 lát đào, ít ngọt..." />
+      </div>
+
+      <div class="live-summary">
+        <div>
+          <div class="ls-k">Tiền nguyên liệu</div>
+          <div class="ls-v mono" id="liveIngCost">0 ₫</div>
+        </div>
+        <div>
+          <div class="ls-k">Chi phí khác</div>
+          <div class="ls-v mono" id="liveOhCost">0 ₫</div>
+        </div>
+        <div>
+          <div class="ls-k">TỔNG COST / LY</div>
+          <div class="ls-v hi mono" id="liveTotalCost">0 ₫</div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-sheet-btn">Lưu công thức món</button>
+    </form>
+  </div>
+</div>
+
+<!-- INGREDIENT ADD/EDIT SHEET -->
+<div class="sheet-backdrop" id="ingBackdrop" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 id="ingModalTitle">Thêm nguyên liệu</h2>
+      <button type="button" class="sheet-close" onclick="closeIngredientModal()" aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <form id="ingForm" autocomplete="off" style="display:flex;flex-direction:column;gap:12px;">
+      <input type="hidden" id="ingIdInput" />
+      <div class="field">
+        <label for="ingNameInput">Tên nguyên liệu</label>
+        <input type="text" id="ingNameInput" placeholder="Ví dụ: Sữa tươi Dalat Milk" required />
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="ingPackInput">Quy cách mua</label>
+          <input type="text" id="ingPackInput" placeholder="1 hộp 1 L / 1 kg..." />
+        </div>
+        <div class="field">
+          <label for="ingBuyPriceInput">Giá mua (₫)</label>
+          <input type="text" inputmode="numeric" id="ingBuyPriceInput" class="mono" placeholder="50,000" required />
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="ingQtyInput">Lượng quy đổi</label>
+          <input type="number" step="any" min="0.01" id="ingQtyInput" class="mono" placeholder="1000" required />
+        </div>
+        <div class="field">
+          <label for="ingUnitInput">Đơn vị tính</label>
+          <select id="ingUnitInput">
+            <option value="ml">ml</option>
+            <option value="g">g</option>
+            <option value="lát">lát</option>
+            <option value="trái">trái</option>
+            <option value="muỗng">muỗng</option>
+            <option value="miếng">miếng</option>
+            <option value="cái">cái</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="ingNoteInput">Ghi chú (tùy chọn)</label>
+        <input type="text" id="ingNoteInput" placeholder="Cách quy đổi, nhà cung cấp..." />
+      </div>
+      <div style="background:var(--mist);border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:var(--muted);">Đơn giá tự tính</span>
+        <strong class="mono" id="liveUnitPrice" style="font-size:15px;color:var(--ocean);">0 ₫ / ml</strong>
+      </div>
+      <button type="submit" class="submit-sheet-btn">Lưu nguyên liệu</button>
     </form>
   </div>
 </div>
@@ -1398,6 +1963,34 @@
   }
 
   document.getElementById("exportCsvBtn").addEventListener("click", () => {
+    if (activeView === "costing") {
+      const header = ["Ten mon", "Nhom", "Tien nguyen lieu (VND)", "Chi phi khac (VND)", "Tong Cost (VND)", "Gia ban (VND)", "% Cost", "Cong thuc"];
+      const rows = costingState.recipes.map(r => {
+        const c = calcRecipeCost(r);
+        const pct = r.sellPrice > 0 ? Math.round((c.totalCost / r.sellPrice) * 100) + "%" : "";
+        const formula = r.items.map(it => {
+          const ing = getIng(it.ingId);
+          return ing ? `${ing.name} ${it.qty}${ing.unit}` : "";
+        }).filter(Boolean).join(" + ");
+        return [
+          `"${r.name.replace(/"/g, '""')}"`,
+          `"${r.group}"`,
+          Math.round(c.ingCost),
+          Math.round(c.overhead),
+          Math.round(c.totalCost),
+          r.sellPrice || 0,
+          pct,
+          `"${formula.replace(/"/g, '""')}"`
+        ];
+      });
+      const csv = "\uFEFF" + [header, ...rows].map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `cham-cost-mon-${todayISO()}.csv`;
+      a.click();
+      return;
+    }
     const list = getFiltered();
     const header = ["Ngay", "Loai", "Noi dung", "Muc chi", "Nguoi thuc hien", "So tien (VND)"];
     const rows = list.map(t => [
@@ -1416,9 +2009,653 @@
     a.click();
   });
 
+  // =========================================================================
+  // DRINK COSTING & INGREDIENTS MODULE (Synced with Chạm Google Sheet + D1)
+  // =========================================================================
+  const COSTING_STORAGE_KEY = "cham_budget_costing_v1";
+  let activeView = "budget";
+  let activeCostTab = "recipes";
+
+  // Real data imported directly from "Chạm_Công thức và nguyên liệu" Google Sheet
+  const DEFAULT_INGREDIENTS = [
+    // Bán thành phẩm tự ủ / tự pha từ tab Công thức
+    { id: "ing-cot-tra-den",  name: "Cốt trà đen ủ",         pack: "12g trà đen + 200ml nước", buyPrice: 2424,   qty: 200,  unit: "ml",    note: "Ủ trà đen PL 20' (12g × 202đ)" },
+    { id: "ing-cot-tra-lai",  name: "Cốt trà lài ủ",         pack: "10g trà lài + 200ml nước", buyPrice: 1910,   qty: 200,  unit: "ml",    note: "Ủ trà lài 20' (10g × 191đ)" },
+    { id: "ing-nuoc-duong",   name: "Nước đường",            pack: "300g đường + 500ml nước",  buyPrice: 7200,   qty: 680,  unit: "ml",    note: "Thu ~680ml nước đường" },
+    { id: "ing-foam-bo",      name: "Foam bơ",               pack: "1 mẻ 250g (100g bơ + frab + Rich + sữa)", buyPrice: 27394, qty: 250, unit: "g", note: "Tự tính từ công thức Foam bơ" },
+    { id: "ing-cot-cacao",    name: "Cốt cacao pha sẵn",     pack: "10g bột cacao / 30ml cốt", buyPrice: 3160,   qty: 30,   unit: "ml",    note: "Quy đổi từ bột cacao 316đ/g (tùy chỉnh tỷ lệ pha)" },
+    // Nguyên liệu chính từ tab Giá nguyên liệu
+    { id: "ing-tra-lai",      name: "Trà lài (khô)",         pack: "1 kg",                     buyPrice: 191000, qty: 1000, unit: "g",     note: "" },
+    { id: "ing-hong-tra",     name: "Hồng trà (khô)",        pack: "1 kg",                     buyPrice: 191000, qty: 1000, unit: "g",     note: "" },
+    { id: "ing-tra-den",      name: "Trà đen (khô)",         pack: "500 g",                    buyPrice: 101000, qty: 500,  unit: "g",     note: "" },
+    { id: "ing-sua-tuoi",     name: "Sữa tươi Dalat Milk",   pack: "1 hộp 1 L",                buyPrice: 50000,  qty: 1000, unit: "ml",    note: "" },
+    { id: "ing-sua-dac",      name: "Sữa đặc",               pack: "1 hộp 1,2 kg",             buyPrice: 97000,  qty: 1200, unit: "g",     note: "" },
+    { id: "ing-matcha",       name: "Bột Matcha",            pack: "1 gói 30g",                buyPrice: 117000, qty: 30,   unit: "g",     note: "3.900 đ/g" },
+    { id: "ing-bot-cacao",    name: "Bột cacao",             pack: "1 bịch 500g",              buyPrice: 158000, qty: 500,  unit: "g",     note: "" },
+    { id: "ing-bot-beo",      name: "Bột kem béo",           pack: "1 bịch 500g",              buyPrice: 70000,  qty: 500,  unit: "g",     note: "" },
+    { id: "ing-bot-frab",     name: "Bột frab",              pack: "1 bịch 1 kg",              buyPrice: 138000, qty: 1000, unit: "g",     note: "" },
+    { id: "ing-rich",         name: "Kem Rich",              pack: "1 hộp 454ml",              buyPrice: 31000,  qty: 454,  unit: "ml",    note: "" },
+    { id: "ing-mut-chuoi",    name: "Mứt chuối",             pack: "1 hộp 1,3 kg",             buyPrice: 135000, qty: 1300, unit: "g",     note: "" },
+    { id: "ing-mut-dao",      name: "Mứt đào Berri",         pack: "1 chai 1 lít",             buyPrice: 92000,  qty: 1000, unit: "g",     note: "" },
+    { id: "ing-mut-dau",      name: "Mứt dâu Berri",         pack: "1 chai 1 lít",             buyPrice: 88000,  qty: 1000, unit: "g",     note: "" },
+    { id: "ing-mut-vai",      name: "Mứt vải hoa hồng",      pack: "1 chai 1 kg",              buyPrice: 166000, qty: 1000, unit: "g",     note: "" },
+    { id: "ing-cot-buoi",     name: "Cốt bưởi",              pack: "1 chai 800ml",             buyPrice: 127000, qty: 800,  unit: "g",     note: "" },
+    { id: "ing-syrup-dao",    name: "Syrup đào",             pack: "1 chai 750ml",             buyPrice: 184000, qty: 750,  unit: "ml",    note: "" },
+    { id: "ing-syrup-dau",    name: "Syrup dâu",             pack: "1 chai 700ml",             buyPrice: 56000,  qty: 700,  unit: "ml",    note: "" },
+    { id: "ing-syrup-vai",    name: "Syrup vải",             pack: "1 chai 750ml",             buyPrice: 184000, qty: 750,  unit: "ml",    note: "" },
+    { id: "ing-syrup-nhan",   name: "Syrup nhãn",            pack: "1 chai 750ml",             buyPrice: 180000, qty: 750,  unit: "ml",    note: "" },
+    { id: "ing-dao-lat",      name: "Đào lon (cắt lát)",     pack: "1 lon 820g (~20 lát)",     buyPrice: 30000,  qty: 20,   unit: "lát",   note: "1 lon 30k chia ~20 lát (chỉnh số lát nếu khác)" },
+    { id: "ing-nhan-lon",     name: "Nhãn lon (trái)",       pack: "1 lon 230g (~28 trái)",    buyPrice: 57000,  qty: 28,   unit: "trái",  note: "1 lon 57k chia ~28 trái" },
+    { id: "ing-vai-lon",      name: "Vải lon (trái)",        pack: "1 lon 230g (~20 trái)",    buyPrice: 58000,  qty: 20,   unit: "trái",  note: "1 lon 58k chia ~20 trái" },
+    { id: "ing-tep-buoi",     name: "Tép bưởi ngâm",         pack: "1 lon 850g (~34 muỗng)",   buyPrice: 82000,  qty: 34,   unit: "muỗng", note: "Tạm tính 1 muỗng ~25g" },
+    { id: "ing-thach-no",     name: "Thạch nổ",              pack: "1 lon 580g (~23 muỗng)",   buyPrice: 75000,  qty: 23,   unit: "muỗng", note: "Tạm tính 1 muỗng ~25g" },
+    { id: "ing-vun-oreo",     name: "Vụn Oreo",              pack: "1 bịch 400g (~26 muỗng)",  buyPrice: 55000,  qty: 26,   unit: "muỗng", note: "Tạm tính 1 muỗng ~15g" },
+    { id: "ing-pho-mai",      name: "Phô mai Con Bò Cười",   pack: "Hộp 16 miếng",             buyPrice: 69000,  qty: 16,   unit: "miếng", note: "" },
+    { id: "ing-tac",          name: "Nước cốt tắc",          pack: "200g tắc (~100ml cốt)",    buyPrice: 7000,   qty: 100,  unit: "ml",    note: "7k / 200g tắc tươi vắt ~100ml" },
+    { id: "ing-tran-chau",    name: "Trân châu đen",         pack: "1 hộp 3 kg",               buyPrice: 90000,  qty: 3000, unit: "g",     note: "" },
+    { id: "ing-duong-nau",    name: "Đường nâu",             pack: "1 bịch 1 kg",              buyPrice: 44000,  qty: 1000, unit: "g",     note: "" },
+    { id: "ing-duong-cat",    name: "Đường cát",             pack: "1 kg",                     buyPrice: 24000,  qty: 1000, unit: "g",     note: "" },
+    { id: "ing-bo-tuoi",      name: "Bơ tươi",               pack: "2 trái / 400g",            buyPrice: 80000,  qty: 400,  unit: "g",     note: "" },
+    { id: "ing-cam-vat",      name: "Cam vắt",               pack: "Chưa nhập giá",            buyPrice: 0,      qty: 100,  unit: "ml",    note: "Cần nhập giá cam tươi thực tế" },
+    { id: "ing-dau-tuoi",     name: "Dâu tươi",              pack: "Chưa nhập giá",            buyPrice: 0,      qty: 100,  unit: "g",     note: "Cần nhập giá dâu tươi thực tế" },
+  ];
+
+  const DEFAULT_RECIPES = [
+    {
+      id: "rec-tra-dao", name: "Trà đào", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "2-3 lát đào",
+      items: [
+        { ingId: "ing-cot-tra-den", qty: 80 },
+        { ingId: "ing-cam-vat",     qty: 10 },
+        { ingId: "ing-syrup-dao",   qty: 15 },
+        { ingId: "ing-mut-dao",     qty: 5 },
+        { ingId: "ing-dao-lat",     qty: 2.5 },
+      ]
+    },
+    {
+      id: "rec-tra-buoi", name: "Trà bưởi", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "",
+      items: [
+        { ingId: "ing-cot-tra-lai", qty: 120 },
+        { ingId: "ing-cot-buoi",    qty: 35 },
+        { ingId: "ing-tep-buoi",    qty: 1 },
+      ]
+    },
+    {
+      id: "rec-tra-dau", name: "Trà dâu", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "Dâu tươi cắt lát (nhập thêm định lượng khi chốt)",
+      items: [
+        { ingId: "ing-cot-tra-lai", qty: 120 },
+        { ingId: "ing-nuoc-duong",  qty: 10 },
+        { ingId: "ing-syrup-dau",   qty: 15 },
+        { ingId: "ing-mut-dau",     qty: 30 },
+        { ingId: "ing-cam-vat",     qty: 5 },
+        { ingId: "ing-dau-tuoi",    qty: 15 },
+      ]
+    },
+    {
+      id: "rec-tra-nhan", name: "Trà nhãn", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "3-4 trái nhãn dầm",
+      items: [
+        { ingId: "ing-cot-tra-lai", qty: 120 },
+        { ingId: "ing-syrup-nhan",  qty: 30 },
+        { ingId: "ing-nhan-lon",    qty: 3.5 },
+      ]
+    },
+    {
+      id: "rec-tra-vai", name: "Trà vải hoa hồng", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "2-3 trái vải",
+      items: [
+        { ingId: "ing-cot-tra-lai", qty: 120 },
+        { ingId: "ing-mut-vai",     qty: 20 },
+        { ingId: "ing-syrup-vai",   qty: 15 },
+        { ingId: "ing-tac",         qty: 5 },
+        { ingId: "ing-vai-lon",     qty: 2.5 },
+      ]
+    },
+    {
+      id: "rec-ts-chuoi", name: "Trà sữa chuối", group: "Trà sữa", overhead: 0, sellPrice: 0, note: "Cốt HTS giảm 7g sữa đặc so với HTS thường",
+      items: [
+        { ingId: "ing-hong-tra",  qty: 12 },
+        { ingId: "ing-bot-beo",   qty: 20 },
+        { ingId: "ing-sua-dac",   qty: 13 },
+        { ingId: "ing-mut-chuoi", qty: 13 },
+      ]
+    },
+    {
+      id: "rec-hts", name: "Hồng trà sữa", group: "Trà sữa", overhead: 0, sellPrice: 0, note: "10-15ml nước đường tùy độ ngọt",
+      items: [
+        { ingId: "ing-hong-tra",   qty: 12 },
+        { ingId: "ing-bot-beo",    qty: 20 },
+        { ingId: "ing-sua-dac",    qty: 20 },
+        { ingId: "ing-nuoc-duong", qty: 12.5 },
+      ]
+    },
+    {
+      id: "rec-sua-chuoi", name: "Sữa chuối", group: "Sữa & Cacao", overhead: 0, sellPrice: 0, note: "+ 1 ít muối",
+      items: [
+        { ingId: "ing-sua-tuoi",  qty: 120 },
+        { ingId: "ing-mut-chuoi", qty: 25 },
+        { ingId: "ing-rich",      qty: 5 },
+        { ingId: "ing-thach-no",  qty: 1 },
+      ]
+    },
+    {
+      id: "rec-sua-bo", name: "Sữa tươi bơ", group: "Sữa & Cacao", overhead: 0, sellPrice: 0, note: "Foam bơ gốc 15-25g",
+      items: [
+        { ingId: "ing-sua-tuoi",   qty: 100 },
+        { ingId: "ing-nuoc-duong", qty: 10 },
+        { ingId: "ing-foam-bo",    qty: 20 },
+      ]
+    },
+    {
+      id: "rec-sua-cacao", name: "Sữa tươi cacao", group: "Sữa & Cacao", overhead: 0, sellPrice: 0, note: "",
+      items: [
+        { ingId: "ing-sua-tuoi",  qty: 100 },
+        { ingId: "ing-cot-cacao", qty: 30 },
+      ]
+    },
+    {
+      id: "rec-sua-oreo", name: "Sữa tươi oreo phô mai dằm", group: "Sữa & Cacao", overhead: 0, sellPrice: 0, note: "",
+      items: [
+        { ingId: "ing-sua-tuoi", qty: 120 },
+        { ingId: "ing-vun-oreo", qty: 1 },
+        { ingId: "ing-pho-mai",  qty: 1 },
+        { ingId: "ing-sua-dac",  qty: 20 },
+      ]
+    },
+    {
+      id: "rec-matcha-latte", name: "Matcha latte", group: "Matcha", overhead: 0, sellPrice: 0, note: "",
+      items: [
+        { ingId: "ing-sua-tuoi", qty: 100 },
+        { ingId: "ing-sua-dac",  qty: 20 },
+        { ingId: "ing-matcha",   qty: 3 },
+      ]
+    },
+    {
+      id: "rec-matcha-chuoi", name: "Matcha latte chuối", group: "Matcha", overhead: 0, sellPrice: 0, note: "",
+      items: [
+        { ingId: "ing-sua-tuoi",  qty: 120 },
+        { ingId: "ing-mut-chuoi", qty: 25 },
+        { ingId: "ing-rich",      qty: 5 },
+        { ingId: "ing-matcha",    qty: 3 },
+      ]
+    },
+  ];
+
+  let costingState = {
+    defaultOverhead: 0,
+    ingredients: JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS)),
+    recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)),
+  };
+
+  function getIng(id) {
+    return costingState.ingredients.find(i => i.id === id);
+  }
+  function getUnitPrice(ing) {
+    if (!ing || !ing.qty || ing.qty <= 0) return 0;
+    return (Number(ing.buyPrice) || 0) / Number(ing.qty);
+  }
+  function fmtUnitPrice(v) {
+    if (!v) return "0 đ";
+    if (v >= 100) return new Intl.NumberFormat("vi-VN").format(Math.round(v)) + " đ";
+    return new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 }).format(v) + " đ";
+  }
+  function calcRecipeCost(rec) {
+    let ingCost = 0;
+    const missing = [];
+    (rec.items || []).forEach(it => {
+      const ing = getIng(it.ingId);
+      if (!ing) return;
+      const up = getUnitPrice(ing);
+      if (up <= 0) missing.push(ing.name);
+      ingCost += up * (Number(it.qty) || 0);
+    });
+    const overhead = Number(rec.overhead) || 0;
+    return { ingCost, overhead, totalCost: ingCost + overhead, missing };
+  }
+
+  async function loadCostingData() {
+    try {
+      const res = await fetch("/api/costing", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && !data.empty && Array.isArray(data.ingredients) && Array.isArray(data.recipes)) {
+          costingState = data;
+          renderCosting();
+          return;
+        }
+      }
+    } catch (_) {}
+    const saved = localStorage.getItem(COSTING_STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.ingredients) && Array.isArray(parsed.recipes)) {
+          costingState = parsed;
+        }
+      } catch (_) {}
+    }
+    renderCosting();
+  }
+
+  async function saveCostingData(toastMsg) {
+    localStorage.setItem(COSTING_STORAGE_KEY, JSON.stringify(costingState));
+    if (useCloud) {
+      try {
+        await fetch("/api/costing", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(costingState),
+        });
+      } catch (_) {}
+    }
+    renderCosting();
+    if (toastMsg) showToast(toastMsg);
+  }
+
+  // View Switcher (Sổ Quỹ <-> Giá Cost Món)
+  function switchView(view) {
+    activeView = view;
+    document.querySelectorAll(".view-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
+    document.getElementById("budgetView").classList.toggle("hidden-view", view !== "budget");
+    document.getElementById("costingView").classList.toggle("hidden-view", view !== "costing");
+    document.querySelectorAll(".budget-only").forEach(el => el.classList.toggle("hidden-view", view !== "budget"));
+    document.querySelectorAll(".costing-only").forEach(el => el.classList.toggle("hidden-view", view !== "costing"));
+    if (view === "costing") renderCosting();
+  }
+  document.querySelectorAll(".view-tab").forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
+
+  // Sub-tabs (Bảng Cost Món <-> Kho Nguyên Liệu)
+  document.querySelectorAll(".sub-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCostTab = btn.dataset.costtab;
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("recipesPane").classList.toggle("hidden-view", activeCostTab !== "recipes");
+      document.getElementById("ingredientsPane").classList.toggle("hidden-view", activeCostTab !== "ingredients");
+      document.getElementById("costGroupFilter").style.display = activeCostTab === "recipes" ? "block" : "none";
+      renderCosting();
+    });
+  });
+
+  // Default Overhead Controls
+  const defaultOverheadInput = document.getElementById("defaultOverheadInput");
+  defaultOverheadInput.addEventListener("input", () => {
+    const n = parseAmount(defaultOverheadInput.value);
+    defaultOverheadInput.value = n ? new Intl.NumberFormat("en-US").format(n) : "";
+    costingState.defaultOverhead = n;
+  });
+  document.querySelectorAll(".o-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = Number(btn.dataset.oh) || 0;
+      costingState.defaultOverhead = val;
+      defaultOverheadInput.value = val ? new Intl.NumberFormat("en-US").format(val) : "0";
+    });
+  });
+  document.getElementById("applyOverheadAllBtn").addEventListener("click", () => {
+    const val = parseAmount(defaultOverheadInput.value);
+    costingState.defaultOverhead = val;
+    costingState.recipes.forEach(r => { r.overhead = val; });
+    saveCostingData(`Đã áp chi phí khác ${fmtVND(val)}/ly cho tất cả món`);
+  });
+
+  document.getElementById("costSearchInput").addEventListener("input", renderCosting);
+  document.getElementById("costGroupFilter").addEventListener("input", renderCosting);
+
+  function renderCosting() {
+    const ohVal = costingState.defaultOverhead || 0;
+    if (document.activeElement !== defaultOverheadInput) {
+      defaultOverheadInput.value = ohVal ? new Intl.NumberFormat("en-US").format(ohVal) : "0";
+    }
+
+    const totalRecs = costingState.recipes.length;
+    let sumTotal = 0, sumIng = 0;
+    costingState.recipes.forEach(r => {
+      const c = calcRecipeCost(r);
+      sumTotal += c.totalCost;
+      sumIng += c.ingCost;
+    });
+    const missingIngs = costingState.ingredients.filter(i => getUnitPrice(i) <= 0);
+
+    document.getElementById("costDishCount").textContent = `${totalRecs} MÓN`;
+    document.getElementById("kpiAvgCost").textContent = fmtVND(totalRecs ? sumTotal / totalRecs : 0);
+    document.getElementById("kpiAvgIng").textContent = fmtVND(totalRecs ? sumIng / totalRecs : 0);
+    document.getElementById("costIngCount").textContent = costingState.ingredients.length;
+    document.getElementById("kpiMissingCount").textContent = missingIngs.length
+      ? `${missingIngs.length} thiếu giá`
+      : "Đủ giá 100%";
+    document.getElementById("subTabRecipes").textContent = `Bảng Cost Món (${totalRecs})`;
+    document.getElementById("subTabIngredients").textContent = `Kho Nguyên Liệu (${costingState.ingredients.length})`;
+
+    const q = (document.getElementById("costSearchInput").value || "").trim().toLowerCase();
+    const grp = document.getElementById("costGroupFilter").value;
+
+    // Render Recipes
+    const filteredRecs = costingState.recipes.filter(r => {
+      if (grp !== "all" && r.group !== grp) return false;
+      if (q && !(r.name.toLowerCase().includes(q) || r.group.toLowerCase().includes(q) || (r.note || "").toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    const recEl = document.getElementById("recipeList");
+    if (!filteredRecs.length) {
+      recEl.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">Chưa có món nào khớp bộ lọc.<br/>Bấm <strong>+ Thêm món</strong> để tạo công thức mới.</div>';
+    } else {
+      recEl.innerHTML = filteredRecs.map(r => {
+        const c = calcRecipeCost(r);
+        const safeName = r.name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        let marginBadge = "";
+        if (r.sellPrice > 0) {
+          const pct = Math.round((c.totalCost / r.sellPrice) * 100);
+          const profit = r.sellPrice - c.totalCost;
+          const cls = pct <= 35 ? "good" : (pct <= 45 ? "warn" : "high");
+          marginBadge = `<span class="r-badge ${cls} mono">Cost ${pct}% · Lãi ${fmtVND(profit)}</span>`;
+        }
+        const warnBadge = c.missing.length
+          ? `<span class="r-badge warn">Thiếu giá: ${c.missing.join(", ")}</span>`
+          : "";
+        const ingTags = (r.items || []).map(it => {
+          const ing = getIng(it.ingId);
+          if (!ing) return "";
+          const isMiss = getUnitPrice(ing) <= 0;
+          return `<span class="ing-tag ${isMiss ? "missing" : ""}">${ing.name} <strong class="mono">${it.qty}${ing.unit}</strong></span>`;
+        }).join("");
+        const noteHtml = r.note ? `<div style="font-size:11.5px;color:var(--muted);">${r.note.replace(/</g, "&lt;")}</div>` : "";
+        return `
+          <article class="recipe-card">
+            <div class="recipe-top">
+              <div>
+                <div class="recipe-name">${safeName}</div>
+                <div class="recipe-badges">
+                  <span class="r-badge">${r.group}</span>
+                  ${r.sellPrice > 0 ? `<span class="r-badge mono">Bán ${fmtVND(r.sellPrice)}</span>` : ""}
+                  ${marginBadge}
+                  ${warnBadge}
+                </div>
+              </div>
+              <div class="recipe-actions">
+                <button type="button" class="mini-act" onclick="duplicateRecipe('${r.id}')" aria-label="Nhân bản món" title="Nhân bản làm món mới">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button type="button" class="mini-act" onclick="openRecipeModal('${r.id}')" aria-label="Sửa món" title="Sửa công thức">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </button>
+                <button type="button" class="mini-act del" onclick="deleteRecipe('${r.id}')" aria-label="Xóa món" title="Xóa món">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cost-breakdown">
+              <div class="cb-col">
+                <span class="cb-k">Nguyên liệu</span>
+                <span class="cb-v mono">${fmtVND(c.ingCost)}</span>
+              </div>
+              <div class="cb-col">
+                <span class="cb-k">Chi phí khác</span>
+                <span class="cb-v mono">+${fmtVND(c.overhead)}</span>
+              </div>
+              <div class="cb-col">
+                <span class="cb-k">TỔNG COST</span>
+                <span class="cb-v total mono">${fmtVND(c.totalCost)}</span>
+              </div>
+            </div>
+            <div class="recipe-ings">${ingTags}</div>
+            ${noteHtml}
+          </article>`;
+      }).join("") + `
+        <button type="button" class="recipe-card" onclick="openRecipeModal()" style="border:1.5px dashed rgba(11,79,138,0.32);background:rgba(11,79,138,0.03);align-items:center;justify-content:center;min-height:140px;color:var(--ocean);font-weight:700;font-size:14px;gap:8px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Thêm món mới &amp; chọn công thức</span>
+        </button>`;
+    }
+
+    // Render Ingredients (missing price sorted to top so easy to fill)
+    const filteredIngs = costingState.ingredients
+      .filter(i => !q || i.name.toLowerCase().includes(q) || (i.pack || "").toLowerCase().includes(q))
+      .sort((a, b) => (getUnitPrice(a) <= 0 ? -1 : 1) - (getUnitPrice(b) <= 0 ? -1 : 1));
+
+    document.getElementById("ingredientList").innerHTML = filteredIngs.map(ing => {
+      const up = getUnitPrice(ing);
+      const isMiss = up <= 0;
+      const safeName = ing.name.replace(/</g, "&lt;");
+      return `
+        <div class="ing-row-card ${isMiss ? "missing" : ""}">
+          <div class="ing-main">
+            <div class="ing-title">${safeName}</div>
+            <div class="ing-spec">${ing.pack || ""} · <span class="mono">${fmtVND(ing.buyPrice)} / ${ing.qty} ${ing.unit}</span></div>
+          </div>
+          <div class="ing-right">
+            <div class="ing-unit-price mono ${isMiss ? "missing" : ""}">
+              ${isMiss ? "Chưa có giá" : `${fmtUnitPrice(up)} / ${ing.unit}`}
+            </div>
+            <button type="button" class="mini-act" onclick="openIngredientModal('${ing.id}')" aria-label="Sửa nguyên liệu" title="Sửa giá">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button type="button" class="mini-act del" onclick="deleteIngredient('${ing.id}')" aria-label="Xóa nguyên liệu" title="Xóa nguyên liệu">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  // ===== RECIPE MODAL =====
+  const recipeBackdrop = document.getElementById("recipeBackdrop");
+  const recLinesBox = document.getElementById("recLinesBox");
+  const recOverheadInput = document.getElementById("recOverheadInput");
+  const recPriceInput = document.getElementById("recPriceInput");
+
+  [recOverheadInput, recPriceInput].forEach(inp => {
+    inp.addEventListener("input", () => {
+      const n = parseAmount(inp.value);
+      inp.value = n ? new Intl.NumberFormat("en-US").format(n) : "";
+      updateLiveRecipeCost();
+    });
+  });
+
+  function makeIngOptions(selectedId) {
+    return costingState.ingredients.map(i => {
+      const up = getUnitPrice(i);
+      const label = `${i.name} (${up > 0 ? fmtUnitPrice(up) + "/" + i.unit : "chưa giá"})`;
+      return `<option value="${i.id}" ${i.id === selectedId ? "selected" : ""}>${label}</option>`;
+    }).join("");
+  }
+
+  function addRecipeLine(ingId = "", qty = "") {
+    const firstId = ingId || (costingState.ingredients[0] ? costingState.ingredients[0].id : "");
+    const row = document.createElement("div");
+    row.className = "rec-line";
+    row.innerHTML = `
+      <select class="rl-ing">${makeIngOptions(firstId)}</select>
+      <input type="number" step="any" min="0" class="rl-qty mono" placeholder="Lượng" value="${qty !== "" ? qty : ""}" />
+      <span class="rec-line-cost mono">0 đ</span>
+      <button type="button" class="mini-act del" aria-label="Xóa dòng">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>`;
+    row.querySelector(".rl-ing").addEventListener("change", updateLiveRecipeCost);
+    row.querySelector(".rl-qty").addEventListener("input", updateLiveRecipeCost);
+    row.querySelector(".del").addEventListener("click", () => { row.remove(); updateLiveRecipeCost(); });
+    recLinesBox.appendChild(row);
+    updateLiveRecipeCost();
+  }
+
+  function updateLiveRecipeCost() {
+    let ingCost = 0;
+    recLinesBox.querySelectorAll(".rec-line").forEach(row => {
+      const ing = getIng(row.querySelector(".rl-ing").value);
+      const qty = parseFloat(row.querySelector(".rl-qty").value) || 0;
+      const lineAmt = ing ? getUnitPrice(ing) * qty : 0;
+      ingCost += lineAmt;
+      row.querySelector(".rec-line-cost").textContent = fmtVND(lineAmt).replace(" ₫", "đ");
+    });
+    const oh = parseAmount(recOverheadInput.value);
+    document.getElementById("liveIngCost").textContent = fmtVND(ingCost);
+    document.getElementById("liveOhCost").textContent = "+" + fmtVND(oh);
+    document.getElementById("liveTotalCost").textContent = fmtVND(ingCost + oh);
+  }
+
+  function openRecipeModal(id = "") {
+    const rec = id ? costingState.recipes.find(r => r.id === id) : null;
+    document.getElementById("recipeModalTitle").textContent = rec ? "Sửa công thức món" : "Thêm món mới & tính cost";
+    document.getElementById("recIdInput").value = rec ? rec.id : "";
+    document.getElementById("recNameInput").value = rec ? rec.name : "";
+    document.getElementById("recGroupInput").value = rec ? rec.group : "Trà trái cây";
+    const oh = rec ? (rec.overhead || 0) : (costingState.defaultOverhead || 0);
+    recOverheadInput.value = oh ? new Intl.NumberFormat("en-US").format(oh) : "0";
+    recPriceInput.value = (rec && rec.sellPrice) ? new Intl.NumberFormat("en-US").format(rec.sellPrice) : "";
+    document.getElementById("recNoteInput").value = rec ? (rec.note || "") : "";
+    recLinesBox.innerHTML = "";
+    if (rec && rec.items && rec.items.length) {
+      rec.items.forEach(it => addRecipeLine(it.ingId, it.qty));
+    } else {
+      addRecipeLine();
+    }
+    recipeBackdrop.classList.add("open");
+    setTimeout(() => document.getElementById("recNameInput").focus(), 100);
+  }
+  function closeRecipeModal() { recipeBackdrop.classList.remove("open"); }
+  recipeBackdrop.addEventListener("click", e => { if (e.target === recipeBackdrop) closeRecipeModal(); });
+
+  document.getElementById("recipeForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("recIdInput").value || ("rec-" + Date.now());
+    const name = document.getElementById("recNameInput").value.trim();
+    if (!name) return;
+    const items = [];
+    recLinesBox.querySelectorAll(".rec-line").forEach(row => {
+      const ingId = row.querySelector(".rl-ing").value;
+      const qty = parseFloat(row.querySelector(".rl-qty").value) || 0;
+      if (ingId && qty > 0) items.push({ ingId, qty });
+    });
+    if (!items.length) { showToast("Hãy chọn ít nhất 1 nguyên liệu & định lượng"); return; }
+    const obj = {
+      id,
+      name,
+      group: document.getElementById("recGroupInput").value,
+      overhead: parseAmount(recOverheadInput.value),
+      sellPrice: parseAmount(recPriceInput.value),
+      note: document.getElementById("recNoteInput").value.trim(),
+      items,
+    };
+    const idx = costingState.recipes.findIndex(r => r.id === id);
+    if (idx >= 0) costingState.recipes[idx] = obj;
+    else costingState.recipes.unshift(obj);
+    closeRecipeModal();
+    await saveCostingData(idx >= 0 ? `Đã cập nhật món ${name}` : `Đã thêm món ${name}`);
+  });
+
+  function duplicateRecipe(id) {
+    const rec = costingState.recipes.find(r => r.id === id);
+    if (!rec) return;
+    openRecipeModal(id);
+    document.getElementById("recipeModalTitle").textContent = "Nhân bản thành món mới";
+    document.getElementById("recIdInput").value = "";
+    document.getElementById("recNameInput").value = rec.name + " (mới)";
+    setTimeout(() => document.getElementById("recNameInput").select(), 110);
+  }
+
+  async function deleteRecipe(id) {
+    const rec = costingState.recipes.find(r => r.id === id);
+    if (!rec || !confirm(`Xóa món "${rec.name}" khỏi bảng cost?`)) return;
+    costingState.recipes = costingState.recipes.filter(r => r.id !== id);
+    await saveCostingData(`Đã xóa món ${rec.name}`);
+  }
+
+  // ===== INGREDIENT MODAL =====
+  const ingBackdrop = document.getElementById("ingBackdrop");
+  const ingBuyPriceInput = document.getElementById("ingBuyPriceInput");
+  const ingQtyInput = document.getElementById("ingQtyInput");
+  const ingUnitInput = document.getElementById("ingUnitInput");
+
+  function updateLiveUnitPrice() {
+    const price = parseAmount(ingBuyPriceInput.value);
+    const qty = parseFloat(ingQtyInput.value) || 0;
+    const unit = ingUnitInput.value;
+    const up = qty > 0 ? price / qty : 0;
+    document.getElementById("liveUnitPrice").textContent = `${fmtUnitPrice(up)} / ${unit}`;
+  }
+  ingBuyPriceInput.addEventListener("input", () => {
+    const n = parseAmount(ingBuyPriceInput.value);
+    ingBuyPriceInput.value = n ? new Intl.NumberFormat("en-US").format(n) : "";
+    updateLiveUnitPrice();
+  });
+  ingQtyInput.addEventListener("input", updateLiveUnitPrice);
+  ingUnitInput.addEventListener("change", updateLiveUnitPrice);
+
+  let appendIngToRecipe = false;
+  function openIngredientModal(id = "", fromRecipe = false) {
+    appendIngToRecipe = Boolean(fromRecipe);
+    const ing = id ? costingState.ingredients.find(i => i.id === id) : null;
+    document.getElementById("ingModalTitle").textContent = ing ? "Sửa giá nguyên liệu" : "Thêm nguyên liệu mới";
+    document.getElementById("ingIdInput").value = ing ? ing.id : "";
+    document.getElementById("ingNameInput").value = ing ? ing.name : "";
+    document.getElementById("ingPackInput").value = ing ? (ing.pack || "") : "";
+    ingBuyPriceInput.value = (ing && ing.buyPrice) ? new Intl.NumberFormat("en-US").format(ing.buyPrice) : "";
+    ingQtyInput.value = ing ? ing.qty : 1000;
+    ingUnitInput.value = ing ? ing.unit : "ml";
+    document.getElementById("ingNoteInput").value = ing ? (ing.note || "") : "";
+    updateLiveUnitPrice();
+    ingBackdrop.classList.add("open");
+    setTimeout(() => (ing ? ingBuyPriceInput : document.getElementById("ingNameInput")).focus(), 100);
+  }
+  function closeIngredientModal() { ingBackdrop.classList.remove("open"); }
+  ingBackdrop.addEventListener("click", e => { if (e.target === ingBackdrop) closeIngredientModal(); });
+
+  document.getElementById("ingForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = document.getElementById("ingIdInput").value || ("ing-" + Date.now());
+    const name = document.getElementById("ingNameInput").value.trim();
+    const buyPrice = parseAmount(ingBuyPriceInput.value);
+    const qty = parseFloat(ingQtyInput.value) || 0;
+    if (!name || qty <= 0) return;
+    const obj = {
+      id,
+      name,
+      pack: document.getElementById("ingPackInput").value.trim(),
+      buyPrice,
+      qty,
+      unit: ingUnitInput.value,
+      note: document.getElementById("ingNoteInput").value.trim(),
+    };
+    const idx = costingState.ingredients.findIndex(i => i.id === id);
+    if (idx >= 0) costingState.ingredients[idx] = obj;
+    else costingState.ingredients.unshift(obj);
+    closeIngredientModal();
+    await saveCostingData(`Đã lưu nguyên liệu ${name}`);
+    if (appendIngToRecipe && recipeBackdrop.classList.contains("open")) {
+      recLinesBox.querySelectorAll(".rl-ing").forEach(sel => {
+        const cur = sel.value;
+        sel.innerHTML = makeIngOptions(cur);
+      });
+      addRecipeLine(id, "");
+      appendIngToRecipe = false;
+    }
+  });
+
+  async function deleteIngredient(id) {
+    const ing = getIng(id);
+    if (!ing || !confirm(`Xóa nguyên liệu "${ing.name}" khỏi kho?`)) return;
+    costingState.ingredients = costingState.ingredients.filter(i => i.id !== id);
+    await saveCostingData(`Đã xóa nguyên liệu ${ing.name}`);
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { closeRecipeModal(); closeIngredientModal(); }
+  });
+
+  const _origLoadData = loadData;
+  async function loadAllData(notify = false) {
+    await _origLoadData(notify);
+    await loadCostingData();
+  }
+
   window.deleteTransaction = deleteTransaction;
-  window.loadData = loadData;
-  loadData();
+  window.loadData = loadAllData;
+  window.openRecipeModal = openRecipeModal;
+  window.closeRecipeModal = closeRecipeModal;
+  window.duplicateRecipe = duplicateRecipe;
+  window.addRecipeLine = addRecipeLine;
+  window.deleteRecipe = deleteRecipe;
+  window.openIngredientModal = openIngredientModal;
+  window.closeIngredientModal = closeIngredientModal;
+  window.deleteIngredient = deleteIngredient;
+  if (location.hash === "#costing") switchView("costing");
+  loadAllData();
 </script>
 </body>
 </html>
