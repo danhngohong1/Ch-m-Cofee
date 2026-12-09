@@ -43,17 +43,25 @@ export async function onRequestGet({ request, env }) {
           note: r.note || "",
         };
         if (isAdmin) {
-          let ingCost = 0;
+          let ingCostS = 0, ingCostM = 0, ingCostL = 0;
           for (const it of r.items || []) {
             const ing = ingMap.get(it.ingId);
             if (ing && Number(ing.qty) > 0) {
-              ingCost += ((Number(ing.buyPrice) || 0) / Number(ing.qty)) * (Number(it.qty) || 0);
+              const up = (Number(ing.buyPrice) || 0) / Number(ing.qty);
+              const qS = Number(it.qty) || 0;
+              const qM = it.qtyM !== undefined && it.qtyM !== "" ? (Number(it.qtyM) || 0) : qS * 1.35;
+              const qL = it.qtyL !== undefined && it.qtyL !== "" ? (Number(it.qtyL) || 0) : qS * 1.75;
+              ingCostS += up * qS;
+              ingCostM += up * qM;
+              ingCostL += up * qL;
             }
           }
-          const oh = Number(r.overhead) || 0;
-          item.unitCost = Math.round(ingCost + oh);
-          item.unitCostM = Math.round(ingCost * 1.35 + (oh ? oh + 300 : 0));
-          item.unitCostL = Math.round(ingCost * 1.75 + (oh ? oh + 800 : 0));
+          const ohS = Number(r.overhead) || 0;
+          const ohM = r.overheadM !== undefined ? (Number(r.overheadM) || 0) : (ohS ? ohS + 300 : 0);
+          const ohL = r.overheadL !== undefined ? (Number(r.overheadL) || 0) : (ohS ? ohS + 800 : 0);
+          item.unitCost  = Math.round(ingCostS + ohS);
+          item.unitCostM = Math.round(ingCostM + ohM);
+          item.unitCostL = Math.round(ingCostL + ohL);
         }
         return item;
       });

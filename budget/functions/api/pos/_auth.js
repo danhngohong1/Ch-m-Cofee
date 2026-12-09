@@ -1,4 +1,4 @@
-// Shared HMAC-SHA256 Session Auth & RBAC Helper for menu.cham.info.vn (Cloudflare Pages Functions)
+// Shared HMAC-SHA256 Session Auth & RBAC Helper for Chạm Coffee & Tea (manage + menu)
 export const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
 export const COOKIE_NAME = "cham_pos_session";
 
@@ -27,12 +27,38 @@ async function hmacSign(secret, data) {
   return toHex(sig);
 }
 
+export function randomHex(bytes = 16) {
+  const arr = new Uint8Array(bytes);
+  crypto.getRandomValues(arr);
+  return toHex(arr);
+}
+
+export async function hashPassword(password, salt) {
+  const data = new TextEncoder().encode(`${salt}:${password}`);
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return toHex(buf);
+}
+
+export async function ensureStaffTable(db) {
+  if (!db) return;
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS staff_users (
+      username TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      password_hash TEXT NOT NULL,
+      salt TEXT NOT NULL,
+      hourly_rate INTEGER NOT NULL DEFAULT 0,
+      active INTEGER NOT NULL DEFAULT 1,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`
+  ).run();
+}
+
 function getSecret(env) {
   return String(env.POS_AUTH_SECRET || env.POS_ADMIN_PASSWORD || "").trim();
 }
 
 export function getConfiguredUsers(env) {
-  // Optional JSON map: {"nhung":{"pass":"...","role":"admin","name":"Nhung"}, ...}
   if (env.POS_USERS_JSON) {
     try {
       const parsed = JSON.parse(env.POS_USERS_JSON);

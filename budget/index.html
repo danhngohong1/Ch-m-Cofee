@@ -1293,7 +1293,7 @@
 
   @media (min-width: 900px) {
     .view-tabs {
-      max-width: 360px;
+      max-width: 560px;
       margin-top: 12px;
     }
     .cost-hero-grid {
@@ -1313,7 +1313,100 @@
     .cost-filter-row { width: 420px; grid-template-columns: minmax(0, 1fr) 150px; }
     .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .ing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .sheet.wide { max-width: 580px; }
+    .sheet.wide { max-width: 660px; }
+  }
+
+  /* 3-Size Recipe Line Grid (Ing + S + M + L + Delete) */
+  .rec-line-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) 56px 56px 56px 28px;
+    gap: 6px;
+    padding: 0 8px 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .rec-line-head span:not(:first-child) { text-align: center; }
+  .rec-line.sml {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) 56px 56px 56px 28px;
+    gap: 6px;
+    align-items: center;
+    background: var(--mist);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 6px 8px;
+  }
+  .rec-line.sml select { min-width: 0; width: 100%; height: 34px; font-size: 12.5px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--white); }
+  .rec-line.sml input.rl-q { width: 100%; height: 34px; text-align: center; font-size: 12.5px; font-weight: 600; padding: 0 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--white); }
+  @media (max-width: 520px) {
+    .rec-line-head, .rec-line.sml { grid-template-columns: minmax(0, 1.4fr) 46px 46px 46px 26px; gap: 4px; }
+    .rec-line.sml select { font-size: 11.5px; }
+    .rec-line.sml input.rl-q { font-size: 11.5px; }
+  }
+
+  /* Weekly Shift Schedule & Staff Management */
+  .shift-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .week-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .week-btn {
+    height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--mist); color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .week-btn.primary { background: var(--ocean); color: var(--white); border-color: var(--ocean); }
+  .week-range-lbl { font-size: 13.5px; font-weight: 700; color: var(--ocean); padding: 0 6px; }
+  .shift-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .shift-kpi {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  }
+  .shift-kpi.accent { background: var(--ocean); color: var(--white); border-color: var(--ocean); }
+  .shift-kpi .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.78; font-weight: 600; }
+  .shift-kpi .v { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .shift-grid-wrap {
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; margin-bottom: 16px;
+  }
+  .shift-table { width: 100%; min-width: 720px; border-collapse: collapse; table-layout: fixed; }
+  .shift-table th {
+    background: var(--mist); color: var(--ink); font-size: 11.5px; font-weight: 700;
+    padding: 10px 6px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: center;
+  }
+  .shift-table th.today-col { background: var(--matcha); color: var(--ocean); }
+  .shift-table th:first-child { width: 88px; }
+  .shift-table td {
+    border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 3px; text-align: center; height: 42px;
+  }
+  .shift-table td.hr-col {
+    background: var(--mist); font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap;
+  }
+  .shift-cell {
+    width: 100%; height: 36px; border-radius: 8px; border: 1px dashed rgba(11,79,138,0.18);
+    background: transparent; font-size: 11.5px; font-weight: 600; color: var(--muted);
+    cursor: pointer; transition: all 0.12s ease; display: flex; align-items: center; justify-content: center;
+    padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .shift-cell:hover { border-color: var(--ocean); background: rgba(11,79,138,0.06); color: var(--ocean); }
+  .shift-cell.taken {
+    border-style: solid; border-color: rgba(11,79,138,0.22); background: #E8F1F9; color: var(--ocean); font-weight: 700;
+  }
+  .shift-cell.mine {
+    border-style: solid; border-color: var(--ocean); background: var(--ocean); color: var(--white); font-weight: 700;
+  }
+  .shift-cell.locked { cursor: not-allowed; }
+  .payroll-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px;
+  }
+  .payroll-tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  .payroll-tbl th, .payroll-tbl td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  .payroll-tbl th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .payroll-tbl .num { text-align: right; }
+  .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .staff-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    display: flex; flex-direction: column; gap: 8px;
   }
 </style>
 </head>
@@ -1348,14 +1441,14 @@
     <div class="auth-err" id="budgetAuthErr"></div>
     <form id="budgetLoginForm" style="display:flex;flex-direction:column;gap:12px;">
       <div class="field">
-        <label for="bLoginUser">Tài khoản quản trị</label>
-        <input type="text" id="bLoginUser" placeholder="nhung hoặc duc" autocomplete="username" required />
+        <label for="bLoginUser">Tài khoản</label>
+        <input type="text" id="bLoginUser" placeholder="nhung, duc hoặc tài khoản nhân viên" autocomplete="username" required />
       </div>
       <div class="field">
         <label for="bLoginPass">Mật khẩu</label>
         <input type="password" id="bLoginPass" placeholder="Nhập mật khẩu..." autocomplete="current-password" required />
       </div>
-      <button type="submit" class="submit-sheet-btn" id="bLoginBtn">Đăng nhập quản trị</button>
+      <button type="submit" class="submit-sheet-btn" id="bLoginBtn">Đăng nhập Chạm Manage</button>
     </form>
   </div>
 </div>
@@ -1368,7 +1461,7 @@
         <svg viewBox="0 0 760 256" style="color:#111315" aria-label="Chạm Coffee & Tea">
           <use href="#cham-letters"/><circle cx="431" cy="220" r="22" fill="#0B4F8A"/>
         </svg>
-        <span class="brand-tag mono">QUỸ</span>
+        <span class="brand-tag mono" id="brandRoleTag">MANAGE</span>
       </div>
 
       <div class="top-actions">
@@ -1408,13 +1501,21 @@
     </div>
 
     <nav class="view-tabs" aria-label="Chuyển mục quản lý">
-      <button type="button" class="view-tab active" data-view="budget">
+      <button type="button" class="view-tab active admin-tab" data-view="budget">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         Sổ Quỹ
       </button>
-      <button type="button" class="view-tab" data-view="costing">
+      <button type="button" class="view-tab admin-tab" data-view="costing">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-        Giá Cost Món
+        Giá Cost
+      </button>
+      <button type="button" class="view-tab" data-view="shifts">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Lịch Trực
+      </button>
+      <button type="button" class="view-tab admin-tab" data-view="staff">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Nhân Sự
       </button>
     </nav>
   </header>
@@ -1607,6 +1708,68 @@
       <div class="ing-list" id="ingredientList"></div>
     </section>
   </main>
+
+  <!-- VIEW 3: WEEKLY HOURLY SHIFT REGISTRATION & PAYROLL HOURS -->
+  <main class="content hidden-view" id="shiftsView">
+    <div class="shift-kpi-row" id="shiftKpiRow"></div>
+
+    <div class="shift-toolbar">
+      <div class="week-nav">
+        <button type="button" class="week-btn" onclick="shiftChangeWeek(-7)">← Tuần trước</button>
+        <button type="button" class="week-btn primary" onclick="shiftGoToday()">Tuần này</button>
+        <button type="button" class="week-btn" onclick="shiftChangeWeek(7)">Tuần sau →</button>
+        <span class="week-range-lbl mono" id="shiftWeekRange">--</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label style="font-size:12px;font-weight:600;color:var(--muted);">Tháng tính giờ:</label>
+        <input type="month" id="shiftMonthPicker" style="height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--border);font-family:inherit;font-weight:600;" onchange="loadShiftsData()" />
+      </div>
+    </div>
+
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;" id="shiftRoleHint"></div>
+
+    <div class="shift-grid-wrap">
+      <table class="shift-table">
+        <thead id="shiftTableHead"></thead>
+        <tbody id="shiftTableBody"></tbody>
+      </table>
+    </div>
+
+    <section class="payroll-card hidden-view" id="adminPayrollCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div>
+          <h3 style="font-size:15px;font-weight:700;color:var(--ink);">Bảng tổng hợp giờ trực &amp; tính công nhân sự</h3>
+          <div style="font-size:12px;color:var(--muted);" id="payrollSubtitle">Tự động cộng theo từng ô giờ đã đăng ký</div>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="payroll-tbl">
+          <thead>
+            <tr>
+              <th>Nhân sự</th>
+              <th class="num">Giờ tuần đang xem</th>
+              <th class="num">Tổng giờ tháng</th>
+              <th class="num">Đơn giá / giờ</th>
+              <th class="num">Tạm tính công tháng</th>
+            </tr>
+          </thead>
+          <tbody id="payrollBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 4: ADMIN STAFF ACCOUNT MANAGEMENT (NHUNG / ĐỨC ONLY) -->
+  <main class="content hidden-view" id="staffView">
+    <div class="shift-toolbar">
+      <div>
+        <h2 style="font-size:16px;font-weight:700;color:var(--ink);">Quản lý tài khoản nhân viên</h2>
+        <div style="font-size:12px;color:var(--muted);">Tài khoản tạo tại đây dùng đăng nhập cả <strong>manage.cham.info.vn</strong> (đăng ký ca) &amp; <strong>menu.cham.info.vn</strong> (order món).</div>
+      </div>
+      <button type="button" class="week-btn primary" onclick="openStaffModal()">+ Tạo tài khoản nhân viên</button>
+    </div>
+    <div class="staff-grid" id="staffListBox"></div>
+  </main>
 </div>
 
 <!-- FIXED BOTTOM ACTION BAR -->
@@ -1728,16 +1891,33 @@
 
       <div class="field">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <label style="margin:0;">Công thức từ nguyên liệu</label>
+          <label style="margin:0;">Công thức nguyên liệu theo từng Size (S · M · L)</label>
           <button type="button" onclick="openIngredientModal('', true)" style="font-size:11.5px;font-weight:700;color:var(--ocean);">+ Tạo nguyên liệu mới</button>
+        </div>
+        <div class="rec-line-head">
+          <span>Nguyên liệu</span>
+          <span>Size S</span>
+          <span>Size M</span>
+          <span>Size L</span>
+          <span></span>
         </div>
         <div class="recipe-rows" id="recLinesBox"></div>
         <button type="button" class="add-line-btn" onclick="addRecipeLine()">+ Thêm dòng nguyên liệu</button>
       </div>
 
-      <div class="field">
-        <label for="recOverheadInput">+ Chi phí khác Size S (ly, nắp, ống hút, túi, đá...)</label>
-        <input type="text" inputmode="numeric" id="recOverheadInput" class="mono" placeholder="3,000" />
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <div class="field">
+          <label for="recOverheadInput">Chi phí ly S (360ml)</label>
+          <input type="text" inputmode="numeric" id="recOverheadInput" class="mono" placeholder="3,000" />
+        </div>
+        <div class="field">
+          <label for="recOverheadMInput">Chi phí ly M (500ml)</label>
+          <input type="text" inputmode="numeric" id="recOverheadMInput" class="mono" placeholder="3,300" />
+        </div>
+        <div class="field">
+          <label for="recOverheadLInput">Chi phí ly L (700ml)</label>
+          <input type="text" inputmode="numeric" id="recOverheadLInput" class="mono" placeholder="3,800" />
+        </div>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
@@ -1762,16 +1942,16 @@
 
       <div class="live-summary">
         <div>
-          <div class="ls-k">Tiền nguyên liệu</div>
-          <div class="ls-v mono" id="liveIngCost">0 ₫</div>
+          <div class="ls-k">TỔNG COST SIZE S</div>
+          <div class="ls-v hi mono" id="liveCostS">0 ₫</div>
         </div>
         <div>
-          <div class="ls-k">Chi phí khác</div>
-          <div class="ls-v mono" id="liveOhCost">0 ₫</div>
+          <div class="ls-k">TỔNG COST SIZE M</div>
+          <div class="ls-v hi mono" id="liveCostM">0 ₫</div>
         </div>
         <div>
-          <div class="ls-k">TỔNG COST / LY</div>
-          <div class="ls-v hi mono" id="liveTotalCost">0 ₫</div>
+          <div class="ls-k">TỔNG COST SIZE L</div>
+          <div class="ls-v hi mono" id="liveCostL">0 ₫</div>
         </div>
       </div>
 
@@ -1834,6 +2014,69 @@
         <strong class="mono" id="liveUnitPrice" style="font-size:15px;color:var(--ocean);">0 ₫ / ml</strong>
       </div>
       <button type="submit" class="submit-sheet-btn">Lưu nguyên liệu</button>
+    </form>
+  </div>
+</div>
+
+<!-- ADMIN SHIFT ASSIGN / EDIT MODAL (NHUNG / ĐỨC ONLY) -->
+<div class="sheet-backdrop" id="shiftAssignBackdrop" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 id="shiftAssignTitle">Sửa ca trực</h2>
+      <button type="button" class="sheet-close" onclick="closeShiftAssignModal()" aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="shiftAssignForm" style="display:flex;flex-direction:column;gap:12px;">
+      <input type="hidden" id="saDateInput" />
+      <input type="hidden" id="saHourInput" />
+      <div style="font-size:13px;color:var(--muted);" id="saSlotLabel"></div>
+      <div class="field">
+        <label for="saStaffSelect">Gán người trực khung giờ này</label>
+        <select id="saStaffSelect" required></select>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="submit" class="submit-sheet-btn" style="flex:1;">Lưu người trực</button>
+        <button type="button" id="saDeleteBtn" onclick="adminDeleteShiftSlot()" style="height:48px;padding:0 16px;border-radius:14px;border:1px solid #FCA5A5;background:#FEE2E2;color:#991B1B;font-weight:700;cursor:pointer;">Xóa trống</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ADMIN STAFF ACCOUNT MODAL (NHUNG / ĐỨC ONLY) -->
+<div class="sheet-backdrop" id="staffModalBackdrop" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h2 id="staffModalTitle">Tạo tài khoản nhân viên</h2>
+      <button type="button" class="sheet-close" onclick="closeStaffModal()" aria-label="Đóng">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <form id="staffForm" autocomplete="off" style="display:flex;flex-direction:column;gap:12px;">
+      <input type="hidden" id="stEditMode" value="0" />
+      <div class="two-col">
+        <div class="field">
+          <label for="stNameInput">Tên hiển thị (in lên lịch &amp; bill)</label>
+          <input type="text" id="stNameInput" placeholder="Ví dụ: Minh Anh" required />
+        </div>
+        <div class="field">
+          <label for="stUserInput">Tên đăng nhập (không dấu)</label>
+          <input type="text" id="stUserInput" placeholder="Ví dụ: minhanh" required />
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="stPassInput" id="stPassLabel">Mật khẩu (tối thiểu 4 ký tự)</label>
+          <input type="password" id="stPassInput" placeholder="Nhập mật khẩu..." />
+        </div>
+        <div class="field">
+          <label for="stRateInput">Lương / giờ (tùy chọn — tính công)</label>
+          <input type="text" inputmode="numeric" id="stRateInput" class="mono" placeholder="Ví dụ: 25,000" />
+        </div>
+      </div>
+      <button type="submit" class="submit-sheet-btn">Lưu tài khoản nhân viên</button>
     </form>
   </div>
 </div>
@@ -2423,17 +2666,31 @@
     return new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 }).format(v) + " đ";
   }
   function calcRecipeCost(rec) {
-    let ingCost = 0;
+    let ingCostS = 0, ingCostM = 0, ingCostL = 0;
     const missing = [];
     (rec.items || []).forEach(it => {
       const ing = getIng(it.ingId);
       if (!ing) return;
       const up = getUnitPrice(ing);
       if (up <= 0) missing.push(ing.name);
-      ingCost += up * (Number(it.qty) || 0);
+      const qS = Number(it.qty) || 0;
+      const qM = (it.qtyM !== undefined && it.qtyM !== "") ? (Number(it.qtyM) || 0) : qS * 1.35;
+      const qL = (it.qtyL !== undefined && it.qtyL !== "") ? (Number(it.qtyL) || 0) : qS * 1.75;
+      ingCostS += up * qS;
+      ingCostM += up * qM;
+      ingCostL += up * qL;
     });
     const overhead = Number(rec.overhead) || 0;
-    return { ingCost, overhead, totalCost: ingCost + overhead, missing };
+    const overheadM = (rec.overheadM !== undefined && rec.overheadM !== "") ? (Number(rec.overheadM) || 0) : (overhead ? overhead + 300 : 0);
+    const overheadL = (rec.overheadL !== undefined && rec.overheadL !== "") ? (Number(rec.overheadL) || 0) : (overhead ? overhead + 800 : 0);
+    return {
+      ingCost: ingCostS, ingCostM, ingCostL,
+      overhead, overheadM, overheadL,
+      totalCost: ingCostS + overhead,
+      totalCostM: ingCostM + overheadM,
+      totalCostL: ingCostL + overheadL,
+      missing
+    };
   }
 
   async function loadCostingData() {
@@ -2475,15 +2732,25 @@
     if (toastMsg) showToast(toastMsg);
   }
 
-  // View Switcher (Sổ Quỹ <-> Giá Cost Món)
+  // View Switcher (Sổ Quỹ <-> Giá Cost <-> Lịch Trực <-> Nhân Sự)
+  let currentAuthUser = null; // { user, name, role }
   function switchView(view) {
+    if (currentAuthUser && currentAuthUser.role !== "admin" && view !== "shifts") {
+      view = "shifts";
+    }
     activeView = view;
     document.querySelectorAll(".view-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
     document.getElementById("budgetView").classList.toggle("hidden-view", view !== "budget");
     document.getElementById("costingView").classList.toggle("hidden-view", view !== "costing");
+    document.getElementById("shiftsView").classList.toggle("hidden-view", view !== "shifts");
+    document.getElementById("staffView").classList.toggle("hidden-view", view !== "staff");
     document.querySelectorAll(".budget-only").forEach(el => el.classList.toggle("hidden-view", view !== "budget"));
     document.querySelectorAll(".costing-only").forEach(el => el.classList.toggle("hidden-view", view !== "costing"));
+    const dock = document.querySelector(".bottom-dock");
+    if (dock) dock.style.display = (view === "budget" || view === "costing") ? "" : "none";
     if (view === "costing") renderCosting();
+    if (view === "shifts") loadShiftsData();
+    if (view === "staff") loadStaffList();
   }
   document.querySelectorAll(".view-tab").forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
 
@@ -2579,15 +2846,18 @@
           const ing = getIng(it.ingId);
           if (!ing) return "";
           const isMiss = getUnitPrice(ing) <= 0;
-          return `<span class="ing-tag ${isMiss ? "missing" : ""}">${ing.name} <strong class="mono">${it.qty}${ing.unit}</strong></span>`;
+          const qStr = (it.qtyM !== undefined && it.qtyL !== undefined)
+            ? `${it.qty}/${it.qtyM}/${it.qtyL}${ing.unit}`
+            : `${it.qty}${ing.unit}`;
+          return `<span class="ing-tag ${isMiss ? "missing" : ""}">${ing.name} <strong class="mono">${qStr}</strong></span>`;
         }).join("");
         const noteHtml = r.note ? `<div style="font-size:11.5px;color:var(--muted);">${r.note.replace(/</g, "&lt;")}</div>` : "";
         const pS = Number(r.sellPrice) || 0;
         const pM = Number(r.sellPriceM) || (pS ? pS + 6000 : 0);
         const pL = Number(r.sellPriceL) || (pS ? pS + 12000 : 0);
-        const costS = c.totalCost;
-        const costM = Math.round(c.ingCost * 1.35 + (c.overhead ? c.overhead + 300 : 0));
-        const costL = Math.round(c.ingCost * 1.75 + (c.overhead ? c.overhead + 800 : 0));
+        const costS = Math.round(c.totalCost);
+        const costM = Math.round(c.totalCostM);
+        const costL = Math.round(c.totalCostL);
         const fmtK = (v) => v ? (Math.round(v / 100) / 10) + "K" : "--";
         const pctTag = (cost, price) => {
           if (!price) return `<span style="color:var(--muted);">--</span>`;
@@ -2700,15 +2970,17 @@
     }).join("");
   }
 
-  // ===== RECIPE MODAL =====
+  // ===== RECIPE MODAL (3 SIZES S / M / L) =====
   const recipeBackdrop = document.getElementById("recipeBackdrop");
   const recLinesBox = document.getElementById("recLinesBox");
   const recOverheadInput = document.getElementById("recOverheadInput");
+  const recOverheadMInput = document.getElementById("recOverheadMInput");
+  const recOverheadLInput = document.getElementById("recOverheadLInput");
   const recPriceInput = document.getElementById("recPriceInput");
   const recPriceMInput = document.getElementById("recPriceMInput");
   const recPriceLInput = document.getElementById("recPriceLInput");
 
-  [recOverheadInput, recPriceInput, recPriceMInput, recPriceLInput].forEach(inp => {
+  [recOverheadInput, recOverheadMInput, recOverheadLInput, recPriceInput, recPriceMInput, recPriceLInput].forEach(inp => {
     inp.addEventListener("input", () => {
       const n = parseAmount(inp.value);
       inp.value = n ? new Intl.NumberFormat("en-US").format(n) : "";
@@ -2724,47 +2996,59 @@
     }).join("");
   }
 
-  function addRecipeLine(ingId = "", qty = "") {
+  function addRecipeLine(ingId = "", qtyS = "", qtyM = "", qtyL = "") {
     const firstId = ingId || (costingState.ingredients[0] ? costingState.ingredients[0].id : "");
     const row = document.createElement("div");
-    row.className = "rec-line";
+    row.className = "rec-line sml";
+    const defM = (qtyM !== "" && qtyM !== undefined) ? qtyM : (qtyS !== "" ? Math.round(qtyS * 1.35 * 10) / 10 : "");
+    const defL = (qtyL !== "" && qtyL !== undefined) ? qtyL : (qtyS !== "" ? Math.round(qtyS * 1.75 * 10) / 10 : "");
     row.innerHTML = `
       <select class="rl-ing">${makeIngOptions(firstId)}</select>
-      <input type="number" step="any" min="0" class="rl-qty mono" placeholder="Lượng" value="${qty !== "" ? qty : ""}" />
-      <span class="rec-line-cost mono">0 đ</span>
-      <button type="button" class="mini-act del" aria-label="Xóa dòng">
+      <input type="number" step="any" min="0" class="rl-q rl-qty-s mono" placeholder="S" value="${qtyS !== "" ? qtyS : ""}" title="Định lượng Size S (360ml)" />
+      <input type="number" step="any" min="0" class="rl-q rl-qty-m mono" placeholder="M" value="${defM !== "" ? defM : ""}" title="Định lượng Size M (500ml)" />
+      <input type="number" step="any" min="0" class="rl-q rl-qty-l mono" placeholder="L" value="${defL !== "" ? defL : ""}" title="Định lượng Size L (700ml)" />
+      <button type="button" class="mini-act del" aria-label="Xóa dòng" style="width:26px;height:26px;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>`;
     row.querySelector(".rl-ing").addEventListener("change", updateLiveRecipeCost);
-    row.querySelector(".rl-qty").addEventListener("input", updateLiveRecipeCost);
+    row.querySelectorAll(".rl-q").forEach(el => el.addEventListener("input", updateLiveRecipeCost));
     row.querySelector(".del").addEventListener("click", () => { row.remove(); updateLiveRecipeCost(); });
     recLinesBox.appendChild(row);
     updateLiveRecipeCost();
   }
 
   function updateLiveRecipeCost() {
-    let ingCost = 0;
+    let ingS = 0, ingM = 0, ingL = 0;
     recLinesBox.querySelectorAll(".rec-line").forEach(row => {
       const ing = getIng(row.querySelector(".rl-ing").value);
-      const qty = parseFloat(row.querySelector(".rl-qty").value) || 0;
-      const lineAmt = ing ? getUnitPrice(ing) * qty : 0;
-      ingCost += lineAmt;
-      row.querySelector(".rec-line-cost").textContent = fmtVND(lineAmt).replace(" ₫", "đ");
+      const up = ing ? getUnitPrice(ing) : 0;
+      const qS = parseFloat(row.querySelector(".rl-qty-s").value) || 0;
+      const qM = parseFloat(row.querySelector(".rl-qty-m").value) || 0;
+      const qL = parseFloat(row.querySelector(".rl-qty-l").value) || 0;
+      ingS += up * qS;
+      ingM += up * qM;
+      ingL += up * qL;
     });
-    const oh = parseAmount(recOverheadInput.value);
-    document.getElementById("liveIngCost").textContent = fmtVND(ingCost);
-    document.getElementById("liveOhCost").textContent = "+" + fmtVND(oh);
-    document.getElementById("liveTotalCost").textContent = fmtVND(ingCost + oh);
+    const ohS = parseAmount(recOverheadInput.value);
+    const ohM = parseAmount(recOverheadMInput.value);
+    const ohL = parseAmount(recOverheadLInput.value);
+    document.getElementById("liveCostS").textContent = fmtVND(ingS + ohS);
+    document.getElementById("liveCostM").textContent = fmtVND(ingM + ohM);
+    document.getElementById("liveCostL").textContent = fmtVND(ingL + ohL);
   }
 
   function openRecipeModal(id = "") {
     const rec = id ? costingState.recipes.find(r => r.id === id) : null;
-    document.getElementById("recipeModalTitle").textContent = rec ? "Sửa công thức món" : "Thêm món mới & tính cost";
+    document.getElementById("recipeModalTitle").textContent = rec ? "Sửa công thức món (3 size S · M · L)" : "Thêm món mới & tính cost 3 size";
     document.getElementById("recIdInput").value = rec ? rec.id : "";
     document.getElementById("recNameInput").value = rec ? rec.name : "";
     document.getElementById("recGroupInput").value = rec ? rec.group : "Trà trái cây";
-    const oh = rec ? (rec.overhead || 0) : (costingState.defaultOverhead || 0);
-    recOverheadInput.value = oh ? new Intl.NumberFormat("en-US").format(oh) : "0";
+    const ohS = rec ? (Number(rec.overhead) || 0) : (costingState.defaultOverhead || 3000);
+    const ohM = rec && rec.overheadM !== undefined ? Number(rec.overheadM) : (ohS ? ohS + 300 : 3300);
+    const ohL = rec && rec.overheadL !== undefined ? Number(rec.overheadL) : (ohS ? ohS + 800 : 3800);
+    recOverheadInput.value  = ohS ? new Intl.NumberFormat("en-US").format(ohS) : "0";
+    recOverheadMInput.value = ohM ? new Intl.NumberFormat("en-US").format(ohM) : "0";
+    recOverheadLInput.value = ohL ? new Intl.NumberFormat("en-US").format(ohL) : "0";
     const pS = rec && rec.sellPrice ? rec.sellPrice : 0;
     const pM = rec && rec.sellPriceM ? rec.sellPriceM : (pS ? pS + 6000 : 0);
     const pL = rec && rec.sellPriceL ? rec.sellPriceL : (pS ? pS + 12000 : 0);
@@ -2774,7 +3058,7 @@
     document.getElementById("recNoteInput").value = rec ? (rec.note || "") : "";
     recLinesBox.innerHTML = "";
     if (rec && rec.items && rec.items.length) {
-      rec.items.forEach(it => addRecipeLine(it.ingId, it.qty));
+      rec.items.forEach(it => addRecipeLine(it.ingId, it.qty, it.qtyM !== undefined ? it.qtyM : "", it.qtyL !== undefined ? it.qtyL : ""));
     } else {
       addRecipeLine();
     }
@@ -2792,8 +3076,10 @@
     const items = [];
     recLinesBox.querySelectorAll(".rec-line").forEach(row => {
       const ingId = row.querySelector(".rl-ing").value;
-      const qty = parseFloat(row.querySelector(".rl-qty").value) || 0;
-      if (ingId && qty > 0) items.push({ ingId, qty });
+      const qty  = parseFloat(row.querySelector(".rl-qty-s").value) || 0;
+      const qtyM = parseFloat(row.querySelector(".rl-qty-m").value) || 0;
+      const qtyL = parseFloat(row.querySelector(".rl-qty-l").value) || 0;
+      if (ingId && (qty > 0 || qtyM > 0 || qtyL > 0)) items.push({ ingId, qty, qtyM, qtyL });
     });
     if (!items.length) { showToast("Hãy chọn ít nhất 1 nguyên liệu & định lượng"); return; }
     const obj = {
@@ -2801,6 +3087,8 @@
       name,
       group: document.getElementById("recGroupInput").value,
       overhead: parseAmount(recOverheadInput.value),
+      overheadM: parseAmount(recOverheadMInput.value),
+      overheadL: parseAmount(recOverheadLInput.value),
       sellPrice: parseAmount(recPriceInput.value),
       sellPriceM: parseAmount(recPriceMInput.value),
       sellPriceL: parseAmount(recPriceLInput.value),
@@ -2811,7 +3099,7 @@
     if (idx >= 0) costingState.recipes[idx] = obj;
     else costingState.recipes.unshift(obj);
     closeRecipeModal();
-    await saveCostingData(idx >= 0 ? `Đã cập nhật món ${name}` : `Đã thêm món ${name}`);
+    await saveCostingData(idx >= 0 ? `Đã cập nhật công thức 3 size ${name}` : `Đã thêm món ${name}`);
   });
 
   function duplicateRecipe(id) {
@@ -2928,7 +3216,324 @@
     await saveCostingData(`Đã lưu giá 3 size ${rec.name}: S ${fmtVND(vS)} · M ${fmtVND(vM)} · L ${fmtVND(vL)}`);
   }
 
-  // ===== PRIVATE ADMIN AUTH GATE FOR BUDGET.CHAM.INFO.VN =====
+  // ===== WEEKLY HOURLY SHIFTS & STAFF ACCOUNTS (MANAGE.CHAM.INFO.VN) =====
+  const SHIFT_HOURS = [7,8,9,10,11,12,13,14,15,16,17,18,19,20,21];
+  const DAY_NAMES = ["T2","T3","T4","T5","T6","T7","CN"];
+  let shiftWeekStart = "";
+  let shiftsCache = { weekShifts: [], payroll: [], staffList: [], myWeekHours: 0, myMonthHours: 0 };
+  let staffAccounts = [];
+
+  function getMondayISO(dateObj = new Date()) {
+    const d = new Date(dateObj.getTime() - dateObj.getTimezoneOffset() * 60000);
+    const day = d.getUTCDay();
+    const diff = day === 0 ? -6 : 1 - day;
+    d.setUTCDate(d.getUTCDate() + diff);
+    return d.toISOString().slice(0, 10);
+  }
+  function addDaysISO(iso, days) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + days));
+    return dt.toISOString().slice(0, 10);
+  }
+  function fmtShortDM(iso) {
+    const [, m, d] = iso.split("-");
+    return `${d}/${m}`;
+  }
+
+  function initShiftDates() {
+    if (!shiftWeekStart) shiftWeekStart = getMondayISO();
+    const mp = document.getElementById("shiftMonthPicker");
+    if (mp && !mp.value) mp.value = shiftWeekStart.slice(0, 7);
+  }
+  function shiftChangeWeek(delta) {
+    initShiftDates();
+    shiftWeekStart = addDaysISO(shiftWeekStart, delta);
+    loadShiftsData();
+  }
+  function shiftGoToday() {
+    shiftWeekStart = getMondayISO();
+    const mp = document.getElementById("shiftMonthPicker");
+    if (mp) mp.value = shiftWeekStart.slice(0, 7);
+    loadShiftsData();
+  }
+
+  async function loadShiftsData() {
+    initShiftDates();
+    const month = document.getElementById("shiftMonthPicker").value || shiftWeekStart.slice(0, 7);
+    const weekEnd = addDaysISO(shiftWeekStart, 6);
+    document.getElementById("shiftWeekRange").textContent = `${fmtShortDM(shiftWeekStart)} → ${fmtShortDM(weekEnd)}`;
+    try {
+      const res = await fetch(`/api/shifts?weekStart=${encodeURIComponent(shiftWeekStart)}&month=${encodeURIComponent(month)}`, { cache: "no-store" });
+      if (res.ok) {
+        shiftsCache = await res.json();
+      }
+    } catch (_) {}
+    renderShiftsView();
+  }
+
+  function renderShiftsView() {
+    const isAdmin = !currentAuthUser || currentAuthUser.role === "admin";
+    const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const slotMap = new Map();
+    (shiftsCache.weekShifts || []).forEach(s => slotMap.set(`${s.shift_date}_${s.shift_hour}`, s));
+
+    // KPI Cards
+    const kpiBox = document.getElementById("shiftKpiRow");
+    if (!isAdmin) {
+      kpiBox.innerHTML = `
+        <div class="shift-kpi accent">
+          <div class="k">Nhân viên đang đăng nhập</div>
+          <div class="v">${(currentAuthUser?.name || "").replace(/</g, "&lt;")}</div>
+        </div>
+        <div class="shift-kpi">
+          <div class="k">Giờ trực tuần đang xem</div>
+          <div class="v mono" style="color:var(--ocean);">${shiftsCache.myWeekHours || 0} giờ</div>
+        </div>
+        <div class="shift-kpi">
+          <div class="k">Tổng giờ làm tháng ${document.getElementById("shiftMonthPicker").value || ""}</div>
+          <div class="v mono" style="color:var(--ocean);">${shiftsCache.myMonthHours || 0} giờ</div>
+        </div>`;
+      document.getElementById("shiftRoleHint").innerHTML =
+        `Bấm vào <strong>ô trống</strong> để đăng ký ca trực của bạn. Ô đã đăng ký sẽ được khóa — nếu cần đổi/xóa vui lòng báo <strong>Nhung hoặc Đức</strong>.`;
+    } else {
+      const totalWeekHrs = (shiftsCache.payroll || []).reduce((s, r) => s + Number(r.weekHours || 0), 0);
+      const totalMonthHrs = (shiftsCache.payroll || []).reduce((s, r) => s + Number(r.monthHours || 0), 0);
+      const totalPay = (shiftsCache.payroll || []).reduce((s, r) => s + (Number(r.monthHours || 0) * Number(r.hourly_rate || 0)), 0);
+      kpiBox.innerHTML = `
+        <div class="shift-kpi accent">
+          <div class="k">Tổng giờ trực tuần này</div>
+          <div class="v mono">${totalWeekHrs} giờ</div>
+        </div>
+        <div class="shift-kpi">
+          <div class="k">Tổng giờ tháng ${document.getElementById("shiftMonthPicker").value || ""}</div>
+          <div class="v mono" style="color:var(--ocean);">${totalMonthHrs} giờ</div>
+        </div>
+        <div class="shift-kpi">
+          <div class="k">Tạm tính công nhân sự (tháng)</div>
+          <div class="v mono" style="color:var(--ocean);">${fmtVND(totalPay)}</div>
+        </div>`;
+      document.getElementById("shiftRoleHint").innerHTML =
+        `Chế độ Quản trị (<strong>${currentAuthUser?.name || "Admin"}</strong>): Bấm vào <strong>bất kỳ ô nào</strong> để gán người trực, đổi ca hoặc xóa trống.`;
+    }
+
+    // Table Header
+    const days = [];
+    for (let i = 0; i < 7; i++) days.push(addDaysISO(shiftWeekStart, i));
+    document.getElementById("shiftTableHead").innerHTML = `<tr>
+      <th>Khung giờ</th>
+      ${days.map((d, i) => `<th class="${d === todayStr ? "today-col" : ""}">${DAY_NAMES[i]}<br/><span class="mono" style="font-weight:600;font-size:10.5px;">${fmtShortDM(d)}</span></th>`).join("")}
+    </tr>`;
+
+    // Table Body (07:00 -> 22:00)
+    document.getElementById("shiftTableBody").innerHTML = SHIFT_HOURS.map(hr => {
+      const hrLbl = `${String(hr).padStart(2, "0")}:00–${String(hr + 1).padStart(2, "0")}:00`;
+      const cells = days.map(d => {
+        const slot = slotMap.get(`${d}_${hr}`);
+        if (!slot) {
+          return `<td><button type="button" class="shift-cell" onclick="onShiftCellClick('${d}',${hr})">+</button></td>`;
+        }
+        const isMine = currentAuthUser && slot.username === currentAuthUser.username;
+        const cls = `shift-cell ${isMine ? "mine" : "taken"} ${!isAdmin ? "locked" : ""}`;
+        const safeStaff = String(slot.staff_name || slot.username).replace(/</g, "&lt;");
+        return `<td><button type="button" class="${cls}" onclick="onShiftCellClick('${d}',${hr})" title="${safeStaff} (${hrLbl})">${safeStaff}</button></td>`;
+      }).join("");
+      return `<tr><td class="hr-col mono">${hrLbl}</td>${cells}</tr>`;
+    }).join("");
+
+    // Admin Payroll Table
+    const payCard = document.getElementById("adminPayrollCard");
+    payCard.classList.toggle("hidden-view", !isAdmin);
+    if (isAdmin) {
+      const rows = (shiftsCache.payroll || []).filter(r => r.weekHours > 0 || r.monthHours > 0 || (r.username !== "nhung" && r.username !== "duc"));
+      document.getElementById("payrollSubtitle").textContent =
+        `Tuần ${fmtShortDM(shiftWeekStart)} → ${fmtShortDM(addDaysISO(shiftWeekStart, 6))} · Tháng ${document.getElementById("shiftMonthPicker").value || ""}`;
+      document.getElementById("payrollBody").innerHTML = rows.length
+        ? rows.map(r => {
+            const est = (Number(r.monthHours) || 0) * (Number(r.hourly_rate) || 0);
+            return `<tr>
+              <td><strong>${String(r.name).replace(/</g, "&lt;")}</strong> <span class="mono" style="font-size:11px;color:var(--muted);">@${r.username}</span></td>
+              <td class="num mono"><strong>${r.weekHours}h</strong></td>
+              <td class="num mono" style="color:var(--ocean);font-weight:700;">${r.monthHours}h</td>
+              <td class="num mono">${r.hourly_rate ? fmtVND(r.hourly_rate) : "—"}</td>
+              <td class="num mono" style="font-weight:700;">${est ? fmtVND(est) : "—"}</td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;">Chưa có dữ liệu đăng ký ca trực.</td></tr>`;
+    }
+  }
+
+  async function onShiftCellClick(dateStr, hr) {
+    const isAdmin = !currentAuthUser || currentAuthUser.role === "admin";
+    const existing = (shiftsCache.weekShifts || []).find(s => s.shift_date === dateStr && Number(s.shift_hour) === hr);
+    const hrLbl = `${String(hr).padStart(2, "0")}:00 – ${String(hr + 1).padStart(2, "0")}:00`;
+
+    if (!isAdmin) {
+      if (existing) {
+        showToast(`Ô ${hrLbl} đã có ${existing.staff_name} đăng ký (chỉ Nhung/Đức được sửa/xóa).`);
+        return;
+      }
+      if (!confirm(`Đăng ký ca trực ${hrLbl} ngày ${fmtShortDM(dateStr)} cho ${currentAuthUser.name}?`)) return;
+      const res = await fetch("/api/shifts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ shift_date: dateStr, shift_hour: hr }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { showToast(data.error || "Không thể đăng ký ô giờ này"); return; }
+      showToast(`Đã đăng ký ca ${hrLbl} (${fmtShortDM(dateStr)})`);
+      await loadShiftsData();
+      return;
+    }
+
+    // Admin: open assign/edit/delete modal
+    document.getElementById("saDateInput").value = dateStr;
+    document.getElementById("saHourInput").value = hr;
+    document.getElementById("saSlotLabel").innerHTML =
+      `Ngày <strong>${fmtShortDM(dateStr)}</strong> · Khung giờ <strong class="mono">${hrLbl}</strong>` +
+      (existing ? ` · Hiện tại: <strong>${existing.staff_name}</strong>` : " · Đang trống");
+    const opts = [
+      { username: "nhung", name: "Nhung (Quản lý)" },
+      { username: "duc", name: "Đức (Quản lý)" },
+      ...(shiftsCache.staffList || []).map(s => ({ username: s.username, name: s.name })),
+    ];
+    const sel = document.getElementById("saStaffSelect");
+    sel.innerHTML = opts.map(o => `<option value="${o.username}" data-name="${o.name.replace(/ \(Quản lý\)/, "")}">${o.name} (@${o.username})</option>`).join("");
+    if (existing) sel.value = existing.username;
+    document.getElementById("saDeleteBtn").style.display = existing ? "" : "none";
+    document.getElementById("shiftAssignBackdrop").classList.add("open");
+  }
+
+  function closeShiftAssignModal() { document.getElementById("shiftAssignBackdrop").classList.remove("open"); }
+  document.getElementById("shiftAssignBackdrop").addEventListener("click", e => { if (e.target.id === "shiftAssignBackdrop") closeShiftAssignModal(); });
+
+  document.getElementById("shiftAssignForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const shift_date = document.getElementById("saDateInput").value;
+    const shift_hour = parseInt(document.getElementById("saHourInput").value, 10);
+    const sel = document.getElementById("saStaffSelect");
+    const username = sel.value;
+    const staff_name = sel.options[sel.selectedIndex]?.dataset?.name || username;
+    const res = await fetch("/api/shifts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ shift_date, shift_hour, username, staff_name }),
+    });
+    if (res.ok) {
+      closeShiftAssignModal();
+      showToast(`Đã gán ${staff_name} vào khung ${String(shift_hour).padStart(2, "0")}:00`);
+      await loadShiftsData();
+    } else {
+      const d = await res.json().catch(() => ({}));
+      showToast(d.error || "Lỗi cập nhật ca trực");
+    }
+  });
+
+  async function adminDeleteShiftSlot() {
+    const shift_date = document.getElementById("saDateInput").value;
+    const shift_hour = document.getElementById("saHourInput").value;
+    const res = await fetch(`/api/shifts?date=${encodeURIComponent(shift_date)}&hour=${encodeURIComponent(shift_hour)}`, { method: "DELETE" });
+    if (res.ok) {
+      closeShiftAssignModal();
+      showToast("Đã xóa trống khung giờ");
+      await loadShiftsData();
+    } else {
+      showToast("Lỗi xóa khung giờ");
+    }
+  }
+
+  // ===== ADMIN STAFF ACCOUNT MANAGEMENT (/api/staff) =====
+  async function loadStaffList() {
+    try {
+      const res = await fetch("/api/staff", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        staffAccounts = data.staff || [];
+      }
+    } catch (_) {}
+    const box = document.getElementById("staffListBox");
+    if (!staffAccounts.length) {
+      box.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Chưa có tài khoản nhân viên nào.<br/>Bấm <strong>+ Tạo tài khoản nhân viên</strong> để cấp tài khoản cho các bạn vào đăng ký ca &amp; order món.</div>`;
+      return;
+    }
+    box.innerHTML = staffAccounts.map(st => `
+      <div class="staff-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <div style="font-size:15px;font-weight:700;color:var(--ink);">${String(st.name).replace(/</g, "&lt;")}</div>
+            <div class="mono" style="font-size:12px;color:var(--ocean);margin-top:2px;">@${st.username}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="mini-act" onclick="openStaffModal('${st.username}')" title="Sửa / Đổi mật khẩu">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button type="button" class="mini-act del" onclick="deleteStaffAccount('${st.username}')" title="Xóa tài khoản">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+          <span>Lương/giờ: <strong class="mono" style="color:var(--ink);">${st.hourly_rate ? fmtVND(st.hourly_rate) : "Chưa đặt"}</strong></span>
+          <span style="color:#15803d;font-weight:600;">Dùng được Manage + Menu</span>
+        </div>
+      </div>`).join("");
+  }
+
+  const stRateInput = document.getElementById("stRateInput");
+  stRateInput.addEventListener("input", () => {
+    const n = parseAmount(stRateInput.value);
+    stRateInput.value = n ? new Intl.NumberFormat("en-US").format(n) : "";
+  });
+
+  function openStaffModal(username = "") {
+    const st = username ? staffAccounts.find(s => s.username === username) : null;
+    document.getElementById("staffModalTitle").textContent = st ? `Sửa tài khoản @${st.username}` : "Tạo tài khoản nhân viên mới";
+    document.getElementById("stEditMode").value = st ? "1" : "0";
+    document.getElementById("stNameInput").value = st ? st.name : "";
+    const uInp = document.getElementById("stUserInput");
+    uInp.value = st ? st.username : "";
+    uInp.readOnly = Boolean(st);
+    document.getElementById("stPassInput").value = "";
+    document.getElementById("stPassInput").required = !st;
+    document.getElementById("stPassLabel").textContent = st ? "Mật khẩu mới (để trống nếu giữ nguyên)" : "Mật khẩu (tối thiểu 4 ký tự)";
+    stRateInput.value = (st && st.hourly_rate) ? new Intl.NumberFormat("en-US").format(st.hourly_rate) : "";
+    document.getElementById("staffModalBackdrop").classList.add("open");
+    setTimeout(() => document.getElementById("stNameInput").focus(), 100);
+  }
+  function closeStaffModal() { document.getElementById("staffModalBackdrop").classList.remove("open"); }
+  document.getElementById("staffModalBackdrop").addEventListener("click", e => { if (e.target.id === "staffModalBackdrop") closeStaffModal(); });
+
+  document.getElementById("staffForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = {
+      name: document.getElementById("stNameInput").value.trim(),
+      username: document.getElementById("stUserInput").value.trim(),
+      password: document.getElementById("stPassInput").value,
+      hourly_rate: parseAmount(stRateInput.value),
+    };
+    const res = await fetch("/api/staff", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { showToast(data.error || "Lỗi lưu tài khoản nhân viên"); return; }
+    closeStaffModal();
+    showToast(`Đã lưu tài khoản ${data.name} (@${data.username})`);
+    await loadStaffList();
+  });
+
+  async function deleteStaffAccount(username) {
+    if (!confirm(`Xóa tài khoản nhân viên @${username}? Nhân viên này sẽ không đăng nhập được Manage & Menu nữa.`)) return;
+    const res = await fetch(`/api/staff?username=${encodeURIComponent(username)}`, { method: "DELETE" });
+    if (res.ok) {
+      showToast(`Đã xóa tài khoản @${username}`);
+      await loadStaffList();
+    } else {
+      showToast("Lỗi xóa tài khoản");
+    }
+  }
+
+  // ===== AUTH GATE FOR MANAGE.CHAM.INFO.VN (ADMIN + STAFF RBAC) =====
   const budgetLoginView = document.getElementById("budgetLoginView");
   const budgetAuthErr = document.getElementById("budgetAuthErr");
   const budgetLogoutBtn = document.getElementById("budgetLogoutBtn");
@@ -2938,29 +3543,45 @@
     budgetAuthErr.classList.toggle("show", Boolean(msg));
   }
 
+  async function applyRoleSession(data) {
+    currentAuthUser = { user: data.user, username: data.user, name: data.name || data.user, role: data.role || "staff" };
+    const isAdmin = currentAuthUser.role === "admin";
+    budgetLoginView.classList.add("hidden-view");
+    budgetLogoutBtn.classList.remove("hidden-view");
+    document.getElementById("brandRoleTag").textContent = isAdmin ? "MANAGE" : "CA TRỰC";
+    document.querySelectorAll(".admin-tab").forEach(el => el.classList.toggle("hidden-view", !isAdmin));
+    const exportBtn = document.getElementById("exportCsvBtn");
+    if (exportBtn) exportBtn.classList.toggle("hidden-view", !isAdmin);
+    if (!isAdmin) {
+      switchView("shifts");
+      document.getElementById("syncDot").classList.add("ok");
+      document.getElementById("syncText").textContent = currentAuthUser.name;
+    } else {
+      await loadAllData();
+      if (location.hash === "#costing") switchView("costing");
+      else if (location.hash === "#shifts") switchView("shifts");
+      else if (location.hash === "#staff") switchView("staff");
+      else switchView("budget");
+    }
+  }
+
   async function checkBudgetAuthAndLoad() {
     try {
       const res = await fetch("/api/pos/auth", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         if (data.configured) {
-          if (data.authenticated && data.role === "admin") {
-            budgetLoginView.classList.add("hidden-view");
-            budgetLogoutBtn.classList.remove("hidden-view");
-            await loadAllData();
+          if (data.authenticated) {
+            await applyRoleSession(data);
             return;
           }
-          // Auth is enabled on Cloudflare -> require Admin login
           budgetLoginView.classList.remove("hidden-view");
           budgetLogoutBtn.classList.add("hidden-view");
-          if (data.authenticated && data.role !== "admin") {
-            showBudgetAuthErr("Tài khoản nhân viên không có quyền xem Sổ Quỹ. Vui lòng đăng nhập tài khoản quản trị (nhung / duc).");
-          }
           return;
         }
       }
     } catch (_) {}
-    // Local file preview or auth not configured yet -> load normally
+    // Local preview fallback
     budgetLoginView.classList.add("hidden-view");
     await loadAllData();
   }
@@ -2981,25 +3602,21 @@
       const data = await res.json();
       if (!res.ok) {
         showBudgetAuthErr(data.error || "Sai tài khoản hoặc mật khẩu.");
-      } else if (data.role !== "admin") {
-        await fetch("/api/pos/auth", { method: "DELETE" });
-        showBudgetAuthErr("Chỉ tài khoản quản trị (nhung, duc) mới được truy cập Sổ Quỹ & Giá Cost.");
       } else {
-        budgetLoginView.classList.add("hidden-view");
-        budgetLogoutBtn.classList.remove("hidden-view");
         document.getElementById("bLoginPass").value = "";
-        await loadAllData();
+        await applyRoleSession(data);
         showToast(`Xin chào ${data.name}!`);
       }
     } catch (_) {
       showBudgetAuthErr("Không kết nối được máy chủ xác thực.");
     } finally {
-      btn.disabled = false; btn.textContent = "Đăng nhập quản trị";
+      btn.disabled = false; btn.textContent = "Đăng nhập Chạm Manage";
     }
   });
 
   async function budgetLogout() {
     try { await fetch("/api/pos/auth", { method: "DELETE" }); } catch (_) {}
+    currentAuthUser = null;
     budgetLoginView.classList.remove("hidden-view");
     budgetLogoutBtn.classList.add("hidden-view");
   }
@@ -3022,8 +3639,15 @@
 
   const _origLoadData = loadData;
   async function loadAllData(notify = false) {
+    if (currentAuthUser && currentAuthUser.role !== "admin") {
+      await loadShiftsData();
+      if (notify) showToast("Đã cập nhật lịch trực mới nhất");
+      return;
+    }
     await _origLoadData(notify);
     await Promise.all([loadCostingData(), loadPosOrders()]);
+    if (activeView === "shifts") await loadShiftsData();
+    if (activeView === "staff") await loadStaffList();
   }
 
   window.deleteTransaction = deleteTransaction;
@@ -3038,7 +3662,15 @@
   window.deleteIngredient = deleteIngredient;
   window.quickSaveSellPrice = quickSaveSellPrice;
   window.budgetLogout = budgetLogout;
-  if (location.hash === "#costing") switchView("costing");
+  window.shiftChangeWeek = shiftChangeWeek;
+  window.shiftGoToday = shiftGoToday;
+  window.loadShiftsData = loadShiftsData;
+  window.onShiftCellClick = onShiftCellClick;
+  window.closeShiftAssignModal = closeShiftAssignModal;
+  window.adminDeleteShiftSlot = adminDeleteShiftSlot;
+  window.openStaffModal = openStaffModal;
+  window.closeStaffModal = closeStaffModal;
+  window.deleteStaffAccount = deleteStaffAccount;
   checkBudgetAuthAndLoad();
 </script>
 </body>
