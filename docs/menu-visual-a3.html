@@ -307,6 +307,13 @@
       justify-items: center;
     }
 
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      justify-items: center;
+    }
+
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -419,21 +426,22 @@
     /* Price Pill — inspired by the reference menu's iconic pill */
     .price-pill {
       position: absolute;
-      right: 2px;
-      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 8px;
       background: var(--ocean);
       color: var(--white);
       font-family: 'Cham Optima', serif;
-      font-size: 15.5px;
+      font-size: 13px;
       font-weight: 400;
-      -webkit-text-stroke: 0.35px var(--white);
+      -webkit-text-stroke: 0.3px var(--white);
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-      padding: 4px 11px;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
       border-radius: 7px;
       box-shadow: 0 3px 10px rgba(11, 79, 138, 0.30);
-      line-height: 1.2;
-      min-width: 56px;
+      line-height: 1.15;
+      white-space: nowrap;
       text-align: center;
     }
 
@@ -724,6 +732,10 @@
             <span class="contact-label">Giờ mở cửa</span>
             <span class="contact-val dark">07:00 – 22:00</span>
           </div>
+          <div class="contact-item" style="grid-column:1/-1;">
+            <span class="contact-label">Địa chỉ quán</span>
+            <span class="contact-val dark">31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5</span>
+          </div>
           <div class="contact-item">
             <span class="contact-label">Website</span>
             <span class="contact-val dark">cham.info.vn</span>
@@ -735,18 +747,18 @@
         </div>
       </div>
 
-      <!-- Right: CHẠM CÀ PHÊ (4 drinks) -->
+      <!-- Right: CHẠM CÀ PHÊ (3 drinks — chuẩn menu mới) -->
       <div class="top-group">
         <div class="section-head">
           <h2 class="section-title">CHẠM CÀ PHÊ</h2>
-          <span class="section-note">Cà phê Đắk Lắk nguyên bản</span>
+          <span class="section-note">Cà phê Đắk Lắk nguyên bản · Giá S / M / L</span>
           <div class="section-rule"></div>
         </div>
-        <div class="grid-4">
+        <div class="grid-3">
           <article class="drink-card">
             <div class="cup-frame">
               <img src="../assets/menu-cups/coffee-den-da.png" alt="Coffee Đen Đá" />
-              <div class="price-pill" contenteditable="true">18K</div>
+              <div class="price-pill" contenteditable="true">18 / 22 / 26K</div>
             </div>
             <h3 class="drink-name" contenteditable="true">Coffee Đen Đá</h3>
             <p class="drink-desc">Cà phê Đắk Lắk nguyên bản</p>
@@ -756,7 +768,7 @@
             <div class="cup-frame">
               <img src="../assets/menu-cups/coffee-sua-da.png" alt="Coffee Sữa Đá" />
               <span class="cup-tag">Best</span>
-              <div class="price-pill" contenteditable="true">20K</div>
+              <div class="price-pill" contenteditable="true">20 / 25 / 30K</div>
             </div>
             <h3 class="drink-name" contenteditable="true">Coffee Sữa Đá</h3>
             <p class="drink-desc">Đậm vị phin &amp; sữa đặc béo</p>
@@ -765,20 +777,11 @@
           <article class="drink-card">
             <div class="cup-frame">
               <img src="../assets/menu-cups/bac-xiu.png" alt="Bạc Xỉu" />
-              <div class="price-pill" contenteditable="true">22K</div>
+              <span class="cup-tag">Signature</span>
+              <div class="price-pill" contenteditable="true">22 / 28 / 34K</div>
             </div>
             <h3 class="drink-name" contenteditable="true">Bạc Xỉu</h3>
             <p class="drink-desc">3 tầng sữa béo dịu &amp; phin thơm</p>
-          </article>
-
-          <article class="drink-card">
-            <div class="cup-frame">
-              <img src="../assets/menu-cups/coffee-kem-muoi.png" alt="Coffee Kem Muối" />
-              <span class="cup-tag">Signature</span>
-              <div class="price-pill" contenteditable="true">25K</div>
-            </div>
-            <h3 class="drink-name" contenteditable="true">Coffee Kem Muối</h3>
-            <p class="drink-desc">Kem muối mặn béo &amp; cà phê đậm</p>
           </article>
         </div>
       </div>
@@ -799,7 +802,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-dao.png" alt="Trà đào" />
-                <div class="price-pill" contenteditable="true">28K</div>
+                <div class="price-pill" contenteditable="true">28 / 34 / 40K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà đào</h3>
               <p class="drink-desc">Trà ủ thanh mát &amp; đào giòn</p>
@@ -809,7 +812,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-buoi.png" alt="Trà bưởi" />
                 <span class="cup-tag">Best</span>
-                <div class="price-pill" contenteditable="true">28K</div>
+                <div class="price-pill" contenteditable="true">28 / 34 / 40K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà bưởi</h3>
               <p class="drink-desc">Tép bưởi hồng tươi &amp; hương thảo</p>
@@ -818,7 +821,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-dau.png" alt="Trà dâu" />
-                <div class="price-pill" contenteditable="true">28K</div>
+                <div class="price-pill" contenteditable="true">28 / 34 / 40K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà dâu</h3>
               <p class="drink-desc">Dâu tươi ngâm &amp; cốt trà thanh</p>
@@ -827,7 +830,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-nhan.png" alt="Trà nhãn" />
-                <div class="price-pill" contenteditable="true">28K</div>
+                <div class="price-pill" contenteditable="true">28 / 34 / 40K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà nhãn</h3>
               <p class="drink-desc">Nhãn ngọt thanh, hậu trà dịu</p>
@@ -837,7 +840,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-vai-hoa-hong.png" alt="Trà vải hoa hồng" />
                 <span class="cup-tag">Signature</span>
-                <div class="price-pill" contenteditable="true">28K</div>
+                <div class="price-pill" contenteditable="true">28 / 34 / 40K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà vải hoa hồng</h3>
               <p class="drink-desc">Vải mọng nước &amp; hoa hồng khô</p>
@@ -857,7 +860,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/matcha-latte.png" alt="Matcha latte" />
                 <span class="cup-tag">Signature</span>
-                <div class="price-pill" contenteditable="true">45K</div>
+                <div class="price-pill" contenteditable="true">45 / 52 / 60K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Matcha latte</h3>
               <p class="drink-desc">Matcha Uji chuẩn vị &amp; sữa tươi</p>
@@ -866,7 +869,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/matcha-chuoi.png" alt="Matcha latte chuối" />
-                <div class="price-pill" contenteditable="true">45K</div>
+                <div class="price-pill" contenteditable="true">45 / 54 / 62K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Matcha latte chuối</h3>
               <p class="drink-desc">2 tầng Matcha Uji &amp; sữa chuối</p>
@@ -891,7 +894,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/hong-tra-sua.png" alt="Hồng trà sữa" />
                 <span class="cup-tag">Best</span>
-                <div class="price-pill" contenteditable="true">30K</div>
+                <div class="price-pill" contenteditable="true">30 / 36 / 42K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Hồng trà sữa</h3>
               <p class="drink-desc">Cốt hồng trà ủ mới, thơm ngậy</p>
@@ -900,7 +903,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-sua-chuoi.png" alt="Trà sữa chuối" />
-                <div class="price-pill" contenteditable="true">30K</div>
+                <div class="price-pill" contenteditable="true">30 / 36 / 42K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà sữa chuối</h3>
               <p class="drink-desc">Trà sữa thanh dịu hòa vị chuối</p>
@@ -919,7 +922,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/sua-chuoi.png" alt="Sữa chuối" />
-                <div class="price-pill" contenteditable="true">32K</div>
+                <div class="price-pill" contenteditable="true">35 / 42 / 48K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Sữa chuối</h3>
               <p class="drink-desc">Sữa tươi béo nhẹ &amp; chuối thơm</p>
@@ -929,7 +932,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/sua-tuoi-bo.png" alt="Sữa tươi bơ" />
                 <span class="cup-tag">Best</span>
-                <div class="price-pill" contenteditable="true">32K</div>
+                <div class="price-pill" contenteditable="true">35 / 42 / 48K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Sữa tươi bơ</h3>
               <p class="drink-desc">Bơ sáp sánh mịn &amp; sữa tươi lạnh</p>
@@ -938,7 +941,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/sua-tuoi-cacao.png" alt="Sữa tươi cacao" />
-                <div class="price-pill" contenteditable="true">32K</div>
+                <div class="price-pill" contenteditable="true">35 / 42 / 48K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Sữa tươi cacao</h3>
               <p class="drink-desc">Cacao nguyên chất đậm vị &amp; sữa</p>
@@ -947,7 +950,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/sua-tuoi-oreo-pho-mai.png" alt="Sữa tươi oreo phô mai dằm" />
-                <div class="price-pill" contenteditable="true">32K</div>
+                <div class="price-pill" contenteditable="true">35 / 42 / 48K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Sữa tươi oreo phô mai</h3>
               <p class="drink-desc">Oreo vụn giòn &amp; phô mai dằm béo</p>
@@ -977,7 +980,7 @@
 
     <!-- ================= FOOTER BAR: SIZE & TOPPING ================= -->
     <footer class="footer-bar">
-      <div class="size-pill" contenteditable="true">SIZE M : 500ml &nbsp;|&nbsp; SIZE L : 700ml</div>
+      <div class="size-pill" contenteditable="true">SIZE S: 360ml &nbsp;|&nbsp; M: 500ml &nbsp;|&nbsp; L: 700ml</div>
 
       <div class="topping-zone">
         <div class="topping-title">TOPPING</div>
@@ -986,7 +989,7 @@
           <span class="topping-chip"><span class="topping-dot matcha"></span>Thạch nổ</span>
           <span class="topping-chip"><span class="topping-dot"></span>Tép bưởi tươi</span>
           <span class="topping-chip"><span class="topping-dot matcha"></span>Foam bơ</span>
-          <span class="topping-chip"><span class="topping-dot"></span>Phô mai tươi</span>
+          <span class="topping-chip"><span class="topping-dot"></span>Phô mai tươi (+7K)</span>
         </div>
       </div>
 

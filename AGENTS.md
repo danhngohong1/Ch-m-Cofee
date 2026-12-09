@@ -11,7 +11,7 @@
 |---|---|
 | **Tên thương hiệu** | **Chạm Coffee & Tea** *(wordmark viết hoa: `CHẠM / COFFEE & TEA`, icon rút gọn: `C.`)* |
 | **Website chính** | `https://cham.info.vn` *(Cloudflare Pages — build output: `web`)* |
-| **Web Quản Trị (Sổ Quỹ & Giá Cost)** | `https://manage.cham.info.vn` *(Cloudflare Pages — build output: `budget` + D1 `DB`; alias cũ: `budget.cham.info.vn`)* |
+| **Web Quản Trị (Sổ Quỹ, Giá Cost & Ca Trực)** | `https://manage.cham.info.vn` *(Cloudflare Pages — build output: `budget` + D1 `DB`)* |
 | **Web POS Order & VietQR** | `https://menu.cham.info.vn` *(Cloudflare Pages — build output: `menu` + D1 `DB` + RBAC Auth)* |
 | **Google Maps** | `https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9` |
 | **Hotline / Zalo** | `0777 447 110` (`tel:0777447110` · `https://zalo.me/0777447110`) |
@@ -54,7 +54,7 @@
 - Mọi chỉnh sửa nội dung, giá bán, link mạng xã hội / GrabFood / ShopeeFood đều làm trong `web/index.html`.
 - Giữ nguyên thẻ SEO (`canonical`, Open Graph, `application/ld+json` `CafeOrCoffeeShop`) và đường dẫn ảnh tương đối `./images/...`.
 
-### 3.2. App Sổ Quỹ Nội Bộ (`budget/` + `functions/` → `https://budget.cham.info.vn`)
+### 3.2. App Quản Trị Nội Bộ (`budget/` + `functions/` → `https://manage.cham.info.vn`)
 - **QUY TẮC QUAN TRỌNG NHẤT — Cloudflare Pages Functions Path:**
   - Khi Cloudflare Pages deploy project với `Root directory = /` và `Build output directory = budget`, Cloudflare **CHỈ nhận API Function tại thư mục gốc repo**: **`/functions/api/transactions.js`**.
   - Nếu sửa API, **BẮT BUỘC sửa tại `functions/api/transactions.js`** và copy đồng bộ sang `budget/functions/api/transactions.js` để dự phòng trường hợp đổi root directory sang `budget/`.
