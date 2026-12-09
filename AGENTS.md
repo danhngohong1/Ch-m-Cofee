@@ -32,12 +32,13 @@
    - `Ink Black` *(Đen Mực)*: `#111315` · CMYK `75 68 65 88` *(chữ đen cỡ nhỏ ≤ 12pt khi in dùng `C0 M0 Y0 K100`)*
    - `Pure White` *(Trắng Tinh Khiết)*: `#FFFFFF` · CMYK `0 0 0 0`
    - `Sea Mist` *(Xám Lạnh Nhẹ)*: `#F5F7FA` · CMYK `3 2 1 0`
-2. **Hệ Font cố định:**
-   - Tiêu đề & nội dung tiếng Việt: **`Be Vietnam Pro`**
-   - Số tiền, giá bán, giờ mở cửa, nhãn kỹ thuật: **`IBM Plex Mono`** (`font-variant-numeric: tabular-nums`)
-3. **Logo & Biểu tượng:**
-   - Luôn dùng file vector gốc trong [`assets/svg/`](assets/svg/) (High-Fashion Modulated Sans, đuôi chữ micro-rounded, chấm tròn Ocean Blue dưới chữ `Ạ`).
-   - KHÔNG tự gõ chữ `CHẠM` bằng font chữ thông thường thay cho vector logo.
+2. **Hệ Font cố định (BẮT BUỘC cho toàn bộ ấn phẩm thiết kế từ nay về sau):**
+   - **Toàn bộ thiết kế ấn phẩm thương hiệu (Menu, Standee, Banner, Tờ rơi, Visit Card, Social, Mockup):** BẮT BUỘC sử dụng **font độc quyền của Chạm — `Cham Optima`** (`assets/fonts/ChamOptima-Regular.woff` / `.ttf`).
+   - Giao diện ứng dụng web (`web/`, `budget/`, `menu/`): **`Be Vietnam Pro`** kết hợp **`IBM Plex Mono`** (`font-variant-numeric: tabular-nums`) cho số tiền, giá bán, giờ mở cửa, nhãn kỹ thuật.
+3. **Logo, Biểu tượng & Quy chuẩn Ly Nước:**
+   - Luôn dùng file vector gốc trong [`assets/svg/`](assets/svg/) hoặc [`assets/png/primary/`](assets/png/primary/) (High-Fashion Modulated Sans, đuôi chữ micro-rounded, chấm tròn Ocean Blue dưới chữ `Ạ`).
+   - KHÔNG tự gõ chữ `CHẠM` bằng font chữ thông thường thay cho vector logo; khi ghép lên ly nước phải dùng ly trơn rồi ghép trực tiếp file logo vector gốc.
+   - **Quy chuẩn nắp ly lạnh:** Toàn bộ ly nhựa lạnh trên mọi thiết kế (bộ ly tách nền, Menu, Standee, Banner, Mockup) **BẮT BUỘC dùng ly NẮP BẰNG (flat lid)** — **TUYỆT ĐỐI KHÔNG dùng nắp bán cầu (dome lid)**.
    - Bảng hiệu mặt bằng tuân thủ đúng phương án đã chốt: **1 hộp đèn `CHẠM` duy nhất**, còn lại dùng **biểu tượng `C.`** (tránh lặp chữ `CHẠM` nhiều lần).
 4. **Quy tắc Nội dung & Từ khóa Cấm:**
    - Nguồn cà phê **chỉ ghi Đắk Lắk** (hoặc Tây Nguyên — Đắk Lắk). **TUYỆT ĐỐI KHÔNG dùng từ "Cầu Đất"**.
