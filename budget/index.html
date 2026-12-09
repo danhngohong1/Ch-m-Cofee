@@ -3372,7 +3372,6 @@
         showToast(`Ô ${hrLbl} đã có ${existing.staff_name} đăng ký (chỉ Nhung/Đức được sửa/xóa).`);
         return;
       }
-      if (!confirm(`Đăng ký ca trực ${hrLbl} ngày ${fmtShortDM(dateStr)} cho ${currentAuthUser.name}?`)) return;
       const res = await fetch("/api/shifts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
