@@ -3,7 +3,14 @@
   <title>Chạm Coffee &amp; Tea — Visit Card Front 90x54mm (+2mm bleed = 94x58mm)</title>
   <defs>
     <style>
-      .tagline { font-family: 'Cham Optima', 'Be Vietnam Pro', sans-serif; font-weight: 400; }
+      @font-face {
+        font-family: 'Cham Optima';
+        src: url('../fonts/ChamOptima-Regular.woff') format('woff'),
+             url('../fonts/ChamOptima-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+      }
+      .tagline { font-family: 'Cham Optima', sans-serif; font-weight: 400; }
     </style>
   </defs>
   <!-- Full-bleed background: Chạm Ocean Blue (#0B4F8A · CMYK 96 62 12 6) -->

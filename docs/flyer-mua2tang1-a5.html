@@ -146,22 +146,8 @@
        MẶT 1: CHƯƠNG TRÌNH KHUYẾN MÃI (MUA 2 TẶNG 1 · BLEND EDITION)
        ========================================================================= */
     .face-promo {
-      background:
-        radial-gradient(ellipse 92% 34% at 50% 63%, rgba(255, 255, 255, 0.96) 0%, rgba(220, 230, 201, 0.85) 50%, rgba(220, 230, 201, 0) 80%),
-        radial-gradient(circle at 14% 12%, rgba(220, 230, 201, 0.16) 0%, rgba(220, 230, 201, 0) 44%),
-        radial-gradient(circle at 88% 24%, rgba(220, 230, 201, 0.14) 0%, rgba(220, 230, 201, 0) 42%),
-        linear-gradient(180deg,
-          #0B4F8A 0%,
-          #0B4F8A 38%,
-          #2B6D9E 46%,
-          #7BA7BA 52%,
-          #DCE6C9 58%,
-          #F5F7FA 64%,
-          #DCE6C9 72%,
-          #5E91AC 79%,
-          #0B4F8A 86%,
-          #083C6A 100%
-        );
+      /* 100% Opaque 24-bit RGB baked blend background (print-RIP & PDF.js safe, zero ShadingType3 bugs!) */
+      background: #0B4F8A url('../assets/print/bg-blend-flyer-mat1.png') center/100% 100% no-repeat;
     }
 
     .promo-orb-top {
@@ -171,7 +157,7 @@
       top: -140px;
       right: -130px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(220, 230, 201, 0.16) 0%, rgba(220, 230, 201, 0) 70%);
+      background: transparent;
       pointer-events: none;
     }
 
@@ -203,7 +189,7 @@
     .promo-pill {
       display: inline-flex;
       align-items: center;
-      background: rgba(220, 230, 201, 0.96);
+      background: #DCE6C9;
       color: var(--ocean);
       font-size: 15px;
       letter-spacing: 0.22em;
@@ -275,7 +261,7 @@
     .promo-rule {
       width: 140px;
       height: 2px;
-      background: linear-gradient(90deg, rgba(220, 230, 201, 0) 0%, rgba(220, 230, 201, 0.9) 50%, rgba(220, 230, 201, 0) 100%);
+      background: #DCE6C9;
       margin: 14px 0 10px;
     }
 
@@ -322,7 +308,7 @@
       bottom: 4px;
       left: 50%;
       transform: translateX(-50%);
-      background: radial-gradient(ellipse at center, rgba(11, 79, 138, 0.20) 0%, rgba(11, 79, 138, 0) 72%);
+      background: transparent;
       border-radius: 50%;
       z-index: 1;
     }
@@ -356,7 +342,7 @@
     }
 
     .p-pill {
-      background: rgba(255, 255, 255, 0.88);
+      background: #F8FAF6;
       border: 1.2px solid rgba(11, 79, 138, 0.16);
       border-radius: 12px;
       padding: 8px 6px;
@@ -498,9 +484,7 @@
        MẶT 2: GIỚI THIỆU SẢN PHẨM & THỰC ĐƠN ĐẦY ĐỦ 17 MÓN
        ========================================================================= */
     .face-products {
-      background:
-        radial-gradient(ellipse 85% 24% at 50% 0%, rgba(220, 230, 201, 0.42) 0%, rgba(245, 247, 250, 0.35) 55%, rgba(255, 255, 255, 0) 100%),
-        var(--white);
+      background: linear-gradient(180deg, #EDF3E3 0%, #F7FAF2 14%, #FFFFFF 28%, #FFFFFF 100%);
       padding: 26px 36px 24px;
       gap: 10px;
     }
@@ -605,7 +589,7 @@
     .sec-rule {
       flex: 1;
       height: 1.5px;
-      background: linear-gradient(90deg, rgba(11, 79, 138, 0.22) 0%, rgba(220, 230, 201, 0.75) 100%);
+      background: linear-gradient(90deg, #C7D7E5 0%, #DCE6C9 100%);
     }
 
     .sig-grid {
@@ -615,7 +599,7 @@
     }
 
     .sig-card {
-      background: linear-gradient(180deg, rgba(245, 247, 250, 0.92) 0%, rgba(220, 230, 201, 0.30) 100%);
+      background: linear-gradient(180deg, #F5F7FA 0%, #EFF4E6 100%);
       border: 1.2px solid var(--line);
       border-radius: 14px;
       padding: 8px 8px 10px;
@@ -841,7 +825,7 @@
     }
 
     .craft-card {
-      background: linear-gradient(135deg, rgba(220, 230, 201, 0.44) 0%, rgba(245, 247, 250, 0.90) 100%);
+      background: linear-gradient(135deg, #ECF2E2 0%, #F5F7FA 100%);
       border: 1.2px solid rgba(11, 79, 138, 0.14);
       border-radius: 13px;
       padding: 8px 12px;
@@ -1036,7 +1020,6 @@
     <div class="face-wrap" id="wrap-mat1">
       <div class="face-caption">Mặt 1 · Chương Trình Khuyến Mãi</div>
       <section class="a5-page face-promo" id="mat1">
-        <div class="promo-orb-top"></div>
 
         <header class="promo-upper">
           <img class="promo-logo" src="../assets/png/primary/cham-primary-white.png" alt="Chạm Coffee &amp; Tea" />
@@ -1063,7 +1046,6 @@
 
         <div class="promo-mid">
           <div class="cups-stage">
-            <div class="cups-floor"></div>
             <img class="cup-hero cup-1" src="../assets/menu-cups/coffee-kem-muoi.png" alt="Coffee Kem Muối" />
             <img class="cup-hero cup-2" src="../assets/menu-cups/tra-buoi.png" alt="Trà bưởi" />
             <img class="cup-hero cup-3" src="../assets/menu-cups/matcha-latte.png" alt="Matcha latte" />
