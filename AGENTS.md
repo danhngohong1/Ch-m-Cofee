@@ -11,7 +11,7 @@
 |---|---|
 | **Tên thương hiệu** | **Chạm Coffee & Tea** *(wordmark viết hoa: `CHẠM / COFFEE & TEA`, icon rút gọn: `C.`)* |
 | **Website chính** | `https://cham.info.vn` *(Cloudflare Pages — build output: `web`)* |
-| **Web Sổ Quỹ & Giá Cost** | `https://budget.cham.info.vn` *(Cloudflare Pages — build output: `budget` + D1 `DB`)* |
+| **Web Quản Trị (Sổ Quỹ & Giá Cost)** | `https://manage.cham.info.vn` *(Cloudflare Pages — build output: `budget` + D1 `DB`; alias cũ: `budget.cham.info.vn`)* |
 | **Web POS Order & VietQR** | `https://menu.cham.info.vn` *(Cloudflare Pages — build output: `menu` + D1 `DB` + RBAC Auth)* |
 | **Google Maps** | `https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9` |
 | **Hotline / Zalo** | `0777 447 110` (`tel:0777447110` · `https://zalo.me/0777447110`) |

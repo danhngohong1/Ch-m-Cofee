@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Chạm Budget — Sổ Quỹ Quán</title>
+<title>Chạm Manage — Quản trị Quán (Sổ Quỹ &amp; Giá Cost)</title>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#0B4F8A" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1735,14 +1735,23 @@
         <button type="button" class="add-line-btn" onclick="addRecipeLine()">+ Thêm dòng nguyên liệu</button>
       </div>
 
-      <div class="two-col">
+      <div class="field">
+        <label for="recOverheadInput">+ Chi phí khác Size S (ly, nắp, ống hút, túi, đá...)</label>
+        <input type="text" inputmode="numeric" id="recOverheadInput" class="mono" placeholder="3,000" />
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
         <div class="field">
-          <label for="recOverheadInput">+ Chi phí khác (nhân công, điện, nước...)</label>
-          <input type="text" inputmode="numeric" id="recOverheadInput" class="mono" placeholder="0" />
+          <label for="recPriceInput">Giá bán Size S (360ml)</label>
+          <input type="text" inputmode="numeric" id="recPriceInput" class="mono" placeholder="28,000" />
         </div>
         <div class="field">
-          <label for="recPriceInput">Giá bán dự kiến (tùy chọn)</label>
-          <input type="text" inputmode="numeric" id="recPriceInput" class="mono" placeholder="Ví dụ: 35,000" />
+          <label for="recPriceMInput">Giá bán Size M (500ml)</label>
+          <input type="text" inputmode="numeric" id="recPriceMInput" class="mono" placeholder="34,000" />
+        </div>
+        <div class="field">
+          <label for="recPriceLInput">Giá bán Size L (700ml)</label>
+          <input type="text" inputmode="numeric" id="recPriceLInput" class="mono" placeholder="40,000" />
         </div>
       </div>
 
@@ -2573,6 +2582,20 @@
           return `<span class="ing-tag ${isMiss ? "missing" : ""}">${ing.name} <strong class="mono">${it.qty}${ing.unit}</strong></span>`;
         }).join("");
         const noteHtml = r.note ? `<div style="font-size:11.5px;color:var(--muted);">${r.note.replace(/</g, "&lt;")}</div>` : "";
+        const pS = Number(r.sellPrice) || 0;
+        const pM = Number(r.sellPriceM) || (pS ? pS + 6000 : 0);
+        const pL = Number(r.sellPriceL) || (pS ? pS + 12000 : 0);
+        const costS = c.totalCost;
+        const costM = Math.round(c.ingCost * 1.35 + (c.overhead ? c.overhead + 300 : 0));
+        const costL = Math.round(c.ingCost * 1.75 + (c.overhead ? c.overhead + 800 : 0));
+        const fmtK = (v) => v ? (Math.round(v / 100) / 10) + "K" : "--";
+        const pctTag = (cost, price) => {
+          if (!price) return `<span style="color:var(--muted);">--</span>`;
+          const pct = Math.round((cost / price) * 100);
+          const col = pct <= 38 ? "#15803d" : (pct <= 46 ? "#b45309" : "#b91c1c");
+          return `<span style="color:${col};font-weight:700;">${pct}%</span>`;
+        };
+        const fNum = (v) => v ? new Intl.NumberFormat("en-US").format(v) : "";
         return `
           <article class="recipe-card">
             <div class="recipe-top">
@@ -2580,7 +2603,6 @@
                 <div class="recipe-name">${safeName}</div>
                 <div class="recipe-badges">
                   <span class="r-badge">${r.group}</span>
-                  ${r.sellPrice > 0 ? `<span class="r-badge mono">Bán ${fmtVND(r.sellPrice)}</span>` : ""}
                   ${marginBadge}
                   ${warnBadge}
                 </div>
@@ -2599,25 +2621,45 @@
             </div>
             <div class="cost-breakdown">
               <div class="cb-col">
-                <span class="cb-k">Nguyên liệu</span>
-                <span class="cb-v mono">${fmtVND(c.ingCost)}</span>
+                <span class="cb-k">Size S · 360ml</span>
+                <span class="cb-v total mono">${fmtVND(costS)}</span>
+                <span class="cb-k mono" style="margin-top:2px;">Cost ${pctTag(costS, pS)} · Lãi ${pS ? fmtK(pS - costS) : "--"}</span>
               </div>
               <div class="cb-col">
-                <span class="cb-k">Chi phí khác</span>
-                <span class="cb-v mono">+${fmtVND(c.overhead)}</span>
+                <span class="cb-k">Size M · 500ml</span>
+                <span class="cb-v mono">${fmtVND(costM)}</span>
+                <span class="cb-k mono" style="margin-top:2px;">Cost ${pctTag(costM, pM)} · Lãi ${pM ? fmtK(pM - costM) : "--"}</span>
               </div>
               <div class="cb-col">
-                <span class="cb-k">TỔNG COST</span>
-                <span class="cb-v total mono">${fmtVND(c.totalCost)}</span>
+                <span class="cb-k">Size L · 700ml</span>
+                <span class="cb-v mono">${fmtVND(costL)}</span>
+                <span class="cb-k mono" style="margin-top:2px;">Cost ${pctTag(costL, pL)} · Lãi ${pL ? fmtK(pL - costL) : "--"}</span>
               </div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;" class="mono">
+              <span>NL gốc (S): ${fmtVND(c.ingCost)}</span>
+              <span>· Overhead: +${fmtVND(c.overhead)}</span>
             </div>
             <div class="recipe-ings">${ingTags}</div>
             ${noteHtml}
-            <div class="sell-price-bar">
-              <label for="sp-${r.id}">Giá bán → <a href="https://menu.cham.info.vn" target="_blank" style="color:var(--ocean);text-decoration:none;font-weight:700;">menu.cham.info.vn</a></label>
-              <div class="sell-price-ctrl">
-                <input type="text" inputmode="numeric" id="sp-${r.id}" class="sell-inp mono" value="${r.sellPrice ? new Intl.NumberFormat('en-US').format(r.sellPrice) : ''}" placeholder="Giá bán" onkeydown="if(event.key==='Enter'){event.preventDefault();quickSaveSellPrice('${r.id}');}" />
-                <button type="button" class="sell-save-btn" onclick="quickSaveSellPrice('${r.id}')">Lưu giá</button>
+            <div class="sell-price-bar" style="flex-direction:column;align-items:stretch;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:11.5px;color:var(--muted);">Giá bán 3 size → <a href="https://menu.cham.info.vn" target="_blank" style="color:var(--ocean);text-decoration:none;font-weight:700;">menu.cham.info.vn</a></span>
+                <button type="button" class="sell-save-btn" onclick="quickSaveSellPrice('${r.id}')">Lưu 3 size</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                <label style="display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted);font-weight:600;">
+                  Size S
+                  <input type="text" inputmode="numeric" id="sp-${r.id}-S" class="sell-inp mono" style="width:100%;" value="${fNum(pS)}" placeholder="Size S" onkeydown="if(event.key==='Enter'){event.preventDefault();quickSaveSellPrice('${r.id}');}" />
+                </label>
+                <label style="display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted);font-weight:600;">
+                  Size M
+                  <input type="text" inputmode="numeric" id="sp-${r.id}-M" class="sell-inp mono" style="width:100%;" value="${fNum(pM)}" placeholder="Size M" onkeydown="if(event.key==='Enter'){event.preventDefault();quickSaveSellPrice('${r.id}');}" />
+                </label>
+                <label style="display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted);font-weight:600;">
+                  Size L
+                  <input type="text" inputmode="numeric" id="sp-${r.id}-L" class="sell-inp mono" style="width:100%;" value="${fNum(pL)}" placeholder="Size L" onkeydown="if(event.key==='Enter'){event.preventDefault();quickSaveSellPrice('${r.id}');}" />
+                </label>
               </div>
             </div>
           </article>`;
@@ -2663,8 +2705,10 @@
   const recLinesBox = document.getElementById("recLinesBox");
   const recOverheadInput = document.getElementById("recOverheadInput");
   const recPriceInput = document.getElementById("recPriceInput");
+  const recPriceMInput = document.getElementById("recPriceMInput");
+  const recPriceLInput = document.getElementById("recPriceLInput");
 
-  [recOverheadInput, recPriceInput].forEach(inp => {
+  [recOverheadInput, recPriceInput, recPriceMInput, recPriceLInput].forEach(inp => {
     inp.addEventListener("input", () => {
       const n = parseAmount(inp.value);
       inp.value = n ? new Intl.NumberFormat("en-US").format(n) : "";
@@ -2721,7 +2765,12 @@
     document.getElementById("recGroupInput").value = rec ? rec.group : "Trà trái cây";
     const oh = rec ? (rec.overhead || 0) : (costingState.defaultOverhead || 0);
     recOverheadInput.value = oh ? new Intl.NumberFormat("en-US").format(oh) : "0";
-    recPriceInput.value = (rec && rec.sellPrice) ? new Intl.NumberFormat("en-US").format(rec.sellPrice) : "";
+    const pS = rec && rec.sellPrice ? rec.sellPrice : 0;
+    const pM = rec && rec.sellPriceM ? rec.sellPriceM : (pS ? pS + 6000 : 0);
+    const pL = rec && rec.sellPriceL ? rec.sellPriceL : (pS ? pS + 12000 : 0);
+    recPriceInput.value  = pS ? new Intl.NumberFormat("en-US").format(pS) : "";
+    recPriceMInput.value = pM ? new Intl.NumberFormat("en-US").format(pM) : "";
+    recPriceLInput.value = pL ? new Intl.NumberFormat("en-US").format(pL) : "";
     document.getElementById("recNoteInput").value = rec ? (rec.note || "") : "";
     recLinesBox.innerHTML = "";
     if (rec && rec.items && rec.items.length) {
@@ -2753,6 +2802,8 @@
       group: document.getElementById("recGroupInput").value,
       overhead: parseAmount(recOverheadInput.value),
       sellPrice: parseAmount(recPriceInput.value),
+      sellPriceM: parseAmount(recPriceMInput.value),
+      sellPriceL: parseAmount(recPriceLInput.value),
       note: document.getElementById("recNoteInput").value.trim(),
       items,
     };
@@ -2864,11 +2915,17 @@
 
   async function quickSaveSellPrice(id) {
     const rec = costingState.recipes.find(r => r.id === id);
-    const inp = document.getElementById("sp-" + id);
-    if (!rec || !inp) return;
-    const val = parseAmount(inp.value);
-    rec.sellPrice = val;
-    await saveCostingData(`Đã cập nhật giá bán ${rec.name}: ${fmtVND(val)} (đồng bộ menu.cham.info.vn)`);
+    const inpS = document.getElementById("sp-" + id + "-S");
+    const inpM = document.getElementById("sp-" + id + "-M");
+    const inpL = document.getElementById("sp-" + id + "-L");
+    if (!rec || !inpS) return;
+    const vS = parseAmount(inpS.value);
+    const vM = inpM ? parseAmount(inpM.value) : (vS ? vS + 6000 : 0);
+    const vL = inpL ? parseAmount(inpL.value) : (vS ? vS + 12000 : 0);
+    rec.sellPrice = vS;
+    rec.sellPriceM = vM;
+    rec.sellPriceL = vL;
+    await saveCostingData(`Đã lưu giá 3 size ${rec.name}: S ${fmtVND(vS)} · M ${fmtVND(vM)} · L ${fmtVND(vL)}`);
   }
 
   // ===== PRIVATE ADMIN AUTH GATE FOR BUDGET.CHAM.INFO.VN =====

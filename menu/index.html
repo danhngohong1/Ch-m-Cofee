@@ -558,8 +558,8 @@
             <button type="button" class="c-pill" data-pp="month">Tháng này</button>
             <button type="button" class="c-pill" data-pp="all">Tất cả</button>
           </div>
-          <a href="https://budget.cham.info.vn" target="_blank" class="btn-ghost" style="text-decoration:none;height:34px;font-size:12px;">
-            Mở Sổ Quỹ &amp; Cost ↗
+          <a href="https://manage.cham.info.vn" target="_blank" class="btn-ghost" style="text-decoration:none;height:34px;font-size:12px;">
+            Mở Chạm Manage ↗
           </a>
         </div>
       </div>
@@ -937,12 +937,21 @@
       return;
     }
     grid.innerHTML = list.map(m => {
-      const inCart = cart.filter(c => c.baseId === m.id || c.id === m.id).reduce((s, c) => s + c.qty, 0);
+      const qS = cart.filter(c => (c.baseId === m.id || c.id === m.id + "-S") && c.size === "S").reduce((s, c) => s + c.qty, 0);
+      const qM = cart.filter(c => (c.baseId === m.id || c.id === m.id + "-M") && c.size === "M").reduce((s, c) => s + c.qty, 0);
+      const qL = cart.filter(c => (c.baseId === m.id || c.id === m.id + "-L") && c.size === "L").reduce((s, c) => s + c.qty, 0);
+      const inCart = qS + qM + qL;
       const safeName = m.name.replace(/</g, "&lt;");
       const pS = Number(m.sellPrice) || 0;
       const pM = Number(m.sellPriceM) || (pS ? pS + 6000 : 0);
       const pL = Number(m.sellPriceL) || (pS ? pS + 12000 : 0);
       const fmtK = (v) => v ? (Math.round(v / 1000) + "K") : "--";
+      const szBtn = (sz, price, qty) => {
+        const activeStyle = qty > 0
+          ? "background:var(--ocean);color:#FFFFFF;border-color:var(--ocean);box-shadow:0 2px 8px rgba(11,79,138,0.28);"
+          : "background:var(--white);color:var(--ink);border-color:var(--border);";
+        return `<button type="button" class="n-chip mono" style="padding:7px 2px;font-weight:700;text-align:center;${activeStyle}" onclick="addToCart('${m.id}','${sz}')">${sz} · ${fmtK(price)}${qty > 0 ? ` (${qty})` : ""}</button>`;
+      };
       return `
         <div class="drink-card ${inCart ? "in-cart" : ""}" style="cursor:default;">
           ${inCart ? `<span class="drink-badge mono">${inCart}</span>` : ""}
@@ -951,9 +960,9 @@
             <div class="drink-name">${safeName}</div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:100%;margin-top:8px;">
-            <button type="button" class="n-chip" style="padding:6px 2px;font-weight:700;text-align:center;" onclick="addToCart('${m.id}','S')">S · ${fmtK(pS)}</button>
-            <button type="button" class="n-chip active" style="padding:6px 2px;font-weight:700;text-align:center;" onclick="addToCart('${m.id}','M')">M · ${fmtK(pM)}</button>
-            <button type="button" class="n-chip" style="padding:6px 2px;font-weight:700;text-align:center;" onclick="addToCart('${m.id}','L')">L · ${fmtK(pL)}</button>
+            ${szBtn("S", pS, qS)}
+            ${szBtn("M", pM, qM)}
+            ${szBtn("L", pL, qL)}
           </div>
         </div>`;
     }).join("");
