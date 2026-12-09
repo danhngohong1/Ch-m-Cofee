@@ -2209,19 +2209,21 @@
 
   // Real data imported directly from "Chạm_Công thức và nguyên liệu" Google Sheet
   const DEFAULT_INGREDIENTS = [
+    { id: "ing-1796836625599", name: "Nước cốt cafe",          pack: "40g =100ml",                 buyPrice: 56000,  qty: 1000, unit: "ml",    note: "" },
+    { id: "ing-1796721756391", name: "Cafe xay sẵn",           pack: "1 gói",                      buyPrice: 70000,  qty: 500,  unit: "g",     note: "" },
     // Bán thành phẩm tự ủ / tự pha từ tab Công thức
     { id: "ing-cot-tra-den",  name: "Cốt trà đen ủ",         pack: "12g trà đen + 200ml nước", buyPrice: 2424,   qty: 200,  unit: "ml",    note: "Ủ trà đen PL 20' (12g × 202đ)" },
     { id: "ing-cot-tra-lai",  name: "Cốt trà lài ủ",         pack: "10g trà lài + 200ml nước", buyPrice: 1910,   qty: 200,  unit: "ml",    note: "Ủ trà lài 20' (10g × 191đ)" },
     { id: "ing-nuoc-duong",   name: "Nước đường",            pack: "300g đường + 500ml nước",  buyPrice: 7200,   qty: 680,  unit: "ml",    note: "Thu ~680ml nước đường" },
-    { id: "ing-foam-bo",      name: "Foam bơ",               pack: "1 mẻ 250g (100g bơ + frab + Rich + sữa)", buyPrice: 27394, qty: 250, unit: "g", note: "Tự tính từ công thức Foam bơ" },
+    { id: "ing-foam-bo",      name: "Foam bơ",               pack: "1 mẻ 250g (100g bơ + frab + Rich + sữa)", buyPrice: 26794, qty: 250, unit: "g", note: "Tự tính từ công thức Foam bơ (Sữa tươi 40K/L)" },
     { id: "ing-cot-cacao",    name: "Cốt cacao pha sẵn",     pack: "10g bột cacao / 30ml cốt", buyPrice: 3160,   qty: 30,   unit: "ml",    note: "Quy đổi từ bột cacao 316đ/g (tùy chỉnh tỷ lệ pha)" },
     // Nguyên liệu chính từ tab Giá nguyên liệu
     { id: "ing-tra-lai",      name: "Trà lài (khô)",         pack: "1 kg",                     buyPrice: 191000, qty: 1000, unit: "g",     note: "" },
     { id: "ing-hong-tra",     name: "Hồng trà (khô)",        pack: "1 kg",                     buyPrice: 191000, qty: 1000, unit: "g",     note: "" },
     { id: "ing-tra-den",      name: "Trà đen (khô)",         pack: "500 g",                    buyPrice: 101000, qty: 500,  unit: "g",     note: "" },
-    { id: "ing-sua-tuoi",     name: "Sữa tươi Dalat Milk",   pack: "1 hộp 1 L",                buyPrice: 50000,  qty: 1000, unit: "ml",    note: "" },
+    { id: "ing-sua-tuoi",     name: "Sữa tươi Dalat Milk",   pack: "1 hộp 1 L (thùng sỉ 12 hộp)", buyPrice: 40000, qty: 1000, unit: "ml", note: "Thùng sỉ đại lý 40.000đ/L" },
     { id: "ing-sua-dac",      name: "Sữa đặc",               pack: "1 hộp 1,2 kg",             buyPrice: 97000,  qty: 1200, unit: "g",     note: "" },
-    { id: "ing-matcha",       name: "Bột Matcha",            pack: "1 gói 30g",                buyPrice: 117000, qty: 30,   unit: "g",     note: "3.900 đ/g" },
+    { id: "ing-matcha",       name: "Bột Matcha",            pack: "Túi sỉ 100g",              buyPrice: 280000, qty: 100,  unit: "g",     note: "2.800 đ/g (túi sỉ 100g-500g)" },
     { id: "ing-bot-cacao",    name: "Bột cacao",             pack: "1 bịch 500g",              buyPrice: 158000, qty: 500,  unit: "g",     note: "" },
     { id: "ing-bot-beo",      name: "Bột kem béo",           pack: "1 bịch 500g",              buyPrice: 70000,  qty: 500,  unit: "g",     note: "" },
     { id: "ing-bot-frab",     name: "Bột frab",              pack: "1 bịch 1 kg",              buyPrice: 138000, qty: 1000, unit: "g",     note: "" },
@@ -2236,8 +2238,8 @@
     { id: "ing-syrup-vai",    name: "Syrup vải",             pack: "1 chai 750ml",             buyPrice: 184000, qty: 750,  unit: "ml",    note: "" },
     { id: "ing-syrup-nhan",   name: "Syrup nhãn",            pack: "1 chai 750ml",             buyPrice: 180000, qty: 750,  unit: "ml",    note: "" },
     { id: "ing-dao-lat",      name: "Đào lon (cắt lát)",     pack: "1 lon 820g (~20 lát)",     buyPrice: 30000,  qty: 20,   unit: "lát",   note: "1 lon 30k chia ~20 lát (chỉnh số lát nếu khác)" },
-    { id: "ing-nhan-lon",     name: "Nhãn lon (trái)",       pack: "1 lon 230g (~28 trái)",    buyPrice: 57000,  qty: 28,   unit: "trái",  note: "1 lon 57k chia ~28 trái" },
-    { id: "ing-vai-lon",      name: "Vải lon (trái)",        pack: "1 lon 230g (~20 trái)",    buyPrice: 58000,  qty: 20,   unit: "trái",  note: "1 lon 58k chia ~20 trái" },
+    { id: "ing-nhan-lon",     name: "Nhãn lon (trái)",       pack: "Thùng lớn 565g (~28 trái)",buyPrice: 40000,  qty: 28,   unit: "trái",  note: "Giá sỉ 35-42K/lon chia ~28 trái" },
+    { id: "ing-vai-lon",      name: "Vải lon (trái)",        pack: "Thùng lớn 565g (~20 trái)",buyPrice: 40000,  qty: 20,   unit: "trái",  note: "Giá sỉ 35-42K/lon chia ~20 trái" },
     { id: "ing-tep-buoi",     name: "Tép bưởi ngâm",         pack: "1 lon 850g (~34 muỗng)",   buyPrice: 82000,  qty: 34,   unit: "muỗng", note: "Tạm tính 1 muỗng ~25g" },
     { id: "ing-thach-no",     name: "Thạch nổ",              pack: "1 lon 580g (~23 muỗng)",   buyPrice: 75000,  qty: 23,   unit: "muỗng", note: "Tạm tính 1 muỗng ~25g" },
     { id: "ing-vun-oreo",     name: "Vụn Oreo",              pack: "1 bịch 400g (~26 muỗng)",  buyPrice: 55000,  qty: 26,   unit: "muỗng", note: "Tạm tính 1 muỗng ~15g" },
@@ -2247,15 +2249,37 @@
     { id: "ing-duong-nau",    name: "Đường nâu",             pack: "1 bịch 1 kg",              buyPrice: 44000,  qty: 1000, unit: "g",     note: "" },
     { id: "ing-duong-cat",    name: "Đường cát",             pack: "1 kg",                     buyPrice: 24000,  qty: 1000, unit: "g",     note: "" },
     { id: "ing-bo-tuoi",      name: "Bơ tươi",               pack: "2 trái / 400g",            buyPrice: 80000,  qty: 400,  unit: "g",     note: "" },
-    { id: "ing-cam-vat",      name: "Cam vắt",               pack: "Chưa nhập giá",            buyPrice: 0,      qty: 100,  unit: "ml",    note: "Cần nhập giá cam tươi thực tế" },
-    { id: "ing-dau-tuoi",     name: "Dâu tươi",              pack: "Chưa nhập giá",            buyPrice: 0,      qty: 100,  unit: "g",     note: "Cần nhập giá dâu tươi thực tế" },
+    { id: "ing-cam-vat",      name: "Cam vắt",               pack: "Cam sành vắt (~100ml cốt)",buyPrice: 4500,   qty: 100,  unit: "ml",    note: "45đ/ml" },
+    { id: "ing-dau-tuoi",     name: "Dâu tươi",              pack: "Dâu tươi Đà Lạt (100g)",   buyPrice: 14000,  qty: 100,  unit: "g",     note: "140đ/g" },
   ];
 
   const DEFAULT_RECIPES = [
     {
-      id: "rec-tra-dao", name: "Trà đào", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "2-3 lát đào",
+      id: "rec-1796721936510", name: "Coffee Đen Đá", group: "Cà phê", overhead: 3000, sellPrice: 18000, sellPriceM: 22000, sellPriceL: 26000, note: "",
       items: [
-        { ingId: "ing-cot-tra-den", qty: 80 },
+        { ingId: "ing-1796836625599", qty: 50 },
+        { ingId: "ing-nuoc-duong",    qty: 15 },
+      ]
+    },
+    {
+      id: "rec-1796721887536", name: "Coffee Sữa Đá", group: "Cà phê", overhead: 3000, sellPrice: 20000, sellPriceM: 25000, sellPriceL: 30000, note: "",
+      items: [
+        { ingId: "ing-sua-dac",       qty: 30 },
+        { ingId: "ing-1796836625599", qty: 50 },
+      ]
+    },
+    {
+      id: "rec-1796836745074", name: "Bạc xỉu", group: "Cà phê", overhead: 3000, sellPrice: 22000, sellPriceM: 28000, sellPriceL: 34000, note: "",
+      items: [
+        { ingId: "ing-1796836625599", qty: 15 },
+        { ingId: "ing-sua-tuoi",      qty: 80 },
+        { ingId: "ing-sua-dac",       qty: 15 },
+      ]
+    },
+    {
+      id: "rec-tra-dao", name: "Trà đào", group: "Trà trái cây", overhead: 3000, sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, note: "2-3 lát đào",
+      items: [
+        { ingId: "ing-cot-tra-den", qty: 100 },
         { ingId: "ing-cam-vat",     qty: 10 },
         { ingId: "ing-syrup-dao",   qty: 15 },
         { ingId: "ing-mut-dao",     qty: 5 },
@@ -2263,7 +2287,7 @@
       ]
     },
     {
-      id: "rec-tra-buoi", name: "Trà bưởi", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "",
+      id: "rec-tra-buoi", name: "Trà bưởi", group: "Trà trái cây", overhead: 3000, sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, note: "",
       items: [
         { ingId: "ing-cot-tra-lai", qty: 120 },
         { ingId: "ing-cot-buoi",    qty: 35 },
@@ -2271,7 +2295,7 @@
       ]
     },
     {
-      id: "rec-tra-dau", name: "Trà dâu", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "Dâu tươi cắt lát (nhập thêm định lượng khi chốt)",
+      id: "rec-tra-dau", name: "Trà dâu", group: "Trà trái cây", overhead: 3000, sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, note: "Dâu tươi cắt lát",
       items: [
         { ingId: "ing-cot-tra-lai", qty: 120 },
         { ingId: "ing-nuoc-duong",  qty: 10 },
@@ -2282,25 +2306,27 @@
       ]
     },
     {
-      id: "rec-tra-nhan", name: "Trà nhãn", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "3-4 trái nhãn dầm",
+      id: "rec-tra-nhan", name: "Trà nhãn", group: "Trà trái cây", overhead: 3000, sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, note: "3 trái nhãn dầm · tối ưu syrup + nước đường",
       items: [
-        { ingId: "ing-cot-tra-lai", qty: 120 },
-        { ingId: "ing-syrup-nhan",  qty: 30 },
-        { ingId: "ing-nhan-lon",    qty: 3.5 },
+        { ingId: "ing-cot-tra-lai", qty: 130 },
+        { ingId: "ing-syrup-nhan",  qty: 18 },
+        { ingId: "ing-nuoc-duong",  qty: 10 },
+        { ingId: "ing-nhan-lon",    qty: 3 },
       ]
     },
     {
-      id: "rec-tra-vai", name: "Trà vải hoa hồng", group: "Trà trái cây", overhead: 0, sellPrice: 0, note: "2-3 trái vải",
+      id: "rec-tra-vai", name: "Trà vải hoa hồng", group: "Trà trái cây", overhead: 3000, sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, note: "2 trái vải · tối ưu syrup + nước đường",
       items: [
-        { ingId: "ing-cot-tra-lai", qty: 120 },
-        { ingId: "ing-mut-vai",     qty: 20 },
-        { ingId: "ing-syrup-vai",   qty: 15 },
+        { ingId: "ing-cot-tra-lai", qty: 130 },
+        { ingId: "ing-mut-vai",     qty: 12 },
+        { ingId: "ing-syrup-vai",   qty: 10 },
+        { ingId: "ing-nuoc-duong",  qty: 10 },
         { ingId: "ing-tac",         qty: 5 },
-        { ingId: "ing-vai-lon",     qty: 2.5 },
+        { ingId: "ing-vai-lon",     qty: 2 },
       ]
     },
     {
-      id: "rec-ts-chuoi", name: "Trà sữa chuối", group: "Trà sữa", overhead: 0, sellPrice: 0, note: "Cốt HTS giảm 7g sữa đặc so với HTS thường",
+      id: "rec-ts-chuoi", name: "Trà sữa chuối", group: "Trà sữa", overhead: 3000, sellPrice: 30000, sellPriceM: 36000, sellPriceL: 42000, note: "Cốt HTS giảm 7g sữa đặc so với HTS thường",
       items: [
         { ingId: "ing-hong-tra",  qty: 12 },
         { ingId: "ing-bot-beo",   qty: 20 },
@@ -2309,7 +2335,7 @@
       ]
     },
     {
-      id: "rec-hts", name: "Hồng trà sữa", group: "Trà sữa", overhead: 0, sellPrice: 0, note: "10-15ml nước đường tùy độ ngọt",
+      id: "rec-hts", name: "Hồng trà sữa", group: "Trà sữa", overhead: 3000, sellPrice: 30000, sellPriceM: 36000, sellPriceL: 42000, note: "10-15ml nước đường tùy độ ngọt",
       items: [
         { ingId: "ing-hong-tra",   qty: 12 },
         { ingId: "ing-bot-beo",    qty: 20 },
@@ -2318,7 +2344,7 @@
       ]
     },
     {
-      id: "rec-sua-chuoi", name: "Sữa chuối", group: "Sữa & Cacao", overhead: 0, sellPrice: 0, note: "+ 1 ít muối",
+      id: "rec-sua-chuoi", name: "Sữa chuối", group: "Sữa & Cacao", overhead: 3000, sellPrice: 35000, sellPriceM: 42000, sellPriceL: 48000, note: "+ 1 ít muối",
       items: [
         { ingId: "ing-sua-tuoi",  qty: 120 },
         { ingId: "ing-mut-chuoi", qty: 25 },
@@ -2327,7 +2353,7 @@
       ]
     },
     {
-      id: "rec-sua-bo", name: "Sữa tươi bơ", group: "Sữa & Cacao", overhead: 0, sellPrice: 0, note: "Foam bơ gốc 15-25g",
+      id: "rec-sua-bo", name: "Sữa tươi bơ", group: "Sữa & Cacao", overhead: 3000, sellPrice: 35000, sellPriceM: 42000, sellPriceL: 48000, note: "Foam bơ gốc 15-25g",
       items: [
         { ingId: "ing-sua-tuoi",   qty: 100 },
         { ingId: "ing-nuoc-duong", qty: 10 },
@@ -2335,14 +2361,14 @@
       ]
     },
     {
-      id: "rec-sua-cacao", name: "Sữa tươi cacao", group: "Sữa & Cacao", overhead: 0, sellPrice: 0, note: "",
+      id: "rec-sua-cacao", name: "Sữa tươi cacao", group: "Sữa & Cacao", overhead: 3000, sellPrice: 35000, sellPriceM: 42000, sellPriceL: 48000, note: "",
       items: [
         { ingId: "ing-sua-tuoi",  qty: 100 },
         { ingId: "ing-cot-cacao", qty: 30 },
       ]
     },
     {
-      id: "rec-sua-oreo", name: "Sữa tươi oreo phô mai dằm", group: "Sữa & Cacao", overhead: 0, sellPrice: 0, note: "",
+      id: "rec-sua-oreo", name: "Sữa tươi oreo phô mai dằm", group: "Sữa & Cacao", overhead: 3000, sellPrice: 35000, sellPriceM: 42000, sellPriceL: 48000, note: "",
       items: [
         { ingId: "ing-sua-tuoi", qty: 120 },
         { ingId: "ing-vun-oreo", qty: 1 },
@@ -2351,7 +2377,7 @@
       ]
     },
     {
-      id: "rec-matcha-latte", name: "Matcha latte", group: "Matcha", overhead: 0, sellPrice: 0, note: "",
+      id: "rec-matcha-latte", name: "Matcha latte", group: "Matcha", overhead: 3000, sellPrice: 45000, sellPriceM: 52000, sellPriceL: 60000, note: "",
       items: [
         { ingId: "ing-sua-tuoi", qty: 100 },
         { ingId: "ing-sua-dac",  qty: 20 },
@@ -2359,7 +2385,7 @@
       ]
     },
     {
-      id: "rec-matcha-chuoi", name: "Matcha latte chuối", group: "Matcha", overhead: 0, sellPrice: 0, note: "",
+      id: "rec-matcha-chuoi", name: "Matcha latte chuối", group: "Matcha", overhead: 3000, sellPrice: 45000, sellPriceM: 54000, sellPriceL: 62000, note: "",
       items: [
         { ingId: "ing-sua-tuoi",  qty: 120 },
         { ingId: "ing-mut-chuoi", qty: 25 },
@@ -2370,7 +2396,7 @@
   ];
 
   let costingState = {
-    defaultOverhead: 0,
+    defaultOverhead: 3000,
     ingredients: JSON.parse(JSON.stringify(DEFAULT_INGREDIENTS)),
     recipes: JSON.parse(JSON.stringify(DEFAULT_RECIPES)),
   };

@@ -736,19 +736,22 @@
 
 <script>
   const FALLBACK_MENU = [
-    { id: "rec-tra-dao",      name: "Trà đào",                    group: "Trà trái cây", sellPrice: 28000, unitCost: 8860 },
-    { id: "rec-tra-buoi",     name: "Trà bưởi",                   group: "Trà trái cây", sellPrice: 28000, unitCost: 9114 },
-    { id: "rec-tra-dau",      name: "Trà dâu",                    group: "Trà trái cây", sellPrice: 28000, unitCost: 5092 },
-    { id: "rec-tra-nhan",     name: "Trà nhãn",                   group: "Trà trái cây", sellPrice: 32000, unitCost: 15471 },
-    { id: "rec-tra-vai",      name: "Trà vải hoa hồng",           group: "Trà trái cây", sellPrice: 32000, unitCost: 15729 },
-    { id: "rec-ts-chuoi",     name: "Trà sữa chuối",              group: "Trà sữa",      sellPrice: 28000, unitCost: 7493 },
-    { id: "rec-hts",          name: "Hồng trà sữa",               group: "Trà sữa",      sellPrice: 25000, unitCost: 6841 },
-    { id: "rec-sua-chuoi",    name: "Sữa chuối",                  group: "Sữa & Cacao",  sellPrice: 30000, unitCost: 12198 },
-    { id: "rec-sua-bo",       name: "Sữa tươi bơ",                group: "Sữa & Cacao",  sellPrice: 30000, unitCost: 7298 },
-    { id: "rec-sua-cacao",    name: "Sữa tươi cacao",             group: "Sữa & Cacao",  sellPrice: 28000, unitCost: 8160 },
-    { id: "rec-sua-oreo",     name: "Sữa tươi oreo phô mai dằm",  group: "Sữa & Cacao",  sellPrice: 35000, unitCost: 14045 },
-    { id: "rec-matcha-latte", name: "Matcha latte",               group: "Matcha",       sellPrice: 39000, unitCost: 18317 },
-    { id: "rec-matcha-chuoi", name: "Matcha latte chuối",         group: "Matcha",       sellPrice: 42000, unitCost: 20638 },
+    { id: "rec-1796721936510", name: "Coffee Đen Đá",              group: "Cà phê",       sellPrice: 18000, sellPriceM: 22000, sellPriceL: 26000, unitCost: 5959,  unitCostM: 7198,  unitCostL: 8437 },
+    { id: "rec-1796721887536", name: "Coffee Sữa Đá",              group: "Cà phê",       sellPrice: 20000, sellPriceM: 25000, sellPriceL: 30000, unitCost: 8225,  unitCostM: 10173, unitCostL: 12322 },
+    { id: "rec-1796836745074", name: "Bạc xỉu",                    group: "Cà phê",       sellPrice: 22000, sellPriceM: 28000, sellPriceL: 34000, unitCost: 8253,  unitCostM: 11321, unitCostL: 14589 },
+    { id: "rec-tra-dao",       name: "Trà đào",                    group: "Trà trái cây", sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, unitCost: 12552, unitCostM: 15445, unitCostL: 19746 },
+    { id: "rec-tra-buoi",      name: "Trà bưởi",                   group: "Trà trái cây", sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, unitCost: 12114, unitCostM: 14914, unitCostL: 18345 },
+    { id: "rec-tra-dau",       name: "Trà dâu",                    group: "Trà trái cây", sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, unitCost: 10417, unitCostM: 13139, unitCostL: 16403 },
+    { id: "rec-tra-nhan",      name: "Trà nhãn",                   group: "Trà trái cây", sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, unitCost: 12953, unitCostM: 16125, unitCostL: 20167 },
+    { id: "rec-tra-vai",       name: "Trà vải hoa hồng",           group: "Trà trái cây", sellPrice: 28000, sellPriceM: 34000, sellPriceL: 40000, unitCost: 13143, unitCostM: 16780, unitCostL: 20709 },
+    { id: "rec-hts",           name: "Hồng trà sữa",               group: "Trà sữa",      sellPrice: 30000, sellPriceM: 36000, sellPriceL: 42000, unitCost: 9841,  unitCostM: 12076, unitCostL: 14517 },
+    { id: "rec-ts-chuoi",      name: "Trà sữa chuối",              group: "Trà sữa",      sellPrice: 30000, sellPriceM: 36000, sellPriceL: 42000, unitCost: 10493, unitCostM: 13129, unitCostL: 16091 },
+    { id: "rec-sua-chuoi",     name: "Sữa chuối",                  group: "Sữa & Cacao",  sellPrice: 35000, sellPriceM: 42000, sellPriceL: 48000, unitCost: 13998, unitCostM: 18772, unitCostL: 24078 },
+    { id: "rec-sua-bo",        name: "Sữa tươi bơ",                group: "Sữa & Cacao",  sellPrice: 35000, sellPriceM: 42000, sellPriceL: 48000, unitCost: 9249,  unitCostM: 12474, unitCostL: 16099 },
+    { id: "rec-sua-cacao",     name: "Sữa tươi cacao",             group: "Sữa & Cacao",  sellPrice: 35000, sellPriceM: 42000, sellPriceL: 48000, unitCost: 10160, unitCostM: 13313, unitCostL: 17393 },
+    { id: "rec-sua-oreo",      name: "Sữa tươi oreo phô mai dằm",  group: "Sữa & Cacao",  sellPrice: 35000, sellPriceM: 42000, sellPriceL: 48000, unitCost: 15845, unitCostM: 19434, unitCostL: 24429 },
+    { id: "rec-matcha-latte",  name: "Matcha latte",               group: "Matcha",       sellPrice: 45000, sellPriceM: 52000, sellPriceL: 60000, unitCost: 17017, unitCostM: 22563, unitCostL: 28429 },
+    { id: "rec-matcha-chuoi",  name: "Matcha latte chuối",         group: "Matcha",       sellPrice: 45000, sellPriceM: 54000, sellPriceL: 62000, unitCost: 19138, unitCostM: 25081, unitCostL: 31556 },
   ];
 
   let isLocalMode = false;
@@ -934,28 +937,40 @@
       return;
     }
     grid.innerHTML = list.map(m => {
-      const inCart = cart.filter(c => c.id === m.id).reduce((s, c) => s + c.qty, 0);
+      const inCart = cart.filter(c => c.baseId === m.id || c.id === m.id).reduce((s, c) => s + c.qty, 0);
       const safeName = m.name.replace(/</g, "&lt;");
-      const hasPrice = Number(m.sellPrice) > 0;
+      const pS = Number(m.sellPrice) || 0;
+      const pM = Number(m.sellPriceM) || (pS ? pS + 6000 : 0);
+      const pL = Number(m.sellPriceL) || (pS ? pS + 12000 : 0);
+      const fmtK = (v) => v ? (Math.round(v / 1000) + "K") : "--";
       return `
-        <button type="button" class="drink-card ${inCart ? "in-cart" : ""}" onclick="addToCart('${m.id}')">
+        <div class="drink-card ${inCart ? "in-cart" : ""}" style="cursor:default;">
           ${inCart ? `<span class="drink-badge mono">${inCart}</span>` : ""}
           <div>
             <div class="drink-group">${m.group}</div>
             <div class="drink-name">${safeName}</div>
           </div>
-          <div class="drink-price mono ${hasPrice ? "" : "unset"}">
-            ${hasPrice ? fmtVND(m.sellPrice) : "Chưa đặt giá"}
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:100%;margin-top:8px;">
+            <button type="button" class="n-chip" style="padding:6px 2px;font-weight:700;text-align:center;" onclick="addToCart('${m.id}','S')">S · ${fmtK(pS)}</button>
+            <button type="button" class="n-chip active" style="padding:6px 2px;font-weight:700;text-align:center;" onclick="addToCart('${m.id}','M')">M · ${fmtK(pM)}</button>
+            <button type="button" class="n-chip" style="padding:6px 2px;font-weight:700;text-align:center;" onclick="addToCart('${m.id}','L')">L · ${fmtK(pL)}</button>
           </div>
-        </button>`;
+        </div>`;
     }).join("");
     renderCart();
   }
 
-  function addToCart(id) {
+  function addToCart(id, size = "S") {
     const item = menuItems.find(m => m.id === id);
     if (!item) return;
-    if (!item.sellPrice || item.sellPrice <= 0) {
+    const pS = Number(item.sellPrice) || 0;
+    const price = size === "M" ? (Number(item.sellPriceM) || (pS ? pS + 6000 : 0))
+                : size === "L" ? (Number(item.sellPriceL) || (pS ? pS + 12000 : 0))
+                : pS;
+    const cost  = size === "M" ? (Number(item.unitCostM) || Math.round((Number(item.unitCost) || 0) * 1.28))
+                : size === "L" ? (Number(item.unitCostL) || Math.round((Number(item.unitCost) || 0) * 1.6))
+                : (Number(item.unitCost) || 0);
+    if (!price || price <= 0) {
       if (currentUser?.role === "admin") {
         showToast("Món chưa có giá bán — vào Cài đặt QR & Giá để nhập");
         switchTab("settings");
@@ -964,9 +979,11 @@
       }
       return;
     }
-    const existing = cart.find(c => c.id === id && !c.note);
+    const cartId = `${item.id}-${size}`;
+    const label = `${item.name} (Size ${size})`;
+    const existing = cart.find(c => c.id === cartId && !c.note);
     if (existing) existing.qty++;
-    else cart.push({ id: item.id, name: item.name, unitPrice: Number(item.sellPrice), unitCost: Number(item.unitCost) || 0, qty: 1, note: "" });
+    else cart.push({ id: cartId, baseId: item.id, size, name: label, unitPrice: price, unitCost: cost, qty: 1, note: "" });
     renderMenu();
   }
 
@@ -1304,15 +1321,24 @@
     document.getElementById("bankIdSelect").value = vietqrConfig.bankId || "";
     document.getElementById("accountNoInput").value = vietqrConfig.accountNo || "";
     document.getElementById("accountNameInput").value = vietqrConfig.accountName || "";
-    document.getElementById("priceEditorList").innerHTML = menuItems.map(m => `
-      <div class="price-row">
+    document.getElementById("priceEditorList").innerHTML = menuItems.map(m => {
+      const pS = Number(m.sellPrice) || 0;
+      const pM = Number(m.sellPriceM) || (pS ? pS + 6000 : 0);
+      const pL = Number(m.sellPriceL) || (pS ? pS + 12000 : 0);
+      const f = (v) => v ? new Intl.NumberFormat('en-US').format(v) : '';
+      return `
+      <div class="price-row" style="grid-template-columns:1fr auto;gap:8px;align-items:center;">
         <div>
           <div style="font-size:13.5px;font-weight:700;">${m.name.replace(/</g, "&lt;")}</div>
-          <div style="font-size:11px;color:var(--muted);">${m.group}</div>
+          <div style="font-size:11px;color:var(--muted);">${m.group} · Cost S ${fmtVND(m.unitCost || 0)}</div>
         </div>
-        <div class="mono" style="font-size:11.5px;color:var(--muted);text-align:right;">Cost ${fmtVND(m.unitCost || 0)}</div>
-        <input type="text" inputmode="numeric" class="mono price-inp" data-id="${m.id}" value="${m.sellPrice ? new Intl.NumberFormat('en-US').format(m.sellPrice) : ''}" placeholder="Giá bán" />
-      </div>`).join("");
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input type="text" inputmode="numeric" class="mono price-inp" style="width:74px;" data-id="${m.id}" data-size="S" value="${f(pS)}" placeholder="Size S" title="Giá Size S (360ml)" />
+          <input type="text" inputmode="numeric" class="mono price-inp" style="width:74px;" data-id="${m.id}" data-size="M" value="${f(pM)}" placeholder="Size M" title="Giá Size M (500ml)" />
+          <input type="text" inputmode="numeric" class="mono price-inp" style="width:74px;" data-id="${m.id}" data-size="L" value="${f(pL)}" placeholder="Size L" title="Giá Size L (700ml)" />
+        </div>
+      </div>`;
+    }).join("");
     document.querySelectorAll(".price-inp").forEach(inp => {
       inp.addEventListener("input", () => {
         const n = parseNum(inp.value);
@@ -1361,10 +1387,16 @@
     const priceUpdates = {};
     document.querySelectorAll(".price-inp").forEach(inp => {
       const id = inp.dataset.id;
+      const sz = inp.dataset.size || "S";
       const val = parseNum(inp.value);
-      priceUpdates[id] = val;
+      if (!priceUpdates[id]) priceUpdates[id] = {};
+      priceUpdates[id][sz] = val;
       const m = menuItems.find(x => x.id === id);
-      if (m) m.sellPrice = val;
+      if (m) {
+        if (sz === "S") m.sellPrice = val;
+        if (sz === "M") m.sellPriceM = val;
+        if (sz === "L") m.sellPriceL = val;
+      }
     });
     if (isLocalMode) {
       localStorage.setItem("cham_pos_menu_local", JSON.stringify(menuItems));

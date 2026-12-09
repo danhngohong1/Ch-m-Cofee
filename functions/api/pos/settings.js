@@ -30,11 +30,16 @@ export async function onRequestGet({ request, env }) {
       const ings = Array.isArray(data.ingredients) ? data.ingredients : [];
       const ingMap = new Map(ings.map((i) => [i.id, i]));
       menu = (data.recipes || []).map((r) => {
+        const sellS = Number(r.sellPrice) || 0;
+        const sellM = Number(r.sellPriceM) || (sellS ? sellS + 6000 : 0);
+        const sellL = Number(r.sellPriceL) || (sellS ? sellS + 12000 : 0);
         const item = {
           id: r.id,
           name: r.name,
           group: r.group || "Khác",
-          sellPrice: Number(r.sellPrice) || 0,
+          sellPrice: sellS,
+          sellPriceM: sellM,
+          sellPriceL: sellL,
           note: r.note || "",
         };
         if (isAdmin) {
@@ -45,7 +50,10 @@ export async function onRequestGet({ request, env }) {
               ingCost += ((Number(ing.buyPrice) || 0) / Number(ing.qty)) * (Number(it.qty) || 0);
             }
           }
-          item.unitCost = Math.round(ingCost + (Number(r.overhead) || 0));
+          const oh = Number(r.overhead) || 0;
+          item.unitCost = Math.round(ingCost + oh);
+          item.unitCostM = Math.round(ingCost * 1.35 + (oh ? oh + 300 : 0));
+          item.unitCostL = Math.round(ingCost * 1.75 + (oh ? oh + 800 : 0));
         }
         return item;
       });
@@ -83,8 +91,15 @@ export async function onRequestPut({ request, env }) {
       const data = JSON.parse(costRow.payload);
       if (Array.isArray(data.recipes)) {
         data.recipes.forEach((r) => {
-          if (body.priceUpdates[r.id] !== undefined) {
-            r.sellPrice = Math.max(0, Math.round(Number(body.priceUpdates[r.id]) || 0));
+          const upd = body.priceUpdates[r.id];
+          if (upd !== undefined) {
+            if (upd && typeof upd === "object") {
+              if (upd.S !== undefined) r.sellPrice  = Math.max(0, Math.round(Number(upd.S) || 0));
+              if (upd.M !== undefined) r.sellPriceM = Math.max(0, Math.round(Number(upd.M) || 0));
+              if (upd.L !== undefined) r.sellPriceL = Math.max(0, Math.round(Number(upd.L) || 0));
+            } else {
+              r.sellPrice = Math.max(0, Math.round(Number(upd) || 0));
+            }
           }
         });
         await env.DB.prepare(

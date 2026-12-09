@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chạm Coffee &amp; Tea — Standee Khuyến Mãi Mua 2 Tặng 1 (80 × 200 cm · Blend Edition)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Cham Optima';
+      src: url('../assets/fonts/ChamOptima-Regular.woff') format('woff'),
+           url('../assets/fonts/ChamOptima-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ocean: #0B4F8A;
+      --matcha: #DCE6C9;
+      --ink: #111315;
+      --white: #FFFFFF;
+      --mist: #F5F7FA;
+      --muted: #4A5568;
+      --line: rgba(11, 79, 138, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #E2E8F0;
+      color: var(--ink);
+      font-family: 'Cham Optima', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 20px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      width: 960px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 12px 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(17, 19, 21, 0.06);
+    }
+
+    .toolbar-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toolbar-badge {
+      background: var(--matcha);
+      color: var(--ocean);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-print {
+      appearance: none;
+      border: none;
+      background: var(--ocean);
+      color: var(--white);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .btn-print:hover {
+      opacity: 0.92;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2px dashed var(--matcha);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* ================= STANDEE 80 x 200 CM (2:5 RATIO · SEAMLESS FULL-BLEED COLOR BLEND) ================= */
+    .standee {
+      width: 960px;
+      height: 2400px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 28px 80px rgba(11, 79, 138, 0.22);
+      /* 100% Opaque 24-bit RGB baked blend background (print-RIP & PDF.js safe, zero ShadingType3 bugs!) */
+      background: #0B4F8A url('../assets/print/bg-blend-standee-80x200.png') center/100% 100% no-repeat;
+    }
+
+    /* ---------- ZONE 1: BRAND + GIANT PROMO (UPPER OCEAN BLUE BLEND) ---------- */
+    .upper-section {
+      position: relative;
+      z-index: 2;
+      padding: 66px 56px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .top-logo-img {
+      width: 364px;
+      height: auto;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .top-tagline {
+      font-family: 'Cham Optima', serif;
+      font-size: 28px;
+      color: var(--matcha);
+      letter-spacing: 0.05em;
+      margin-bottom: 40px;
+    }
+
+    .promo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #DCE6C9;
+      color: var(--ocean);
+      font-family: 'Cham Optima', serif;
+      font-size: 25px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 12px 42px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+      -webkit-text-stroke: 0.75px var(--ocean);
+      box-shadow: 0 8px 24px rgba(8, 60, 106, 0.28);
+    }
+
+    .promo-mega {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .mega-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      line-height: 0.9;
+    }
+
+    .mega-word-buy {
+      font-family: 'Cham Optima', serif;
+      font-size: 154px;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      -webkit-text-stroke: 3.6px var(--white);
+      text-shadow: 0 8px 24px rgba(8, 60, 106, 0.28);
+    }
+
+    .mega-num-2 {
+      font-family: 'Cham Optima', serif;
+      font-size: 248px;
+      font-weight: 400;
+      color: var(--matcha);
+      line-height: 0.8;
+      -webkit-text-stroke: 3.2px var(--matcha);
+      text-shadow: 0 12px 32px rgba(8, 60, 106, 0.32);
+    }
+
+    .mega-word-get {
+      font-family: 'Cham Optima', serif;
+      font-size: 144px;
+      font-weight: 400;
+      color: var(--matcha);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      -webkit-text-stroke: 3.4px var(--matcha);
+      text-shadow: 0 8px 24px rgba(8, 60, 106, 0.25);
+    }
+
+    .mega-num-1-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 212px;
+      height: 212px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFFFFF 0%, #DCE6C9 100%);
+      color: var(--ocean);
+      font-family: 'Cham Optima', serif;
+      font-size: 176px;
+      line-height: 1;
+      padding-top: 6px;
+      -webkit-text-stroke: 2.6px var(--ocean);
+      box-shadow: 0 16px 40px rgba(8, 60, 106, 0.34);
+    }
+
+    .promo-divider {
+      width: 200px;
+      height: 3px;
+      background: #DCE6C9;
+      border-radius: 999px;
+      margin: 28px 0 22px;
+    }
+
+    .promo-main-note {
+      font-family: 'Cham Optima', serif;
+      font-size: 31px;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      -webkit-text-stroke: 0.65px var(--white);
+      text-shadow: 0 2px 10px rgba(8, 60, 106, 0.35);
+    }
+
+    .promo-sub-note {
+      font-family: 'Cham Optima', serif;
+      font-size: 22.5px;
+      font-weight: 400;
+      color: var(--matcha);
+      margin-top: 8px;
+      line-height: 1.4;
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(8, 60, 106, 0.30);
+    }
+
+    /* ---------- ZONE 2: LUMINOUS 5-CUP SHOWCASE (SEAMLESS MATCHA-WHITE MIST) ---------- */
+    .mid-section {
+      position: relative;
+      z-index: 2;
+      padding: 20px 50px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .cups-stage {
+      width: 100%;
+      height: 536px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .cup-hero {
+      position: absolute;
+      bottom: 18px;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 16px 22px rgba(11, 79, 138, 0.18));
+    }
+
+    .cup-1 {
+      height: 376px;
+      left: -6px;
+      bottom: 42px;
+      z-index: 2;
+    }
+
+    .cup-2 {
+      height: 440px;
+      left: 138px;
+      bottom: 28px;
+      z-index: 4;
+    }
+
+    .cup-3 {
+      height: 508px;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      z-index: 6;
+      filter: drop-shadow(0 20px 28px rgba(11, 79, 138, 0.24));
+    }
+
+    .cup-4 {
+      height: 440px;
+      right: 138px;
+      bottom: 28px;
+      z-index: 4;
+    }
+
+    .cup-5 {
+      height: 376px;
+      right: -6px;
+      bottom: 42px;
+      z-index: 2;
+    }
+
+    /* Clean opaque price pills over the Matcha-White gradient */
+    .price-highlights {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .ph-item {
+      background: #F8FAF6;
+      border: 1.5px solid rgba(11, 79, 138, 0.16);
+      border-radius: 16px;
+      padding: 15px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 8px 20px rgba(11, 79, 138, 0.08);
+    }
+
+    .ph-name {
+      font-family: 'Cham Optima', serif;
+      font-size: 22px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .ph-price {
+      font-family: 'Cham Optima', serif;
+      font-size: 25px;
+      font-weight: 400;
+      color: var(--ocean);
+      -webkit-text-stroke: 0.65px var(--ocean);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------- ZONE 3: SEAMLESS DEEP OCEAN FOOTER + REAL QR ---------- */
+    .bottom-section {
+      position: relative;
+      z-index: 2;
+      color: var(--white);
+      padding: 34px 62px 58px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 236px;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-cta {
+      font-family: 'Cham Optima', serif;
+      font-size: 37px;
+      color: var(--matcha);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .footer-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .f-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .f-label {
+      font-family: 'Cham Optima', serif;
+      font-size: 16.5px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--matcha);
+      opacity: 0.92;
+    }
+
+    .f-val {
+      font-family: 'Cham Optima', serif;
+      font-size: 40px;
+      font-weight: 400;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+      -webkit-text-stroke: 0.75px var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .f-val.sm {
+      font-size: 27px;
+      -webkit-text-stroke: 0.35px var(--white);
+    }
+
+    .footer-qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-qr-box {
+      width: 224px;
+      height: 224px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 36px rgba(8, 60, 106, 0.34);
+    }
+
+    .footer-qr-box svg {
+      width: 192px;
+      height: 192px;
+      display: block;
+    }
+
+    .footer-qr-label {
+      font-family: 'Cham Optima', serif;
+      font-size: 19.5px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--matcha);
+      -webkit-text-stroke: 0.35px var(--matcha);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .footer-bottom-strip {
+      padding-top: 16px;
+      border-top: 1.5px solid rgba(220, 230, 201, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Cham Optima', serif;
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.90);
+      letter-spacing: 0.06em;
+    }
+
+    @page {
+      size: 800mm 2000mm;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 800mm;
+        height: 2000mm;
+        overflow: hidden;
+        background: var(--ocean);
+        padding: 0;
+        margin: 0;
+        display: block;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .standee {
+        width: 960px;
+        height: 2400px;
+        transform: scale(3.1496063);
+        transform-origin: top left;
+        box-shadow: none;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-info">
+      <span class="toolbar-badge">STANDEE 80 × 200 cm · BLEND EDITION</span>
+      <span>Bấm trực tiếp vào <strong>nội dung ưu đãi</strong> để chỉnh sửa trước khi in PP cán mờ.</span>
+    </div>
+    <button class="btn-print" onclick="window.print()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      In / Xuất PDF 80×200cm
+    </button>
+  </div>
+
+  <main class="standee">
+
+    <!-- ================= UPPER: OFFICIAL WHITE LOGO + GIANT MUA 2 TẶNG 1 ================= -->
+    <section class="upper-section">
+      <img class="top-logo-img" src="../assets/png/primary/cham-primary-white.png" alt="Chạm Coffee &amp; Tea" />
+      <div class="top-tagline">Sống là Chạm — Cà phê Đắk Lắk · Matcha Uji</div>
+
+      <div class="promo-badge" contenteditable="true">ƯU ĐÃI ĐẶC BIỆT</div>
+
+      <div class="promo-mega" contenteditable="true">
+        <div class="mega-line">
+          <span class="mega-word-buy">MUA</span>
+          <span class="mega-num-2">2</span>
+        </div>
+        <div class="mega-line">
+          <span class="mega-word-get">TẶNG</span>
+          <span class="mega-num-1-wrap">1</span>
+        </div>
+      </div>
+
+      <div class="promo-divider"></div>
+
+      <p class="promo-main-note" contenteditable="true">
+        ÁP DỤNG TOÀN BỘ MENU
+      </p>
+      <p class="promo-sub-note" contenteditable="true">
+        Tại quán &amp; mang đi · Tặng ngay 01 ly giá trị bằng hoặc thấp hơn
+      </p>
+    </section>
+
+    <!-- ================= MID: 5 SIGNATURE CUPS FLOATING IN LUMINOUS BLEND ================= -->
+    <section class="mid-section">
+      <div class="cups-stage">
+        <img class="cup-hero cup-1" src="../assets/menu-cups/coffee-kem-muoi.png" alt="Coffee Kem Muối" />
+        <img class="cup-hero cup-2" src="../assets/menu-cups/tra-buoi.png" alt="Trà bưởi" />
+        <img class="cup-hero cup-3" src="../assets/menu-cups/matcha-latte.png" alt="Matcha latte" />
+        <img class="cup-hero cup-4" src="../assets/menu-cups/tra-dau.png" alt="Trà dâu" />
+        <img class="cup-hero cup-5" src="../assets/menu-cups/hong-tra-sua.png" alt="Hồng trà sữa" />
+      </div>
+
+      <div class="price-highlights">
+        <div class="ph-item">
+          <span class="ph-name">Cà Phê Đắk Lắk</span>
+          <span class="ph-price" contenteditable="true">Từ 18K</span>
+        </div>
+        <div class="ph-item">
+          <span class="ph-name">Trà Trái Cây</span>
+          <span class="ph-price" contenteditable="true">28K</span>
+        </div>
+        <div class="ph-item">
+          <span class="ph-name">Trà Sữa &amp; Sữa</span>
+          <span class="ph-price" contenteditable="true">Từ 30K</span>
+        </div>
+        <div class="ph-item">
+          <span class="ph-name">Matcha Uji</span>
+          <span class="ph-price" contenteditable="true">45K</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOTTOM: SEAMLESS DEEP OCEAN FOOTER + REAL QR ================= -->
+    <footer class="bottom-section">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <div class="footer-cta">Ghé Chạm hôm nay —<br/>Thưởng trọn ưu đãi!</div>
+
+          <div class="footer-rows">
+            <div class="f-row">
+              <span class="f-label">HOTLINE / ZALO ĐẶT MÓN</span>
+              <span class="f-val">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE6C9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                0777 447 110
+              </span>
+            </div>
+
+            <div class="f-row">
+              <span class="f-label">ĐỊA CHỈ QUÁN</span>
+              <span class="f-val sm" contenteditable="true">31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5</span>
+            </div>
+
+            <div class="f-row">
+              <span class="f-label">GIỜ MỞ CỬA</span>
+              <span class="f-val sm">Thứ 2 – CN · 07:00 – 22:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-qr-wrap">
+          <div class="footer-qr-box">
+            <!-- Real Verified Scannable QR Code for https://zalo.me/0777447110 (ISO 18004 V2-M) -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="QR Zalo Chạm Coffee &amp; Tea">
+              <title>Zalo QR — Chạm Coffee &amp; Tea (0777 447 110)</title>
+              <rect fill="#FFFFFF" x="0" y="0" width="25" height="25"/>
+              <path fill="#0B4F8A" d="M 0,0 h1 v1 h-1 z M 1,0 h1 v1 h-1 z M 2,0 h1 v1 h-1 z M 3,0 h1 v1 h-1 z M 4,0 h1 v1 h-1 z M 5,0 h1 v1 h-1 z M 6,0 h1 v1 h-1 z M 8,0 h1 v1 h-1 z M 10,0 h1 v1 h-1 z M 11,0 h1 v1 h-1 z M 13,0 h1 v1 h-1 z M 16,0 h1 v1 h-1 z M 18,0 h1 v1 h-1 z M 19,0 h1 v1 h-1 z M 20,0 h1 v1 h-1 z M 21,0 h1 v1 h-1 z M 22,0 h1 v1 h-1 z M 23,0 h1 v1 h-1 z M 24,0 h1 v1 h-1 z M 0,1 h1 v1 h-1 z M 6,1 h1 v1 h-1 z M 9,1 h1 v1 h-1 z M 12,1 h1 v1 h-1 z M 13,1 h1 v1 h-1 z M 14,1 h1 v1 h-1 z M 18,1 h1 v1 h-1 z M 24,1 h1 v1 h-1 z M 0,2 h1 v1 h-1 z M 2,2 h1 v1 h-1 z M 3,2 h1 v1 h-1 z M 4,2 h1 v1 h-1 z M 6,2 h1 v1 h-1 z M 8,2 h1 v1 h-1 z M 9,2 h1 v1 h-1 z M 10,2 h1 v1 h-1 z M 11,2 h1 v1 h-1 z M 13,2 h1 v1 h-1 z M 15,2 h1 v1 h-1 z M 16,2 h1 v1 h-1 z M 18,2 h1 v1 h-1 z M 20,2 h1 v1 h-1 z M 21,2 h1 v1 h-1 z M 22,2 h1 v1 h-1 z M 24,2 h1 v1 h-1 z M 0,3 h1 v1 h-1 z M 2,3 h1 v1 h-1 z M 3,3 h1 v1 h-1 z M 4,3 h1 v1 h-1 z M 6,3 h1 v1 h-1 z M 10,3 h1 v1 h-1 z M 13,3 h1 v1 h-1 z M 16,3 h1 v1 h-1 z M 18,3 h1 v1 h-1 z M 20,3 h1 v1 h-1 z M 21,3 h1 v1 h-1 z M 22,3 h1 v1 h-1 z M 24,3 h1 v1 h-1 z M 0,4 h1 v1 h-1 z M 2,4 h1 v1 h-1 z M 3,4 h1 v1 h-1 z M 4,4 h1 v1 h-1 z M 6,4 h1 v1 h-1 z M 9,4 h1 v1 h-1 z M 10,4 h1 v1 h-1 z M 13,4 h1 v1 h-1 z M 16,4 h1 v1 h-1 z M 18,4 h1 v1 h-1 z M 20,4 h1 v1 h-1 z M 21,4 h1 v1 h-1 z M 22,4 h1 v1 h-1 z M 24,4 h1 v1 h-1 z M 0,5 h1 v1 h-1 z M 6,5 h1 v1 h-1 z M 8,5 h1 v1 h-1 z M 10,5 h1 v1 h-1 z M 11,5 h1 v1 h-1 z M 13,5 h1 v1 h-1 z M 14,5 h1 v1 h-1 z M 16,5 h1 v1 h-1 z M 18,5 h1 v1 h-1 z M 24,5 h1 v1 h-1 z M 0,6 h1 v1 h-1 z M 1,6 h1 v1 h-1 z M 2,6 h1 v1 h-1 z M 3,6 h1 v1 h-1 z M 4,6 h1 v1 h-1 z M 5,6 h1 v1 h-1 z M 6,6 h1 v1 h-1 z M 8,6 h1 v1 h-1 z M 10,6 h1 v1 h-1 z M 12,6 h1 v1 h-1 z M 14,6 h1 v1 h-1 z M 16,6 h1 v1 h-1 z M 18,6 h1 v1 h-1 z M 19,6 h1 v1 h-1 z M 20,6 h1 v1 h-1 z M 21,6 h1 v1 h-1 z M 22,6 h1 v1 h-1 z M 23,6 h1 v1 h-1 z M 24,6 h1 v1 h-1 z M 10,7 h1 v1 h-1 z M 11,7 h1 v1 h-1 z M 14,7 h1 v1 h-1 z M 15,7 h1 v1 h-1 z M 16,7 h1 v1 h-1 z M 0,8 h1 v1 h-1 z M 2,8 h1 v1 h-1 z M 6,8 h1 v1 h-1 z M 7,8 h1 v1 h-1 z M 9,8 h1 v1 h-1 z M 10,8 h1 v1 h-1 z M 14,8 h1 v1 h-1 z M 16,8 h1 v1 h-1 z M 19,8 h1 v1 h-1 z M 22,8 h1 v1 h-1 z M 24,8 h1 v1 h-1 z M 1,9 h1 v1 h-1 z M 3,9 h1 v1 h-1 z M 4,9 h1 v1 h-1 z M 5,9 h1 v1 h-1 z M 7,9 h1 v1 h-1 z M 8,9 h1 v1 h-1 z M 11,9 h1 v1 h-1 z M 14,9 h1 v1 h-1 z M 15,9 h1 v1 h-1 z M 18,9 h1 v1 h-1 z M 19,9 h1 v1 h-1 z M 21,9 h1 v1 h-1 z M 23,9 h1 v1 h-1 z M 24,9 h1 v1 h-1 z M 0,10 h1 v1 h-1 z M 1,10 h1 v1 h-1 z M 3,10 h1 v1 h-1 z M 5,10 h1 v1 h-1 z M 6,10 h1 v1 h-1 z M 7,10 h1 v1 h-1 z M 11,10 h1 v1 h-1 z M 12,10 h1 v1 h-1 z M 15,10 h1 v1 h-1 z M 17,10 h1 v1 h-1 z M 18,10 h1 v1 h-1 z M 19,10 h1 v1 h-1 z M 21,10 h1 v1 h-1 z M 22,10 h1 v1 h-1 z M 24,10 h1 v1 h-1 z M 0,11 h1 v1 h-1 z M 1,11 h1 v1 h-1 z M 2,11 h1 v1 h-1 z M 3,11 h1 v1 h-1 z M 5,11 h1 v1 h-1 z M 7,11 h1 v1 h-1 z M 8,11 h1 v1 h-1 z M 10,11 h1 v1 h-1 z M 11,11 h1 v1 h-1 z M 14,11 h1 v1 h-1 z M 16,11 h1 v1 h-1 z M 17,11 h1 v1 h-1 z M 20,11 h1 v1 h-1 z M 21,11 h1 v1 h-1 z M 0,12 h1 v1 h-1 z M 1,12 h1 v1 h-1 z M 6,12 h1 v1 h-1 z M 7,12 h1 v1 h-1 z M 8,12 h1 v1 h-1 z M 10,12 h1 v1 h-1 z M 12,12 h1 v1 h-1 z M 14,12 h1 v1 h-1 z M 15,12 h1 v1 h-1 z M 16,12 h1 v1 h-1 z M 18,12 h1 v1 h-1 z M 24,12 h1 v1 h-1 z M 1,13 h1 v1 h-1 z M 3,13 h1 v1 h-1 z M 4,13 h1 v1 h-1 z M 7,13 h1 v1 h-1 z M 8,13 h1 v1 h-1 z M 9,13 h1 v1 h-1 z M 14,13 h1 v1 h-1 z M 15,13 h1 v1 h-1 z M 16,13 h1 v1 h-1 z M 18,13 h1 v1 h-1 z M 19,13 h1 v1 h-1 z M 23,13 h1 v1 h-1 z M 24,13 h1 v1 h-1 z M 0,14 h1 v1 h-1 z M 1,14 h1 v1 h-1 z M 2,14 h1 v1 h-1 z M 3,14 h1 v1 h-1 z M 6,14 h1 v1 h-1 z M 10,14 h1 v1 h-1 z M 11,14 h1 v1 h-1 z M 12,14 h1 v1 h-1 z M 13,14 h1 v1 h-1 z M 15,14 h1 v1 h-1 z M 21,14 h1 v1 h-1 z M 22,14 h1 v1 h-1 z M 24,14 h1 v1 h-1 z M 5,15 h1 v1 h-1 z M 7,15 h1 v1 h-1 z M 9,15 h1 v1 h-1 z M 16,15 h1 v1 h-1 z M 19,15 h1 v1 h-1 z M 20,15 h1 v1 h-1 z M 21,15 h1 v1 h-1 z M 0,16 h1 v1 h-1 z M 1,16 h1 v1 h-1 z M 2,16 h1 v1 h-1 z M 3,16 h1 v1 h-1 z M 4,16 h1 v1 h-1 z M 6,16 h1 v1 h-1 z M 8,16 h1 v1 h-1 z M 9,16 h1 v1 h-1 z M 10,16 h1 v1 h-1 z M 11,16 h1 v1 h-1 z M 14,16 h1 v1 h-1 z M 16,16 h1 v1 h-1 z M 17,16 h1 v1 h-1 z M 18,16 h1 v1 h-1 z M 19,16 h1 v1 h-1 z M 20,16 h1 v1 h-1 z M 23,16 h1 v1 h-1 z M 8,17 h1 v1 h-1 z M 9,17 h1 v1 h-1 z M 11,17 h1 v1 h-1 z M 14,17 h1 v1 h-1 z M 16,17 h1 v1 h-1 z M 20,17 h1 v1 h-1 z M 24,17 h1 v1 h-1 z M 0,18 h1 v1 h-1 z M 1,18 h1 v1 h-1 z M 2,18 h1 v1 h-1 z M 3,18 h1 v1 h-1 z M 4,18 h1 v1 h-1 z M 5,18 h1 v1 h-1 z M 6,18 h1 v1 h-1 z M 8,18 h1 v1 h-1 z M 10,18 h1 v1 h-1 z M 11,18 h1 v1 h-1 z M 13,18 h1 v1 h-1 z M 16,18 h1 v1 h-1 z M 18,18 h1 v1 h-1 z M 20,18 h1 v1 h-1 z M 24,18 h1 v1 h-1 z M 0,19 h1 v1 h-1 z M 6,19 h1 v1 h-1 z M 9,19 h1 v1 h-1 z M 15,19 h1 v1 h-1 z M 16,19 h1 v1 h-1 z M 20,19 h1 v1 h-1 z M 24,19 h1 v1 h-1 z M 0,20 h1 v1 h-1 z M 2,20 h1 v1 h-1 z M 3,20 h1 v1 h-1 z M 4,20 h1 v1 h-1 z M 6,20 h1 v1 h-1 z M 9,20 h1 v1 h-1 z M 10,20 h1 v1 h-1 z M 11,20 h1 v1 h-1 z M 14,20 h1 v1 h-1 z M 15,20 h1 v1 h-1 z M 16,20 h1 v1 h-1 z M 17,20 h1 v1 h-1 z M 18,20 h1 v1 h-1 z M 19,20 h1 v1 h-1 z M 20,20 h1 v1 h-1 z M 23,20 h1 v1 h-1 z M 0,21 h1 v1 h-1 z M 2,21 h1 v1 h-1 z M 3,21 h1 v1 h-1 z M 4,21 h1 v1 h-1 z M 6,21 h1 v1 h-1 z M 11,21 h1 v1 h-1 z M 14,21 h1 v1 h-1 z M 16,21 h1 v1 h-1 z M 17,21 h1 v1 h-1 z M 20,21 h1 v1 h-1 z M 22,21 h1 v1 h-1 z M 23,21 h1 v1 h-1 z M 0,22 h1 v1 h-1 z M 2,22 h1 v1 h-1 z M 3,22 h1 v1 h-1 z M 4,22 h1 v1 h-1 z M 6,22 h1 v1 h-1 z M 8,22 h1 v1 h-1 z M 9,22 h1 v1 h-1 z M 11,22 h1 v1 h-1 z M 17,22 h1 v1 h-1 z M 19,22 h1 v1 h-1 z M 20,22 h1 v1 h-1 z M 21,22 h1 v1 h-1 z M 23,22 h1 v1 h-1 z M 24,22 h1 v1 h-1 z M 0,23 h1 v1 h-1 z M 6,23 h1 v1 h-1 z M 14,23 h1 v1 h-1 z M 16,23 h1 v1 h-1 z M 17,23 h1 v1 h-1 z M 18,23 h1 v1 h-1 z M 19,23 h1 v1 h-1 z M 20,23 h1 v1 h-1 z M 0,24 h1 v1 h-1 z M 1,24 h1 v1 h-1 z M 2,24 h1 v1 h-1 z M 3,24 h1 v1 h-1 z M 4,24 h1 v1 h-1 z M 5,24 h1 v1 h-1 z M 6,24 h1 v1 h-1 z M 8,24 h1 v1 h-1 z M 9,24 h1 v1 h-1 z M 10,24 h1 v1 h-1 z M 11,24 h1 v1 h-1 z M 14,24 h1 v1 h-1 z M 15,24 h1 v1 h-1 z M 16,24 h1 v1 h-1 z M 21,24 h1 v1 h-1 z M 24,24 h1 v1 h-1 z"/>
+            </svg>
+          </div>
+          <div class="footer-qr-label">QUÉT ZALO ĐẶT MÓN</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-strip">
+        <span>cham.info.vn</span>
+        <span>CHẠM COFFEE &amp; TEA · Sống là Chạm.</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    if (location.search.indexOf('export=1') !== -1) {
+      document.body.style.padding = '0';
+      document.body.style.background = '#FFFFFF';
+      var tb = document.querySelector('.toolbar');
+      if (tb) tb.style.display = 'none';
+      var st = document.querySelector('.standee');
+      if (st) st.style.boxShadow = 'none';
+    }
+  </script>
+</body>
+</html>
