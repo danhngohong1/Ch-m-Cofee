@@ -1293,7 +1293,8 @@
 
   @media (min-width: 900px) {
     .view-tabs {
-      max-width: 560px;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      max-width: 640px;
       margin-top: 12px;
     }
     .cost-hero-grid {
@@ -1375,27 +1376,32 @@
     padding: 10px 6px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: center;
   }
   .shift-table th.today-col { background: var(--matcha); color: var(--ocean); }
-  .shift-table th:first-child { width: 88px; }
+  .shift-table th:first-child { width: 88px; position: sticky; left: 0; z-index: 3; }
   .shift-table td {
-    border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 3px; text-align: center; height: 42px;
+    border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 3px; text-align: center; min-height: 46px; vertical-align: middle;
   }
   .shift-table td.hr-col {
     background: var(--mist); font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap;
+    position: sticky; left: 0; z-index: 2; box-shadow: 2px 0 4px rgba(17,19,21,0.04);
   }
   .shift-cell {
-    width: 100%; height: 36px; border-radius: 8px; border: 1px dashed rgba(11,79,138,0.18);
-    background: transparent; font-size: 11.5px; font-weight: 600; color: var(--muted);
-    cursor: pointer; transition: all 0.12s ease; display: flex; align-items: center; justify-content: center;
-    padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    width: 100%; min-height: 40px; border-radius: 8px; border: 1px dashed rgba(11,79,138,0.2);
+    background: transparent; font-size: 11px; font-weight: 600; color: var(--muted);
+    cursor: pointer; transition: all 0.12s ease; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 3px;
+    padding: 3px;
   }
-  .shift-cell:hover { border-color: var(--ocean); background: rgba(11,79,138,0.06); color: var(--ocean); }
-  .shift-cell.taken {
-    border-style: solid; border-color: rgba(11,79,138,0.22); background: #E8F1F9; color: var(--ocean); font-weight: 700;
-  }
-  .shift-cell.mine {
-    border-style: solid; border-color: var(--ocean); background: var(--ocean); color: var(--white); font-weight: 700;
-  }
+  .shift-cell:hover { border-color: var(--ocean); background: rgba(11,79,138,0.05); color: var(--ocean); }
+  .shift-cell.partial { border-style: dashed; border-color: rgba(11,79,138,0.34); background: #F8FBFE; }
+  .shift-cell.full { border-style: solid; border-color: rgba(11,79,138,0.2); background: #F1F6FB; }
   .shift-cell.locked { cursor: not-allowed; }
+  .shift-chip {
+    display: block; width: 100%; border-radius: 6px; padding: 2px 5px;
+    font-size: 11px; font-weight: 700; line-height: 1.35;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center;
+  }
+  .shift-chip.taken { background: #DCEAF7; color: var(--ocean); }
+  .shift-chip.mine { background: var(--ocean); color: var(--white); }
+  .shift-chip.add-slot { background: transparent; border: 1px dashed rgba(11,79,138,0.32); color: var(--ocean); font-size: 10px; font-weight: 600; }
   .payroll-card {
     background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px;
   }
@@ -2033,11 +2039,15 @@
       <input type="hidden" id="saHourInput" />
       <div style="font-size:13px;color:var(--muted);" id="saSlotLabel"></div>
       <div class="field">
-        <label for="saStaffSelect">Gán người trực khung giờ này</label>
-        <select id="saStaffSelect" required></select>
+        <label for="saStaffSelect1">Người trực 1 (tối đa 2 nhân sự / khung giờ)</label>
+        <select id="saStaffSelect1"></select>
+      </div>
+      <div class="field">
+        <label for="saStaffSelect2">Người trực 2 (tuỳ chọn)</label>
+        <select id="saStaffSelect2"></select>
       </div>
       <div style="display:flex;gap:8px;">
-        <button type="submit" class="submit-sheet-btn" style="flex:1;">Lưu người trực</button>
+        <button type="submit" class="submit-sheet-btn" style="flex:1;">Lưu ca trực</button>
         <button type="button" id="saDeleteBtn" onclick="adminDeleteShiftSlot()" style="height:48px;padding:0 16px;border-radius:14px;border:1px solid #FCA5A5;background:#FEE2E2;color:#991B1B;font-weight:700;cursor:pointer;">Xóa trống</button>
       </div>
     </form>
@@ -3274,8 +3284,13 @@
   function renderShiftsView() {
     const isAdmin = !currentAuthUser || currentAuthUser.role === "admin";
     const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const MAX_PER_SLOT = Number(shiftsCache.maxPerSlot || 2);
     const slotMap = new Map();
-    (shiftsCache.weekShifts || []).forEach(s => slotMap.set(`${s.shift_date}_${s.shift_hour}`, s));
+    (shiftsCache.weekShifts || []).forEach(s => {
+      const key = `${s.shift_date}_${s.shift_hour}`;
+      if (!slotMap.has(key)) slotMap.set(key, []);
+      slotMap.get(key).push(s);
+    });
 
     // KPI Cards
     const kpiBox = document.getElementById("shiftKpiRow");
@@ -3294,7 +3309,7 @@
           <div class="v mono" style="color:var(--ocean);">${shiftsCache.myMonthHours || 0} giờ</div>
         </div>`;
       document.getElementById("shiftRoleHint").innerHTML =
-        `Bấm vào <strong>ô trống</strong> để đăng ký ca trực của bạn. Ô đã đăng ký sẽ được khóa — nếu cần đổi/xóa vui lòng báo <strong>Nhung hoặc Đức</strong>.`;
+        `Mỗi khung giờ cho phép tối đa <strong>2 nhân sự</strong> đăng ký. Bấm vào <strong>ô trống hoặc ô còn 1 chỗ (+ 1/2)</strong> để đăng ký ca — muốn sửa/xóa vui lòng báo <strong>Nhung hoặc Đức</strong>.`;
     } else {
       const totalWeekHrs = (shiftsCache.payroll || []).reduce((s, r) => s + Number(r.weekHours || 0), 0);
       const totalMonthHrs = (shiftsCache.payroll || []).reduce((s, r) => s + Number(r.monthHours || 0), 0);
@@ -3313,7 +3328,7 @@
           <div class="v mono" style="color:var(--ocean);">${fmtVND(totalPay)}</div>
         </div>`;
       document.getElementById("shiftRoleHint").innerHTML =
-        `Chế độ Quản trị (<strong>${currentAuthUser?.name || "Admin"}</strong>): Bấm vào <strong>bất kỳ ô nào</strong> để gán người trực, đổi ca hoặc xóa trống.`;
+        `Chế độ Quản trị (<strong>${currentAuthUser?.name || "Admin"}</strong>): Mỗi khung giờ tối đa <strong>2 nhân sự</strong>. Bấm vào <strong>bất kỳ ô nào</strong> để gán 1–2 người trực, đổi ca hoặc xóa trống.`;
     }
 
     // Table Header
@@ -3328,14 +3343,25 @@
     document.getElementById("shiftTableBody").innerHTML = SHIFT_HOURS.map(hr => {
       const hrLbl = `${String(hr).padStart(2, "0")}:00–${String(hr + 1).padStart(2, "0")}:00`;
       const cells = days.map(d => {
-        const slot = slotMap.get(`${d}_${hr}`);
-        if (!slot) {
-          return `<td><button type="button" class="shift-cell" onclick="onShiftCellClick('${d}',${hr})">+</button></td>`;
+        const list = slotMap.get(`${d}_${hr}`) || [];
+        if (!list.length) {
+          return `<td><button type="button" class="shift-cell" onclick="onShiftCellClick('${d}',${hr})" title="Trống (${hrLbl})">+</button></td>`;
         }
-        const isMine = currentAuthUser && slot.username === currentAuthUser.username;
-        const cls = `shift-cell ${isMine ? "mine" : "taken"} ${!isAdmin ? "locked" : ""}`;
-        const safeStaff = String(slot.staff_name || slot.username).replace(/</g, "&lt;");
-        return `<td><button type="button" class="${cls}" onclick="onShiftCellClick('${d}',${hr})" title="${safeStaff} (${hrLbl})">${safeStaff}</button></td>`;
+        const iAmIn = currentAuthUser && list.some(s => s.username === currentAuthUser.username);
+        const isFull = list.length >= MAX_PER_SLOT;
+        const canStaffJoin = !isAdmin && !isFull && !iAmIn;
+        const locked = !isAdmin && !canStaffJoin;
+        const cls = `shift-cell ${isFull ? "full" : "partial"} ${locked ? "locked" : ""}`;
+        const chips = list.map(s => {
+          const isMine = currentAuthUser && s.username === currentAuthUser.username;
+          const safeStaff = String(s.staff_name || s.username).replace(/</g, "&lt;");
+          return `<span class="shift-chip ${isMine ? "mine" : "taken"}">${safeStaff}</span>`;
+        }).join("");
+        const addChip = !isFull && (isAdmin || canStaffJoin)
+          ? `<span class="shift-chip add-slot">+ Thêm (1/2)</span>`
+          : "";
+        const titleNames = list.map(s => s.staff_name || s.username).join(", ");
+        return `<td><button type="button" class="${cls}" onclick="onShiftCellClick('${d}',${hr})" title="${titleNames.replace(/"/g, "&quot;")} (${hrLbl})">${chips}${addChip}</button></td>`;
       }).join("");
       return `<tr><td class="hr-col mono">${hrLbl}</td>${cells}</tr>`;
     }).join("");
@@ -3364,12 +3390,18 @@
 
   async function onShiftCellClick(dateStr, hr) {
     const isAdmin = !currentAuthUser || currentAuthUser.role === "admin";
-    const existing = (shiftsCache.weekShifts || []).find(s => s.shift_date === dateStr && Number(s.shift_hour) === hr);
+    const MAX_PER_SLOT = Number(shiftsCache.maxPerSlot || 2);
+    const list = (shiftsCache.weekShifts || []).filter(s => s.shift_date === dateStr && Number(s.shift_hour) === hr);
     const hrLbl = `${String(hr).padStart(2, "0")}:00 – ${String(hr + 1).padStart(2, "0")}:00`;
 
     if (!isAdmin) {
-      if (existing) {
-        showToast(`Ô ${hrLbl} đã có ${existing.staff_name} đăng ký (chỉ Nhung/Đức được sửa/xóa).`);
+      if (currentAuthUser && list.some(s => s.username === currentAuthUser.username)) {
+        showToast(`Bạn đã đăng ký khung ${hrLbl} rồi (muốn đổi/xóa vui lòng báo Nhung/Đức).`);
+        return;
+      }
+      if (list.length >= MAX_PER_SLOT) {
+        const names = list.map(s => s.staff_name || s.username).join(", ");
+        showToast(`Ô ${hrLbl} đã đủ 2 người trực (${names}). Chỉ Nhung/Đức được sửa/xóa.`);
         return;
       }
       const res = await fetch("/api/shifts", {
@@ -3384,21 +3416,28 @@
       return;
     }
 
-    // Admin: open assign/edit/delete modal
+    // Admin: open 2-person assign/edit/delete modal
     document.getElementById("saDateInput").value = dateStr;
     document.getElementById("saHourInput").value = hr;
+    const curText = list.length
+      ? ` · Hiện tại (${list.length}/2): <strong>${list.map(s => s.staff_name).join(", ")}</strong>`
+      : " · Đang trống (0/2)";
     document.getElementById("saSlotLabel").innerHTML =
-      `Ngày <strong>${fmtShortDM(dateStr)}</strong> · Khung giờ <strong class="mono">${hrLbl}</strong>` +
-      (existing ? ` · Hiện tại: <strong>${existing.staff_name}</strong>` : " · Đang trống");
+      `Ngày <strong>${fmtShortDM(dateStr)}</strong> · Khung giờ <strong class="mono">${hrLbl}</strong>${curText}`;
     const opts = [
-      { username: "nhung", name: "Nhung (Quản lý)" },
-      { username: "duc", name: "Đức (Quản lý)" },
-      ...(shiftsCache.staffList || []).map(s => ({ username: s.username, name: s.name })),
+      { username: "", name: "— Trống —", raw: "" },
+      { username: "nhung", name: "Nhung (Quản lý)", raw: "Nhung" },
+      { username: "duc", name: "Đức (Quản lý)", raw: "Đức" },
+      ...(shiftsCache.staffList || []).map(s => ({ username: s.username, name: `${s.name} (@${s.username})`, raw: s.name })),
     ];
-    const sel = document.getElementById("saStaffSelect");
-    sel.innerHTML = opts.map(o => `<option value="${o.username}" data-name="${o.name.replace(/ \(Quản lý\)/, "")}">${o.name} (@${o.username})</option>`).join("");
-    if (existing) sel.value = existing.username;
-    document.getElementById("saDeleteBtn").style.display = existing ? "" : "none";
+    const optHtml = opts.map(o => `<option value="${o.username}" data-name="${o.raw}">${o.name}</option>`).join("");
+    const sel1 = document.getElementById("saStaffSelect1");
+    const sel2 = document.getElementById("saStaffSelect2");
+    sel1.innerHTML = optHtml;
+    sel2.innerHTML = optHtml;
+    sel1.value = list[0]?.username || "";
+    sel2.value = list[1]?.username || "";
+    document.getElementById("saDeleteBtn").style.display = list.length ? "" : "none";
     document.getElementById("shiftAssignBackdrop").classList.add("open");
   }
 
@@ -3409,17 +3448,25 @@
     e.preventDefault();
     const shift_date = document.getElementById("saDateInput").value;
     const shift_hour = parseInt(document.getElementById("saHourInput").value, 10);
-    const sel = document.getElementById("saStaffSelect");
-    const username = sel.value;
-    const staff_name = sel.options[sel.selectedIndex]?.dataset?.name || username;
+    const sel1 = document.getElementById("saStaffSelect1");
+    const sel2 = document.getElementById("saStaffSelect2");
+    const staff = [];
+    for (const sel of [sel1, sel2]) {
+      const username = sel.value;
+      if (!username) continue;
+      if (staff.some(x => x.username === username)) continue;
+      const staff_name = sel.options[sel.selectedIndex]?.dataset?.name || username;
+      staff.push({ username, staff_name });
+    }
     const res = await fetch("/api/shifts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ shift_date, shift_hour, username, staff_name }),
+      body: JSON.stringify({ shift_date, shift_hour, staff }),
     });
     if (res.ok) {
       closeShiftAssignModal();
-      showToast(`Đã gán ${staff_name} vào khung ${String(shift_hour).padStart(2, "0")}:00`);
+      const lbl = staff.length ? staff.map(s => s.staff_name).join(" & ") : "trống";
+      showToast(`Đã cập nhật khung ${String(shift_hour).padStart(2, "0")}:00 (${lbl})`);
       await loadShiftsData();
     } else {
       const d = await res.json().catch(() => ({}));

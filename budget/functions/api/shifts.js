@@ -1,20 +1,52 @@
 // Cloudflare Pages Function — Weekly Hourly Shift Registration & Payroll Summary API (/api/shifts)
-// Staff: register into EMPTY slots only (cannot overwrite or delete).
-// Admin (Nhung / Đức): assign, reassign, or delete any slot + view full weekly/monthly payroll hours.
+// Supports up to 2 staff members per hourly slot.
+// Staff: register into slots with < 2 people (cannot register twice in same hour, cannot overwrite or delete).
+// Admin (Nhung / Đức): assign up to 2 staff, edit, or delete any slot + view full weekly/monthly payroll hours.
 import { JSON_HEADERS, requireAuth, ensureStaffTable } from "./pos/_auth.js";
 
+const MAX_STAFF_PER_SLOT = 2;
+
 async function ensureShiftsTable(db) {
-  await db.prepare(
-    `CREATE TABLE IF NOT EXISTS shifts (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      shift_date TEXT NOT NULL,
-      shift_hour INTEGER NOT NULL,
-      username TEXT NOT NULL,
-      staff_name TEXT NOT NULL,
-      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-      UNIQUE(shift_date, shift_hour)
-    )`
-  ).run();
+  const existing = await db.prepare(
+    "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'shifts'"
+  ).first();
+
+  if (!existing) {
+    await db.prepare(
+      `CREATE TABLE IF NOT EXISTS shifts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        shift_date TEXT NOT NULL,
+        shift_hour INTEGER NOT NULL,
+        username TEXT NOT NULL,
+        staff_name TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(shift_date, shift_hour, username)
+      )`
+    ).run();
+    return;
+  }
+
+  // Migrate legacy schema (UNIQUE(shift_date, shift_hour)) -> UNIQUE(shift_date, shift_hour, username)
+  const ddl = String(existing.sql || "").replace(/\s+/g, " ").toLowerCase();
+  if (!ddl.includes("unique(shift_date, shift_hour, username)") && !ddl.includes("unique (shift_date, shift_hour, username)")) {
+    await db.prepare(
+      `CREATE TABLE IF NOT EXISTS shifts_v2 (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        shift_date TEXT NOT NULL,
+        shift_hour INTEGER NOT NULL,
+        username TEXT NOT NULL,
+        staff_name TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        UNIQUE(shift_date, shift_hour, username)
+      )`
+    ).run();
+    await db.prepare(
+      `INSERT OR IGNORE INTO shifts_v2 (id, shift_date, shift_hour, username, staff_name, created_at)
+       SELECT id, shift_date, shift_hour, username, staff_name, created_at FROM shifts`
+    ).run();
+    await db.prepare("DROP TABLE shifts").run();
+    await db.prepare("ALTER TABLE shifts_v2 RENAME TO shifts").run();
+  }
 }
 
 function isValidDate(s) {
@@ -44,7 +76,7 @@ export async function onRequestGet({ request, env }) {
   const weekEnd = addDays(weekStart, 6);
 
   const { results: weekShifts } = await env.DB.prepare(
-    "SELECT shift_date, shift_hour, username, staff_name FROM shifts WHERE shift_date >= ? AND shift_date <= ? ORDER BY shift_date ASC, shift_hour ASC"
+    "SELECT id, shift_date, shift_hour, username, staff_name FROM shifts WHERE shift_date >= ? AND shift_date <= ? ORDER BY shift_date ASC, shift_hour ASC, id ASC"
   ).bind(weekStart, weekEnd).all();
 
   const { results: monthRows } = await env.DB.prepare(
@@ -65,6 +97,7 @@ export async function onRequestGet({ request, env }) {
         weekStart,
         weekEnd,
         month,
+        maxPerSlot: MAX_STAFF_PER_SLOT,
         weekShifts: weekShifts || [],
         myWeekHours: myWeek,
         myMonthHours: myMonth,
@@ -115,6 +148,7 @@ export async function onRequestGet({ request, env }) {
       weekStart,
       weekEnd,
       month,
+      maxPerSlot: MAX_STAFF_PER_SLOT,
       weekShifts: weekShifts || [],
       payroll: [...map.values()],
       staffList: staffList || [],
@@ -138,20 +172,29 @@ export async function onRequestPost({ request, env }) {
   }
 
   const isAdmin = auth.session.role === "admin";
+  const hrStr = `${String(shiftHour).padStart(2, "0")}:00`;
 
   if (!isAdmin) {
-    // Staff can ONLY claim an EMPTY slot for themselves
-    const existing = await env.DB.prepare(
-      "SELECT username, staff_name FROM shifts WHERE shift_date = ? AND shift_hour = ?"
-    ).bind(shiftDate, shiftHour).first();
-    if (existing) {
+    // Staff can claim a slot if < 2 people and not already registered in this slot
+    const { results: current } = await env.DB.prepare(
+      "SELECT username, staff_name FROM shifts WHERE shift_date = ? AND shift_hour = ? ORDER BY id ASC"
+    ).bind(shiftDate, shiftHour).all();
+    const list = current || [];
+
+    if (list.some((r) => r.username === auth.session.username)) {
       return new Response(
-        JSON.stringify({
-          error: `Khung ${String(shiftHour).padStart(2, "0")}:00 đã có ${existing.staff_name} đăng ký. Chỉ Nhung hoặc Đức mới có quyền sửa/xóa.`,
-        }),
+        JSON.stringify({ error: `Bạn đã đăng ký khung ${hrStr} rồi. Nếu cần hủy/đổi vui lòng báo Nhung hoặc Đức.` }),
         { status: 409, headers: JSON_HEADERS }
       );
     }
+    if (list.length >= MAX_STAFF_PER_SLOT) {
+      const names = list.map((r) => r.staff_name).join(", ");
+      return new Response(
+        JSON.stringify({ error: `Khung ${hrStr} đã đủ ${MAX_STAFF_PER_SLOT} người trực (${names}). Chỉ Nhung hoặc Đức mới có quyền sửa/xóa.` }),
+        { status: 409, headers: JSON_HEADERS }
+      );
+    }
+
     await env.DB.prepare(
       "INSERT INTO shifts (shift_date, shift_hour, username, staff_name) VALUES (?, ?, ?, ?)"
     ).bind(shiftDate, shiftHour, auth.session.username, auth.session.name).run();
@@ -161,16 +204,43 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  // Admin (Nhung / Đức) can assign or reassign any slot
+  // Admin (Nhung / Đức): set 0, 1, or 2 staff for this slot
+  if (Array.isArray(body.staff)) {
+    const seen = new Set();
+    const clean = [];
+    for (const item of body.staff) {
+      const u = String(item?.username || "").trim().toLowerCase();
+      if (!u || seen.has(u)) continue;
+      seen.add(u);
+      const n = String(item?.staff_name || u).trim() || u;
+      clean.push({ username: u, staff_name: n });
+      if (clean.length >= MAX_STAFF_PER_SLOT) break;
+    }
+
+    await env.DB.prepare("DELETE FROM shifts WHERE shift_date = ? AND shift_hour = ?").bind(shiftDate, shiftHour).run();
+    for (const st of clean) {
+      await env.DB.prepare(
+        "INSERT INTO shifts (shift_date, shift_hour, username, staff_name) VALUES (?, ?, ?, ?)"
+      ).bind(shiftDate, shiftHour, st.username, st.staff_name).run();
+    }
+
+    return new Response(
+      JSON.stringify({ ok: true, shift_date: shiftDate, shift_hour: shiftHour, staff: clean }),
+      { status: 200, headers: JSON_HEADERS }
+    );
+  }
+
+  // Fallback single-user admin add
   const targetUser = String(body.username || auth.session.username).trim().toLowerCase();
   const targetName = String(body.staff_name || auth.session.name).trim() || targetUser;
-
+  const { results: current } = await env.DB.prepare(
+    "SELECT username FROM shifts WHERE shift_date = ? AND shift_hour = ?"
+  ).bind(shiftDate, shiftHour).all();
+  if ((current || []).length >= MAX_STAFF_PER_SLOT && !(current || []).some((r) => r.username === targetUser)) {
+    return new Response(JSON.stringify({ error: `Khung ${hrStr} đã đủ ${MAX_STAFF_PER_SLOT} người trực.` }), { status: 409, headers: JSON_HEADERS });
+  }
   await env.DB.prepare(
-    `INSERT INTO shifts (shift_date, shift_hour, username, staff_name)
-     VALUES (?, ?, ?, ?)
-     ON CONFLICT(shift_date, shift_hour) DO UPDATE SET
-       username = excluded.username,
-       staff_name = excluded.staff_name`
+    "INSERT OR IGNORE INTO shifts (shift_date, shift_hour, username, staff_name) VALUES (?, ?, ?, ?)"
   ).bind(shiftDate, shiftHour, targetUser, targetName).run();
 
   return new Response(
@@ -189,11 +259,16 @@ export async function onRequestDelete({ request, env }) {
   const url = new URL(request.url);
   const shiftDate = String(url.searchParams.get("date") || "").trim();
   const shiftHour = parseInt(url.searchParams.get("hour"), 10);
+  const username = String(url.searchParams.get("username") || "").trim().toLowerCase();
 
   if (!isValidDate(shiftDate) || Number.isNaN(shiftHour)) {
     return new Response(JSON.stringify({ error: "Thiếu ngày hoặc giờ cần xóa." }), { status: 400, headers: JSON_HEADERS });
   }
 
-  await env.DB.prepare("DELETE FROM shifts WHERE shift_date = ? AND shift_hour = ?").bind(shiftDate, shiftHour).run();
+  if (username) {
+    await env.DB.prepare("DELETE FROM shifts WHERE shift_date = ? AND shift_hour = ? AND username = ?").bind(shiftDate, shiftHour, username).run();
+  } else {
+    await env.DB.prepare("DELETE FROM shifts WHERE shift_date = ? AND shift_hour = ?").bind(shiftDate, shiftHour).run();
+  }
   return new Response(JSON.stringify({ ok: true }), { status: 200, headers: JSON_HEADERS });
 }
