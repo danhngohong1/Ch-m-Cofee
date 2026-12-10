@@ -69,7 +69,6 @@ Toàn bộ mã nguồn nằm trong 1 kho GitHub duy nhất: **`danhngohong1/Ch-m
 - **Sửa giá nhập nguyên liệu:** Vào tab con **Kho nguyên liệu** → sửa giá gói/lít/kg → toàn bộ giá cost 3 size S/M/L của 16 món tự tính lại ngay lập tức.
 - **Sửa công thức 3 size của 1 món:** Bấm **Sửa** trên thẻ món → nhập định lượng riêng cho 3 cột **S · M · L** + chi phí ly/đá/ống hút từng size → Lưu.
 - **Đổi giá bán:** Chỉnh trực tiếp giá S/M/L trên thẻ món và bấm **Lưu** → tự đồng bộ lên POS `menu.cham.info.vn`.
-- **File Excel đối chiếu công thức & giá vốn 3 size:** [`docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx`](docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx).
 
 ### 3.3. Bán hàng & Xuất VietQR tại Quầy (`https://menu.cham.info.vn`)
 1. Nhân viên hoặc Admin đăng nhập bằng tài khoản của mình.
@@ -82,25 +81,26 @@ Toàn bộ mã nguồn nằm trong 1 kho GitHub duy nhất: **`danhngohong1/Ch-m
 
 > **Quy chuẩn ly:** Size **S = 360ml** · Size **M = 500ml** · Size **L = 700ml** *(Đã bỏ món Coffee Kem Muối).*
 > **Topping:** `+5K` (`Trân châu đen`, `Thạch nổ`, `Tép bưởi tươi`, `Foam bơ`) · **`Phô mai tươi (+7K)`**.
+> **Giá áp dụng cho cả tại quán & mang đi** *(chốt 12/2026 — hạ giá để cạnh tranh mang đi; Matcha dùng công thức tối ưu 2,5 / 3 / 4g bột + nước đường thay sữa đặc).*
 
 | Nhóm món | Tên món | Size S (360ml) | Size M (500ml) | Size L (700ml) | Ghi chú |
 |---|---|---:|---:|---:|---|
-| **Chạm Cà Phê** *(Đắk Lắk)* | Coffee Đen Đá | 18K | 22K | 26K | |
-| | Coffee Sữa Đá | 20K | 25K | 30K | Best |
-| | Bạc Xỉu | 22K | 28K | 34K | Signature |
-| **Chạm Trà Trái Cây** | Trà đào | 28K | 34K | 40K | |
-| | Trà bưởi | 28K | 34K | 40K | Best |
-| | Trà dâu | 28K | 34K | 40K | |
-| | Trà nhãn | 28K | 34K | 40K | |
-| | Trà vải hoa hồng | 28K | 34K | 40K | Signature |
-| **Chạm Matcha** *(100% Uji · Không pha trộn)* | Matcha latte | 45K | 52K | 60K | Signature |
-| | Matcha latte chuối | 45K | 54K | 62K | |
-| **Chạm Trà Sữa** | Hồng trà sữa | 30K | 36K | 42K | Best |
-| | Trà sữa chuối | 30K | 36K | 42K | |
-| **Chạm Sữa & Cacao** | Sữa chuối | 35K | 42K | 48K | |
-| | Sữa tươi bơ | 35K | 42K | 48K | Best |
-| | Sữa tươi cacao | 35K | 42K | 48K | |
-| | Sữa tươi oreo phô mai | 35K | 42K | 48K | |
+| **Chạm Cà Phê** *(Đắk Lắk)* | Coffee Đen Đá | 15K | 18K | 22K | |
+| | Coffee Sữa Đá | 18K | 22K | 27K | Best |
+| | Bạc Xỉu | 20K | 25K | 30K | Signature |
+| **Chạm Trà Trái Cây** | Trà đào | 25K | 30K | 36K | |
+| | Trà bưởi | 25K | 30K | 36K | Best |
+| | Trà dâu | 25K | 30K | 36K | |
+| | Trà nhãn | 25K | 32K | 38K | |
+| | Trà vải hoa hồng | 25K | 32K | 38K | Signature |
+| **Chạm Matcha** *(100% Uji · Không pha trộn)* | Matcha latte | 29K | 35K | 45K | Signature |
+| | Matcha latte chuối | 32K | 39K | 49K | |
+| **Chạm Trà Sữa** | Hồng trà sữa | 25K | 30K | 36K | Best |
+| | Trà sữa chuối | 25K | 30K | 36K | |
+| **Chạm Sữa & Cacao** | Sữa chuối | 29K | 36K | 44K | |
+| | Sữa tươi bơ | 29K | 35K | 42K | Best |
+| | Sữa tươi cacao | 29K | 35K | 42K | |
+| | Sữa tươi oreo phô mai | 32K | 38K | 45K | |
 
 ---
 

@@ -35,7 +35,6 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 | **Giờ mở cửa** | `Thứ 2 – Chủ Nhật · 07:00 – 22:00` |
 | **Tagline chính** | **`Sống là Chạm.`** *(Mở rộng 1: `Chạm hương nguyên bản, chạm khoảng bình an.` · Mở rộng 2: `Chạm vị đậm, chậm nhịp yên.`)* |
 | **Nguyên liệu & Key truyền thông** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) & **`100% Matcha Uji nguyên chất — Không pha trộn matcha khác`** |
-| **Bảng giá & Công thức Excel (S/M/L)** | [`docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx`](docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx) |
 
 ---
 
@@ -172,7 +171,6 @@ Ch-m-Cofee/
 │   └── pos/                               # API POS Order, VietQR, Auth & Báo cáo dòng tiền
 ├── docs/                                  # Tài liệu vận hành, Excel S/M/L & file HTML nguồn thiết kế in ấn
 │   ├── WORKFLOW.md                        # Quy trình vận hành (SOP), QA Gate & lệnh xuất PDF
-│   ├── Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx # Bảng giá 3 size S/M/L, công thức & giá vốn nguyên liệu
 │   ├── brand-guidelines.md                # Brand Guidelines & Thông số in ấn đầy đủ
 │   ├── menu-visual-a3.html                # Nguồn HTML Menu A3 (16 món S/M/L)
 │   ├── standee-mua2tang1-80x200cm.html    # Nguồn HTML Standee 80×200 cm

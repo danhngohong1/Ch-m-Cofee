@@ -115,5 +115,4 @@
 - Quy trình xử lý & vận hành chi tiết (SOP): [`docs/WORKFLOW.md`](docs/WORKFLOW.md)
 - Lịch sử dự án & các quyết định đã chốt: [`CHANGELOG.md`](CHANGELOG.md)
 - Brand Guidelines & thông số in ấn đầy đủ: [`docs/brand-guidelines.md`](docs/brand-guidelines.md)
-- Bảng giá & công thức 3 size S/M/L (Excel): [`docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx`](docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx)
 - Hướng dẫn deploy Website (`cham.info.vn`), Quản trị (`manage.cham.info.vn`), POS (`menu.cham.info.vn`): [`docs/deploy-cloudflare-matbao.md`](docs/deploy-cloudflare-matbao.md) · [`docs/deploy-budget-subdomain.md`](docs/deploy-budget-subdomain.md) · [`docs/deploy-menu-subdomain.md`](docs/deploy-menu-subdomain.md)

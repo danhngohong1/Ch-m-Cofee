@@ -23,7 +23,6 @@ Tài liệu này hướng dẫn **quy trình chuẩn (SOP)** cho từng phân h�
 |---|---|---|---|
 | **Logo, Font & Ly tách nền** | `assets/svg/`, `assets/png/`, `assets/fonts/`, `assets/menu-cups/` | Vector gốc, font `Cham Optima`, bộ ly nắp bằng | [`docs/brand-guidelines.md`](brand-guidelines.md) |
 | **Ấn phẩm In Ấn (Sẵn xưởng)** | `docs/*.html` → `assets/print/`, `assets/packaging/` | Menu A3, Standee 80×200 & 60×160, Tờ rơi A5, Visit Card, Bảng hiệu | [`HANDOVER.md`](../HANDOVER.md) (Mục 5) |
-| **Công thức & Bảng giá Excel** | `docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx` | Bảng giá 16 món × 3 size S/M/L & giá vốn nguyên liệu | [`HANDOVER.md`](../HANDOVER.md) (Mục 4) |
 | **Website Chính** | `web/` | `https://cham.info.vn` (Cloudflare Pages) | [`docs/deploy-cloudflare-matbao.md`](deploy-cloudflare-matbao.md) |
 | **Web Quản Trị Nội Bộ** | `budget/` + `functions/api/` | `https://manage.cham.info.vn` (Cloudflare Pages `cham-budget` + D1 `DB`) | [`docs/deploy-budget-subdomain.md`](deploy-budget-subdomain.md) |
 | **Web POS Order & VietQR** | `menu/` + `functions/api/pos/` | `https://menu.cham.info.vn` (Cloudflare Pages `cham-menu` + D1 `DB`) | [`docs/deploy-menu-subdomain.md`](deploy-menu-subdomain.md) |
