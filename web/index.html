@@ -522,6 +522,106 @@
     white-space: nowrap;
   }
 
+  /* Menu cup thumbnails + story popover */
+  .m-row { align-items: center; }
+  .m-info { flex: 1; min-width: 0; }
+  .m-thumb {
+    flex-shrink: 0;
+    width: 54px;
+    height: 72px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: var(--white);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .m-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform 200ms ease; }
+  .m-thumb:hover img, .m-thumb:focus-visible img { transform: scale(1.06); }
+  .m-story-btn {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    text-decoration: underline dotted rgba(11, 79, 138, 0.35);
+    text-underline-offset: 4px;
+  }
+  .m-story-btn:hover, .m-story-btn:focus-visible { color: var(--ocean); text-decoration-color: var(--ocean); }
+  .m-thumb:focus-visible, .m-story-btn:focus-visible { outline: 2px solid var(--ocean); outline-offset: 3px; }
+
+  .story-pop {
+    position: fixed;
+    z-index: 90;
+    width: 400px;
+    max-width: calc(100vw - 32px);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 18px 48px rgba(17, 19, 21, 0.14);
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 16px;
+    padding: 18px;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .story-pop.open { opacity: 1; transform: none; pointer-events: auto; }
+  .story-pop[hidden] { display: none; }
+  .story-img { background: var(--mist); border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .story-img img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
+  .story-cat { font-size: 10px; letter-spacing: 0.12em; color: var(--ocean); margin-bottom: 4px; }
+  .story-pop h3 { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.3; padding-right: 28px; }
+  .story-price { font-size: 12.5px; font-weight: 600; color: var(--ocean); margin: 4px 0 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .story-text { font-size: 13px; line-height: 1.6; color: var(--ink); }
+  .story-desc { font-size: 11.5px; color: var(--muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); line-height: 1.5; }
+  .story-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--mist);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .story-close:hover { background: var(--border); }
+  .story-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 89;
+    background: rgba(17, 19, 21, 0.38);
+  }
+  .story-backdrop[hidden] { display: none; }
+  @media (max-width: 560px) {
+    .m-thumb { width: 46px; height: 62px; }
+    .story-pop.sheet {
+      left: 0 !important;
+      right: 0;
+      top: auto !important;
+      bottom: 0;
+      width: 100%;
+      max-width: 100%;
+      border-radius: 18px 18px 0 0;
+      grid-template-columns: 96px 1fr;
+      padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+  }
+
   .custom-strip {
     margin-top: 28px;
     background: var(--mist);
@@ -985,114 +1085,130 @@
     </div>
 
     <div class="menu-grid" id="menuList">
-      <div class="m-row" data-cat="coffee">
-        <div>
-          <div class="m-name"><span class="sig-dot"></span>Coffee Đen Đá <span class="m-cat mono">COFFEE</span></div>
+      <div class="m-row" data-cat="coffee" data-story="coffee-den-da">
+        <button type="button" class="m-thumb" data-story="coffee-den-da" aria-haspopup="dialog" aria-label="Xem câu chuyện Coffee Đen Đá"><img src="./images/cups/coffee-den-da.jpg" alt="Ly Coffee Đen Đá — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="coffee-den-da" aria-haspopup="dialog"><span class="sig-dot"></span>Coffee Đen Đá</button> <span class="m-cat mono">COFFEE</span></div>
           <div class="m-desc">Cà phê Đắk Lắk nguyên bản · đậm vị, thơm lâu, hậu ngọt dịu</div>
         </div>
         <div class="m-price mono">15K / 18K / 22K</div>
       </div>
-      <div class="m-row" data-cat="coffee">
-        <div>
-          <div class="m-name"><span class="sig-dot"></span>Coffee Sữa Đá <span class="m-cat mono">COFFEE</span></div>
+      <div class="m-row" data-cat="coffee" data-story="coffee-sua-da">
+        <button type="button" class="m-thumb" data-story="coffee-sua-da" aria-haspopup="dialog" aria-label="Xem câu chuyện Coffee Sữa Đá"><img src="./images/cups/coffee-sua-da.jpg" alt="Ly Coffee Sữa Đá — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="coffee-sua-da" aria-haspopup="dialog"><span class="sig-dot"></span>Coffee Sữa Đá</button> <span class="m-cat mono">COFFEE</span></div>
           <div class="m-desc">Cốt cà phê Đắk Lắk đậm hòa quyện sữa đặc béo thơm</div>
         </div>
         <div class="m-price mono">18K / 22K / 27K</div>
       </div>
-      <div class="m-row" data-cat="coffee">
-        <div>
-          <div class="m-name"><span class="sig-dot"></span>Bạc Xỉu <span class="m-cat mono">COFFEE</span></div>
+      <div class="m-row" data-cat="coffee" data-story="bac-xiu">
+        <button type="button" class="m-thumb" data-story="bac-xiu" aria-haspopup="dialog" aria-label="Xem câu chuyện Bạc Xỉu"><img src="./images/cups/bac-xiu.jpg" alt="Ly Bạc Xỉu — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="bac-xiu" aria-haspopup="dialog"><span class="sig-dot"></span>Bạc Xỉu</button> <span class="m-cat mono">COFFEE</span></div>
           <div class="m-desc">3 tầng sữa tươi Dalat Milk, sữa đặc béo dịu &amp; lớp bọt cà phê thơm</div>
         </div>
         <div class="m-price mono">20K / 25K / 30K</div>
       </div>
-      <div class="m-row" data-cat="tea">
-        <div>
-          <div class="m-name">Trà Đào <span class="m-cat mono">TRÀ TRÁI CÂY</span></div>
+      <div class="m-row" data-cat="tea" data-story="tra-dao">
+        <button type="button" class="m-thumb" data-story="tra-dao" aria-haspopup="dialog" aria-label="Xem câu chuyện Trà Đào"><img src="./images/cups/tra-dao.jpg" alt="Ly Trà Đào — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="tra-dao" aria-haspopup="dialog">Trà Đào</button> <span class="m-cat mono">TRÀ TRÁI CÂY</span></div>
           <div class="m-desc">Cốt trà đen ủ thanh mát, cam tươi &amp; lát đào giòn</div>
         </div>
         <div class="m-price mono">25K / 30K / 36K</div>
       </div>
-      <div class="m-row" data-cat="tea">
-        <div>
-          <div class="m-name"><span class="sig-dot"></span>Trà Bưởi <span class="m-cat mono">TRÀ TRÁI CÂY</span></div>
+      <div class="m-row" data-cat="tea" data-story="tra-buoi">
+        <button type="button" class="m-thumb" data-story="tra-buoi" aria-haspopup="dialog" aria-label="Xem câu chuyện Trà Bưởi"><img src="./images/cups/tra-buoi.jpg" alt="Ly Trà Bưởi — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="tra-buoi" aria-haspopup="dialog"><span class="sig-dot"></span>Trà Bưởi</button> <span class="m-cat mono">TRÀ TRÁI CÂY</span></div>
           <div class="m-desc">Trà lài ủ mới, cốt bưởi hồng &amp; tép bưởi mọng nước</div>
         </div>
         <div class="m-price mono">25K / 30K / 36K</div>
       </div>
-      <div class="m-row" data-cat="tea">
-        <div>
-          <div class="m-name">Trà Dâu <span class="m-cat mono">TRÀ TRÁI CÂY</span></div>
+      <div class="m-row" data-cat="tea" data-story="tra-dau">
+        <button type="button" class="m-thumb" data-story="tra-dau" aria-haspopup="dialog" aria-label="Xem câu chuyện Trà Dâu"><img src="./images/cups/tra-dau.jpg" alt="Ly Trà Dâu — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="tra-dau" aria-haspopup="dialog">Trà Dâu</button> <span class="m-cat mono">TRÀ TRÁI CÂY</span></div>
           <div class="m-desc">Dâu tươi Đà Lạt cắt lát hòa cùng cốt trà lài thanh dịu</div>
         </div>
         <div class="m-price mono">25K / 30K / 36K</div>
       </div>
-      <div class="m-row" data-cat="tea">
-        <div>
-          <div class="m-name">Trà Nhãn <span class="m-cat mono">TRÀ TRÁI CÂY</span></div>
+      <div class="m-row" data-cat="tea" data-story="tra-nhan">
+        <button type="button" class="m-thumb" data-story="tra-nhan" aria-haspopup="dialog" aria-label="Xem câu chuyện Trà Nhãn"><img src="./images/cups/tra-nhan.jpg" alt="Ly Trà Nhãn — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="tra-nhan" aria-haspopup="dialog">Trà Nhãn</button> <span class="m-cat mono">TRÀ TRÁI CÂY</span></div>
           <div class="m-desc">Nhãn ngọt thanh dầm nhẹ, hậu vị trà lài dịu mát</div>
         </div>
         <div class="m-price mono">25K / 32K / 38K</div>
       </div>
-      <div class="m-row" data-cat="tea">
-        <div>
-          <div class="m-name"><span class="sig-dot"></span>Trà Vải Hoa Hồng <span class="m-cat mono">SIGNATURE</span></div>
+      <div class="m-row" data-cat="tea" data-story="tra-vai-hoa-hong">
+        <button type="button" class="m-thumb" data-story="tra-vai-hoa-hong" aria-haspopup="dialog" aria-label="Xem câu chuyện Trà Vải Hoa Hồng"><img src="./images/cups/tra-vai-hoa-hong.jpg" alt="Ly Trà Vải Hoa Hồng — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="tra-vai-hoa-hong" aria-haspopup="dialog"><span class="sig-dot"></span>Trà Vải Hoa Hồng</button> <span class="m-cat mono">SIGNATURE</span></div>
           <div class="m-desc">Vải mọng nước, hương hoa hồng dịu &amp; cốt trà lài thanh</div>
         </div>
         <div class="m-price mono">25K / 32K / 38K</div>
       </div>
-      <div class="m-row" data-cat="tea">
-        <div>
-          <div class="m-name"><span class="sig-dot"></span>Hồng Trà Sữa <span class="m-cat mono">TRÀ SỮA</span></div>
+      <div class="m-row" data-cat="tea" data-story="hong-tra-sua">
+        <button type="button" class="m-thumb" data-story="hong-tra-sua" aria-haspopup="dialog" aria-label="Xem câu chuyện Hồng Trà Sữa"><img src="./images/cups/hong-tra-sua.jpg" alt="Ly Hồng Trà Sữa — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="hong-tra-sua" aria-haspopup="dialog"><span class="sig-dot"></span>Hồng Trà Sữa</button> <span class="m-cat mono">TRÀ SỮA</span></div>
           <div class="m-desc">Cốt hồng trà ủ đậm, béo ngậy vừa phải, không ngán</div>
         </div>
         <div class="m-price mono">25K / 30K / 36K</div>
       </div>
-      <div class="m-row" data-cat="tea">
-        <div>
-          <div class="m-name">Trà Sữa Chuối <span class="m-cat mono">TRÀ SỮA</span></div>
+      <div class="m-row" data-cat="tea" data-story="tra-sua-chuoi">
+        <button type="button" class="m-thumb" data-story="tra-sua-chuoi" aria-haspopup="dialog" aria-label="Xem câu chuyện Trà Sữa Chuối"><img src="./images/cups/tra-sua-chuoi.jpg" alt="Ly Trà Sữa Chuối — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="tra-sua-chuoi" aria-haspopup="dialog">Trà Sữa Chuối</button> <span class="m-cat mono">TRÀ SỮA</span></div>
           <div class="m-desc">Hồng trà sữa dịu ngọt hòa quyện hương chuối thơm mịn</div>
         </div>
         <div class="m-price mono">25K / 30K / 36K</div>
       </div>
-      <div class="m-row" data-cat="milk">
-        <div>
-          <div class="m-name">Sữa Chuối <span class="m-cat mono">SỮA &amp; CACAO</span></div>
+      <div class="m-row" data-cat="milk" data-story="sua-chuoi">
+        <button type="button" class="m-thumb" data-story="sua-chuoi" aria-haspopup="dialog" aria-label="Xem câu chuyện Sữa Chuối"><img src="./images/cups/sua-chuoi.jpg" alt="Ly Sữa Chuối — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="sua-chuoi" aria-haspopup="dialog">Sữa Chuối</button> <span class="m-cat mono">SỮA &amp; CACAO</span></div>
           <div class="m-desc">Sữa tươi Dalat Milk, mứt chuối thơm béo &amp; thạch nổ giòn</div>
         </div>
         <div class="m-price mono">29K / 36K / 44K</div>
       </div>
-      <div class="m-row" data-cat="milk">
-        <div>
-          <div class="m-name"><span class="sig-dot"></span>Sữa Tươi Bơ <span class="m-cat mono">SỮA &amp; CACAO</span></div>
+      <div class="m-row" data-cat="milk" data-story="sua-tuoi-bo">
+        <button type="button" class="m-thumb" data-story="sua-tuoi-bo" aria-haspopup="dialog" aria-label="Xem câu chuyện Sữa Tươi Bơ"><img src="./images/cups/sua-tuoi-bo.jpg" alt="Ly Sữa Tươi Bơ — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="sua-tuoi-bo" aria-haspopup="dialog"><span class="sig-dot"></span>Sữa Tươi Bơ</button> <span class="m-cat mono">SỮA &amp; CACAO</span></div>
           <div class="m-desc">Sữa tươi lạnh phủ lớp foam bơ sáp sánh mịn</div>
         </div>
         <div class="m-price mono">29K / 35K / 42K</div>
       </div>
-      <div class="m-row" data-cat="milk">
-        <div>
-          <div class="m-name">Sữa Tươi Cacao <span class="m-cat mono">SỮA &amp; CACAO</span></div>
+      <div class="m-row" data-cat="milk" data-story="sua-tuoi-cacao">
+        <button type="button" class="m-thumb" data-story="sua-tuoi-cacao" aria-haspopup="dialog" aria-label="Xem câu chuyện Sữa Tươi Cacao"><img src="./images/cups/sua-tuoi-cacao.jpg" alt="Ly Sữa Tươi Cacao — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="sua-tuoi-cacao" aria-haspopup="dialog">Sữa Tươi Cacao</button> <span class="m-cat mono">SỮA &amp; CACAO</span></div>
           <div class="m-desc">Cốt cacao nguyên chất đậm vị quyện sữa tươi thanh mát</div>
         </div>
         <div class="m-price mono">29K / 35K / 42K</div>
       </div>
-      <div class="m-row" data-cat="milk">
-        <div>
-          <div class="m-name">Sữa Tươi Oreo Phô Mai Dằm <span class="m-cat mono">SỮA &amp; CACAO</span></div>
+      <div class="m-row" data-cat="milk" data-story="sua-tuoi-oreo-pho-mai">
+        <button type="button" class="m-thumb" data-story="sua-tuoi-oreo-pho-mai" aria-haspopup="dialog" aria-label="Xem câu chuyện Sữa Tươi Oreo Phô Mai Dằm"><img src="./images/cups/sua-tuoi-oreo-pho-mai.jpg" alt="Ly Sữa Tươi Oreo Phô Mai Dằm — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="sua-tuoi-oreo-pho-mai" aria-haspopup="dialog">Sữa Tươi Oreo Phô Mai Dằm</button> <span class="m-cat mono">SỮA &amp; CACAO</span></div>
           <div class="m-desc">Phô mai dằm béo mịn, sữa tươi lạnh &amp; vụn bánh Oreo giòn</div>
         </div>
         <div class="m-price mono">32K / 38K / 45K</div>
       </div>
-      <div class="m-row" data-cat="matcha">
-        <div>
-          <div class="m-name"><span class="sig-dot"></span>Matcha Latte <span class="m-cat mono">100% UJI</span></div>
+      <div class="m-row" data-cat="matcha" data-story="matcha-latte">
+        <button type="button" class="m-thumb" data-story="matcha-latte" aria-haspopup="dialog" aria-label="Xem câu chuyện Matcha Latte"><img src="./images/cups/matcha-latte.jpg" alt="Ly Matcha Latte — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="matcha-latte" aria-haspopup="dialog"><span class="sig-dot"></span>Matcha Latte</button> <span class="m-cat mono">100% UJI</span></div>
           <div class="m-desc">100% Matcha Uji nguyên chất (không pha trộn) đánh tay cùng sữa tươi Dalat Milk</div>
         </div>
         <div class="m-price mono">29K / 35K / 45K</div>
       </div>
-      <div class="m-row" data-cat="matcha">
-        <div>
-          <div class="m-name"><span class="sig-dot"></span>Matcha Latte Chuối <span class="m-cat mono">100% UJI</span></div>
+      <div class="m-row" data-cat="matcha" data-story="matcha-chuoi">
+        <button type="button" class="m-thumb" data-story="matcha-chuoi" aria-haspopup="dialog" aria-label="Xem câu chuyện Matcha Latte Chuối"><img src="./images/cups/matcha-chuoi.jpg" alt="Ly Matcha Latte Chuối — Chạm Coffee &amp; Tea" width="360" height="480" loading="lazy" decoding="async" /></button>
+        <div class="m-info">
+          <div class="m-name"><button type="button" class="m-story-btn" data-story="matcha-chuoi" aria-haspopup="dialog"><span class="sig-dot"></span>Matcha Latte Chuối</button> <span class="m-cat mono">100% UJI</span></div>
           <div class="m-desc">2 tầng 100% Matcha Uji nguyên chất &amp; nền sữa chuối thơm béo</div>
         </div>
         <div class="m-price mono">32K / 39K / 49K</div>
@@ -1205,6 +1321,21 @@
   </div>
 </div>
 
+<div class="story-backdrop" id="storyBackdrop" hidden></div>
+<div class="story-pop" id="storyPop" role="dialog" aria-labelledby="storyName" hidden>
+  <button type="button" class="story-close" id="storyClose" aria-label="Đóng câu chuyện">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <div class="story-img"><img id="storyImg" src="" alt="" width="360" height="480" /></div>
+  <div>
+    <div class="story-cat mono" id="storyCat"></div>
+    <h3 id="storyName"></h3>
+    <div class="story-price mono" id="storyPrice"></div>
+    <p class="story-text" id="storyText"></p>
+    <div class="story-desc" id="storyDesc"></div>
+  </div>
+</div>
+
 <script>
   // Interactive Menu Filter Tabs
   const tabs = document.querySelectorAll('.tab-btn');
@@ -1219,6 +1350,117 @@
         r.classList.toggle('hidden', cat !== 'all' && r.dataset.cat !== cat);
       });
     });
+  });
+
+  // Drink Stories Popover (hover on desktop, tap on mobile)
+  const STORIES = {
+    'coffee-den-da': 'Ly cà phê mộc nhất của Chạm: chỉ có cà phê phin Đắk Lắk, một chút nước đường và đá. Không sữa, không hương liệu — để vị đắng đậm, thơm mùi rang và hậu ngọt của hạt Tây Nguyên tự lên tiếng. Ly dành cho những buổi sáng cần tỉnh táo thật nhanh.',
+    'coffee-sua-da': 'Ly cà phê đầu tiên của rất nhiều người Việt. Chạm giữ đúng cách pha quen: hạt Đắk Lắk rang mộc nhỏ giọt qua phin, hòa cùng sữa đặc rồi rót lên đá — đậm, ngọt, mát. Không thêm hương liệu, không đổi công thức cho “mới”, vì có những vị chỉ cần làm đúng là đủ.',
+    'bac-xiu': 'Tương truyền bạc xỉu ra đời trong những quán nước của người Hoa ở Chợ Lớn — gọi tắt từ “bạc tẩy xỉu”: ly sữa trắng với một chút cà phê. Chạm mở cửa giữa lòng Quận 5, nên ly bạc xỉu là lời chào của quán với khu phố: sữa nhiều, cà phê vừa đủ, ngọt dịu để ai cũng uống được.',
+    'tra-dao': 'Trà đào là món quen của mọi quán trà Sài Gòn, nên Chạm chọn làm thật kỹ những điều cơ bản: cốt trà đen ủ mới, chút cam vắt cho vị thanh, syrup và mứt đào vừa đủ ngọt, cùng những lát đào giòn nằm dưới đáy ly. Uống xong vẫn muốn nhai thêm một lát đào.',
+    'tra-buoi': 'Bưởi gợi nhớ những buổi chiều ngồi bóc bưởi cùng gia đình. Chạm ghép cốt bưởi với trà lài ủ mới và một muỗng tép bưởi mọng — chua nhẹ, thanh mát, thơm mùi bưởi rất riêng. Ly trà cho những ngày nắng cần “hạ nhiệt”.',
+    'tra-dau': 'Dâu tươi Đà Lạt cắt lát, hòa cùng mứt dâu và syrup dâu trên nền trà lài thanh dịu, thêm vài giọt cam cho vị dâu sáng hơn. Một ly trà nhìn đã thấy mát, uống thì chua ngọt vừa phải.',
+    'tra-nhan': 'Nhãn là vị ngọt thanh của những ngày hè. Mỗi ly có 3 trái nhãn dầm nhẹ cho dậy mùi, hòa cùng trà lài ủ mới và chút syrup nhãn — ngọt vừa phải để vẫn nghe được vị trà phía sau.',
+    'tra-vai-hoa-hong': 'Món dành cho những buổi chiều cần một chút dịu dàng. Nền trà lài ủ mới mỗi ngày, thêm trái vải ngọt mọng và hương hoa hồng thoang thoảng, rồi một giọt tắc để vị không gắt ngọt. Uống chậm sẽ nghe được từng lớp: trà, trái, rồi hoa.',
+    'hong-tra-sua': 'Trà sữa của Chạm bắt đầu từ lá hồng trà khô, ủ thành cốt mới mỗi ngày rồi mới pha cùng sữa đặc và kem béo — đậm vị trà, béo vừa phải, không ngán. Thêm trân châu đen nếu bạn muốn một ly trà sữa đúng chất tuổi học trò.',
+    'tra-sua-chuoi': 'Một biến tấu nhỏ của hồng trà sữa: bớt một chút sữa đặc, thêm mứt chuối để vị ngọt đến từ chuối chín. Trà vẫn đậm, nhưng hậu vị thơm mềm hơn — hợp với người mê trà sữa mà muốn đổi gió.',
+    'sua-chuoi': 'Vị chuối chín thơm béo gợi nhớ những ly sữa chuối ngày nhỏ, uống vội trước giờ tan trường. Chạm làm lại món quen ấy bằng sữa tươi Dalat Milk, mứt chuối và chút kem béo, thêm thạch nổ để mỗi ngụm có một niềm vui nhỏ — và một nhúm muối để vị ngọt tròn hơn, không ngấy.',
+    'sua-tuoi-bo': 'Bơ chín được đánh thành lớp foam mịn như kem, phủ lên ly sữa tươi Dalat Milk lạnh. Uống từng tầng để nghe rõ vị bơ béo và sữa mát, hoặc khuấy đều thành một ly sữa bơ sánh mịn — món khó cưỡng với những ai mê bơ.',
+    'sua-tuoi-cacao': 'Cốt cacao được Chạm pha từ bột cacao nguyên chất, đậm và hơi đắng nhẹ, rồi rót vào sữa tươi lạnh. Không phải cacao gói pha sẵn — đây là vị sô-cô-la “người lớn” hơn: ngọt vừa phải, thơm lâu.',
+    'sua-tuoi-oreo-pho-mai': 'Món dành cho những ai thích “ăn” đồ uống: sữa tươi lạnh, phô mai dằm béo mặn nhẹ và vụn bánh Oreo giòn. Mỗi ngụm hút lên có cả vị sữa, vị bánh và chút phô mai — như một món tráng miệng trong ly.',
+    'matcha-latte': 'Mỗi ly bắt đầu bằng một nhúm bột matcha Uji rây mịn, đánh tay với nước ấm đến khi nổi bọt, rồi rót lên nền sữa tươi lạnh thành hai tầng xanh – trắng. 100% Uji, không pha trộn matcha khác — để bạn nếm đúng vị chát nhẹ, thơm cỏ non của trà Nhật trong vài phút chậm lại.',
+    'matcha-chuoi': 'Hai tầng đối lập mà hợp nhau: dưới là sữa tươi hòa mứt chuối ngọt thơm, trên là matcha Uji đánh tay chát nhẹ. Khuấy đều, vị chuối làm mềm cái chát của trà, còn matcha giữ cho ly sữa không bị ngọt gắt. 100% Uji, không pha trộn.'
+  };
+  const pop = document.getElementById('storyPop');
+  const backdrop = document.getElementById('storyBackdrop');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const isSmall = window.matchMedia('(max-width: 560px)');
+  let pinned = false, hideTimer = null, currentId = null, lastTrigger = null;
+
+  function fillStory(id) {
+    const row = document.querySelector('.m-row[data-story="' + id + '"]');
+    if (!row) return false;
+    const btn = row.querySelector('.m-story-btn');
+    document.getElementById('storyName').textContent = btn.textContent.trim();
+    document.getElementById('storyCat').textContent = row.querySelector('.m-cat').textContent.trim();
+    document.getElementById('storyPrice').textContent = 'S / M / L · ' + row.querySelector('.m-price').textContent.trim();
+    document.getElementById('storyText').textContent = STORIES[id] || '';
+    document.getElementById('storyDesc').textContent = row.querySelector('.m-desc').textContent.trim();
+    const img = document.getElementById('storyImg');
+    img.src = './images/cups/' + id + '.jpg';
+    img.alt = 'Ly ' + btn.textContent.trim();
+    return true;
+  }
+  function placeNear(trigger) {
+    pop.classList.remove('sheet');
+    pop.style.left = '0px'; pop.style.top = '0px';
+    const r = trigger.getBoundingClientRect();
+    const pw = pop.offsetWidth, ph = pop.offsetHeight, m = 16;
+    let left = r.right + 14;
+    if (left + pw > innerWidth - m) left = r.left - pw - 14;
+    if (left < m) left = Math.min(Math.max(m, r.left), innerWidth - pw - m);
+    let top = r.top + r.height / 2 - ph / 2;
+    top = Math.max(m, Math.min(top, innerHeight - ph - m));
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  }
+  function openStory(id, trigger, asPinned) {
+    clearTimeout(hideTimer);
+    if (!fillStory(id)) return;
+    currentId = id; lastTrigger = trigger; pinned = !!asPinned;
+    pop.hidden = false;
+    if (isSmall.matches) {
+      pop.classList.add('sheet');
+      pop.style.left = ''; pop.style.top = '';
+      backdrop.hidden = false;
+    } else {
+      backdrop.hidden = true;
+      placeNear(trigger);
+    }
+    void pop.offsetWidth; // force reflow so the fade-in transition runs
+    pop.classList.add('open');
+    if (pinned) document.getElementById('storyClose').focus({ preventScroll: true });
+  }
+  function closeStory() {
+    clearTimeout(hideTimer);
+    pop.classList.remove('open');
+    backdrop.hidden = true;
+    const wasPinned = pinned;
+    pinned = false; currentId = null;
+    setTimeout(() => { if (!pop.classList.contains('open')) pop.hidden = true; }, 170);
+    if (wasPinned && lastTrigger) lastTrigger.focus({ preventScroll: true });
+  }
+  function scheduleHide() {
+    if (pinned) return;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(closeStory, 180);
+  }
+  document.querySelectorAll('[data-story]').forEach(el => {
+    if (!el.matches('button')) return;
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      if (pinned && currentId === el.dataset.story) { closeStory(); return; }
+      openStory(el.dataset.story, el, true);
+    });
+    el.addEventListener('mouseenter', () => { if (canHover.matches && !pinned) openStory(el.dataset.story, el, false); });
+    el.addEventListener('mouseleave', () => { if (canHover.matches) scheduleHide(); });
+  });
+  pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  pop.addEventListener('mouseleave', () => { if (canHover.matches) scheduleHide(); });
+  pop.addEventListener('click', e => e.stopPropagation());
+  document.getElementById('storyClose').addEventListener('click', closeStory);
+  backdrop.addEventListener('click', closeStory);
+  document.addEventListener('click', () => { if (!pop.hidden) closeStory(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) closeStory(); });
+  window.addEventListener('scroll', () => {
+    if (pop.hidden || isSmall.matches || !lastTrigger) return;
+    const t = lastTrigger.getBoundingClientRect();
+    if (t.bottom < 0 || t.top > innerHeight) closeStory(); else placeNear(lastTrigger);
+  }, { passive: true });
+  let lastW = innerWidth; // mobile address bar changes height only — ignore those
+  window.addEventListener('resize', () => {
+    if (innerWidth === lastW) return;
+    lastW = innerWidth;
+    if (!pop.hidden) closeStory();
   });
 
   // Delivery Modal
