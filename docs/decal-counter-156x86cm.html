@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chạm Coffee &amp; Tea — Decal Quầy 156 × 86 cm (Có Ly Nước)</title>
+  <style>
+    @font-face {
+      font-family: 'Cham Optima';
+      src: url('../assets/fonts/ChamOptima-Regular.woff') format('woff'),
+           url('../assets/fonts/ChamOptima-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ocean: #0B4F8A;
+      --matcha: #DCE6C9;
+      --ink: #111315;
+      --white: #FFFFFF;
+      --mist: #F5F7FA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 1560px;
+      height: 860px;
+      overflow: hidden;
+      background: var(--ocean);
+      font-family: 'Cham Optima', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @page {
+      size: 1560px 860px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 1560px;
+        height: 860px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    .decal {
+      position: relative;
+      width: 1560px;
+      height: 860px;
+      overflow: hidden;
+      background: var(--ocean);
+    }
+
+    .bg-blend {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    /* Subtle editorial hairline frame (safe print inset 36px = ~3.6cm) */
+    .safe-frame {
+      position: absolute;
+      inset: 34px;
+      border: 1.5px solid rgba(220, 230, 201, 0.24);
+      border-radius: 18px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 640px 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 56px 56px 56px 68px;
+    }
+
+    /* LEFT BRAND ZONE */
+    .brand-col {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .icon-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .c-icon {
+      height: 112px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 2px;
+      height: 70px;
+      background: rgba(220, 230, 201, 0.45);
+    }
+
+    .brand-sub-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-eyebrow {
+      font-size: 20px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--matcha);
+    }
+
+    .brand-sub {
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .headline {
+      font-size: 68px;
+      line-height: 1.06;
+      letter-spacing: 0.055em;
+      color: var(--white);
+      -webkit-text-stroke: 1.3px var(--white);
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+
+    .headline .dot {
+      color: var(--matcha);
+      -webkit-text-stroke: 1.3px var(--matcha);
+    }
+
+    .tagline-ext {
+      font-size: 24px;
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: -6px;
+    }
+
+    .keys-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 4px;
+    }
+
+    .key-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(220, 230, 201, 0.55);
+      color: var(--white);
+      font-size: 18.5px;
+      letter-spacing: 0.055em;
+      white-space: nowrap;
+      width: fit-content;
+    }
+
+    .key-pill.matcha-key {
+      background: var(--matcha);
+      border-color: var(--matcha);
+      color: var(--ocean);
+      -webkit-text-stroke: 0.4px var(--ocean);
+    }
+
+    .key-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--matcha);
+      flex-shrink: 0;
+    }
+
+    .key-pill.matcha-key .key-dot {
+      background: var(--ocean);
+    }
+
+    .contact-bar {
+      margin-top: 14px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(220, 230, 201, 0.34);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 19.5px;
+      letter-spacing: 0.09em;
+      color: var(--matcha);
+      white-space: nowrap;
+    }
+
+    .contact-sep {
+      opacity: 0.55;
+    }
+
+    /* RIGHT 5-CUP SHOWCASE */
+    .cups-col {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cups-stage {
+      position: relative;
+      width: 760px;
+      height: 520px;
+    }
+
+    /* Grounding shadow under the 5 cups (solid blurred shape — no radial-gradient!) */
+    .cups-shadow {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 680px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(11, 79, 138, 0.28);
+      filter: blur(18px);
+      z-index: 1;
+    }
+
+    .cup-hero {
+      position: absolute;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 22px rgba(11, 79, 138, 0.24));
+      transform-origin: bottom center;
+    }
+
+    /* 5-cup pyramid: Bạc Xỉu · Trà Bưởi · Matcha Latte (center hero) · Trà Dâu · Hồng Trà Sữa */
+    .cup-1 {
+      height: 325px;
+      left: 8px;
+      bottom: 48px;
+      z-index: 2;
+    }
+
+    .cup-2 {
+      height: 378px;
+      left: 118px;
+      bottom: 36px;
+      z-index: 4;
+    }
+
+    .cup-3 {
+      height: 448px;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 24px;
+      z-index: 6;
+    }
+
+    .cup-4 {
+      height: 378px;
+      right: 118px;
+      bottom: 36px;
+      z-index: 4;
+    }
+
+    .cup-5 {
+      height: 325px;
+      right: 8px;
+      bottom: 48px;
+      z-index: 2;
+    }
+
+    .size-caption {
+      margin-top: 12px;
+      padding: 9px 26px;
+      border-radius: 999px;
+      background: rgba(11, 79, 138, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      color: var(--white);
+      font-size: 19px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 8;
+    }
+
+    .size-caption span {
+      color: var(--matcha);
+    }
+  </style>
+</head>
+<body>
+  <div class="decal">
+    <img class="bg-blend" src="../assets/print/bg-blend-decal-156x86.png" alt="" />
+    <div class="safe-frame"></div>
+
+    <div class="content">
+      <!-- LEFT BRAND & MESSAGING -->
+      <div class="brand-col">
+        <div class="icon-row">
+          <img class="c-icon" src="../assets/svg/icon/cham-icon-c-white.svg" alt="C." />
+          <div class="brand-divider"></div>
+          <div class="brand-sub-stack">
+            <div class="brand-eyebrow">CHẠM COFFEE &amp; TEA</div>
+            <div class="brand-sub">31 Nguyễn Văn Cừ · Quận 5</div>
+          </div>
+        </div>
+
+        <h1 class="headline">SỐNG LÀ CHẠM<span class="dot">.</span></h1>
+        <p class="tagline-ext">Chạm vị đậm, chậm nhịp yên.</p>
+
+        <div class="keys-wrap">
+          <div class="key-pill matcha-key">
+            <span class="key-dot"></span>
+            <span>100% MATCHA UJI · KHÔNG PHA TRỘN</span>
+          </div>
+          <div class="key-pill">
+            <span class="key-dot"></span>
+            <span>CÀ PHÊ THỦ CÔNG ĐẮK LẮK · TRÀ TRÁI CÂY TƯƠI</span>
+          </div>
+        </div>
+
+        <div class="contact-bar">
+          <span>07:00 – 22:00</span>
+          <span class="contact-sep">·</span>
+          <span>0777 447 110</span>
+          <span class="contact-sep">·</span>
+          <span>CHAM.INFO.VN</span>
+        </div>
+      </div>
+
+      <!-- RIGHT 5-CUP FLAT-LID SHOWCASE -->
+      <div class="cups-col">
+        <div class="cups-stage">
+          <div class="cups-shadow"></div>
+          <img class="cup-hero cup-1" src="../assets/menu-cups/bac-xiu.png" alt="Bạc Xỉu" />
+          <img class="cup-hero cup-2" src="../assets/menu-cups/tra-buoi.png" alt="Trà bưởi" />
+          <img class="cup-hero cup-3" src="../assets/menu-cups/matcha-latte.png" alt="Matcha latte" />
+          <img class="cup-hero cup-4" src="../assets/menu-cups/tra-dau.png" alt="Trà dâu" />
+          <img class="cup-hero cup-5" src="../assets/menu-cups/hong-tra-sua.png" alt="Hồng trà sữa" />
+        </div>
+        <div class="size-caption">Size <span>S · M · L</span> &nbsp;|&nbsp; Giá chỉ từ <span>18K</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

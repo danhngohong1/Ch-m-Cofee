@@ -125,7 +125,7 @@ Toàn bộ mã nguồn nằm trong 1 kho GitHub duy nhất: **`danhngohong1/Ch-m
 | **Visit Card + Loyalty (QR Zalo)** | `90 × 54 mm` (+2mm bleed = `94×58`) | [`docs/visit-card-spec.html`](docs/visit-card-spec.html) | [`assets/print/visit-card-loyalty-94x58mm-2mat-PRINT.pdf`](assets/print/visit-card-loyalty-94x58mm-2mat-PRINT.pdf) |
 | **Bạt đứng mặt tiền (PA A)** | `200 × 400 cm` (Hiflex mờ) | [`docs/signage-spec.html`](docs/signage-spec.html) | [`banner-vertical-200x400cm-ocean.svg`](assets/print/banner-vertical-200x400cm-ocean.svg) · [`.png`](assets/print/banner-vertical-200x400cm-ocean.png) |
 | **Bảng hiệu phụ (PA A)** | `300 × 60 cm` (Matcha Mist) | [`docs/signage-spec.html`](docs/signage-spec.html) | [`sign-fascia-300x60cm-matcha.svg`](assets/print/sign-fascia-300x60cm-matcha.svg) · [`.png`](assets/print/sign-fascia-300x60cm-matcha.png) |
-| **Decal quầy (PA A)** | `156 × 86 cm` (PVC mờ) | [`docs/signage-spec.html`](docs/signage-spec.html) | [`decal-counter-156x86cm-ocean.svg`](assets/print/decal-counter-156x86cm-ocean.svg) · [`.png`](assets/print/decal-counter-156x86cm-ocean.png) |
+| **Decal quầy (có 5 ly nước)** | `156 × 86 cm` (PVC mờ) | [`docs/decal-counter-156x86cm.html`](docs/decal-counter-156x86cm.html) | [`decal-counter-156x86cm-ocean-PRINT.pdf`](assets/print/decal-counter-156x86cm-ocean-PRINT.pdf) · [`.png`](assets/print/decal-counter-156x86cm-ocean.png) |
 | **Giấy lót chống tràn** | `130 × 130 mm` (35–40 gsm) | [`docs/cup-antispill-mockup.html`](docs/cup-antispill-mockup.html) | [`anti-spill-paper-ocean-band-130mm.svg`](assets/packaging/anti-spill-paper-ocean-band-130mm.svg) · [`matcha-mist.svg`](assets/packaging/anti-spill-paper-matcha-mist-130mm.svg) |
 
 ### 5.3. Cách chỉnh sửa & Xuất lại PDF In Ấn Chuẩn (Không lỗi màu hồng)

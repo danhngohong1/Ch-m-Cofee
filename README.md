@@ -122,7 +122,7 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 - 📥 **File thiết kế gốc chuẩn kích thước 1:1 (`assets/print/`):**
   - **Bạt đứng cao nhất (`200 × 400 cm` · Ocean Blue `#0B4F8A` · bạt Hiflex mờ sát bồn cây):** [`.svg`](assets/print/banner-vertical-200x400cm-ocean.svg) · [`.png`](assets/print/banner-vertical-200x400cm-ocean.png)
   - **Bảng hiệu phụ phía dưới (`300 × 60 cm` · Matcha Mist `#DCE6C9` · logo `CHẠM / COFFEE & TEA`):** [`.svg`](assets/print/sign-fascia-300x60cm-matcha.svg) · [`.png`](assets/print/sign-fascia-300x60cm-matcha.png)
-  - **Decal quầy (`156 × 86 cm` · Ocean Blue `#0B4F8A` · decal PVC cán mờ):** [`.svg`](assets/print/decal-counter-156x86cm-ocean.svg) · [`.png`](assets/print/decal-counter-156x86cm-ocean.png)
+  - **Decal quầy (`156 × 86 cm` · Ocean Blue × Matcha Mist + 5 ly nước · decal PVC cán mờ):** [`-PRINT.pdf`](assets/print/decal-counter-156x86cm-ocean-PRINT.pdf) · [`.png`](assets/print/decal-counter-156x86cm-ocean.png) · nguồn [`docs/decal-counter-156x86cm.html`](docs/decal-counter-156x86cm.html)
 - 💳 **Visit Card & Thẻ Tích Điểm (`90 × 54 mm`, +2 mm bleed = `94 × 58 mm`, 300 DPI · Hồ sơ [`docs/visit-card-spec.html`](docs/visit-card-spec.html)):**
   - **Mặt trước (Ocean Blue):** [`.svg`](assets/print/visit-card-front-94x58mm-ocean.svg) · [`.png`](assets/print/visit-card-front-94x58mm-ocean.png)
   - **Mặt sau Bản Danh thiếp (QR 20×20 mm):** [`.svg`](assets/print/visit-card-back-info-94x58mm.svg) · [`.png`](assets/print/visit-card-back-info-94x58mm.png)
