@@ -1,18 +1,17 @@
 # Quy trình Xử lý & Vận hành Dự án — Chạm Coffee & Tea
 
-Tài liệu này giúp **người mới tiếp nhận dự án** (Developer, Designer, Quản trị quán hoặc AI Agent) nắm được toàn bộ quy trình xử lý từ A–Z và vào làm chuẩn ngay lập tức.
+Tài liệu này hướng dẫn **quy trình chuẩn (SOP)** cho từng phân hệ kỹ thuật & thiết kế của dự án **Chạm Coffee & Tea**.
+> Nếu bạn mới mở kho lưu trữ lần đầu, hãy đọc [`HANDOVER.md`](../HANDOVER.md) trước (~5 phút) để nắm bức tranh tổng thể, rồi quay lại đây khi thực hiện từng tác vụ cụ thể.
 
 ---
 
 ## 1. Checklist Bắt đầu trong 5 phút (Onboarding)
 
-Khi nhận repo `danhngohong1/Ch-m-Cofee`, thực hiện đúng 4 bước sau trước khi sửa bất kỳ file nào:
-
-1. Đọc [`AGENTS.md`](../AGENTS.md) — nắm toàn bộ **Rule bắt buộc** (màu sắc, font, từ cấm, đường dẫn API Cloudflare, không seed data giả).
-2. Đọc [`CHANGELOG.md`](../CHANGELOG.md) — nắm **lịch sử các quyết định đã chốt** và **những thứ chủ quán đã từ chối** để không làm lại sai hướng.
-3. Mở [`README.md`](../README.md) và [`docs/brand-guidelines.md`](brand-guidelines.md) — xem cấu trúc thư mục, logo gốc, thông số bao bì & ấn phẩm in.
+1. Đọc [`HANDOVER.md`](../HANDOVER.md) — nắm toàn bộ 3 hệ thống web, bảng giá 16 món × 3 size S/M/L, phân quyền nhân sự & danh sách file in ấn.
+2. Đọc [`AGENTS.md`](../AGENTS.md) — nắm toàn bộ **Rule bắt buộc** (5 màu, font `Cham Optima`, ly nắp bằng, Đắk Lắk cấm "Cầu Đất", key `100% Matcha Uji không pha trộn`, không seed data giả).
+3. Đọc [`CHANGELOG.md`](../CHANGELOG.md) — nắm **các quyết định đã chốt và các phương án đã bác bỏ** để không làm lại sai hướng.
 4. Kéo code mới nhất trước khi làm:
-   ```bash
+   ```powershell
    git pull origin main
    ```
 
@@ -22,106 +21,89 @@ Khi nhận repo `danhngohong1/Ch-m-Cofee`, thực hiện đúng 4 bước sau tr
 
 | Phân hệ | Đường dẫn trong Repo | Hosting / Đầu ra | Tài liệu chi tiết |
 |---|---|---|---|
-| **Logo & Nhận diện** | `assets/svg/`, `assets/png/`, `assets/web-icons/` | File vector gốc & PNG trong suốt | [`docs/brand-guidelines.md`](brand-guidelines.md) |
-| **Bao bì & Ấn phẩm in** | `assets/packaging/`, `docs/menu-system.html` | File gửi xưởng in (300 DPI / Vector) | [`docs/brand-guidelines.md`](brand-guidelines.md) (Mục 6) |
-| **Digital Kit (Banner)** | `assets/digital/`, `docs/digital-kit.html` | Ảnh upload Facebook, Maps, Grab, Shopee | [`docs/digital-kit.html`](digital-kit.html) |
-| **Mockup trình bày** | `mockups/` | Ảnh minh họa ly, túi, bảng hiệu mặt bằng | [`README.md`](../README.md) |
+| **Logo, Font & Ly tách nền** | `assets/svg/`, `assets/png/`, `assets/fonts/`, `assets/menu-cups/` | Vector gốc, font `Cham Optima`, bộ ly nắp bằng | [`docs/brand-guidelines.md`](brand-guidelines.md) |
+| **Ấn phẩm In Ấn (Sẵn xưởng)** | `docs/*.html` → `assets/print/`, `assets/packaging/` | Menu A3, Standee 80×200 & 60×160, Tờ rơi A5, Visit Card, Bảng hiệu | [`HANDOVER.md`](../HANDOVER.md) (Mục 5) |
+| **Công thức & Bảng giá Excel** | `docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx` | Bảng giá 16 món × 3 size S/M/L & giá vốn nguyên liệu | [`HANDOVER.md`](../HANDOVER.md) (Mục 4) |
 | **Website Chính** | `web/` | `https://cham.info.vn` (Cloudflare Pages) | [`docs/deploy-cloudflare-matbao.md`](deploy-cloudflare-matbao.md) |
-| **App Sổ Quỹ Nội bộ** | `budget/` + `functions/` | `https://budget.cham.info.vn` (Cloudflare Pages + D1) | [`docs/deploy-budget-subdomain.md`](deploy-budget-subdomain.md) |
+| **Web Quản Trị Nội Bộ** | `budget/` + `functions/api/` | `https://manage.cham.info.vn` (Cloudflare Pages `cham-budget` + D1 `DB`) | [`docs/deploy-budget-subdomain.md`](deploy-budget-subdomain.md) |
+| **Web POS Order & VietQR** | `menu/` + `functions/api/pos/` | `https://menu.cham.info.vn` (Cloudflare Pages `cham-menu` + D1 `DB`) | [`docs/deploy-menu-subdomain.md`](deploy-menu-subdomain.md) |
 
 ---
 
 ## 3. Quy trình Xử lý Từng Loại Công Việc (SOP)
 
 ### Quy trình A — Cập nhật Website Chính (`https://cham.info.vn`)
-1. Mở [`web/index.html`](../web/index.html) để sửa nội dung (menu, giá bán, link Facebook/Instagram/TikTok/GrabFood/ShopeeFood, địa chỉ, hình ảnh).
-2. Nếu thay ảnh sản phẩm hoặc mặt tiền:
-   - Lưu ảnh mới đã tối ưu dung lượng vào `web/images/`.
-   - Giữ đúng tên file hoặc cập nhật lại thẻ `<img src="./images/...">` kèm `alt` tiếng Việt mô tả rõ.
-3. Nếu thay đổi thông tin liên hệ (SĐT, Zalo, Google Maps, địa chỉ):
-   - Cập nhật đồng thời trong:
-     - JSON-LD `<script type="application/ld+json">` ở đầu `web/index.html`
-     - Các nút CTA ở phần Hero, mục Ghé Quán (`#visit`), Footer và Delivery Modal
-     - Các file tài liệu liên quan (`docs/brand-guidelines.md`, `docs/website-plan.md`, `README.md`).
-4. Kiểm thử hiển thị ở cả **Mobile (390px)** và **Desktop (1280px)**.
-5. Commit & push lên `main` → Cloudflare Pages tự động cập nhật `https://cham.info.vn` trong ~15–30 giây.
+1. Sửa trực tiếp [`web/index.html`](../web/index.html) (menu, giá 3 size S/M/L, link Facebook/Instagram/TikTok/GrabFood/ShopeeFood, ảnh trong `web/images/`).
+2. Giữ đồng bộ các thông tin chính thức (Địa chỉ `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5`, Hotline/Zalo `0777 447 110`, Google Maps, giờ mở cửa `07:00 – 22:00`, key `100% Matcha Uji nguyên chất — không pha trộn`) trong cả JSON-LD, Hero, Menu, Ghé Quán và Footer.
+3. Kiểm tra hiển thị cả **Mobile (`390×844`)** và **PC (`1280×820`)**.
+4. `git push origin main` → Cloudflare Pages tự động cập nhật trong ~15–30 giây.
 
 ---
 
-### Quy trình B — Chỉnh sửa & Bảo trì App Sổ Quỹ (`https://budget.cham.info.vn`)
+### Quy trình B — Bảo trì Web Quản Trị (`https://manage.cham.info.vn`)
+
+> **Lưu ý quan trọng:** Tên miền cũ `budget.cham.info.vn` đã xóa hoàn toàn, nhưng thư mục build của Cloudflare Pages project `cham-budget` **vẫn là `budget/`**. Tuyệt đối KHÔNG xóa hoặc đổi tên thư mục `budget/`.
 
 #### Khi sửa giao diện (Frontend)
-1. Sửa trực tiếp file [`budget/index.html`](../budget/index.html).
-2. Giữ nguyên **2 chế độ hiển thị**:
-   - Mobile (`< 900px`): 1 cột, thanh nút nổi dưới đáy + Bottom Sheet.
-   - Desktop (`>= 900px`): khung `1120px`, nút CTA ở topbar + lưới 2 cột + Modal căn giữa.
-3. Kiểm tra kỹ:
-   - Không thêm dữ liệu mẫu (`seed`).
-   - Giữ đủ 6 mục chi (`Mặt bằng`, `Nguyên liệu`, `Thiết bị`, `Chi phí duy trì`, `Nhân sự`, `Khác`) và 2 thành viên (`Nhung`, `Đức`).
-   - Giữ bộ lọc `Tất cả`, `Tuần này`, `Tháng này`, `Chọn ngày` và tính năng **Xuất CSV** + **Làm mới**.
+1. Sửa file [`budget/index.html`](../budget/index.html) — gồm 4 phân hệ: **Sổ Quỹ**, **Giá Cost (3 size S/M/L)**, **Lịch Trực (tối đa 2 nhân sự/khung giờ)**, **Nhân Sự (tạo/sửa tài khoản nhân viên)**.
+2. Giữ nguyên **Responsive Mobile + PC**:
+   - Mobile (`< 900px`): 1 cột, bottom dock cho Sổ Quỹ/Giá Cost, Bottom Sheet, cột giờ bảng Lịch Trực ghim `sticky` bên trái.
+   - Desktop (`>= 900px`): khung `1120px`, thanh 4 tab 1 hàng ngang, CTA góc phải topbar, Modal căn giữa.
+3. Tuyệt đối **không thêm seed data giả** (Sổ Quỹ phải khởi động sạch từ `0 ₫`).
 
-#### Khi sửa API hoặc cấu trúc Database (Backend)
-1. Sửa file API chính tại **`functions/api/transactions.js`** (ở thư mục gốc repo — đây là file Cloudflare Pages đọc khi build output là `budget`).
-2. Copy y hệt sang `budget/functions/api/transactions.js` để luôn đồng bộ:
-   ```bash
-   cp functions/api/transactions.js budget/functions/api/transactions.js
+#### Khi sửa API hoặc Database (Backend)
+1. Sửa file API chính tại thư mục gốc repo **`functions/api/`**:
+   - `functions/api/transactions.js` (Sổ Quỹ)
+   - `functions/api/costing.js` (Kho nguyên liệu & công thức 3 size)
+   - `functions/api/staff.js` (Tài khoản nhân viên)
+   - `functions/api/shifts.js` (Ca trực 2 nhân sự/giờ & tính công)
+2. **Bắt buộc copy đồng bộ** toàn bộ sang `budget/functions/api/`:
+   ```powershell
+   Copy-Item functions\api\*.js budget\functions\api\ -Force
+   Copy-Item functions\api\pos\*.js budget\functions\api\pos\ -Force
    ```
-3. Nếu thêm cột mới vào Database:
-   - Cập nhật [`budget/schema.sql`](../budget/schema.sql).
-   - Hướng dẫn chủ quán chạy câu lệnh `ALTER TABLE` tương ứng trong **Cloudflare Dashboard → Storage & Databases → D1 → Console**.
-4. Kiểm tra trạng thái đồng bộ trên production:
-   - Mở `https://budget.cham.info.vn`, góc trên phải hiển thị chấm xanh **`● Cloud D1`**.
-   - Nếu hiển thị chấm cam **`● Lưu máy`**, kiểm tra lại trong Cloudflare Pages:
-     - `Settings → Functions → D1 database bindings`: biến tên **`DB`** đã gắn đúng database chưa?
-     - Có redeploy sau khi gắn binding chưa?
-     - File `functions/api/transactions.js` có nằm ở thư mục gốc repo không?
+3. Kiểm tra đồng bộ thực tế trên `https://manage.cham.info.vn`: góc trên phải hiện chấm xanh **`● Cloud D1`**.
 
 ---
 
-### Quy trình C — Thiết kế & Xuất File In Ấn (Standee, Tờ rơi A5, Visit Card, Menu, Bao bì)
-1. Đọc thông số kích thước, bleed, chất liệu và vùng an toàn tại **Mục 6** trong [`docs/brand-guidelines.md`](brand-guidelines.md).
-2. Luôn lấy vector logo từ [`assets/svg/`](../assets/svg/) (ưu tiên `primary/` và `icon/`).
-3. Kiểm tra thông tin in bắt buộc trên ấn phẩm:
-   - Tagline: **`Sống là Chạm.`** (hoặc bản mở rộng 1 / 2)
-   - Hotline / Zalo: **`0777 447 110`**
-   - Giờ mở cửa: **`07:00 – 22:00`**
-   - Website: **`cham.info.vn`**
-   - Mã QR Google Maps: trỏ chính xác về **`https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9`**
-   - Nguồn cà phê: **Đắk Lắk** (tuyệt đối không ghi Cầu Đất).
-4. Trước khi giao xưởng in:
-   - Chuyển sang hệ màu CMYK đúng mã trong Brand Guidelines.
-   - Convert toàn bộ font sang Outlines (đường path).
-   - Đặt file nguồn (`.svg`/`.html`) và ảnh xem trước/in ấn vào đúng thư mục `assets/packaging/` hoặc `assets/print/` và cập nhật `README.md`.
+### Quy trình C — Bảo trì Web POS Order & VietQR (`https://menu.cham.info.vn`)
+1. Sửa giao diện tại [`menu/index.html`](../menu/index.html) (giữ lưới responsive 2 cột Mobile / 2–3 cột + giỏ hàng cố định phải trên Tablet & PC; giữ highlight rõ ô size S/M/L đang chọn).
+2. Khi sửa API trong `functions/api/pos/` (`_auth.js`, `auth.js`, `orders.js`, `settings.js`, `summary.js`), **bắt buộc copy đồng bộ** sang cả `menu/functions/api/pos/` và `budget/functions/api/pos/`:
+   ```powershell
+   Copy-Item functions\api\pos\*.js menu\functions\api\pos\ -Force
+   Copy-Item functions\api\pos\*.js budget\functions\api\pos\ -Force
+   ```
+
+---
+
+### Quy trình D — Chỉnh sửa & Xuất File In Ấn (Menu A3, Standee, Tờ rơi A5, Visit Card)
+1. Chỉnh sửa trực tiếp file nguồn HTML tương ứng trong `docs/`:
+   - `docs/menu-visual-a3.html`
+   - `docs/standee-mua2tang1-80x200cm.html` & `docs/standee-mua2tang1-60x160cm.html`
+   - `docs/flyer-mua2tang1-a5.html`
+   - `docs/visit-card-spec.html`
+2. Đảm bảo tuân thủ tuyệt đối:
+   - Font **`Cham Optima`**, 5 màu chuẩn, ly **nắp bằng**, nguồn cà phê **Đắk Lắk**, key **`100% Matcha Uji · Không pha trộn`**, QR Zalo `0777 447 110`, địa chỉ `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5`.
+   - **KHÔNG dùng CSS `radial-gradient()`** (gây lỗi ám hồng `/ShadingType 3` khi in) — dùng ảnh nền phẳng `assets/print/bg-blend-*.png`.
+3. Xuất PDF bằng Microsoft Edge Headless (dùng lệnh PowerShell trong [`HANDOVER.md`](../HANDOVER.md) Mục 5.3) và **xác nhận `ShadingType3=0`** trước khi gửi xưởng in hoặc commit.
 
 ---
 
 ## 4. Checklist Nghiệm thu Trước Khi Push (QA Gate)
 
-Trước khi chạy `git push origin main`, kiểm tra đủ 5 mục sau:
-
-- [ ] **Không có từ cấm / thông tin cũ:**
-  ```bash
-  rg -i "cầu đất|09xx xxx xxx|FDFLviNYdWwpEEvF9|seed-" --glob '!.git' .
+- [ ] **Không có từ cấm / thông tin cũ (`Cầu Đất`, `Coffee Kem Muối`, `09xx`, `seed-`):**
+  ```powershell
+  Select-String -Path "web\index.html","docs\*.html","AGENTS.md","README.md" -Pattern "Cầu Đất|09xx xxx xxx|seed-|Coffee Kem Muối"
   ```
-- [ ] **API đồng bộ (nếu có đụng `budget/` hoặc `functions/`):**
-  ```bash
-  diff -u functions/api/transactions.js budget/functions/api/transactions.js
-  ```
-- [ ] **Kiểm tra hiển thị 2 màn hình:** Mobile `390×844` và Desktop `1280×820` không lỗi bố cục, không cắt chữ.
-- [ ] **Không lọt file rác / file bí mật:** Chạy `git status` kiểm tra chỉ commit các file thuộc dự án Chạm Coffee & Tea.
-- [ ] **Cập nhật lịch sử:** Nếu có thay đổi quan trọng hoặc quyết định mới của chủ quán, ghi ngắn gọn 1 dòng vào [`CHANGELOG.md`](../CHANGELOG.md).
+- [ ] **API đã đồng bộ** giữa `functions/api/` với `budget/functions/api/` và `menu/functions/api/`.
+- [ ] **Kiểm tra hiển thị 2 màn hình:** Mobile `390×844` và PC `1280×820` không tràn ngang, không cắt chữ.
+- [ ] **Nếu xuất lại PDF in ấn:** Đã kiểm tra `ShadingType3=0` và mở xem trực quan không chồng chữ.
+- [ ] **Cập nhật lịch sử:** Ghi 1 dòng vào [`CHANGELOG.md`](../CHANGELOG.md) nếu có quyết định lớn mới.
 
 ---
 
-## 5. Danh mục Việc Cần Làm Tiếp (Next Backlog)
+## 5. Việc Có Thể Làm Tiếp (Optional Next Backlog)
 
-Những hạng mục còn chờ thông tin từ chủ quán hoặc sẵn sàng triển khai ở giai đoạn tiếp theo:
-
-1. **Xuất file thiết kế sẵn in** cho bộ ấn phẩm khai trương (đã có quy chuẩn tại `docs/brand-guidelines.md` Mục 6.4):
-   - Standee `60×160 cm` (có sẵn mã QR `https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9` & Hotline/Zalo `0777 447 110`)
-   - Tờ rơi `A5` 2 mặt
-   - Visit Card `90×54 mm` 2 mặt (có thể tích hợp thẻ tích điểm icon `C.`)
-2. **Cập nhật Menu & Giá bán chính thức** trên cả `web/index.html` và `docs/menu-system.html` khi chủ quán chốt bảng giá cuối.
-3. **Gắn link kênh bán hàng chính thức** khi mở gian hàng: Facebook Fanpage, Instagram, TikTok, GrabFood, ShopeeFood trong `web/index.html`.
-4. **Ảnh chụp thực tế quán & đồ uống** sau khi thi công xong bảng hiệu để thay thế ảnh mockup trong `web/images/`.
-5. *(Tùy chọn bảo mật nội bộ)* Bật **Cloudflare Zero Trust Access** miễn phí cho `budget.cham.info.vn` để chỉ 2 email của Nhung & Đức truy cập được.
+1. Gắn link mạng xã hội / app giao hàng chính thức (Facebook, Instagram, TikTok, GrabFood, ShopeeFood) vào [`web/index.html`](../web/index.html) khi quán mở gian hàng.
+2. Thay ảnh mockup mặt tiền & đồ uống trong `web/images/` bằng ảnh chụp thực tế tại quán `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5` sau khi khai trương.
+3. Khi đổi chương trình khuyến mãi mới (thay cho "Mua 2 Tặng 1"), nhân bản `docs/standee-mua2tang1-80x200cm.html` & `docs/flyer-mua2tang1-a5.html`, giữ nguyên bộ khung `Cham Optima` + bộ ly tách nền `assets/menu-cups/` + nền phẳng `bg-blend-*.png`.

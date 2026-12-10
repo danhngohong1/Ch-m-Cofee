@@ -13,27 +13,29 @@
 
 ## Tổng quan Dự án & Tài liệu Bàn giao Nhanh
 
-Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thương hiệu (`.svg` / `.png` / web icons), ấn phẩm bao bì & menu, mockup thực tế, website chính thức (`cham.info.vn`), app quản lý sổ quỹ nội bộ (`budget.cham.info.vn`)** và **tài liệu quy chuẩn vận hành** của **Chạm Coffee & Tea**.
+Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thương hiệu (`.svg` / `.png` / font `Cham Optima` / web icons), bộ ly tách nền nắp bằng, ấn phẩm in ấn sẵn gửi xưởng (Menu A3, Standee 80×200 & 60×160, Tờ rơi A5, Visit Card Loyalty, Bảng hiệu, Bao bì), website chính thức (`cham.info.vn`), hệ thống quản trị (`manage.cham.info.vn`), POS Order & VietQR (`menu.cham.info.vn`)** và **tài liệu bàn giao vận hành đầy đủ** của **Chạm Coffee & Tea**.
 
-> **Người mới nhận dự án (Dev / Designer / AI Agent) đọc theo thứ tự sau để vào làm chuẩn ngay:**
-> 1. 📜 **Quy tắc bắt buộc (Brand & Tech Rules):** [`AGENTS.md`](AGENTS.md)
-> 2. ⚙️ **Quy trình xử lý, QA & Việc cần làm tiếp:** [`docs/WORKFLOW.md`](docs/WORKFLOW.md)
-> 3. 🕒 **Lịch sử dự án & Quyết định đã chốt:** [`CHANGELOG.md`](CHANGELOG.md)
-> 4. 📖 **Brand Guidelines & Thông số in ấn đầy đủ:** [`docs/brand-guidelines.md`](docs/brand-guidelines.md)
+> **Người mới nhận dự án (Chủ quán / Quản lý / Dev / Designer / AI Agent) đọc theo thứ tự sau để làm được ngay:**
+> 1. 📘 **Sổ tay Bàn giao Toàn diện (ĐỌC ĐẦU TIÊN):** [`HANDOVER.md`](HANDOVER.md)
+> 2. 📜 **Quy tắc bắt buộc (Brand & Tech Rules):** [`AGENTS.md`](AGENTS.md)
+> 3. ⚙️ **Quy trình xử lý, QA & Vận hành (SOP):** [`docs/WORKFLOW.md`](docs/WORKFLOW.md)
+> 4. 🕒 **Lịch sử dự án & Quyết định đã chốt:** [`CHANGELOG.md`](CHANGELOG.md)
+> 5. 📖 **Brand Guidelines & Thông số in ấn đầy đủ:** [`docs/brand-guidelines.md`](docs/brand-guidelines.md)
 
 ### Thông tin Chính thức của Quán
 
 | Hạng mục | Thông tin |
 |---|---|
 | **Website chính** | `https://cham.info.vn` · mã nguồn [`web/`](web/) · hướng dẫn [`docs/deploy-cloudflare-matbao.md`](docs/deploy-cloudflare-matbao.md) |
-| **App Sổ Quỹ & Giá Cost** | `https://budget.cham.info.vn` · mã nguồn [`budget/`](budget/) + [`functions/`](functions/) · hướng dẫn [`docs/deploy-budget-subdomain.md`](docs/deploy-budget-subdomain.md) |
+| **Web Quản Trị (Sổ Quỹ, Giá Cost 3 Size, Ca Trực & Nhân Sự)** | `https://manage.cham.info.vn` · mã nguồn [`budget/`](budget/) + [`functions/`](functions/) · hướng dẫn [`docs/deploy-budget-subdomain.md`](docs/deploy-budget-subdomain.md) *(tên miền cũ `budget.cham.info.vn` đã xóa)* |
 | **Web POS Order & VietQR** | `https://menu.cham.info.vn` · mã nguồn [`menu/`](menu/) + [`functions/api/pos/`](functions/api/pos/) · hướng dẫn [`docs/deploy-menu-subdomain.md`](docs/deploy-menu-subdomain.md) |
+| **Địa chỉ quán** | `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5` |
 | **Google Maps** | `https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9` |
 | **Hotline / Zalo** | `0777 447 110` (`https://zalo.me/0777447110`) |
 | **Giờ mở cửa** | `Thứ 2 – Chủ Nhật · 07:00 – 22:00` |
 | **Tagline chính** | **`Sống là Chạm.`** *(Mở rộng 1: `Chạm hương nguyên bản, chạm khoảng bình an.` · Mở rộng 2: `Chạm vị đậm, chậm nhịp yên.`)* |
-| **Nguyên liệu đặc trưng** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) & **Matcha Uji** Nhật Bản |
-| **Bảng Concept 7 mục** | [`docs/concept-sheet.html`](docs/concept-sheet.html) · Kế hoạch website: [`docs/website-plan.md`](docs/website-plan.md) |
+| **Nguyên liệu & Key truyền thông** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) & **`100% Matcha Uji nguyên chất — Không pha trộn matcha khác`** |
+| **Bảng giá & Công thức Excel (S/M/L)** | [`docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx`](docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx) |
 
 ---
 
@@ -78,13 +80,18 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 
 **Thông số đặt in giấy chống tràn:** Giấy MG / giấy nến thực phẩm `35–40 gsm` · Khổ vuông `130 × 130 mm` (chuẩn miệng ly Ø90–95 mm) · Mực gốc đậu nành an toàn thực phẩm.
 
-### Menu Ảnh A3 Ngang — 17 Món Chính Thức (`420 × 297 mm` · Font `Cham Optima`)
+### Menu Ảnh A3 Ngang — 16 Món Chính Thức · 3 Size S/M/L (`420 × 297 mm` · Font `Cham Optima`)
 
-- 🎨 **Mở file HTML chỉnh giá trực tiếp & xuất PDF A3:** [`docs/menu-visual-a3.html`](docs/menu-visual-a3.html)
-- 🖨️ **File ảnh in độ phân giải cao (`3360 × 2376 px`):** [`assets/print/menu-visual-a3.png`](assets/print/menu-visual-a3.png) · **17 ảnh ly tách nền PNG:** [`assets/menu-cups/`](assets/menu-cups/)
+- 🎨 **Mở file HTML chỉnh giá trực tiếp:** [`docs/menu-visual-a3.html`](docs/menu-visual-a3.html)
+- 🖨️ **File sẵn gửi xưởng in:** [`assets/print/menu-visual-a3-PRINT.pdf`](assets/print/menu-visual-a3-PRINT.pdf) · [`assets/print/menu-visual-a3.png`](assets/print/menu-visual-a3.png) · **Bộ ly nắp bằng tách nền PNG:** [`assets/menu-cups/`](assets/menu-cups/)
+- 📣 **Bộ ấn phẩm Khuyến mãi Mua 2 Tặng 1 (Sẵn gửi xưởng in — `ShadingType3=0`):**
+  - **Standee `80 × 200 cm`:** [`standee-mua2tang1-80x200cm-PRINT.pdf`](assets/print/standee-mua2tang1-80x200cm-PRINT.pdf) · [150 DPI `.png`](assets/print/standee-mua2tang1-80x200cm-150dpi.png)
+  - **Standee `60 × 160 cm`:** [`standee-mua2tang1-60x160cm-PRINT.pdf`](assets/print/standee-mua2tang1-60x160cm-PRINT.pdf) · [150 DPI `.png`](assets/print/standee-mua2tang1-60x160cm-150dpi.png)
+  - **Tờ rơi `A5` 2 mặt (KM + Full 16 món S/M/L):** [`flyer-mua2tang1-a5-2mat-PRINT.pdf`](assets/print/flyer-mua2tang1-a5-2mat-PRINT.pdf)
+  - **Visit Card + Loyalty 2 mặt (QR Zalo `0777 447 110`):** [`visit-card-loyalty-94x58mm-2mat-PRINT.pdf`](assets/print/visit-card-loyalty-94x58mm-2mat-PRINT.pdf)
 
 <p align="center">
-  <img src="assets/print/menu-visual-a3.png" alt="Chạm Coffee & Tea — Menu Ảnh A3 Ngang 17 Món" width="100%" />
+  <img src="assets/print/menu-visual-a3.png" alt="Chạm Coffee & Tea — Menu Ảnh A3 Ngang 16 Món S/M/L" width="100%" />
 </p>
 
 ### Khung Menu Quầy (A3 Ngang) & Menu Cầm Tay (A5 Đứng)
@@ -141,52 +148,45 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 
 ```text
 Ch-m-Cofee/
+├── HANDOVER.md                            # SỔ TAY BÀN GIAO TOÀN DIỆN (Người mới đọc file này đầu tiên!)
 ├── README.md                              # Tổng quan dự án, bảng màu, mockup & cấu trúc thư mục
 ├── AGENTS.md                              # Quy tắc BẮT BUỘC (Brand Rules, Tech Rules, QA Checklist)
 ├── CHANGELOG.md                           # Lịch sử dự án & Nhật ký các quyết định đã chốt/đã loại bỏ
 ├── web/                                   # Website chính thức (deploy lên https://cham.info.vn)
-│   ├── index.html                         # Trang chủ production (SEO, JSON-LD, Maps, Hotline/Zalo)
+│   ├── index.html                         # Trang chủ production (SEO, JSON-LD, 16 món S/M/L, 100% Matcha Uji)
 │   ├── images/                            # Ảnh tối ưu cho website (storefront, cups, og-cover)
 │   ├── robots.txt / sitemap.xml / _headers
 │   └── favicon.ico / app icons / site.webmanifest
-├── budget/                                # App Sổ Quỹ nội bộ (deploy lên https://budget.cham.info.vn)
-│   ├── index.html                         # Giao diện Responsive (Mobile-first + Desktop Dashboard)
-│   ├── schema.sql                         # Schema bảng transactions trên Cloudflare D1
-│   └── functions/api/transactions.js      # Bản sao đồng bộ của Cloudflare Pages Function
-├── functions/                             # Cloudflare Pages Functions (thư mục gốc repo — BẮT BUỘC giữ)
-│   └── api/transactions.js                # API đồng bộ dữ liệu Sổ Quỹ qua Cloudflare D1 (binding: DB)
-├── docs/
-│   ├── WORKFLOW.md                        # Quy trình xử lý, onboarding, QA gate & backlog tiếp theo
-│   ├── brand-guidelines.md                # Brand Guidelines & Thông số in ấn (gồm Standee, A5, Visit Card)
-│   ├── deploy-cloudflare-matbao.md        # Hướng dẫn deploy cham.info.vn trên Cloudflare Pages + Mắt Bão
-│   ├── deploy-budget-subdomain.md         # Hướng dẫn deploy budget.cham.info.vn + Cloudflare D1
-│   ├── website-plan.md                    # Kiến trúc nội dung & kế hoạch UI/UX website
-│   ├── website-preview.html               # Bản xem trước độc lập của website
-│   ├── concept-sheet.html / .png          # Bảng Concept & Construction 7 mục (Vector HTML & PNG)
-│   ├── cup-antispill-mockup.html          # Bảng Mockup Ly PP mờ & Giấy chống tràn (Vector HTML)
-│   ├── menu-system.html                   # Khung Menu Quầy (A3) & Menu Cầm Tay (A5) (Vector HTML)
-│   ├── digital-kit.html                   # Bảng tổng hợp Digital Kit thuần thương hiệu (HTML)
-│   ├── signage-spec.html                  # Hồ sơ thiết kế & thông số in bảng hiệu + decal quầy (PA A)
-│   └── cham-optima-specimen.html          # Trang đối chiếu logo & gõ thử bộ font Cham Optima
-├── mockups/
-│   ├── mockup-iced-cups.jpg               # Mockup ly nhựa trong (Cà phê Đắk Lắk & Matcha)
-│   ├── mockup-hot-cup-bag.jpg             # Mockup ly giấy nóng, túi giấy & tem niêm phong C.
-│   ├── mockup-frosted-cup-antispill.png   # Bảng Mockup Ly PP mờ 500ml & Giấy chống tràn
-│   ├── mockup-storefront-night-ocean-c.jpg / matcha-c.jpg  # Mockup bảng hiệu thực tế ban đêm (chốt)
-│   ├── mockup-storefront-day-pa-a.jpg / mockup-counter-decal-pa-a.jpg # Mockup chốt PA A mặt tiền & decal quầy
-│   ├── cham-optima-specimen.png           # Bản xem trước trọn bộ font Cham Optima tiếng Việt
-│   ├── menu-system.png                    # Bản xem trước Khung Menu Quầy (A3) & Cầm Tay (A5)
-│   └── digital-kit.png                    # Bản xem trước Bộ Digital Kit 4 nền tảng
+├── budget/                                # Web Quản trị (deploy lên https://manage.cham.info.vn — KHÔNG xóa!)
+│   ├── index.html                         # Sổ Quỹ + Giá Cost 3 Size + Lịch Trực (2 người/giờ) + Nhân Sự
+│   ├── schema.sql                         # Schema Cloudflare D1 (binding: DB)
+│   └── functions/api/                     # Bản sao đồng bộ của Cloudflare Pages Functions
+├── menu/                                  # Web POS Order & VietQR (deploy lên https://menu.cham.info.vn)
+│   ├── index.html                         # Giao diện POS 3 Size S/M/L, VietQR động, RBAC Admin/Nhân viên
+│   └── functions/api/pos/                 # Bản sao đồng bộ của POS API Functions
+├── functions/api/                         # Cloudflare Pages Functions gốc repo (BẮT BUỘC sửa tại đây trước)
+│   ├── transactions.js                    # API Sổ Quỹ chung (Nhung / Đức)
+│   ├── costing.js                         # API Kho nguyên liệu & Giá Cost 3 size S/M/L
+│   ├── staff.js                           # API Quản lý tài khoản nhân viên (RBAC)
+│   ├── shifts.js                          # API Đăng ký ca trực (tối đa 2 nhân sự/giờ) & Tính công
+│   └── pos/                               # API POS Order, VietQR, Auth & Báo cáo dòng tiền
+├── docs/                                  # Tài liệu vận hành, Excel S/M/L & file HTML nguồn thiết kế in ấn
+│   ├── WORKFLOW.md                        # Quy trình vận hành (SOP), QA Gate & lệnh xuất PDF
+│   ├── Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx # Bảng giá 3 size S/M/L, công thức & giá vốn nguyên liệu
+│   ├── brand-guidelines.md                # Brand Guidelines & Thông số in ấn đầy đủ
+│   ├── menu-visual-a3.html                # Nguồn HTML Menu A3 (16 món S/M/L)
+│   ├── standee-mua2tang1-80x200cm.html    # Nguồn HTML Standee 80×200 cm
+│   ├── standee-mua2tang1-60x160cm.html    # Nguồn HTML Standee 60×160 cm
+│   ├── flyer-mua2tang1-a5.html            # Nguồn HTML Tờ rơi A5 2 mặt
+│   ├── visit-card-spec.html / signage-spec.html / cham-optima-specimen.html
+│   └── deploy-*.md                        # Hướng dẫn deploy Cloudflare Pages cho 3 tên miền
+├── mockups/                               # Ảnh mockup thực tế ly, túi, bảng hiệu, decal quầy
 └── assets/
     ├── fonts/                             # Bộ font thương hiệu riêng Cham Optima (.ttf, .woff, OFL.txt)
-    ├── svg/                               # 21 file vector gốc (100% outlined paths, chuẩn in ấn)
-    │   ├── primary/                       # 7 phiên bản Primary Lockup (CHẠM + COFFEE & TEA)
-    │   ├── wordmark/                      # 4 phiên bản Wordmark-only (Chỉ chữ CHẠM)
-    │   ├── horizontal/                    # 2 phiên bản Horizontal Lockup (Icon C. + CHẠM)
-    │   └── icon/                          # 8 phiên bản Compact Icon C. (Tile, Avatar tròn, Bare)
-    ├── png/                               # 21 file PNG nền trong suốt độ phân giải cao (1024–2000 px)
+    ├── menu-cups/                         # Bộ ảnh ly nắp bằng tách nền PNG sẵn logo Chạm chuẩn
+    ├── svg/ & png/                        # 21 logo vector gốc (outlined paths) & 21 PNG trong suốt
     ├── packaging/                         # File chuẩn in ấn giấy chống tràn (130×130mm, 300 DPI)
-    ├── print/                             # File chuẩn in ấn bảng hiệu (200×400, 300×60) & decal quầy (156×86)
+    ├── print/                             # Toàn bộ PDF/PNG/SVG sẵn gửi xưởng in (Menu, Standee, Flyer, Card, Bảng hiệu)
     ├── digital/                           # 4 banner PNG chuẩn Facebook, Google Maps, GrabFood, ShopeeFood
     └── web-icons/                         # Bộ biểu tượng sẵn sàng cho Website & App
 ```

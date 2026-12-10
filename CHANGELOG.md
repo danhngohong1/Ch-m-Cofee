@@ -11,7 +11,12 @@ Tài liệu ghi lại toàn bộ **lịch sử phát triển** và **các quyế
 | **Logo chữ** | `CHẠM / COFFEE & TEA` — High-Fashion Modulated Sans, đuôi chữ micro-rounded, dấu chấm tròn Ocean Blue dưới `Ạ` | Font stock đơn giản; Stencil kiến trúc có khe hở |
 | **Biểu tượng phụ** | Icon **`C.`** | Các biểu tượng phức tạp / hình ly cà phê / lá trà sáo mòn |
 | **Bảng màu** | 5 màu chuẩn: `#0B4F8A`, `#DCE6C9`, `#111315`, `#FFFFFF`, `#F5F7FA` | Tông nâu/be cà phê truyền thống đại trà |
-| **Nguồn cà phê** | **Đắk Lắk** (Tây Nguyên) + **Matcha Uji** Nhật Bản | ❌ **Cầu Đất** *(đã xóa sạch toàn bộ)* |
+| **Nguồn cà phê & Matcha** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) + **`100% Matcha Uji nguyên chất — Không pha trộn matcha khác`** | ❌ **Cầu Đất** *(đã xóa sạch toàn bộ)*; matcha pha trộn |
+| **Font & Ly nước in ấn** | Toàn bộ ấn phẩm in dùng font độc quyền **`Cham Optima`**; toàn bộ ly lạnh dùng **nắp bằng (flat lid)** trong `assets/menu-cups/` | ❌ Font thường thay cho logo `CHẠM`; ly nắp bán cầu (dome lid) |
+| **Thực đơn & 3 Size** | **16 món chính thức × 3 Size `S (360ml) / M (500ml) / L (700ml)`** (thay Coffee Kem Muối bằng **Bạc Xỉu**), Topping `+5K` & Phô mai tươi `+7K` | ❌ Món **Coffee Kem Muối** *(đã loại bỏ)* |
+| **Tên miền Quản trị** | Duy nhất **`https://manage.cham.info.vn`** (Pages project `cham-budget`, build output `budget`) | ❌ Tên miền cũ **`budget.cham.info.vn`** *(đã xóa hoàn toàn trên Cloudflare)* |
+| **Phân quyền & Ca trực** | Admin (`nhung`/`duc`) tạo tài khoản nhân viên dùng chung cho `manage` & `menu`; **1 khung giờ đăng ký tối đa 2 nhân sự**, nhân viên bấm 1 chạm (không popup confirm), chỉ Admin được sửa/xóa | ❌ Chỉ 1 nhân sự/khung giờ; popup `confirm()` rườm rà |
+| **Xuất PDF In Ấn** | Dùng nền ảnh PNG phẳng (`bg-blend-*.png`) + kiểm tra **`ShadingType3=0`** trước khi xuất PDF | ❌ CSS `radial-gradient()` trực tiếp gây lỗi ám màu hồng/tím (magenta) khi xem PDF/RIP |
 | **Tagline** | Chính: **`Sống là Chạm.`** · Mở rộng 1 & 2 trong `AGENTS.md` | Các slogan dài dòng, không gắn từ "Chạm" |
 | **Digital Kit Banner** | Thuần thương hiệu tối giản (chữ + màu thương hiệu) | ❌ Banner ghép nhiều ly nước rối mắt |
 | **Bảng hiệu mặt tiền** | **Chốt Phương án A**: Bạt đứng Hiflex mờ `200×400 cm` nền Ocean Blue `#0B4F8A` (`C.` + `SỐNG LÀ CHẠM.`) kéo sát mép bồn chậu cây; bảng phụ `300×60 cm` nền Matcha Mist `#DCE6C9` (`CHẠM / COFFEE & TEA`); decal quầy `156×86 cm` nền Ocean Blue `#0B4F8A` | ❌ Lặp lại chữ `CHẠM` trên nhiều bảng; khung sắt/alu nặng cho bảng lớn; màu thử nghiệm Aqua Splash 2027 (đã loại) |
@@ -22,6 +27,13 @@ Tài liệu ghi lại toàn bộ **lịch sử phát triển** và **các quyế
 ---
 
 ## 2. Lịch sử Phát triển Chi tiết (Chronological History)
+
+### Giai đoạn 5 — Hoàn thiện Vận hành Thực tế (`manage.cham.info.vn`), 16 Món × 3 Size S/M/L, Nhân Sự & Ca Trực 2 Người/Giờ, Key `100% Matcha Uji` & Trọn Bộ Ấn Phẩm In Ấn (`12/2026`)
+- **`0b4d0901`** *(Key truyền thông Matcha)*: Khóa key **`100% Matcha Uji nguyên chất — Không pha trộn matcha khác`** xuyên suốt `AGENTS.md`, `docs/brand-guidelines.md`, `web/index.html`, Menu A3, Tờ rơi A5 2 mặt, Standee 80×200 & 60×160 và xuất lại toàn bộ PDF/PNG in ấn (`ShadingType3=0`).
+- **`9d3547eb`** *(Ca trực 2 nhân sự/khung giờ & Responsive Polish)*: Nâng cấp API `/api/shifts` (tự động migrate D1 sang `UNIQUE(shift_date, shift_hour, username)`, tối đa 2 nhân sự/giờ) + Modal Admin chọn 2 người trực + thanh 4 tab 1 hàng ngang trên PC + ghim cột giờ bên trái trên Mobile.
+- **`dc16746e`** *(Xóa `budget.cham.info.vn` & Đồng bộ trọn bộ ấn phẩm 16 món S/M/L)*: Gỡ bỏ hoàn toàn custom domain & DNS `budget.cham.info.vn` trên Cloudflare (giữ duy nhất `manage.cham.info.vn`); đồng bộ Menu A3, Standee 80×200, Standee 60×160, Tờ rơi A5 2 mặt sang 16 món × 3 size S/M/L (thay Coffee Kem Muối bằng Bạc Xỉu, thêm Phô mai tươi `+7K`, địa chỉ `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5`, QR Zalo `0777 447 110`).
+- **`434459d4` · `62c68db9`** *(Công thức 3 Size S/M/L, Quản lý Nhân Sự & Lịch Trực Tuần)*: Nâng cấp `manage.cham.info.vn` cho phép nhập công thức nguyên liệu riêng 3 size S/M/L; thêm tab **Nhân Sự** (`/api/staff`) và tab **Lịch Trực & Tính Công** (`/api/shifts`) dùng chung tài khoản nhân viên cho cả `manage.cham.info.vn` & `menu.cham.info.vn`; tối ưu đăng ký ca 1 chạm không popup.
+- *(Excel 3 Size S/M/L & Bộ ly nắp bằng tách nền)*: Hoàn thiện file [`docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx`](docs/Cham-Menu-Gia-Cong-Thuc-S-M-L.xlsx) tối ưu giá vốn nguyên liệu giá sỉ, bộ ly nắp bằng tách nền chuẩn logo trong `assets/menu-cups/`, Visit Card Loyalty QR Zalo (`visit-card-loyalty-94x58mm-2mat-PRINT.pdf`) và xử lý triệt để lỗi màu hồng PDF (`ShadingType3=0`).
 
 ### Giai đoạn 4 — App Sổ Quỹ Nội Bộ `budget.cham.info.vn`, Web POS `menu.cham.info.vn`, Menu Ảnh A3 (17 Món), Hồ sơ In Bảng hiệu (PA A), Bộ Font `Cham Optima`, Visit Card & Cập nhật Thông tin Chính thức
 - ***(Menu Ảnh A3 Ngang `420×297 mm` — 17 Món Chính Thức & 17 Ảnh Ly Tách Nền)***: Thiết kế hoàn chỉnh bản Menu ảnh trực quan khổ A3 ngang (`docs/menu-visual-a3.html`, cho phép bấm sửa giá trực tiếp & xuất PDF A3 + ảnh in độ phân giải cao `assets/print/menu-visual-a3.png` `3360×2376 px`) dùng **font độc quyền `Cham Optima`**, 5 màu thương hiệu chuẩn, mã QR Google Maps thật và bộ **17 ảnh ly tách nền PNG trong suốt góc chính diện** (`assets/menu-cups/*.png`) cho đủ 5 nhóm món (**Chạm Cà Phê:** Coffee Đen Đá 18K, Coffee Sữa Đá 20K, Bạc Xỉu 22K, Coffee Kem Muối 25K · **Chạm Trà Trái Cây:** 5 món đồng giá 28K · **Chạm Matcha:** 2 món 45K · **Chạm Trà Sữa:** 2 món 30K · **Chạm Sữa & Cacao:** 4 món 32K).
