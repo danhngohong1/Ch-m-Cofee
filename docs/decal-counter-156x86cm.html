@@ -74,16 +74,18 @@
       pointer-events: none;
     }
 
+    /* 70% central design zone (1092px) + 30% horizontal safe zone (234px left + 234px right) */
     .content {
       position: relative;
       z-index: 2;
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: 640px 1fr;
-      gap: 28px;
+      grid-template-columns: 470px 600px;
+      gap: 22px;
       align-items: center;
-      padding: 56px 56px 56px 68px;
+      justify-content: center;
+      padding: 54px 234px;
     }
 
     /* LEFT BRAND ZONE */
@@ -94,87 +96,87 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 20px;
+      gap: 17px;
     }
 
     .icon-row {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 15px;
     }
 
     .c-icon {
-      height: 112px;
+      height: 90px;
       width: auto;
       display: block;
     }
 
     .brand-divider {
       width: 2px;
-      height: 70px;
+      height: 58px;
       background: rgba(220, 230, 201, 0.45);
     }
 
     .brand-sub-stack {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .brand-eyebrow {
-      font-size: 20px;
-      letter-spacing: 0.22em;
+      font-size: 16.5px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--matcha);
     }
 
     .brand-sub {
-      font-size: 18px;
-      letter-spacing: 0.06em;
+      font-size: 15px;
+      letter-spacing: 0.05em;
       color: rgba(255, 255, 255, 0.86);
     }
 
     .headline {
-      font-size: 68px;
+      font-size: 52px;
       line-height: 1.06;
-      letter-spacing: 0.055em;
+      letter-spacing: 0.05em;
       color: var(--white);
-      -webkit-text-stroke: 1.3px var(--white);
+      -webkit-text-stroke: 1.1px var(--white);
       white-space: nowrap;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .headline .dot {
       color: var(--matcha);
-      -webkit-text-stroke: 1.3px var(--matcha);
+      -webkit-text-stroke: 1.1px var(--matcha);
     }
 
     .tagline-ext {
-      font-size: 24px;
+      font-size: 20px;
       line-height: 1.4;
       letter-spacing: 0.03em;
       color: rgba(255, 255, 255, 0.92);
-      margin-top: -6px;
+      margin-top: -5px;
     }
 
     .keys-wrap {
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      margin-top: 4px;
+      gap: 9px;
+      margin-top: 2px;
     }
 
     .key-pill {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      padding: 10px 20px;
+      gap: 9px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
       border: 1.5px solid rgba(220, 230, 201, 0.55);
       color: var(--white);
-      font-size: 18.5px;
-      letter-spacing: 0.055em;
+      font-size: 14.5px;
+      letter-spacing: 0.05em;
       white-space: nowrap;
       width: fit-content;
     }
@@ -183,12 +185,12 @@
       background: var(--matcha);
       border-color: var(--matcha);
       color: var(--ocean);
-      -webkit-text-stroke: 0.4px var(--ocean);
+      -webkit-text-stroke: 0.35px var(--ocean);
     }
 
     .key-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--matcha);
       flex-shrink: 0;
@@ -199,14 +201,14 @@
     }
 
     .contact-bar {
-      margin-top: 14px;
-      padding-top: 18px;
+      margin-top: 12px;
+      padding-top: 15px;
       border-top: 1px solid rgba(220, 230, 201, 0.34);
       display: flex;
       align-items: center;
-      gap: 14px;
-      font-size: 19.5px;
-      letter-spacing: 0.09em;
+      gap: 11px;
+      font-size: 15.5px;
+      letter-spacing: 0.08em;
       color: var(--matcha);
       white-space: nowrap;
     }
@@ -215,7 +217,7 @@
       opacity: 0.55;
     }
 
-    /* RIGHT 5-CUP SHOWCASE */
+    /* RIGHT 5-CUP SHOWCASE (inside 70% safe width) */
     .cups-col {
       position: relative;
       height: 100%;
@@ -227,77 +229,77 @@
 
     .cups-stage {
       position: relative;
-      width: 760px;
-      height: 520px;
+      width: 600px;
+      height: 440px;
     }
 
     /* Grounding shadow under the 5 cups (solid blurred shape — no radial-gradient!) */
     .cups-shadow {
       position: absolute;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: 680px;
-      height: 40px;
+      width: 540px;
+      height: 36px;
       border-radius: 50%;
       background: rgba(11, 79, 138, 0.28);
-      filter: blur(18px);
+      filter: blur(16px);
       z-index: 1;
     }
 
     .cup-hero {
       position: absolute;
       object-fit: contain;
-      filter: drop-shadow(0 16px 22px rgba(11, 79, 138, 0.24));
+      filter: drop-shadow(0 14px 18px rgba(11, 79, 138, 0.24));
       transform-origin: bottom center;
     }
 
     /* 5-cup pyramid: Bạc Xỉu · Trà Bưởi · Matcha Latte (center hero) · Trà Dâu · Hồng Trà Sữa */
     .cup-1 {
-      height: 325px;
-      left: 8px;
-      bottom: 48px;
+      height: 272px;
+      left: 4px;
+      bottom: 42px;
       z-index: 2;
     }
 
     .cup-2 {
-      height: 378px;
-      left: 118px;
-      bottom: 36px;
+      height: 316px;
+      left: 92px;
+      bottom: 32px;
       z-index: 4;
     }
 
     .cup-3 {
-      height: 448px;
+      height: 376px;
       left: 50%;
       transform: translateX(-50%);
-      bottom: 24px;
+      bottom: 22px;
       z-index: 6;
     }
 
     .cup-4 {
-      height: 378px;
-      right: 118px;
-      bottom: 36px;
+      height: 316px;
+      right: 92px;
+      bottom: 32px;
       z-index: 4;
     }
 
     .cup-5 {
-      height: 325px;
-      right: 8px;
-      bottom: 48px;
+      height: 272px;
+      right: 4px;
+      bottom: 42px;
       z-index: 2;
     }
 
     .size-caption {
-      margin-top: 12px;
-      padding: 9px 26px;
+      margin-top: 10px;
+      padding: 8px 22px;
       border-radius: 999px;
       background: rgba(11, 79, 138, 0.9);
       border: 1.5px solid rgba(255, 255, 255, 0.38);
       color: var(--white);
-      font-size: 19px;
-      letter-spacing: 0.1em;
+      font-size: 16px;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       z-index: 8;
     }
@@ -310,7 +312,6 @@
 <body>
   <div class="decal">
     <img class="bg-blend" src="../assets/print/bg-blend-decal-156x86.png" alt="" />
-    <div class="safe-frame"></div>
 
     <div class="content">
       <!-- LEFT BRAND & MESSAGING -->
@@ -334,7 +335,7 @@
           </div>
           <div class="key-pill">
             <span class="key-dot"></span>
-            <span>CÀ PHÊ THỦ CÔNG ĐẮK LẮK · TRÀ TRÁI CÂY TƯƠI</span>
+            <span>CÀ PHÊ ĐẮK LẮK · TRÀ TRÁI CÂY TƯƠI</span>
           </div>
         </div>
 
