@@ -27,7 +27,11 @@ Theo nguyên lý thiết kế nhận diện chuyên nghiệp, **logo là dấu h
 - **Câu chuyện thương hiệu (Bản đầy đủ — Website & Ấn phẩm giới thiệu):**
   > Với chúng tôi, **Sống là Chạm** — không phải đi qua thật nhanh, mà là biết dừng lại để thực sự chạm vào những điều chân thật nhất trong từng khoảnh khắc thường ngày.
   >
-  > **Chạm Coffee & Tea** ra đời từ niềm yêu thích hai dòng nguyên liệu tưởng chừng khác biệt nhưng lại gặp nhau ở sự tỉ mỉ của người làm nghề: **hạt cà phê rang thủ công từ vùng đất đỏ Đắk Lắk** đậm đà, sạch vị; và **bột matcha Uji Nhật Bản** thu hoạch vụ xuân, đánh tay bằng chổi Chasen cho từng ly để giữ trọn sắc xanh ngọc cùng hậu ngọt *umami* thanh tao.
+  > **Chạm Coffee & Tea** ra đời từ niềm yêu thích hai dòng nguyên liệu tưởng chừng khác biệt nhưng lại gặp nhau ở sự tỉ mỉ của người làm nghề: **hạt cà phê rang thủ công từ vùng đất đỏ Đắk Lắk** đậm đà, sạch vị; và **100% bột Matcha Uji Nhật Bản nguyên chất (tuyệt đối không pha trộn matcha khác)** thu hoạch vụ xuân, đánh tay bằng chổi Chasen cho từng ly để giữ trọn sắc xanh ngọc cùng hậu ngọt *umami* thanh tao.
+
+- **Key truyền thông bắt buộc cho dòng Matcha:**
+  - Ngắn gọn (nhãn/menu/standee): **`100% Matcha Uji · Không pha trộn`**
+  - Đầy đủ (website/tờ rơi/social): **`100% Matcha Uji Nhật Bản nguyên chất — Không pha trộn matcha khác.`**
   >
   > Chúng tôi chọn cách làm tối giản: bỏ đi những chi tiết rườm rà, không dùng hương liệu lấn át nguyên bản, chỉ giữ lại nguyên liệu chuẩn mực, công thức cân bằng và sự chỉn chu từ lúc pha chế đến khi trao tận tay bạn. Để mỗi ly đồ uống tại Chạm — dù thưởng thức chậm rãi tại quán hay mang đi giữa giờ làm — đều là một **điểm chạm vừa đủ, nhẹ nhàng và đáng nhớ**.
 
