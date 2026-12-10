@@ -390,7 +390,7 @@
     padding: 24px 22px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 16px;
     transition: transform 200ms ease, background 200ms ease;
   }
@@ -430,12 +430,20 @@
     background: var(--ocean);
     flex-shrink: 0;
   }
+  .sig-desc {
+    font-size: 11.5px;
+    color: var(--ocean);
+    opacity: 0.85;
+    margin-bottom: 10px;
+    line-height: 1.45;
+  }
   .sig-card p {
     font-size: 13px;
     color: #3D5244;
     line-height: 1.5;
   }
   .sig-origin {
+    margin-top: auto;
     font-size: 10.5px;
     letter-spacing: 0.1em;
     color: var(--ocean);
@@ -907,49 +915,53 @@
       <article class="sig-card reveal">
         <div class="sig-top">
           <span class="sig-num mono">01</span>
-          <span class="sig-price mono">65K</span>
+          <span class="sig-price mono">20K / 25K / 30K</span>
         </div>
         <div>
-          <h3><span class="sig-dot"></span>Matcha Oat Latte</h3>
-          <p>Matcha Uji đánh lạnh cùng sữa yến mạch Oatside — béo mịn thanh nhẹ, cân bằng hoàn hảo.</p>
+          <h3><span class="sig-dot"></span>Bạc Xỉu</h3>
+          <div class="sig-desc">Cà phê phin Đắk Lắk · Sữa tươi Dalat Milk · Sữa đặc</div>
+          <p>Tương truyền bạc xỉu ra đời trong những quán nước của người Hoa ở Chợ Lớn — gọi tắt từ “bạc tẩy xỉu”: ly sữa trắng với một chút cà phê. Chạm mở cửa giữa lòng Quận 5, nên ly bạc xỉu là lời chào đầu tiên của quán với khu phố: sữa nhiều, cà phê vừa đủ, ngọt dịu để ai cũng uống được.</p>
         </div>
-        <div class="sig-origin mono">UJI · COLD WHISK</div>
+        <div class="sig-origin mono">ĐẮK LẮK · PHIN · CHỢ LỚN</div>
       </article>
 
       <article class="sig-card reveal">
         <div class="sig-top">
           <span class="sig-num mono">02</span>
-          <span class="sig-price mono">55K</span>
+          <span class="sig-price mono">18K / 22K / 27K</span>
         </div>
         <div>
-          <h3><span class="sig-dot"></span>Cold Brew Nguyên Bản</h3>
-          <p>Ủ lạnh 18 giờ từ hạt tuyển chọn Đắk Lắk, hậu vị sạch, thơm thoảng hương cam vàng và trà đen.</p>
+          <h3><span class="sig-dot"></span>Coffee Sữa Đá</h3>
+          <div class="sig-desc">Cà phê phin Đắk Lắk · Sữa đặc · Đá</div>
+          <p>Ly cà phê đầu tiên của rất nhiều người Việt. Chạm giữ đúng cách pha quen: hạt Đắk Lắk rang mộc nhỏ giọt qua phin, hòa cùng sữa đặc rồi rót lên đá — đậm, ngọt, mát. Không thêm hương liệu, không đổi công thức cho “mới”, vì có những vị chỉ cần làm đúng là đủ.</p>
         </div>
-        <div class="sig-origin mono">ĐẮK LẮK · 18H BREW</div>
+        <div class="sig-origin mono">ĐẮK LẮK · PHIN TRUYỀN THỐNG</div>
       </article>
 
       <article class="sig-card reveal">
         <div class="sig-top">
           <span class="sig-num mono">03</span>
-          <span class="sig-price mono">45K</span>
+          <span class="sig-price mono">25K / 32K / 38K</span>
         </div>
         <div>
-          <h3><span class="sig-dot"></span>Bạc Xỉu Chạm</h3>
-          <p>Tỷ lệ sữa tươi, sữa đặc và lớp cốt cà phê phin đậm được cân chỉnh riêng — êm mượt dễ uống.</p>
+          <h3><span class="sig-dot"></span>Trà Vải Hoa Hồng</h3>
+          <div class="sig-desc">Trà lài ủ mới · Vải · Mứt vải hoa hồng · Tắc</div>
+          <p>Món dành cho những buổi chiều cần một chút dịu dàng. Nền trà lài ủ mới mỗi ngày, thêm trái vải ngọt mọng và hương hoa hồng thoang thoảng, rồi một giọt tắc để vị không gắt ngọt. Uống chậm sẽ nghe được từng lớp: trà, trái, rồi hoa.</p>
         </div>
-        <div class="sig-origin mono">ĐẮK LẮK · PHIN CRAFT</div>
+        <div class="sig-origin mono">TRÀ LÀI · VẢI · HOA HỒNG</div>
       </article>
 
       <article class="sig-card reveal">
         <div class="sig-top">
           <span class="sig-num mono">04</span>
-          <span class="sig-price mono">58K</span>
+          <span class="sig-price mono">29K / 35K / 45K</span>
         </div>
         <div>
-          <h3><span class="sig-dot"></span>Usucha Đánh Tay</h3>
-          <p>Matcha nguyên bản đánh chổi Chasen cùng nước tinh khiết, vị umami sâu và thơm cỏ non.</p>
+          <h3><span class="sig-dot"></span>Matcha Latte</h3>
+          <div class="sig-desc">100% Matcha Uji · Sữa tươi Dalat Milk</div>
+          <p>Mỗi ly bắt đầu bằng một nhúm bột matcha Uji rây mịn, đánh tay với nước ấm đến khi nổi bọt, rồi rót lên nền sữa tươi lạnh thành hai tầng xanh – trắng. 100% Uji, không pha trộn matcha khác — để bạn nếm đúng vị chát nhẹ, thơm cỏ non của trà Nhật trong vài phút chậm lại.</p>
         </div>
-        <div class="sig-origin mono">UJI · FIRST HARVEST</div>
+        <div class="sig-origin mono">100% UJI · ĐÁNH TAY MỖI LY</div>
       </article>
     </div>
   </div>
