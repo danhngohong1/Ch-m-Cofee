@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chạm Coffee &amp; Tea — Công Thức Pha Chế Nhân Viên (3 Size S / M / L)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Cham Optima';
+      src: url('../assets/fonts/ChamOptima-Regular.woff') format('woff'),
+           url('../assets/fonts/ChamOptima-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --ocean: #0B4F8A;
+      --matcha: #DCE6C9;
+      --ink: #111315;
+      --white: #FFFFFF;
+      --mist: #F5F7FA;
+      --line: #DDE5EE;
+      --muted: #52606D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--ink);
+      background: #E9EFF5;
+      padding: 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+    .sheet {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 12px 32px rgba(11, 79, 138, 0.1);
+    }
+    @page { size: A4 portrait; margin: 9mm 10mm; }
+    @media print {
+      body { background: var(--white); padding: 0; }
+      .sheet { max-width: none; border-radius: 0; padding: 0; box-shadow: none; }
+      .grp-block { break-inside: avoid-page; }
+      .rec-card { break-inside: avoid; page-break-inside: avoid; }
+    }
+
+    /* HEADER */
+    .doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--ocean);
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .doc-brand { display: flex; align-items: center; gap: 14px; }
+    .doc-logo { height: 34px; width: auto; }
+    .doc-title { font-family: 'Cham Optima', sans-serif; font-size: 20px; letter-spacing: 0.04em; color: var(--white); }
+    .doc-sub { font-size: 11px; color: var(--matcha); margin-top: 2px; }
+    .doc-meta { text-align: right; font-size: 10.5px; line-height: 1.45; color: rgba(255,255,255,0.88); }
+    .doc-meta strong { color: var(--matcha); }
+
+    /* SOP / PREP STRIP */
+    .prep-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .prep-box {
+      border: 1.2px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--mist);
+    }
+    .prep-box.matcha-box { background: #F4F8EC; border-color: #C7D7AB; }
+    .prep-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ocean);
+      margin-bottom: 6px;
+    }
+    .prep-list { list-style: none; display: flex; flex-direction: column; gap: 3.5px; font-size: 10.8px; line-height: 1.4; }
+    .prep-list strong { color: var(--ocean); }
+
+    /* GROUPS & CARDS */
+    .grp-block { margin-bottom: 13px; }
+    .grp-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 10px;
+      background: var(--matcha);
+      border-left: 4px solid var(--ocean);
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .grp-head h2 {
+      font-family: 'Cham Optima', sans-serif;
+      font-size: 14.5px;
+      letter-spacing: 0.06em;
+      color: var(--ocean);
+    }
+    .grp-sub { font-size: 10.5px; font-weight: 600; color: var(--ocean); opacity: 0.9; }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rec-card {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .rec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      border-bottom: 1px solid var(--mist);
+      padding-bottom: 4px;
+    }
+    .rec-name { font-size: 12.5px; font-weight: 800; color: var(--ocean); }
+    .rec-price {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ocean);
+      background: var(--mist);
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ing-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    .ing-tbl th {
+      text-align: left;
+      font-size: 9.2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 2px 3px 3px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ing-tbl td {
+      padding: 2.5px 3px;
+      border-bottom: 1px dashed #E9EFF5;
+      color: var(--ink);
+    }
+    .ing-tbl tr:last-child td { border-bottom: none; }
+    .ing-tbl .num { text-align: right; font-weight: 600; white-space: nowrap; width: 56px; }
+    .rec-step {
+      font-size: 10px;
+      line-height: 1.38;
+      color: #334155;
+      background: var(--mist);
+      border-radius: 6px;
+      padding: 4.5px 7px;
+      margin-top: auto;
+    }
+    .rec-step strong { color: var(--ocean); }
+
+    /* FOOTER RULES */
+    .doc-foot {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--ocean);
+      color: var(--white);
+      font-size: 10.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .doc-foot strong { color: var(--matcha); }
+    @media (max-width: 680px) {
+      .prep-grid, .rec-grid { grid-template-columns: 1fr; }
+      .doc-head { flex-direction: column; align-items: flex-start; }
+      .doc-meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="doc-head">
+      <div class="doc-brand">
+        <img class="doc-logo" src="../assets/svg/icon/cham-icon-c-white.svg" alt="C." />
+        <div>
+          <div class="doc-title">BẢNG CÔNG THỨC PHA CHẾ NHÂN VIÊN</div>
+          <div class="doc-sub">CHẠM COFFEE &amp; TEA · 16 MÓN CHÍNH THỨC · 3 SIZE S (360ml) · M (500ml) · L (700ml)</div>
+        </div>
+      </div>
+      <div class="doc-meta mono">
+        <div>Đồng bộ từ: <strong>manage.cham.info.vn</strong></div>
+        <div>Cập nhật: <strong>2026-12-10</strong> · Tài liệu nội bộ quầy</div>
+      </div>
+    </header>
+
+    <div class="prep-grid">
+      <div class="prep-box">
+        <div class="prep-title">A. Chuẩn Bị Đầu Ca (Bán Thành Phẩm)</div>
+        <ul class="prep-list">
+          <li><strong>Cốt trà đen ủ:</strong> 12g trà đen + 200ml nước sôi, ủ đúng <strong>20 phút</strong>, lọc xác.</li>
+          <li><strong>Cốt trà lài ủ:</strong> 10g trà lài + 200ml nước nóng (~85°C), ủ đúng <strong>20 phút</strong>, lọc xác.</li>
+          <li><strong>Nước đường:</strong> Nấu 300g đường + 500ml nước (thu ~680ml), để nguội bảo quản bình kín.</li>
+          <li><strong>Foam bơ:</strong> 1 mẻ 250g (100g bơ + bột Frappe + kem Rich + sữa tươi) đánh sánh mịn, giữ lạnh.</li>
+          <li><strong>Cốt cacao pha sẵn:</strong> 10g bột cacao pha 30ml nước nóng khuấy mịn không vón.</li>
+          <li><strong>Sơ chế topping:</strong> Cắt lát đào (~20 lát/lon), dâu tươi rửa sạch cắt lát, vắt cam &amp; tắc tươi mỗi ngày.</li>
+        </ul>
+      </div>
+      <div class="prep-box matcha-box">
+        <div class="prep-title">B. Quy Chuẩn Phục Vụ Tại Quầy</div>
+        <ul class="prep-list">
+          <li><strong>Ly lạnh &amp; nắp:</strong> S = 360ml · M = 500ml · L = 700ml. <strong>BẮT BUỘC dùng nắp bằng (flat lid)</strong>.</li>
+          <li><strong>Matcha chuẩn Chạm:</strong> <strong>100% Matcha Uji nguyên chất</strong>, đánh tay bằng chổi Chasen cho từng ly, không pha sẵn.</li>
+          <li><strong>Đá viên:</strong> Đổ đá ~75–80% ly trước khi rót lớp trên để giữ phân tầng đẹp mắt.</li>
+          <li><strong>Topping thêm:</strong> Trân châu đen / Thạch nổ / Tép bưởi / Foam bơ (<strong>+5K</strong>) · Phô mai tươi (<strong>+7K</strong>).</li>
+          <li><strong>Định lượng 1 muỗng chuẩn:</strong> Tép bưởi ~25g · Thạch nổ ~25g · Vụn Oreo ~15g.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class='grp-block'>
+  <div class='grp-head'><h2>1. CHẠM C&#192; PH&#202;</h2><span class='grp-sub'>C&#224; ph&#234; thủ c&#244;ng Đắk Lắk</span></div>
+  <div class='rec-grid'>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Coffee Đen Đ&#225;</div><div class='rec-price mono'>15K · 18K · 22K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Nước cốt cafe</td><td class='num mono'>50ml</td><td class='num mono'>65ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td><td class='num mono'>25ml</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Khuấy tan nước đường + cốt c&#224; ph&#234;, th&#234;m đ&#225; đầy 80% ly, lắc nhẹ tạo lớp crema mỏng.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Coffee Sữa Đ&#225;</div><div class='rec-price mono'>18K · 22K · 27K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Sữa đặc</td><td class='num mono'>30g</td><td class='num mono'>40g</td><td class='num mono'>50g</td></tr>
+        <tr><td>Nước cốt cafe</td><td class='num mono'>50ml</td><td class='num mono'>65ml</td><td class='num mono'>80ml</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Khuấy đều sữa đặc + cốt c&#224; ph&#234; cho h&#242;a quyện, th&#234;m đ&#225; đầy ly.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Bạc xỉu</div><div class='rec-price mono'>20K · 25K · 30K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Nước cốt cafe</td><td class='num mono'>15ml</td><td class='num mono'>25ml</td><td class='num mono'>35ml</td></tr>
+        <tr><td>Sữa tươi Dalat Milk</td><td class='num mono'>80ml</td><td class='num mono'>115ml</td><td class='num mono'>150ml</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>15g</td><td class='num mono'>25g</td><td class='num mono'>35g</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Tầng 1: Sữa đặc dưới đ&#225;y → th&#234;m đ&#225; → Tầng 2: R&#243;t sữa tươi Dalat Milk → Tầng 3: R&#243;t nhẹ cốt c&#224; ph&#234; l&#234;n tr&#234;n.</div>
+    </article>
+  </div>
+</section>
+<section class='grp-block'>
+  <div class='grp-head'><h2>2. CHẠM TR&#192; TR&#193;I C&#194;Y</h2><span class='grp-sub'>Tr&#224; ủ mới mỗi ng&#224;y &#183; Lắc đều với đ&#225;</span></div>
+  <div class='rec-grid'>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Tr&#224; đ&#224;o</div><div class='rec-price mono'>25K · 30K · 36K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Cốt tr&#224; đen ủ</td><td class='num mono'>100ml</td><td class='num mono'>150ml</td><td class='num mono'>210ml</td></tr>
+        <tr><td>Cam vắt</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr><td>Syrup đ&#224;o</td><td class='num mono'>15ml</td><td class='num mono'>18ml</td><td class='num mono'>22ml</td></tr>
+        <tr><td>Mứt đ&#224;o Berri</td><td class='num mono'>5g</td><td class='num mono'>8g</td><td class='num mono'>12g</td></tr>
+        <tr><td>Đ&#224;o lon (cắt l&#225;t)</td><td class='num mono'>2.5lát</td><td class='num mono'>3lát</td><td class='num mono'>4lát</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Khuấy/lắc cốt tr&#224; đen + cam vắt + syrup đ&#224;o + mứt đ&#224;o với đ&#225; → đổ ra ly, xếp l&#225;t đ&#224;o l&#234;n mặt.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Tr&#224; bưởi</div><div class='rec-price mono'>25K · 30K · 36K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Cốt tr&#224; l&#224;i ủ</td><td class='num mono'>120ml</td><td class='num mono'>165ml</td><td class='num mono'>230ml</td></tr>
+        <tr><td>Cốt bưởi</td><td class='num mono'>35g</td><td class='num mono'>45g</td><td class='num mono'>55g</td></tr>
+        <tr><td>T&#233;p bưởi ng&#226;m</td><td class='num mono'>1muỗng</td><td class='num mono'>1.2muỗng</td><td class='num mono'>1.5muỗng</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Khuấy/lắc cốt tr&#224; l&#224;i + cốt bưởi với đ&#225; → đổ ra ly, m&#250;c t&#233;p bưởi ng&#226;m l&#234;n tr&#234;n.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Tr&#224; d&#226;u</div><div class='rec-price mono'>25K · 30K · 36K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Cốt tr&#224; l&#224;i ủ</td><td class='num mono'>120ml</td><td class='num mono'>165ml</td><td class='num mono'>230ml</td></tr>
+        <tr><td>Nước đường</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr><td>Syrup d&#226;u</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td><td class='num mono'>25ml</td></tr>
+        <tr><td>Mứt d&#226;u Berri</td><td class='num mono'>30g</td><td class='num mono'>38g</td><td class='num mono'>48g</td></tr>
+        <tr><td>Cam vắt</td><td class='num mono'>5ml</td><td class='num mono'>8ml</td><td class='num mono'>10ml</td></tr>
+        <tr><td>D&#226;u tươi</td><td class='num mono'>15g</td><td class='num mono'>20g</td><td class='num mono'>25g</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Khuấy/lắc cốt tr&#224; l&#224;i + nước đường + syrup d&#226;u + mứt d&#226;u + cam vắt với đ&#225; → xếp d&#226;u tươi cắt l&#225;t l&#234;n mặt.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Tr&#224; nh&#227;n</div><div class='rec-price mono'>25K · 32K · 38K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Cốt tr&#224; l&#224;i ủ</td><td class='num mono'>130ml</td><td class='num mono'>175ml</td><td class='num mono'>240ml</td></tr>
+        <tr><td>Syrup nh&#227;n</td><td class='num mono'>18ml</td><td class='num mono'>22ml</td><td class='num mono'>28ml</td></tr>
+        <tr><td>Nước đường</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr><td>Nh&#227;n lon (tr&#225;i)</td><td class='num mono'>3trái</td><td class='num mono'>4trái</td><td class='num mono'>5trái</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Dầm nhẹ 1–2 tr&#225;i nh&#227;n trong ly, lắc cốt tr&#224; l&#224;i + syrup nh&#227;n + nước đường với đ&#225; → r&#243;t v&#224;o ly, xếp nh&#227;n c&#242;n lại l&#234;n tr&#234;n.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Tr&#224; vải hoa hồng</div><div class='rec-price mono'>25K · 32K · 38K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Cốt tr&#224; l&#224;i ủ</td><td class='num mono'>130ml</td><td class='num mono'>175ml</td><td class='num mono'>240ml</td></tr>
+        <tr><td>Mứt vải hoa hồng</td><td class='num mono'>12g</td><td class='num mono'>16g</td><td class='num mono'>20g</td></tr>
+        <tr><td>Syrup vải</td><td class='num mono'>10ml</td><td class='num mono'>14ml</td><td class='num mono'>18ml</td></tr>
+        <tr><td>Nước đường</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr><td>Nước cốt tắc</td><td class='num mono'>5ml</td><td class='num mono'>8ml</td><td class='num mono'>10ml</td></tr>
+        <tr><td>Vải lon (tr&#225;i)</td><td class='num mono'>2trái</td><td class='num mono'>2.5trái</td><td class='num mono'>3trái</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Lắc cốt tr&#224; l&#224;i + mứt vải hoa hồng + syrup vải + nước đường + cốt tắc với đ&#225; → r&#243;t ra ly, xếp tr&#225;i vải l&#234;n mặt.</div>
+    </article>
+  </div>
+</section>
+<section class='grp-block'>
+  <div class='grp-head'><h2>3. CHẠM MATCHA</h2><span class='grp-sub'>100% Matcha Uji nguy&#234;n chất — Kh&#244;ng pha trộn</span></div>
+  <div class='rec-grid'>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Matcha latte</div><div class='rec-price mono'>29K · 35K · 45K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Sữa tươi Dalat Milk</td><td class='num mono'>110ml</td><td class='num mono'>155ml</td><td class='num mono'>205ml</td></tr>
+        <tr><td>Bột Matcha</td><td class='num mono'>2.5g</td><td class='num mono'>3g</td><td class='num mono'>4g</td></tr>
+        <tr><td>Nước đường</td><td class='num mono'>20ml</td><td class='num mono'>25ml</td><td class='num mono'>35ml</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Đ&#225;nh tan 100% bột Matcha Uji với ~30ml nước ấm (70–75&#176;C) bằng chổi Chasen. Ly: sữa tươi + nước đường + đ&#225; → r&#243;t Matcha l&#234;n tr&#234;n tạo 2 tầng.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Matcha latte chuối</div><div class='rec-price mono'>32K · 39K · 49K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Sữa tươi Dalat Milk</td><td class='num mono'>120ml</td><td class='num mono'>160ml</td><td class='num mono'>210ml</td></tr>
+        <tr><td>Mứt chuối</td><td class='num mono'>25g</td><td class='num mono'>35g</td><td class='num mono'>45g</td></tr>
+        <tr><td>Kem Rich</td><td class='num mono'>5ml</td><td class='num mono'>8ml</td><td class='num mono'>10ml</td></tr>
+        <tr><td>Bột Matcha</td><td class='num mono'>2.5g</td><td class='num mono'>3g</td><td class='num mono'>4g</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Khuấy đều mứt chuối + kem Rich + sữa tươi dưới đ&#225;y, th&#234;m đ&#225; → r&#243;t Matcha Uji đ&#227; đ&#225;nh tay l&#234;n tr&#234;n tạo 2 tầng.</div>
+    </article>
+  </div>
+</section>
+<section class='grp-block'>
+  <div class='grp-head'><h2>4. CHẠM TR&#192; SỮA</h2><span class='grp-sub'>Cốt hồng tr&#224; ủ đậm &#183; B&#233;o thanh</span></div>
+  <div class='rec-grid'>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Hồng tr&#224; sữa</div><div class='rec-price mono'>25K · 30K · 36K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Hồng tr&#224; (kh&#244;)</td><td class='num mono'>12g</td><td class='num mono'>15g</td><td class='num mono'>18g</td></tr>
+        <tr><td>Bột kem b&#233;o</td><td class='num mono'>20g</td><td class='num mono'>26g</td><td class='num mono'>32g</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>20g</td><td class='num mono'>26g</td><td class='num mono'>32g</td></tr>
+        <tr><td>Nước đường</td><td class='num mono'>12.5ml</td><td class='num mono'>16ml</td><td class='num mono'>20ml</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Ủ cốt hồng tr&#224; (12/15/18g), khuấy tan bột kem b&#233;o + sữa đặc + nước đường (10–15ml t&#249;y khẩu vị) → th&#234;m đ&#225; lắc đều.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Tr&#224; sữa chuối</div><div class='rec-price mono'>25K · 30K · 36K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Hồng tr&#224; (kh&#244;)</td><td class='num mono'>12g</td><td class='num mono'>15g</td><td class='num mono'>18g</td></tr>
+        <tr><td>Bột kem b&#233;o</td><td class='num mono'>20g</td><td class='num mono'>26g</td><td class='num mono'>32g</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>13g</td><td class='num mono'>18g</td><td class='num mono'>22g</td></tr>
+        <tr><td>Mứt chuối</td><td class='num mono'>13g</td><td class='num mono'>18g</td><td class='num mono'>25g</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Ủ cốt hồng tr&#224;, khuấy tan bột kem b&#233;o + sữa đặc (giảm 7g so với HTS) + mứt chuối → th&#234;m đ&#225; lắc đều.</div>
+    </article>
+  </div>
+</section>
+<section class='grp-block'>
+  <div class='grp-head'><h2>5. CHẠM SỮA &amp; CACAO</h2><span class='grp-sub'>Sữa tươi Dalat Milk &#183; Đổ tầng đẹp mắt</span></div>
+  <div class='rec-grid'>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Sữa chuối</div><div class='rec-price mono'>29K · 36K · 44K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Sữa tươi Dalat Milk</td><td class='num mono'>120ml</td><td class='num mono'>160ml</td><td class='num mono'>210ml</td></tr>
+        <tr><td>Mứt chuối</td><td class='num mono'>25g</td><td class='num mono'>35g</td><td class='num mono'>45g</td></tr>
+        <tr><td>Kem Rich</td><td class='num mono'>5ml</td><td class='num mono'>8ml</td><td class='num mono'>10ml</td></tr>
+        <tr><td>Thạch nổ</td><td class='num mono'>1muỗng</td><td class='num mono'>1.5muỗng</td><td class='num mono'>2muỗng</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Khuấy đều mứt chuối + kem Rich + 1 nh&#250;m nhỏ muối + sữa tươi Dalat Milk, th&#234;m đ&#225; → m&#250;c thạch nổ l&#234;n tr&#234;n.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Sữa tươi bơ</div><div class='rec-price mono'>29K · 35K · 42K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Sữa tươi Dalat Milk</td><td class='num mono'>100ml</td><td class='num mono'>145ml</td><td class='num mono'>195ml</td></tr>
+        <tr><td>Nước đường</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr><td>Foam bơ</td><td class='num mono'>20g</td><td class='num mono'>30g</td><td class='num mono'>40g</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> R&#243;t sữa tươi Dalat Milk + nước đường v&#224;o ly, th&#234;m đ&#225; đầy 80% → phủ lớp Foam bơ s&#225;nh mịn l&#234;n mặt.</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Sữa tươi cacao</div><div class='rec-price mono'>29K · 35K · 42K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Sữa tươi Dalat Milk</td><td class='num mono'>100ml</td><td class='num mono'>145ml</td><td class='num mono'>195ml</td></tr>
+        <tr><td>Cốt cacao pha sẵn</td><td class='num mono'>30ml</td><td class='num mono'>40ml</td><td class='num mono'>55ml</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> R&#243;t sữa tươi Dalat Milk + đ&#225; → r&#243;t cốt cacao pha sẵn l&#234;n tr&#234;n (hoặc viền th&#224;nh ly cho đẹp mắt).</div>
+    </article>
+    <article class='rec-card'>
+      <div class='rec-top'><div class='rec-name'>Sữa tươi oreo ph&#244; mai dằm</div><div class='rec-price mono'>32K · 38K · 45K</div></div>
+      <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
+        <tr><td>Sữa tươi Dalat Milk</td><td class='num mono'>120ml</td><td class='num mono'>160ml</td><td class='num mono'>210ml</td></tr>
+        <tr><td>Vụn Oreo</td><td class='num mono'>1muỗng</td><td class='num mono'>1.2muỗng</td><td class='num mono'>1.5muỗng</td></tr>
+        <tr><td>Ph&#244; mai Con B&#242; Cười</td><td class='num mono'>1miếng</td><td class='num mono'>1.2miếng</td><td class='num mono'>1.5miếng</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>20g</td><td class='num mono'>25g</td><td class='num mono'>32g</td></tr>
+      </tbody></table>
+      <div class='rec-step'><strong>Cách pha:</strong> Dầm nhuyễn ph&#244; mai Con B&#242; Cười + sữa đặc dưới đ&#225;y ly → th&#234;m đ&#225; → r&#243;t sữa tươi Dalat Milk → rắc vụn Oreo l&#234;n mặt.</div>
+    </article>
+  </div>
+</section>
+
+
+    <footer class="doc-foot">
+      <div><strong>CHẠM COFFEE &amp; TEA</strong> · 31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5 · Hotline/Zalo: <strong>0777 447 110</strong></div>
+      <div>Lưu ý: Mọi điều chỉnh định lượng cập nhật tại <strong>manage.cham.info.vn</strong></div>
+    </footer>
+  </div>
+</body>
+</html>
