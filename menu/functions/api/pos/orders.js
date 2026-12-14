@@ -20,6 +20,29 @@ async function ensureOrdersTable(db) {
   `).run();
 }
 
+function normKey(s) {
+  return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function resolveUnitCost(costMap, item) {
+  const rawId = String(item.id || "").trim();
+  if (rawId && costMap.has(rawId)) return costMap.get(rawId);
+
+  // Try stripping or appending ::S / ::M / ::L
+  const sizeMatch = rawId.match(/::([SML])$/i) || String(item.name || "").match(/\(Size\s+([SML])\)/i);
+  const size = sizeMatch ? sizeMatch[1].toUpperCase() : "S";
+  const baseId = rawId.replace(/::[SML]$/i, "");
+  if (baseId && costMap.has(`${baseId}::${size}`)) return costMap.get(`${baseId}::${size}`);
+  if (baseId && costMap.has(baseId)) return costMap.get(baseId);
+
+  // Fallback by normalized drink name
+  const cleanName = normKey(String(item.name || "").replace(/\s*\(Size\s+[SML]\)\s*$/i, ""));
+  if (cleanName && costMap.has(`name:${cleanName}::${size}`)) return costMap.get(`name:${cleanName}::${size}`);
+  if (cleanName && costMap.has(`name:${cleanName}`)) return costMap.get(`name:${cleanName}`);
+
+  return Math.max(0, Math.round(Number(item.unitCost) || 0));
+}
+
 async function loadCostMap(db) {
   const map = new Map();
   try {
@@ -30,15 +53,38 @@ async function loadCostMap(db) {
     const ingMap = new Map(ings.map((i) => [i.id, i]));
     const recipes = Array.isArray(data.recipes) ? data.recipes : [];
     for (const r of recipes) {
-      let ingCost = 0;
+      let ingCostS = 0, ingCostM = 0, ingCostL = 0;
       for (const it of r.items || []) {
         const ing = ingMap.get(it.ingId);
         if (ing && Number(ing.qty) > 0) {
-          ingCost += ((Number(ing.buyPrice) || 0) / Number(ing.qty)) * (Number(it.qty) || 0);
+          const up = (Number(ing.buyPrice) || 0) / Number(ing.qty);
+          const qS = Number(it.qty) || 0;
+          const qM = it.qtyM !== undefined && it.qtyM !== "" ? (Number(it.qtyM) || 0) : qS * 1.35;
+          const qL = it.qtyL !== undefined && it.qtyL !== "" ? (Number(it.qtyL) || 0) : qS * 1.75;
+          ingCostS += up * qS;
+          ingCostM += up * qM;
+          ingCostL += up * qL;
         }
       }
-      const total = Math.round(ingCost + (Number(r.overhead) || 0));
-      map.set(r.id, total);
+      const ohS = Number(r.overhead) || 0;
+      const ohM = r.overheadM !== undefined ? (Number(r.overheadM) || 0) : (ohS ? ohS + 300 : 0);
+      const ohL = r.overheadL !== undefined ? (Number(r.overheadL) || 0) : (ohS ? ohS + 800 : 0);
+      const costS = Math.round(ingCostS + ohS);
+      const costM = Math.round(ingCostM + ohM);
+      const costL = Math.round(ingCostL + ohL);
+
+      map.set(r.id, costS);
+      map.set(`${r.id}::S`, costS);
+      map.set(`${r.id}::M`, costM);
+      map.set(`${r.id}::L`, costL);
+
+      const nName = normKey(r.name);
+      if (nName) {
+        map.set(`name:${nName}`, costS);
+        map.set(`name:${nName}::S`, costS);
+        map.set(`name:${nName}::M`, costM);
+        map.set(`name:${nName}::L`, costL);
+      }
     }
   } catch (_) {}
   return map;
@@ -109,7 +155,7 @@ export async function onRequestPost({ request, env }) {
   const items = rawItems.map((it) => {
     const qty = Math.max(1, Math.round(Number(it.qty) || 1));
     const unitPrice = Math.max(0, Math.round(Number(it.unitPrice) || 0));
-    const unitCost = costMap.has(it.id) ? costMap.get(it.id) : Math.max(0, Math.round(Number(it.unitCost) || 0));
+    const unitCost = resolveUnitCost(costMap, it);
     cupsCount += qty;
     totalRevenue += unitPrice * qty;
     totalCost += unitCost * qty;
