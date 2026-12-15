@@ -181,6 +181,7 @@ Write-Output "Xuat xong: $pdf | ShadingType3=$s3 (chuan = 0)"
 ## 7. Tài Liệu Tham Chiếu Nhanh
 
 - Quy tắc bắt buộc cho AI Agent & Dev: [`AGENTS.md`](AGENTS.md)
+- Bộ 53 Marketing Skills cho AI Agent (tự nhận khi clone sang máy mới): [`.agents/skills/`](.agents/skills/) *(nguồn: `coreyhaines31/marketingskills`)*
 - Quy trình vận hành chi tiết (SOP): [`docs/WORKFLOW.md`](docs/WORKFLOW.md)
 - Lịch sử & các quyết định đã chốt/đã loại bỏ: [`CHANGELOG.md`](CHANGELOG.md)
 - Brand Guidelines đầy đủ: [`docs/brand-guidelines.md`](docs/brand-guidelines.md)
