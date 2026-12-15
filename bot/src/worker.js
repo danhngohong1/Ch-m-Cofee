@@ -63,7 +63,7 @@ const DEFAULT_SAMPLES_V2 = [
 const DEFAULT_SETTINGS = {
   guidelineVersion: 2,
   draftTime: "07:30",
-  reportTime: "08:00",
+  reportTime: "09:00",
   defaultPublishTime: "11:00",
   providerOrder: ["gemini", "groq", "nvidia", "openrouter", "cloudflare"],
   enabledProviders: { gemini: true, groq: true, nvidia: true, openrouter: true, cloudflare: true },
@@ -861,6 +861,11 @@ async function handleTelegramInner(env, update, msg, cb, chatId) {
     const post = await createPost(env, state, { date: vnTodayISO(env, 0), topic: idea, pillar: "Tin nóng" });
     post.telegramMsgId = await sendDraftTg(env, chatId, post);
     await saveState(env, state);
+  } else if (text === "/bao_cao" || text === "/report") {
+    await tgCall(env, "sendMessage", { chat_id: chatId, text: "📊 Đang đồng bộ chỉ số bài đăng mới nhất..." });
+    await syncPostMetrics(env, state);
+    await saveState(env, state);
+    await tgCall(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", text: buildMorningReportMessage(env, state) });
   } else if (text === "/lich") {
     const list = state.posts.filter((p) => p.date >= vnTodayISO(env, 0) && p.status !== "skipped").sort((a, b) => a.date.localeCompare(b.date)).slice(0, 10);
     const ic = { draft: "🟡 Chờ duyệt", waiting_image: "🖼️ Chờ ảnh", scheduled: "🟢 Sẵn sàng", published: "✅ Đã đăng", missed: "🔴 Lỡ giờ" };
@@ -889,6 +894,208 @@ async function handleTelegramInner(env, update, msg, cb, chatId) {
       reply_markup: { inline_keyboard: buttons },
     });
   }
+}
+
+// ===== ANALYTICS SYNC (FB / IG / THREADS) & 09:00 MORNING REPORT =====
+async function syncPostMetrics(env, state) {
+  const ch = state.settings?.channels || {};
+  const fbToken = ch.facebook?.pageAccessToken || env.FB_PAGE_ACCESS_TOKEN || "";
+  const thToken = ch.threads?.accessToken || "";
+  const published = (state.posts || []).filter((p) => p.status === "published").slice(0, 25);
+  let synced = 0;
+  const errors = [];
+
+  for (const post of published) {
+    const m = { ...(post.metrics || {}) };
+    let updated = false;
+
+    if (post.fbPostId && fbToken) {
+      try {
+        const r1 = await fetch(
+          `${FB_GRAPH}/${encodeURIComponent(post.fbPostId)}?fields=likes.summary(true),comments.summary(true),shares,permalink_url&access_token=${encodeURIComponent(fbToken)}`,
+          { signal: AbortSignal.timeout(8000) }
+        );
+        const j1 = await r1.json().catch(() => ({}));
+        if (r1.ok && !j1.error) {
+          m.likes = Number(j1.likes?.summary?.total_count || 0);
+          m.comments = Number(j1.comments?.summary?.total_count || 0);
+          m.shares = Number(j1.shares?.count || 0);
+          if (j1.permalink_url) post.fbPermalink = j1.permalink_url;
+          updated = true;
+        } else if (j1.error?.message) {
+          errors.push(`FB(${post.date}): ${j1.error.message}`);
+        }
+
+        const r2 = await fetch(
+          `${FB_GRAPH}/${encodeURIComponent(post.fbPostId)}/insights?metric=post_impressions_unique,post_impressions&access_token=${encodeURIComponent(fbToken)}`,
+          { signal: AbortSignal.timeout(8000) }
+        );
+        const j2 = await r2.json().catch(() => ({}));
+        if (r2.ok && Array.isArray(j2.data)) {
+          for (const item of j2.data) {
+            const val = Number(item.values?.[0]?.value || 0);
+            if (item.name === "post_impressions_unique") m.reach = val;
+            if (item.name === "post_impressions") m.impressions = val;
+          }
+          updated = true;
+        }
+      } catch (e) { errors.push(`FB(${post.date}): ${e.message}`); }
+    }
+
+    const igId = post.publishResults?.instagram?.igPostId;
+    if (igId && fbToken) {
+      try {
+        const rIg = await fetch(
+          `${FB_GRAPH}/${encodeURIComponent(igId)}?fields=like_count,comments_count&access_token=${encodeURIComponent(fbToken)}`,
+          { signal: AbortSignal.timeout(8000) }
+        );
+        const jIg = await rIg.json().catch(() => ({}));
+        if (rIg.ok && !jIg.error) {
+          m.igLikes = Number(jIg.like_count || 0);
+          m.igComments = Number(jIg.comments_count || 0);
+          updated = true;
+        }
+      } catch (_) {}
+    }
+
+    const thId = post.publishResults?.threads?.threadsPostId;
+    if (thId && thToken) {
+      try {
+        const rTh = await fetch(
+          `${THREADS_GRAPH}/${encodeURIComponent(thId)}/insights?metric=views,likes,replies,reposts&access_token=${encodeURIComponent(thToken)}`,
+          { signal: AbortSignal.timeout(8000) }
+        );
+        const jTh = await rTh.json().catch(() => ({}));
+        if (rTh.ok && Array.isArray(jTh.data)) {
+          for (const item of jTh.data) {
+            const val = Number(item.values?.[0]?.value || 0);
+            if (item.name === "views") m.threadsViews = val;
+            if (item.name === "likes") m.threadsLikes = val;
+            if (item.name === "replies") m.threadsReplies = val;
+          }
+          updated = true;
+        }
+      } catch (_) {}
+    }
+
+    if (updated) {
+      m.totalLikes = (Number(m.likes) || 0) + (Number(m.igLikes) || 0) + (Number(m.threadsLikes) || 0);
+      m.totalComments = (Number(m.comments) || 0) + (Number(m.igComments) || 0) + (Number(m.threadsReplies) || 0);
+      m.totalShares = Number(m.shares) || 0;
+      m.totalReach = (Number(m.reach) || 0) + (Number(m.threadsViews) || 0);
+      m.engagement = m.totalLikes + m.totalComments + m.totalShares;
+      m.er = m.totalReach > 0 ? Number(((m.engagement / m.totalReach) * 100).toFixed(2)) : 0;
+      m.syncedAt = new Date().toISOString();
+      post.metrics = m;
+      synced++;
+    }
+  }
+  return { synced, errors: errors.slice(0, 5), hasToken: Boolean(fbToken || thToken) };
+}
+
+function computeAnalytics(env, state) {
+  const today = vnTodayISO(env, 0);
+  const weekAgo = vnTodayISO(env, -7);
+  const pubAll = (state.posts || []).filter((p) => p.status === "published");
+  const pub7d = pubAll.filter((p) => p.date >= weekAgo && p.date <= today);
+
+  const sum = (list) => {
+    let reach = 0, likes = 0, comments = 0, shares = 0, engagement = 0;
+    for (const p of list) {
+      const m = p.metrics || {};
+      const r = Number(m.totalReach ?? m.reach ?? 0);
+      const l = Number(m.totalLikes ?? m.likes ?? 0);
+      const c = Number(m.totalComments ?? m.comments ?? 0);
+      const s = Number(m.totalShares ?? m.shares ?? 0);
+      const e = Number(m.engagement ?? (l + c + s));
+      reach += r; likes += l; comments += c; shares += s; engagement += e;
+    }
+    const er = reach > 0 ? Number(((engagement / reach) * 100).toFixed(2)) : 0;
+    const avgEng = list.length ? Number((engagement / list.length).toFixed(1)) : 0;
+    return { count: list.length, reach, likes, comments, shares, engagement, er, avgEng };
+  };
+
+  const pillarMap = {};
+  for (const p of pubAll) {
+    const key = p.pillar || "Khác";
+    if (!pillarMap[key]) pillarMap[key] = { pillar: key, count: 0, reach: 0, engagement: 0 };
+    const m = p.metrics || {};
+    pillarMap[key].count += 1;
+    pillarMap[key].reach += Number(m.totalReach ?? m.reach ?? 0);
+    pillarMap[key].engagement += Number(m.engagement ?? ((Number(m.likes) || 0) + (Number(m.comments) || 0) + (Number(m.shares) || 0)));
+  }
+  const pillarStats = Object.values(pillarMap)
+    .map((x) => ({ ...x, avgEng: x.count ? Number((x.engagement / x.count).toFixed(1)) : 0 }))
+    .sort((a, b) => b.avgEng - a.avgEng || b.count - a.count);
+
+  const rankedPosts = pubAll
+    .map((p) => {
+      const m = p.metrics || {};
+      const reach = Number(m.totalReach ?? m.reach ?? 0);
+      const likes = Number(m.totalLikes ?? m.likes ?? 0);
+      const comments = Number(m.totalComments ?? m.comments ?? 0);
+      const shares = Number(m.totalShares ?? m.shares ?? 0);
+      const engagement = Number(m.engagement ?? (likes + comments + shares));
+      const er = reach > 0 ? Number(((engagement / reach) * 100).toFixed(2)) : 0;
+      const channels = [
+        (p.fbPostId || p.publishResults?.facebook) && "FB",
+        p.publishResults?.instagram && "IG",
+        p.publishResults?.threads && "Threads",
+        p.publishResults?.tiktok && "TikTok",
+      ].filter(Boolean);
+      return { id: p.id, date: p.date, publishTime: p.publishTime, topic: p.topic, pillar: p.pillar, fbPermalink: p.fbPermalink, channels, reach, likes, comments, shares, engagement, er, syncedAt: m.syncedAt || "" };
+    })
+    .sort((a, b) => b.engagement - a.engagement || b.reach - a.reach || b.date.localeCompare(a.date));
+
+  return {
+    last7Days: sum(pub7d),
+    allTime: sum(pubAll),
+    pillarStats,
+    topPosts: rankedPosts.slice(0, 15),
+    lastSyncedAt: rankedPosts.find((x) => x.syncedAt)?.syncedAt || "",
+  };
+}
+
+function buildMorningReportMessage(env, state) {
+  const today = vnTodayISO(env, 0);
+  const an = computeAnalytics(env, state);
+  const d7 = an.last7Days;
+  const schedCount = (state.posts || []).filter((p) => p.status === "scheduled").length;
+  const pendingCount = (state.posts || []).filter((p) => p.status === "draft" || p.status === "waiting_image").length;
+  const unusedTopics = (state.settings?.topicBacklog || []).filter((t) => !t.used).length;
+  const todayPost = (state.posts || []).find((p) => p.date === today && p.status !== "skipped");
+  const stLabel = { draft: "🟡 Chờ duyệt", waiting_image: "🖼️ Chờ ảnh", scheduled: "🟢 Sẵn sàng tự đăng", published: "✅ Đã đăng", missed: "🔴 Lỡ giờ" };
+
+  const top = an.topPosts[0];
+  const topLine = top
+    ? `🏆 <b>Bài nổi bật nhất:</b> <i>${escHtml(top.topic.slice(0, 80))}</i> (${top.date})\n   👁 ${top.reach} tiếp cận · 👍 ${top.likes} · 💬 ${top.comments} · ↗️ ${top.shares}${top.fbPermalink ? `\n   🔗 ${top.fbPermalink}` : ""}`
+    : `🏆 <b>Bài nổi bật:</b> Chưa có bài đã đăng để đo chỉ số.`;
+
+  const bestPillar = an.pillarStats[0];
+  const pillarLine = bestPillar
+    ? `🎯 <b>Trụ cột hiệu quả nhất:</b> ${escHtml(bestPillar.pillar)} (TB ${bestPillar.avgEng} tương tác/bài)`
+    : "";
+
+  return [
+    `📊 <b>BÁO CÁO HIỆU QUẢ 09:00 SÁNG · CHẠM (${today})</b>`,
+    ``,
+    `📈 <b>Hiệu quả 7 ngày qua:</b>`,
+    `• Bài đã đăng: <b>${d7.count}</b> bài (Tổng cộng: ${an.allTime.count} bài)`,
+    `• Lượt tiếp cận (Reach): <b>${d7.reach.toLocaleString("vi-VN")}</b>`,
+    `• Tổng tương tác: <b>${d7.engagement.toLocaleString("vi-VN")}</b> (👍 ${d7.likes} · 💬 ${d7.comments} · ↗️ ${d7.shares})`,
+    d7.reach > 0 ? `• Tỷ lệ tương tác (ER): <b>${d7.er}%</b>` : null,
+    ``,
+    topLine,
+    pillarLine || null,
+    ``,
+    `📅 <b>Lịch hôm nay (${today}):</b>`,
+    todayPost
+      ? `• ${stLabel[todayPost.status] || todayPost.status} (${todayPost.publishTime}) — <i>${escHtml(todayPost.topic.slice(0, 90))}</i>`
+      : `• Chưa có bài cho hôm nay (gõ <code>/tao_bai</code> để viết ngay)`,
+    `• Hàng chờ tuần: <b>${schedCount}</b> sẵn sàng · <b>${pendingCount}</b> chờ duyệt/ảnh · Kho còn <b>${unusedTopics}</b> chủ đề`,
+    ``,
+    `🌐 Xem biểu đồ chi tiết: ${escHtml(env.APP_BASE_URL || "https://bot.cham.info.vn")}`,
+  ].filter((x) => x !== null).join("\n");
 }
 
 // ===== WORKER FETCH & CRON HANDLERS =====
@@ -966,9 +1173,23 @@ export default {
           const today = vnTodayISO(env, 0);
           return jsonResp({
             today, now: vnNowHM(env), settings: state.settings, posts: state.posts.slice(0, 60),
+            analytics: computeAnalytics(env, state),
             apiStatsToday: state.apiStats[today] || {}, providers: getProviderAvailability(env, state.settings),
             menuCount: menu.length, d1Connected: true, telegramConfigured: Boolean(env.TELEGRAM_BOT_TOKEN),
           });
+        }
+        if (m === "POST" && p === "/api/analytics/sync") {
+          const state = await loadState(env);
+          const out = await syncPostMetrics(env, state);
+          await saveState(env, state);
+          return jsonResp({ ok: true, ...out, analytics: computeAnalytics(env, state) });
+        }
+        if (m === "POST" && p === "/api/analytics/send-report") {
+          const state = await loadState(env);
+          const out = await syncPostMetrics(env, state);
+          await saveState(env, state);
+          await sendAdmins(env, buildMorningReportMessage(env, state));
+          return jsonResp({ ok: true, ...out });
         }
         if (m === "PUT" && p === "/api/settings") {
           const body = await request.json().catch(() => ({}));
@@ -1095,12 +1316,11 @@ export default {
       const post = await createPost(env, state, { date: today });
       for (const cid of authorizedChatIds(env)) post.telegramMsgId = await sendDraftTg(env, cid, post);
       await saveState(env, state);
-    } else if (cron === "0 1 * * *") {
-      // 08:00 VN: Morning report
-      const pubCount = state.posts.filter((p) => p.status === "published").length;
-      const schedCount = state.posts.filter((p) => p.status === "scheduled").length;
-      const todayPost = state.posts.find((p) => p.date === today && p.status !== "skipped");
-      await sendAdmins(env, `📊 <b>BÁO CÁO SÁNG CHẠM (${today})</b>\n• Đã đăng: <b>${pubCount}</b> · Đang chờ đăng: <b>${schedCount}</b>\n• Hôm nay: <b>${todayPost ? escHtml(`${todayPost.topic} [${todayPost.status}]`) : "Chưa có bài"}</b>\n🌐 ${escHtml(env.APP_BASE_URL || "https://bot.cham.info.vn")}`);
+    } else if (cron === "0 2 * * *" || cron === "0 1 * * *") {
+      // 09:00 VN (02:00 UTC): Sync live post metrics & send daily performance report to Telegram
+      await syncPostMetrics(env, state);
+      await saveState(env, state);
+      await sendAdmins(env, buildMorningReportMessage(env, state));
     } else {
       // Every 30 min (08:00–21:30 VN): Auto-publish due scheduled posts
       const nowHM = vnNowHM(env);
