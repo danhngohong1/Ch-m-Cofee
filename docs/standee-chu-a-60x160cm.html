@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chạm Coffee &amp; Tea — Standee Chữ A 60 × 160 cm (Vỉa Hè / Thường Ngày)</title>
+  <style>
+    @font-face {
+      font-family: 'Cham Optima';
+      src: url('../assets/fonts/ChamOptima-Regular.woff') format('woff'),
+           url('../assets/fonts/ChamOptima-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --ocean: #0B4F8A;
+      --matcha: #DCE6C9;
+      --ink: #111315;
+      --white: #FFFFFF;
+      --mist: #F5F7FA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 600px;
+      height: 1600px;
+      overflow: hidden;
+      background: var(--ocean);
+      font-family: 'Cham Optima', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @page {
+      size: 600px 1600px;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 600px;
+        height: 1600px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    /* 60 x 160 cm canvas with 36px (= 3.6 cm) safe inset for A-frame metal border clip */
+    .standee {
+      position: relative;
+      width: 600px;
+      height: 1600px;
+      overflow: hidden;
+      background: var(--ocean);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px 38px 44px;
+    }
+
+    .bg-blend {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .z1 { position: relative; z-index: 2; }
+
+    /* ===== ZONE 1: TOP BRAND & STREET-STOPPING HOOK ===== */
+    .top-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-img {
+      height: 78px;
+      width: auto;
+      display: block;
+    }
+
+    .top-tagline {
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--matcha);
+    }
+
+    .hero-divider {
+      width: 72px;
+      height: 2px;
+      background: rgba(220, 230, 201, 0.55);
+      margin: 2px 0;
+    }
+
+    .hero-headline {
+      font-size: 56px;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      -webkit-text-stroke: 1.2px var(--white);
+    }
+
+    .hero-headline .dot {
+      color: var(--matcha);
+      -webkit-text-stroke: 1.2px var(--matcha);
+    }
+
+    .price-anchor {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ocean);
+      box-shadow: 0 10px 24px rgba(8, 52, 92, 0.25);
+    }
+
+    .pa-lbl {
+      font-size: 19px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .pa-val {
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      -webkit-text-stroke: 1.1px var(--ocean);
+    }
+
+    .key-badge {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: var(--matcha);
+      color: var(--ocean);
+      font-size: 16.5px;
+      letter-spacing: 0.06em;
+      -webkit-text-stroke: 0.35px var(--ocean);
+      white-space: nowrap;
+    }
+
+    .key-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ocean);
+      flex-shrink: 0;
+    }
+
+    /* ===== ZONE 2: LUMINOUS 5-CUP PYRAMID ===== */
+    .cups-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 6px 0;
+    }
+
+    .cups-stage {
+      position: relative;
+      width: 524px;
+      height: 390px;
+    }
+
+    .cups-shadow {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 470px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(11, 79, 138, 0.28);
+      filter: blur(14px);
+      z-index: 1;
+    }
+
+    .cup-hero {
+      position: absolute;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 16px rgba(11, 79, 138, 0.24));
+      transform-origin: bottom center;
+    }
+
+    .cup-1 { height: 242px; left: 2px;  bottom: 36px; z-index: 2; }
+    .cup-2 { height: 282px; left: 78px; bottom: 26px; z-index: 4; }
+    .cup-3 { height: 338px; left: 50%; transform: translateX(-50%); bottom: 16px; z-index: 6; }
+    .cup-4 { height: 282px; right: 78px; bottom: 26px; z-index: 4; }
+    .cup-5 { height: 242px; right: 2px;  bottom: 36px; z-index: 2; }
+
+    /* ===== ZONE 3: 4 MENU HIGHLIGHT CARDS (SYNCED 15K–49K LIVE PRICES) ===== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .m-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 16px;
+      padding: 14px 14px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 8px 20px rgba(8, 52, 92, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .m-card.matcha-hl {
+      background: var(--matcha);
+      border-color: rgba(11, 79, 138, 0.18);
+    }
+
+    .m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .m-cat {
+      font-size: 16.5px;
+      color: var(--ocean);
+      letter-spacing: 0.03em;
+      -webkit-text-stroke: 0.4px var(--ocean);
+    }
+
+    .m-price {
+      font-size: 21px;
+      color: var(--ocean);
+      -webkit-text-stroke: 0.65px var(--ocean);
+      white-space: nowrap;
+    }
+
+    .m-sub {
+      font-size: 13px;
+      line-height: 1.35;
+      color: #2C3A47;
+    }
+
+    .size-strip {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 14.5px;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(11, 79, 138, 0.72);
+      border: 1px solid rgba(220, 230, 201, 0.45);
+    }
+
+    .size-strip span { color: var(--matcha); }
+
+    /* ===== ZONE 4: STREET FOOTER + ZALO QR ===== */
+    .footer-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1.5px solid rgba(220, 230, 201, 0.35);
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--white);
+    }
+
+    .f-cta {
+      font-size: 23px;
+      line-height: 1.18;
+      color: var(--matcha);
+      -webkit-text-stroke: 0.35px var(--matcha);
+    }
+
+    .f-line {
+      font-size: 15.5px;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .f-phone {
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      -webkit-text-stroke: 0.6px var(--white);
+    }
+
+    .footer-qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .footer-qr-box {
+      width: 118px;
+      height: 118px;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .footer-qr-box svg { width: 100%; height: 100%; display: block; }
+
+    .footer-qr-label {
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: var(--matcha);
+      text-align: center;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.85);
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .footer-bottom strong { color: var(--matcha); font-weight: 400; }
+  </style>
+</head>
+<body>
+  <div class="standee">
+    <img class="bg-blend" src="../assets/print/bg-blend-standee.png" alt="" />
+
+    <!-- ZONE 1: BRAND & HOOK -->
+    <header class="top-zone z1">
+      <div class="logo-wrap">
+        <img class="logo-img" src="../assets/png/primary/cham-primary-white.png" alt="Chạm Coffee &amp; Tea" />
+        <div class="top-tagline">Cà Phê Đắk Lắk · 100% Matcha Uji</div>
+      </div>
+
+      <div class="hero-divider"></div>
+
+      <h1 class="hero-headline">SỐNG LÀ CHẠM<span class="dot">.</span></h1>
+
+      <div class="price-anchor">
+        <span class="pa-lbl">Giá chỉ từ</span>
+        <span class="pa-val">15K</span>
+      </div>
+
+      <div class="key-badge">
+        <span class="key-dot"></span>
+        <span>100% MATCHA UJI · KHÔNG PHA TRỘN</span>
+      </div>
+    </header>
+
+    <!-- ZONE 2: 5 FLAT-LID SIGNATURE CUPS -->
+    <section class="cups-zone z1">
+      <div class="cups-stage">
+        <div class="cups-shadow"></div>
+        <img class="cup-hero cup-1" src="../assets/menu-cups/bac-xiu.png" alt="Bạc Xỉu" />
+        <img class="cup-hero cup-2" src="../assets/menu-cups/tra-buoi.png" alt="Trà bưởi" />
+        <img class="cup-hero cup-3" src="../assets/menu-cups/matcha-latte.png" alt="Matcha latte" />
+        <img class="cup-hero cup-4" src="../assets/menu-cups/tra-dau.png" alt="Trà dâu" />
+        <img class="cup-hero cup-5" src="../assets/menu-cups/hong-tra-sua.png" alt="Hồng trà sữa" />
+      </div>
+    </section>
+
+    <!-- ZONE 3: QUICK MENU HIGHLIGHTS (LIVE PRICES 15K–49K) -->
+    <section class="z1">
+      <div class="menu-grid">
+        <div class="m-card">
+          <div class="m-top">
+            <span class="m-cat">Cà Phê Đắk Lắk</span>
+            <span class="m-price">Từ 15K</span>
+          </div>
+          <div class="m-sub">Đen Đá 15K · Sữa Đá 18K · Bạc Xỉu 20K</div>
+        </div>
+
+        <div class="m-card matcha-hl">
+          <div class="m-top">
+            <span class="m-cat">100% Matcha Uji</span>
+            <span class="m-price">Từ 29K</span>
+          </div>
+          <div class="m-sub">Không pha trộn · Đánh tay Chasen</div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-top">
+            <span class="m-cat">Trà Trái Cây</span>
+            <span class="m-price">Từ 25K</span>
+          </div>
+          <div class="m-sub">Đào · Bưởi · Dâu · Nhãn · Vải Hoa Hồng</div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-top">
+            <span class="m-cat">Trà Sữa &amp; Sữa</span>
+            <span class="m-price">Từ 25K</span>
+          </div>
+          <div class="m-sub">Hồng Trà · Sữa Bơ · Cacao · Oreo Phô Mai</div>
+        </div>
+      </div>
+
+      <div class="size-strip">
+        SIZE <span>S (360ml) · M (500ml) · L (700ml)</span> &nbsp;·&nbsp; TOPPING <span>+5K / +7K</span>
+      </div>
+    </section>
+
+    <!-- ZONE 4: FOOTER + ZALO QR -->
+    <footer class="footer-zone z1">
+      <div class="footer-main">
+        <div class="footer-info">
+          <div class="f-cta">Ghé Chạm ngay —<br/>Pha mới từng ly!</div>
+          <div class="f-phone">0777 447 110</div>
+          <div class="f-line">31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5</div>
+        </div>
+
+        <div class="footer-qr-wrap">
+          <div class="footer-qr-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="QR Zalo Chạm Coffee &amp; Tea">
+              <title>Zalo QR — Chạm Coffee &amp; Tea (0777 447 110)</title>
+              <rect fill="#FFFFFF" x="0" y="0" width="25" height="25"/>
+              <path fill="#0B4F8A" d="M 0,0 h1 v1 h-1 z M 1,0 h1 v1 h-1 z M 2,0 h1 v1 h-1 z M 3,0 h1 v1 h-1 z M 4,0 h1 v1 h-1 z M 5,0 h1 v1 h-1 z M 6,0 h1 v1 h-1 z M 8,0 h1 v1 h-1 z M 10,0 h1 v1 h-1 z M 11,0 h1 v1 h-1 z M 13,0 h1 v1 h-1 z M 16,0 h1 v1 h-1 z M 18,0 h1 v1 h-1 z M 19,0 h1 v1 h-1 z M 20,0 h1 v1 h-1 z M 21,0 h1 v1 h-1 z M 22,0 h1 v1 h-1 z M 23,0 h1 v1 h-1 z M 24,0 h1 v1 h-1 z M 0,1 h1 v1 h-1 z M 6,1 h1 v1 h-1 z M 9,1 h1 v1 h-1 z M 12,1 h1 v1 h-1 z M 13,1 h1 v1 h-1 z M 14,1 h1 v1 h-1 z M 18,1 h1 v1 h-1 z M 24,1 h1 v1 h-1 z M 0,2 h1 v1 h-1 z M 2,2 h1 v1 h-1 z M 3,2 h1 v1 h-1 z M 4,2 h1 v1 h-1 z M 6,2 h1 v1 h-1 z M 8,2 h1 v1 h-1 z M 9,2 h1 v1 h-1 z M 10,2 h1 v1 h-1 z M 11,2 h1 v1 h-1 z M 13,2 h1 v1 h-1 z M 15,2 h1 v1 h-1 z M 16,2 h1 v1 h-1 z M 18,2 h1 v1 h-1 z M 20,2 h1 v1 h-1 z M 21,2 h1 v1 h-1 z M 22,2 h1 v1 h-1 z M 24,2 h1 v1 h-1 z M 0,3 h1 v1 h-1 z M 2,3 h1 v1 h-1 z M 3,3 h1 v1 h-1 z M 4,3 h1 v1 h-1 z M 6,3 h1 v1 h-1 z M 10,3 h1 v1 h-1 z M 13,3 h1 v1 h-1 z M 16,3 h1 v1 h-1 z M 18,3 h1 v1 h-1 z M 20,3 h1 v1 h-1 z M 21,3 h1 v1 h-1 z M 22,3 h1 v1 h-1 z M 24,3 h1 v1 h-1 z M 0,4 h1 v1 h-1 z M 2,4 h1 v1 h-1 z M 3,4 h1 v1 h-1 z M 4,4 h1 v1 h-1 z M 6,4 h1 v1 h-1 z M 9,4 h1 v1 h-1 z M 10,4 h1 v1 h-1 z M 13,4 h1 v1 h-1 z M 16,4 h1 v1 h-1 z M 18,4 h1 v1 h-1 z M 20,4 h1 v1 h-1 z M 21,4 h1 v1 h-1 z M 22,4 h1 v1 h-1 z M 24,4 h1 v1 h-1 z M 0,5 h1 v1 h-1 z M 6,5 h1 v1 h-1 z M 8,5 h1 v1 h-1 z M 10,5 h1 v1 h-1 z M 11,5 h1 v1 h-1 z M 13,5 h1 v1 h-1 z M 14,5 h1 v1 h-1 z M 16,5 h1 v1 h-1 z M 18,5 h1 v1 h-1 z M 24,5 h1 v1 h-1 z M 0,6 h1 v1 h-1 z M 1,6 h1 v1 h-1 z M 2,6 h1 v1 h-1 z M 3,6 h1 v1 h-1 z M 4,6 h1 v1 h-1 z M 5,6 h1 v1 h-1 z M 6,6 h1 v1 h-1 z M 8,6 h1 v1 h-1 z M 10,6 h1 v1 h-1 z M 12,6 h1 v1 h-1 z M 14,6 h1 v1 h-1 z M 16,6 h1 v1 h-1 z M 18,6 h1 v1 h-1 z M 19,6 h1 v1 h-1 z M 20,6 h1 v1 h-1 z M 21,6 h1 v1 h-1 z M 22,6 h1 v1 h-1 z M 23,6 h1 v1 h-1 z M 24,6 h1 v1 h-1 z M 10,7 h1 v1 h-1 z M 11,7 h1 v1 h-1 z M 14,7 h1 v1 h-1 z M 15,7 h1 v1 h-1 z M 16,7 h1 v1 h-1 z M 0,8 h1 v1 h-1 z M 2,8 h1 v1 h-1 z M 6,8 h1 v1 h-1 z M 7,8 h1 v1 h-1 z M 9,8 h1 v1 h-1 z M 10,8 h1 v1 h-1 z M 14,8 h1 v1 h-1 z M 16,8 h1 v1 h-1 z M 19,8 h1 v1 h-1 z M 22,8 h1 v1 h-1 z M 24,8 h1 v1 h-1 z M 1,9 h1 v1 h-1 z M 3,9 h1 v1 h-1 z M 4,9 h1 v1 h-1 z M 5,9 h1 v1 h-1 z M 7,9 h1 v1 h-1 z M 8,9 h1 v1 h-1 z M 11,9 h1 v1 h-1 z M 14,9 h1 v1 h-1 z M 15,9 h1 v1 h-1 z M 18,9 h1 v1 h-1 z M 19,9 h1 v1 h-1 z M 21,9 h1 v1 h-1 z M 23,9 h1 v1 h-1 z M 24,9 h1 v1 h-1 z M 0,10 h1 v1 h-1 z M 1,10 h1 v1 h-1 z M 3,10 h1 v1 h-1 z M 5,10 h1 v1 h-1 z M 6,10 h1 v1 h-1 z M 7,10 h1 v1 h-1 z M 11,10 h1 v1 h-1 z M 12,10 h1 v1 h-1 z M 15,10 h1 v1 h-1 z M 17,10 h1 v1 h-1 z M 18,10 h1 v1 h-1 z M 19,10 h1 v1 h-1 z M 21,10 h1 v1 h-1 z M 22,10 h1 v1 h-1 z M 24,10 h1 v1 h-1 z M 0,11 h1 v1 h-1 z M 1,11 h1 v1 h-1 z M 2,11 h1 v1 h-1 z M 3,11 h1 v1 h-1 z M 5,11 h1 v1 h-1 z M 7,11 h1 v1 h-1 z M 8,11 h1 v1 h-1 z M 10,11 h1 v1 h-1 z M 11,11 h1 v1 h-1 z M 14,11 h1 v1 h-1 z M 16,11 h1 v1 h-1 z M 17,11 h1 v1 h-1 z M 20,11 h1 v1 h-1 z M 21,11 h1 v1 h-1 z M 0,12 h1 v1 h-1 z M 1,12 h1 v1 h-1 z M 6,12 h1 v1 h-1 z M 7,12 h1 v1 h-1 z M 8,12 h1 v1 h-1 z M 10,12 h1 v1 h-1 z M 12,12 h1 v1 h-1 z M 14,12 h1 v1 h-1 z M 15,12 h1 v1 h-1 z M 16,12 h1 v1 h-1 z M 18,12 h1 v1 h-1 z M 24,12 h1 v1 h-1 z M 1,13 h1 v1 h-1 z M 3,13 h1 v1 h-1 z M 4,13 h1 v1 h-1 z M 7,13 h1 v1 h-1 z M 8,13 h1 v1 h-1 z M 9,13 h1 v1 h-1 z M 14,13 h1 v1 h-1 z M 15,13 h1 v1 h-1 z M 16,13 h1 v1 h-1 z M 18,13 h1 v1 h-1 z M 19,13 h1 v1 h-1 z M 23,13 h1 v1 h-1 z M 24,13 h1 v1 h-1 z M 0,14 h1 v1 h-1 z M 1,14 h1 v1 h-1 z M 2,14 h1 v1 h-1 z M 3,14 h1 v1 h-1 z M 6,14 h1 v1 h-1 z M 10,14 h1 v1 h-1 z M 11,14 h1 v1 h-1 z M 12,14 h1 v1 h-1 z M 13,14 h1 v1 h-1 z M 15,14 h1 v1 h-1 z M 21,14 h1 v1 h-1 z M 22,14 h1 v1 h-1 z M 24,14 h1 v1 h-1 z M 5,15 h1 v1 h-1 z M 7,15 h1 v1 h-1 z M 9,15 h1 v1 h-1 z M 16,15 h1 v1 h-1 z M 19,15 h1 v1 h-1 z M 20,15 h1 v1 h-1 z M 21,15 h1 v1 h-1 z M 0,16 h1 v1 h-1 z M 1,16 h1 v1 h-1 z M 2,16 h1 v1 h-1 z M 3,16 h1 v1 h-1 z M 4,16 h1 v1 h-1 z M 6,16 h1 v1 h-1 z M 8,16 h1 v1 h-1 z M 9,16 h1 v1 h-1 z M 10,16 h1 v1 h-1 z M 11,16 h1 v1 h-1 z M 14,16 h1 v1 h-1 z M 16,16 h1 v1 h-1 z M 17,16 h1 v1 h-1 z M 18,16 h1 v1 h-1 z M 19,16 h1 v1 h-1 z M 20,16 h1 v1 h-1 z M 23,16 h1 v1 h-1 z M 8,17 h1 v1 h-1 z M 9,17 h1 v1 h-1 z M 11,17 h1 v1 h-1 z M 14,17 h1 v1 h-1 z M 16,17 h1 v1 h-1 z M 20,17 h1 v1 h-1 z M 24,17 h1 v1 h-1 z M 0,18 h1 v1 h-1 z M 1,18 h1 v1 h-1 z M 2,18 h1 v1 h-1 z M 3,18 h1 v1 h-1 z M 4,18 h1 v1 h-1 z M 5,18 h1 v1 h-1 z M 6,18 h1 v1 h-1 z M 8,18 h1 v1 h-1 z M 10,18 h1 v1 h-1 z M 11,18 h1 v1 h-1 z M 13,18 h1 v1 h-1 z M 16,18 h1 v1 h-1 z M 18,18 h1 v1 h-1 z M 20,18 h1 v1 h-1 z M 24,18 h1 v1 h-1 z M 0,19 h1 v1 h-1 z M 6,19 h1 v1 h-1 z M 9,19 h1 v1 h-1 z M 15,19 h1 v1 h-1 z M 16,19 h1 v1 h-1 z M 20,19 h1 v1 h-1 z M 24,19 h1 v1 h-1 z M 0,20 h1 v1 h-1 z M 2,20 h1 v1 h-1 z M 3,20 h1 v1 h-1 z M 4,20 h1 v1 h-1 z M 6,20 h1 v1 h-1 z M 9,20 h1 v1 h-1 z M 10,20 h1 v1 h-1 z M 11,20 h1 v1 h-1 z M 14,20 h1 v1 h-1 z M 15,20 h1 v1 h-1 z M 16,20 h1 v1 h-1 z M 17,20 h1 v1 h-1 z M 18,20 h1 v1 h-1 z M 19,20 h1 v1 h-1 z M 20,20 h1 v1 h-1 z M 23,20 h1 v1 h-1 z M 0,21 h1 v1 h-1 z M 2,21 h1 v1 h-1 z M 3,21 h1 v1 h-1 z M 4,21 h1 v1 h-1 z M 6,21 h1 v1 h-1 z M 11,21 h1 v1 h-1 z M 14,21 h1 v1 h-1 z M 16,21 h1 v1 h-1 z M 17,21 h1 v1 h-1 z M 20,21 h1 v1 h-1 z M 22,21 h1 v1 h-1 z M 23,21 h1 v1 h-1 z M 0,22 h1 v1 h-1 z M 2,22 h1 v1 h-1 z M 3,22 h1 v1 h-1 z M 4,22 h1 v1 h-1 z M 6,22 h1 v1 h-1 z M 8,22 h1 v1 h-1 z M 9,22 h1 v1 h-1 z M 11,22 h1 v1 h-1 z M 17,22 h1 v1 h-1 z M 19,22 h1 v1 h-1 z M 20,22 h1 v1 h-1 z M 21,22 h1 v1 h-1 z M 23,22 h1 v1 h-1 z M 24,22 h1 v1 h-1 z M 0,23 h1 v1 h-1 z M 6,23 h1 v1 h-1 z M 14,23 h1 v1 h-1 z M 16,23 h1 v1 h-1 z M 17,23 h1 v1 h-1 z M 18,23 h1 v1 h-1 z M 19,23 h1 v1 h-1 z M 20,23 h1 v1 h-1 z M 0,24 h1 v1 h-1 z M 1,24 h1 v1 h-1 z M 2,24 h1 v1 h-1 z M 3,24 h1 v1 h-1 z M 4,24 h1 v1 h-1 z M 5,24 h1 v1 h-1 z M 6,24 h1 v1 h-1 z M 8,24 h1 v1 h-1 z M 9,24 h1 v1 h-1 z M 10,24 h1 v1 h-1 z M 11,24 h1 v1 h-1 z M 14,24 h1 v1 h-1 z M 15,24 h1 v1 h-1 z M 16,24 h1 v1 h-1 z M 21,24 h1 v1 h-1 z M 24,24 h1 v1 h-1 z"/>
+            </svg>
+          </div>
+          <div class="footer-qr-label">QUÉT ZALO ĐẶT MÓN</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>MỞ CỬA: <strong>07:00 – 22:00</strong></span>
+        <span><strong>CHAM.INFO.VN</strong></span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
