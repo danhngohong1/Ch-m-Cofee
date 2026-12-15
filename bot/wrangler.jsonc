@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cham-fanpage-bot",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-12-01",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cham-budget-db",
+      "database_id": "cb408e0f-0c8c-4502-a91b-edbc9d0e47ab"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "routes": [
+    {
+      "pattern": "bot.cham.info.vn",
+      "custom_domain": true
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "30 0 * * *",
+      "0 1 * * *",
+      "*/30 1-14 * * *"
+    ]
+  },
+  "vars": {
+    "APP_BASE_URL": "https://bot.cham.info.vn",
+    "TIMEZONE_OFFSET_HOURS": "7",
+    "GEMINI_MODEL": "gemini-4-hydrogen,gemini-3-flash-preview,gemini-3.5-flash-lite",
+    "GROQ_MODEL": "openai/gpt-oss-120b,qwen/qwen3.8-27b",
+    "NVIDIA_MODEL": "meta/llama-3.3-70b-instruct,qwen/qwen2.5-72b-instruct",
+    "OPENROUTER_MODEL": "openrouter/free",
+    "CF_AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+  }
+}
