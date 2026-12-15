@@ -16,9 +16,14 @@ const CHAM_BRAND = {
   website: "cham.info.vn",
   hours: "07:00 – 22:00 (Thứ 2 – Chủ Nhật)",
   tagline: "Sống là Chạm.",
-  taglineExt: "Sống là Chạm — Chạm vị đậm, chậm nhịp yên.",
-  coffeeKey: "Cà phê thủ công Đắk Lắk (Tây Nguyên)",
-  matchaKey: "100% Matcha Uji nguyên chất — Không pha trộn matcha khác",
+  taglineExt1: "Sống là Chạm — Chạm hương nguyên bản, chạm khoảng bình an.",
+  taglineExt2: "Sống là Chạm — Chạm vị đậm, chậm nhịp yên.",
+  positioning: "Paris / Seoul High-Fashion Boutique Minimalism — tinh tế, thời trang, tối giản, thủ công, tĩnh tại.",
+  story: "Chạm Coffee & Tea kết nối hai dòng nguyên liệu chuẩn mực: hạt cà phê rang thủ công từ vùng đất đỏ Đắk Lắk đậm đà, sạch vị; và 100% bột Matcha Uji Nhật Bản nguyên chất (không pha trộn matcha khác), đánh tay bằng chổi Chasen cho từng ly để giữ trọn sắc xanh ngọc và hậu ngọt umami thanh tao.",
+  palette: "Chạm Ocean Blue (#0B4F8A), Matcha Mist (#DCE6C9), Ink Black (#111315), Pure White (#FFFFFF), Sea Mist (#F5F7FA)",
+  audience: "Khách hàng 20–38 tuổi có gu tối giản & hiện đại tại Quận 5/TP.HCM: sinh viên ĐH Sư Phạm, KHTN, ĐH Sài Gòn, dân văn phòng và giới sáng tạo.",
+  coffeeKey: "Hạt cà phê rang thủ công Đắk Lắk (Tây Nguyên) đậm đà, sạch vị",
+  matchaKey: "100% Matcha Uji Nhật Bản nguyên chất — Không pha trộn matcha khác",
   forbiddenTerms: ["Cầu Đất", "cầu đất", "Coffee Kem Muối", "coffee kem muối", "cà phê kem muối"],
 };
 
@@ -41,7 +46,22 @@ const FALLBACK_MENU = [
   { name: "Matcha latte chuối", group: "Matcha", sellPrice: 32000, sellPriceM: 39000, sellPriceL: 49000 },
 ];
 
+const FULL_BRAND_GUIDELINE_V2 = [
+  "1. KHÍ CHẤT THƯƠNG HIỆU (BRAND DNA): Tối giản, thời thượng kiểu boutique café Paris/Seoul ('Điểm Chạm') nhưng gần gũi, chân thành, ấm áp như một người bạn có gu ở Sài Gòn; xưng 'Chạm' – 'bạn'.",
+  "2. PHONG CÁCH VIẾT XU HƯỚNG, HỢP THỜI 2026: Bắt nhịp đời sống thật của Gen Z & dân văn phòng Quận 5 (kẹt xe Nguyễn Văn Cừ, chạy deadline chiều, ôn thi, thèm đồ ngon giá hợp lý). Dùng mở bài dừng lướt theo kiểu POV / insight đánh trúng tim đen / câu mở ngắn bất ngờ.",
+  "3. NHỊP VĂN & TRÌNH BÀY: Độ dài 150–230 chữ, chia 4–6 đoạn ngắn có khoảng trắng xuống dòng thoáng mắt trên điện thoại (vibe Threads / editorial hiện đại). Đan xen câu ngắn 5–10 chữ tạo nhịp đọc cuốn, không viết 1 cục dài hay liệt kê giá như tờ rơi.",
+  "4. SHOW DON'T SELL (KỂ VỊ, ĐỪNG RAO HÀNG): Miêu tả cảm giác thật (ngụm cà phê Đắk Lắk rang thủ công đậm sạch vị, lớp sữa tươi Dalat Milk béo êm, sắc xanh ngọc từ 100% Matcha Uji nguyên chất đánh tay chổi Chasen hậu ngọt umami không chát gắt). Chỉ lồng giá 1–2 món tiêu biểu thật tự nhiên, không nhồi cả menu.",
+  "5. KEY BẮT BUỘC: Khi nói về Matcha phải nhấn rõ '100% Matcha Uji nguyên chất — không pha trộn matcha khác'. Khi nói về Cà phê chỉ dùng nguồn nguyên liệu Đắk Lắk (Tây Nguyên).",
+  "6. CHỐNG VĂN MẪU AI: Tuyệt đối không viết câu sáo rỗng ('không chỉ là X mà còn là Y', 'đừng bỏ lỡ', 'hãy đến và trải nghiệm', 'bùng nổ vị giác', 'siêu phẩm'). Tối đa 2–3 emoji tinh tế. Kết bài bằng CTA tự nhiên (hỏi gu chọn món, rủ ghé 31 Nguyễn Văn Cừ Q.5 hoặc đặt Zalo 0777 447 110)."
+].join("\n");
+
+const DEFAULT_SAMPLES_V2 = [
+  "POV: 2h15 chiều ở Nguyễn Văn Cừ, file Excel vẫn còn nửa trang mà mắt đã bắt đầu xin nghỉ phép.\n\nLúc này không cần triết lý lớn đâu — chỉ cần một ly Bạc Xỉu lạnh buốt tay.\n\nLớp sữa tươi Dalat Milk béo dịu đi trước, cà phê rang thủ công Đắk Lắk đậm thơm theo sau, tỉnh táo vừa đủ mà không bị say gắt. Size S chỉ 20K, Size M 25K — đủ gọn cho một buổi chiều nhẹ đầu.\n\nChiều nay team văn phòng hay team chạy deadline uống món nào? Nhắn Zalo 0777 447 110 để Chạm pha sẵn, ghé 31 Nguyễn Văn Cừ lấy đi cho kịp nhịp nha.\n\nSống là Chạm — Chạm vị đậm, chậm nhịp yên.",
+  "Nhiều bạn ghé Chạm hay hỏi: sao ly Matcha Latte ở đây màu xanh ngọc đẹp mà uống êm, không bị chát cổ?\n\nCâu trả lời nằm ở đúng 1 nguyên tắc Chạm giữ từ ngày đầu: 100% Matcha Uji Nhật Bản nguyên chất — không pha trộn matcha khác.\n\nMỗi ly đều được đánh tay trực tiếp bằng chổi Chasen để giữ trọn lớp bọt mịn và hậu ngọt umami thanh tao, quyện cùng sữa tươi lạnh. Một ly 29K (Size S) hoặc 35K (Size M) nhưng cảm giác uống vào thực sự khác biệt.\n\nNếu bạn đang tìm một điểm dừng tinh gọn giữa Quận 5 để thưởng trọn vị matcha thật, ghé Chạm tại 31 Nguyễn Văn Cừ nha. Mở cửa 07:00 – 22:00 mỗi ngày."
+];
+
 const DEFAULT_SETTINGS = {
+  guidelineVersion: 2,
   draftTime: "07:30",
   reportTime: "08:00",
   defaultPublishTime: "11:00",
@@ -53,17 +73,8 @@ const DEFAULT_SETTINGS = {
     threads: { enabled: false, userId: "", accessToken: "" },
     tiktok: { enabled: false, accessToken: "" },
   },
-  guideline: [
-    "Giọng văn tối giản, gần gũi, tinh tế như người bạn có gu rủ đi uống nước; xưng 'Chạm' – 'bạn'.",
-    "Mở bài 2 dòng đầu phải đánh trúng bối cảnh thật (trưa nắng Quận 5, chiều buồn ngủ văn phòng, thèm matcha nguyên chất).",
-    "Độ dài 120–210 chữ, chia đoạn ngắn dễ đọc trên điện thoại, tối đa 2–3 emoji.",
-    "Tuyệt đối tránh văn sáo rỗng kiểu AI ('không chỉ là X mà còn là Y', 'đừng bỏ lỡ', 'hãy đến và trải nghiệm').",
-    "Khi nhắc Matcha phải nhấn key: 100% Matcha Uji nguyên chất — Không pha trộn matcha khác.",
-    "Khi nhắc Cà phê chỉ ghi Đắk Lắk — tuyệt đối cấm từ 'Cầu Đất'."
-  ].join("\n"),
-  samplePosts: [
-    "3 giờ chiều ở Nguyễn Văn Cừ, mắt bắt đầu díu mà việc vẫn còn nửa trang.\nMột ly Bạc Xỉu 3 tầng lạnh buốt — sữa tươi Dalat Milk béo nhẹ, cà phê Đắk Lắk đậm vừa đủ tỉnh táo, giá chỉ 20K (Size S) hoặc 25K (Size M).\nGhé Chạm làm một ngụm rồi chạy tiếp nha.\n📍 31 Nguyễn Văn Cừ, Q.5 · Zalo đặt nhanh: 0777 447 110"
-  ],
+  guideline: FULL_BRAND_GUIDELINE_V2,
+  samplePosts: DEFAULT_SAMPLES_V2,
   topicBacklog: [
     { topic: "Vì sao Chạm chọn 100% Matcha Uji không pha trộn dù giá vốn cao hơn?", pillar: "Kiến thức Đắk Lắk & 100% Matcha Uji", used: false },
     { topic: "Cà phê Đắk Lắk chỉ từ 15K: Gu sáng nhanh gọn cho dân văn phòng & sinh viên Q.5", pillar: "Bán hàng & Món nổi bật", used: false },
@@ -140,20 +151,23 @@ async function loadState(env) {
   if (!row?.payload) return emptyState();
   try {
     const p = JSON.parse(row.payload);
-    return {
-      ...emptyState(),
-      ...p,
-      settings: {
-        ...DEFAULT_SETTINGS,
-        ...(p.settings || {}),
-        channels: {
-          facebook: { ...DEFAULT_SETTINGS.channels.facebook, ...(p.settings?.channels?.facebook || {}) },
-          instagram: { ...DEFAULT_SETTINGS.channels.instagram, ...(p.settings?.channels?.instagram || {}) },
-          threads: { ...DEFAULT_SETTINGS.channels.threads, ...(p.settings?.channels?.threads || {}) },
-          tiktok: { ...DEFAULT_SETTINGS.channels.tiktok, ...(p.settings?.channels?.tiktok || {}) },
-        },
+    const mergedSettings = {
+      ...DEFAULT_SETTINGS,
+      ...(p.settings || {}),
+      channels: {
+        facebook: { ...DEFAULT_SETTINGS.channels.facebook, ...(p.settings?.channels?.facebook || {}) },
+        instagram: { ...DEFAULT_SETTINGS.channels.instagram, ...(p.settings?.channels?.instagram || {}) },
+        threads: { ...DEFAULT_SETTINGS.channels.threads, ...(p.settings?.channels?.threads || {}) },
+        tiktok: { ...DEFAULT_SETTINGS.channels.tiktok, ...(p.settings?.channels?.tiktok || {}) },
       },
     };
+    // Auto-upgrade legacy v1 guideline/samples in D1 to full Brand Guidelines V2 (trendy 2026)
+    if ((Number(mergedSettings.guidelineVersion) || 1) < 2) {
+      mergedSettings.guidelineVersion = 2;
+      mergedSettings.guideline = FULL_BRAND_GUIDELINE_V2;
+      mergedSettings.samplePosts = DEFAULT_SAMPLES_V2;
+    }
+    return { ...emptyState(), ...p, settings: mergedSettings };
   } catch (_) { return emptyState(); }
 }
 async function saveState(env, state) {
@@ -181,18 +195,18 @@ function recordApiCall(env, state, provider, ok, err = "") {
   const day = vnTodayISO(env, 0);
   if (!state.apiStats[day]) state.apiStats[day] = {};
   if (!state.apiStats[day][provider]) state.apiStats[day][provider] = { ok: 0, err: 0, lastError: "" };
-  if (ok) state.apiStats[day][provider].ok += 1;
-  else { state.apiStats[day][provider].err += 1; state.apiStats[day][provider].lastError = String(err).slice(0, 160); }
+  if (ok) { state.apiStats[day][provider].ok += 1; state.apiStats[day][provider].lastError = ""; }
+  else { state.apiStats[day][provider].err += 1; state.apiStats[day][provider].lastError = String(err).slice(0, 240); }
 }
 
 // ===== 5 FREE AI PROVIDERS + COUNCIL ENGINE =====
 function getProviderAvailability(env, settings) {
   const labels = {
-    gemini: "Google AI Studio (Gemini 4 / 3 Flash)",
+    gemini: "Google AI Studio (Gemini 3 / 4 Flash)",
     groq: "Groq (GPT-OSS-120B / Qwen3.8)",
-    nvidia: "NVIDIA NIM Free (Llama 3.3 70B)",
+    nvidia: "NVIDIA NIM Free (Qwen4-35B / Nemotron)",
     openrouter: "OpenRouter Free (Auto-Router)",
-    cloudflare: "Cloudflare Workers AI (Built-in)",
+    cloudflare: "Cloudflare Workers AI (Llama 3.3 70B)",
   };
   const configured = {
     gemini: Boolean(env.GEMINI_API_KEY),
@@ -206,34 +220,44 @@ function getProviderAvailability(env, settings) {
   return order.map((id) => ({ id, label: labels[id] || id, configured: configured[id], enabled: Boolean(enabled[id]), ready: configured[id] && Boolean(enabled[id]) }));
 }
 
-async function callOpenAICompat(endpoint, apiKey, model, sys, usr, extra = {}) {
+async function callOpenAICompat(endpoint, apiKey, model, sys, usr, extraHeaders = {}, extraBody = {}) {
   const res = await fetch(endpoint, {
     method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", ...extra },
-    body: JSON.stringify({ model, temperature: 0.82, max_tokens: 1600, messages: [{ role: "system", content: sys }, { role: "user", content: usr }] }),
+    signal: AbortSignal.timeout(14000),
+    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json", ...extraHeaders },
+    body: JSON.stringify({
+      model,
+      temperature: 0.82,
+      max_tokens: 2600,
+      messages: [{ role: "system", content: sys }, { role: "user", content: usr }],
+      ...extraBody,
+    }),
   });
   const j = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${j.error?.message || res.statusText}`);
-  const txt = j.choices?.[0]?.message?.content?.trim();
-  if (!txt) throw new Error("Empty response");
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${j.error?.message || j.detail || res.statusText}`);
+  const msg = j.choices?.[0]?.message || {};
+  const txt = String(msg.content || "").trim();
+  if (!txt) throw new Error("Empty content (reasoning model exhausted tokens)");
   return txt;
 }
 
 async function invokeProvider(env, id, sys, usr, thinking = false) {
   if (id === "gemini") {
-    const models = String(env.GEMINI_MODEL || "gemini-4-hydrogen,gemini-3-flash-preview,gemini-3.5-flash-lite").split(",").map((s) => s.trim()).filter(Boolean);
+    const models = String(env.GEMINI_MODEL || "gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-4-hydrogen").split(",").map((s) => s.trim()).filter(Boolean);
     let lastErr;
     for (const m of models) {
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(env.GEMINI_API_KEY)}`, {
           method: "POST",
+          signal: AbortSignal.timeout(14000),
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts: [{ text: usr }] }], generationConfig: { temperature: thinking ? 0.7 : 0.85, maxOutputTokens: 2048 } }),
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: "user", parts: [{ text: usr }] }], generationConfig: { temperature: thinking ? 0.72 : 0.85, maxOutputTokens: 2400 } }),
         });
         const j = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(`Gemini(${m}) ${res.status}: ${j.error?.message || res.statusText}`);
-        const txt = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("\n").trim();
+        const txt = (j.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("\n").trim();
         if (txt) return txt;
+        throw new Error(`Gemini(${m}) empty output`);
       } catch (e) { lastErr = e; }
     }
     throw lastErr || new Error("Gemini failed");
@@ -248,22 +272,46 @@ async function invokeProvider(env, id, sys, usr, thinking = false) {
     throw lastErr || new Error("Groq failed");
   }
   if (id === "nvidia") {
-    const models = String(env.NVIDIA_MODEL || "meta/llama-3.3-70b-instruct,qwen/qwen2.5-72b-instruct").split(",").map((s) => s.trim()).filter(Boolean);
+    const models = String(env.NVIDIA_MODEL || "qwen/qwen4-35b-a3b,nvidia/nemotron-3.5-super-vl-120b-a12b").split(",").map((s) => s.trim()).filter(Boolean);
     let lastErr;
     for (const m of models) {
-      try { return await callOpenAICompat("https://integrate.api.nvidia.com/v1/chat/completions", env.NVIDIA_API_KEY, m, sys, usr); }
-      catch (e) { lastErr = e; }
+      try {
+        return await callOpenAICompat(
+          "https://integrate.api.nvidia.com/v1/chat/completions",
+          env.NVIDIA_API_KEY,
+          m,
+          sys,
+          usr,
+          {},
+          { chat_template_kwargs: { enable_thinking: false }, max_tokens: 2400 }
+        );
+      } catch (e) { lastErr = e; }
     }
     throw lastErr || new Error("NVIDIA failed");
   }
   if (id === "openrouter") {
-    return callOpenAICompat("https://openrouter.ai/api/v1/chat/completions", env.OPENROUTER_API_KEY, env.OPENROUTER_MODEL || "openrouter/free", sys, usr, { "HTTP-Referer": env.APP_BASE_URL || "https://bot.cham.info.vn", "X-Title": "Cham Bot" });
+    const models = String(env.OPENROUTER_MODEL || "openrouter/free").split(",").map((s) => s.trim()).filter(Boolean);
+    let lastErr;
+    for (const m of models) {
+      try {
+        return await callOpenAICompat(
+          "https://openrouter.ai/api/v1/chat/completions",
+          env.OPENROUTER_API_KEY,
+          m,
+          sys,
+          usr,
+          { "HTTP-Referer": env.APP_BASE_URL || "https://bot.cham.info.vn", "X-Title": "Cham Bot" },
+          { max_tokens: 3600, reasoning: { effort: "low", exclude: true } }
+        );
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error("OpenRouter failed");
   }
   if (id === "cloudflare") {
     if (!env.AI) throw new Error("Workers AI binding not configured");
     const out = await env.AI.run(env.CF_AI_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
       messages: [{ role: "system", content: sys }, { role: "user", content: usr }],
-      max_tokens: 1400,
+      max_tokens: 2000,
     });
     const txt = (out?.response || "").trim();
     if (!txt) throw new Error("Workers AI empty");
@@ -299,34 +347,45 @@ function stripJson(text) {
   const a = s.indexOf("{"), b = s.lastIndexOf("}");
   return a !== -1 && b > a ? s.slice(a, b + 1) : s;
 }
+function sanitizeCopy(text) {
+  return String(text || "")
+    .replace(/\s*\(\s*(?:CẤM|cấm|không dùng|lưu ý)[^)]*\)/gi, "")
+    .replace(/Cầu Đất/gi, "Đắk Lắk")
+    .replace(/Coffee Kem Muối|cà phê kem muối/gi, "Bạc Xỉu")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
 function checkGuardrails(text) {
   const issues = [];
   const lower = String(text || "").toLowerCase();
   for (const bad of CHAM_BRAND.forbiddenTerms) if (lower.includes(bad.toLowerCase())) issues.push(`Từ cấm: "${bad}"`);
-  for (const t of ["không chỉ là", "mà còn là", "đừng bỏ lỡ", "hãy đến và trải nghiệm"]) if (lower.includes(t)) issues.push(`Văn AI: "${t}"`);
+  for (const t of ["không chỉ là", "mà còn là", "đừng bỏ lỡ", "hãy đến và trải nghiệm", "bùng nổ vị giác", "siêu phẩm"]) if (lower.includes(t)) issues.push(`Văn AI: "${t}"`);
   return issues;
 }
 function parseFinal(raw, topic) {
   try {
     const o = JSON.parse(stripJson(raw));
+    const cleanCap = sanitizeCopy(o.caption || raw);
     return {
-      title: String(o.title || topic).trim(),
-      caption: String(o.caption || raw).trim(),
-      igCaption: String(o.igCaption || o.caption || raw).trim(),
-      threadsCaption: String(o.threadsCaption || o.title || raw).trim().slice(0, 480),
-      tiktokCaption: String(o.tiktokCaption || o.title || raw).trim(),
+      title: sanitizeCopy(o.title || topic),
+      caption: cleanCap,
+      igCaption: sanitizeCopy(o.igCaption || cleanCap),
+      threadsCaption: sanitizeCopy(o.threadsCaption || o.title || cleanCap).slice(0, 480),
+      tiktokCaption: sanitizeCopy(o.tiktokCaption || o.title || cleanCap),
       hashtags: Array.isArray(o.hashtags) ? o.hashtags.map(String) : ["#ChamCoffeeAndTea", "#SongLaCham", "#Quan5"],
-      cta: String(o.cta || "Ghé Chạm tại 31 Nguyễn Văn Cừ, Q.5 · Zalo 0777 447 110.").trim(),
-      imagePrompt: String(o.imagePrompt || "Minimalist 4:5 beverage photography for Cham Coffee & Tea, clear cup with FLAT LID (no dome lid), Ocean Blue #0B4F8A & Matcha Mist #DCE6C9.").trim(),
-      angle: String(o.angle || "Tổng hợp từ Hội đồng AI").trim(),
+      cta: sanitizeCopy(o.cta || "Ghé Chạm tại 31 Nguyễn Văn Cừ, Q.5 · Zalo 0777 447 110."),
+      imagePrompt: String(o.imagePrompt || "Minimalist 4:5 editorial beverage photography for Cham Coffee & Tea, clear cup with FLAT LID (no dome lid), Ocean Blue #0B4F8A & Matcha Mist #DCE6C9.").trim(),
+      angle: sanitizeCopy(o.contentAngle || o.angle || "Tổng hợp từ Hội đồng AI"),
     };
   } catch (_) {
+    const cleanCap = sanitizeCopy(raw);
     return {
-      title: topic, caption: String(raw || "").trim(), igCaption: String(raw || "").trim(),
-      threadsCaption: String(topic).slice(0, 480), tiktokCaption: String(topic),
+      title: topic, caption: cleanCap, igCaption: cleanCap,
+      threadsCaption: sanitizeCopy(topic).slice(0, 480), tiktokCaption: sanitizeCopy(topic),
       hashtags: ["#ChamCoffeeAndTea", "#SongLaCham", "#Quan5"],
       cta: "Ghé Chạm 31 Nguyễn Văn Cừ, Q.5 · Zalo 0777 447 110.",
-      imagePrompt: "Minimalist 4:5 beverage photography for Cham Coffee & Tea, clear cup with FLAT LID (no dome lid), Ocean Blue #0B4F8A & Matcha Mist #DCE6C9.",
+      imagePrompt: "Minimalist 4:5 editorial beverage photography for Cham Coffee & Tea, clear cup with FLAT LID (no dome lid), Ocean Blue #0B4F8A & Matcha Mist #DCE6C9.",
       angle: "Biên tập trực tiếp",
     };
   }
@@ -335,25 +394,30 @@ function parseFinal(raw, topic) {
 async function runAICouncil(env, { state, menu, date, topic, pillar, editInstruction = "", previousCaption = "" }) {
   const menuTxt = menu.map((m) => `- ${m.name} (${m.group}): S ${Math.round(m.sellPrice / 1000)}K · M ${Math.round(m.sellPriceM / 1000)}K · L ${Math.round(m.sellPriceL / 1000)}K`).join("\n");
   const recent = (state.posts || []).slice(0, 30).map((p) => `- ${p.date}: ${p.topic}`).join("\n") || "(Chưa có bài cũ)";
-  const brandBlock = `THÔNG TIN CHÍNH THỨC QUÁN (CHÍNH XÁC 100%):
-- ${CHAM_BRAND.name} · ${CHAM_BRAND.address} · Hotline/Zalo: ${CHAM_BRAND.hotline} · ${CHAM_BRAND.website} · ${CHAM_BRAND.hours}
-- Tagline: "${CHAM_BRAND.tagline}" / "${CHAM_BRAND.taglineExt}"
-- Cà phê: ${CHAM_BRAND.coffeeKey} (CẤM từ "Cầu Đất")
-- Matcha (BẮT BUỘC): ${CHAM_BRAND.matchaKey}
-- Menu 16 món (S 360ml / M 500ml / L 700ml; Topping +5K, Phô mai tươi +7K):
+  const brandBlock = `HỒ SƠ THƯƠNG HIỆU CHÍNH THỨC — ${CHAM_BRAND.name.toUpperCase()} (BRAND GUIDELINES):
+- Tên & Địa chỉ: ${CHAM_BRAND.name} · ${CHAM_BRAND.address} · Hotline/Zalo: ${CHAM_BRAND.hotline} · ${CHAM_BRAND.website} · Mở cửa: ${CHAM_BRAND.hours}
+- Định vị thẩm mỹ: ${CHAM_BRAND.positioning}
+- Hệ màu thương hiệu (dùng cho mô tả ảnh): ${CHAM_BRAND.palette}
+- Tagline chính: "${CHAM_BRAND.tagline}" | Mở rộng: "${CHAM_BRAND.taglineExt1}" / "${CHAM_BRAND.taglineExt2}"
+- Câu chuyện thương hiệu: ${CHAM_BRAND.story}
+- Nguồn Cà phê duy nhất: ${CHAM_BRAND.coffeeKey}
+- Key Matcha bắt buộc: ${CHAM_BRAND.matchaKey}
+- Khách hàng mục tiêu: ${CHAM_BRAND.audience}
+- Menu 16 món hiện tại (Size S 360ml / M 500ml / L 700ml; Topping +5K, Phô mai tươi +7K):
 ${menuTxt}
 
-GUIDELINE:
+GUIDELINE GIỌNG VĂN & PHONG CÁCH XU HƯỚNG 2026:
 ${state.settings.guideline}
 
-BÀI MẪU:
+BÀI MẪU CHUẨN GIỌNG CHẠM (HỌC NHỊP VĂN & CÁCH XUỐNG DÒNG):
 ${(state.settings.samplePosts || []).join("\n---\n")}
 
-30 BÀI GẦN NHẤT (TRÁNH TRÙNG):
+30 BÀI GẦN NHẤT (TRÁNH TRÙNG Ý):
 ${recent}`;
 
   if (editInstruction && previousCaption) {
-    const sys = `Bạn là Tổng Biên Tập ${CHAM_BRAND.name}. Sửa bài theo yêu cầu, trả về JSON thuần: {"title":"...","caption":"...","igCaption":"...","threadsCaption":"...","tiktokCaption":"...","hashtags":[...],"cta":"...","imagePrompt":"...","angle":"Chỉnh sửa theo yêu cầu"}`;
+    const sys = `Bạn là Tổng Biên Tập sáng tạo của ${CHAM_BRAND.name}. Sửa bài viết theo đúng yêu cầu của chủ quán, giữ nguyên độ cuốn, nhịp xuống dòng thoáng mắt hợp xu hướng 2026 và tuyệt đối không viết ghi chú nội bộ hay ngoặc đơn quy tắc vào nội dung bài.
+Trả về ĐÚNG 1 JSON thuần: {"title":"...","caption":"...","igCaption":"...","threadsCaption":"...","tiktokCaption":"...","hashtags":["#ChamCoffeeAndTea","#SongLaCham","#Quan5"],"cta":"...","imagePrompt":"...","contentAngle":"Chỉnh sửa theo yêu cầu"}`;
     const out = await callWithFallback(env, state, ["gemini", "groq", "nvidia", "openrouter", "cloudflare"], sys, `${brandBlock}\n\nBÀI CŨ:\n${previousCaption}\n\nYÊU CẦU SỬA:\n${editInstruction}`, true);
     const fin = parseFinal(out.text, topic);
     fin.editorProvider = out.label;
@@ -362,16 +426,32 @@ ${recent}`;
   }
 
   const specs = [
-    { role: "Writer 1 · Cảm xúc & Brand", preferred: ["gemini", "nvidia", "groq", "openrouter", "cloudflare"], angle: "Góc độ CẢM XÚC ĐỜI SỐNG & STORYTELLING nhẹ nhàng, đúng nhịp 'Sống là Chạm'." },
-    { role: "Writer 2 · Hook & CTA Sắc", preferred: ["groq", "gemini", "nvidia", "openrouter", "cloudflare"], angle: "Góc độ HOOK 2 DÒNG ĐẦU DỪNG LƯỚT Facebook, đoạn ngắn gọn, CTA tự nhiên." },
-    { role: "Writer 3 · Nguyên Liệu & Gu", preferred: ["nvidia", "openrouter", "cloudflare", "groq", "gemini"], angle: "Góc độ CHUYÊN SÂU NGUYÊN LIỆU (cà phê Đắk Lắk, 100% Matcha Uji không pha trộn), giọng barista chia sẻ thật." },
+    {
+      role: "Writer 1 · Xu hướng & POV Đời Thật",
+      preferred: ["gemini", "nvidia", "groq", "openrouter", "cloudflare"],
+      angle: "Viết theo phong cách XU HƯỚNG 2026 kiểu Threads/Facebook Gen Z có gu: mở bài bằng 1 tình huống POV đời thật cực trúng tim đen ở Quận 5 (chạy deadline, nắng trưa, thèm vị thật), nhịp câu gãy gọn, xuống dòng thoáng mắt, tự nhiên và cuốn hút.",
+    },
+    {
+      role: "Writer 2 · Hook Sắc & Kéo Tương Tác",
+      preferred: ["groq", "gemini", "nvidia", "openrouter", "cloudflare"],
+      angle: "Viết kiểu EDITORIAL HIỆN ĐẠI: 2 dòng đầu tạo tò mò dừng lướt ngay lập tức, kể đúng nỗi lòng người đi làm/sinh viên, lồng nhẹ giá 1–2 món chủ đạo (không liệt kê bảng giá) và chốt bằng CTA hỏi gu hoặc rủ ghé quán/Zalo tự nhiên.",
+    },
+    {
+      role: "Writer 3 · Thủ Công & Gu Nguyên Bản",
+      preferred: ["nvidia", "openrouter", "cloudflare", "groq", "gemini"],
+      angle: "Viết theo góc nhìn BARISTA CÓ GU (Paris/Seoul boutique vibe): tập trung cảm giác vị giác chân thật của cà phê thủ công Đắk Lắk và 100% Matcha Uji đánh tay chổi Chasen, tinh giản, sang trọng nhưng gần gũi.",
+    },
   ];
 
   const writers = await Promise.all(specs.map(async (w) => {
-    const sys = `Copywriter cho ${CHAM_BRAND.name}. ${w.angle} Cấm văn sáo rỗng AI. Chỉ trả về bài viết tiếng Việt (120–190 chữ).`;
+    const sys = `Bạn là Senior Social Copywriter cho ${CHAM_BRAND.name}. ${w.angle}
+QUY TẮC NGẦM (KHÔNG BAO GIỜ viết lời nhắc quy tắc hay ngoặc đơn ghi chú vào bài):
+- Độ dài 150–220 chữ, chia 4–5 đoạn ngắn có dòng trống giữa các đoạn.
+- Nguồn cà phê duy nhất của quán là Đắk Lắk (Tây Nguyên). Chỉ nhắc các món có trong menu 16 món.
+- Tránh hoàn toàn văn mẫu AI sáo rỗng. Chỉ trả về đúng nội dung bài viết tiếng Việt hoàn chỉnh.`;
     try {
       const out = await callWithFallback(env, state, w.preferred, sys, `${brandBlock}\n\nNGÀY: ${date}\nNHÓM: ${pillar}\nCHỦ ĐỀ: ${topic}`);
-      return { role: w.role, provider: out.label, draft: out.text, ok: true };
+      return { role: w.role, provider: out.label, draft: sanitizeCopy(out.text), ok: true };
     } catch (e) { return { role: w.role, provider: "Lỗi", draft: "", ok: false, error: e.message }; }
   }));
 
@@ -379,10 +459,16 @@ ${recent}`;
   if (!valid.length) throw new Error(writers.map((w) => `${w.role}: ${w.error}`).join(" | "));
 
   const draftsBlock = valid.map((w, i) => `=== BẢN ${i + 1} (${w.role} — ${w.provider}) ===\n${w.draft}`).join("\n\n");
-  const edSys = `Bạn là AI ĐẦU NÃO (Tổng Biên Tập) của ${CHAM_BRAND.name}.
-Đọc 3 bản nháp → chọn điểm hay nhất ghép thành 1 BẢN FINAL xuất sắc (xóa sạch văn AI sáo rỗng, đúng 100% bảng giá D1, CẤM "Cầu Đất" & "Coffee Kem Muối", nhấn 100% Matcha Uji nếu nói Matcha) + viết biến thể ngắn cho Instagram, Threads, TikTok Ảnh + Prompt ảnh tiếng Anh 4:5 (Ocean Blue #0B4F8A, Matcha Mist #DCE6C9, ly nắp bằng FLAT LID - NO dome lid).
-Trả về DUY NHẤT 1 JSON hợp lệ:
-{"title":"...","caption":"...","igCaption":"...","threadsCaption":"...","tiktokCaption":"...","hashtags":["#ChamCoffeeAndTea","#SongLaCham","#Quan5"],"cta":"...","imagePrompt":"...","angle":"..."}`;
+  const edSys = `Bạn là AI ĐẦU NÃO (Creative Director & Tổng Biên Tập) của ${CHAM_BRAND.name}.
+NHIỆM VỤ BẮT BUỘC:
+1. Đọc kỹ 3 bản nháp bên dưới → CHẮT LỌC những câu hook đắt nhất, chi tiết đời sống có hồn nhất và câu chuyện nguyên liệu hay nhất từ cả 3 bản để biên tập thành **1 BÀI FINAL XUẤT SẮC, HỢP XU HƯỚNG 2026**.
+2. TUYỆT ĐỐI KHÔNG tóm tắt cộc lốc thành 2–3 dòng! Bài \`caption\` Facebook PHẢI dài **150–230 chữ**, chia **4–6 đoạn ngắn cách nhau bằng \`\\n\\n\`** cho thoáng mắt trên điện thoại, đọc tự nhiên như người thật có gu viết.
+3. TUYỆT ĐỐI KHÔNG chép bất kỳ ghi chú nội bộ hay cụm kiểu "(CẤM ...)" vào bài. Chỉ viết thông tin chính xác từ Brand Guidelines & Menu 16 món (Cà phê Đắk Lắk, 100% Matcha Uji nguyên chất không pha trộn). Không nhồi cả bảng giá, chỉ nhắc tự nhiên 1–2 món đúng chủ đề.
+4. \`imagePrompt\` (tiếng Anh, tỷ lệ 4:5): PHẢI mô tả ĐÚNG MÓN CHÍNH của bài viết (bài về cà phê thì chụp ly cà phê, bài về matcha thì chụp ly matcha!), ly nhựa trong **NẮP BẰNG (flat lid, strictly NO dome lid)**, thẩm mỹ tối giản Paris/Seoul boutique, điểm nhấn màu Chạm Ocean Blue (#0B4F8A) & Matcha Mist (#DCE6C9).
+5. \`contentAngle\`: Tóm tắt góc tiếp cận nội dung bằng tiếng Việt (VD: "POV sáng vội Q.5 + cà phê Đắk Lắk 15K") — KHÔNG ghi góc máy ảnh vào đây!
+
+Trả về DUY NHẤT 1 JSON hợp lệ (không thêm chữ ngoài JSON):
+{"title":"Tiêu đề ngắn gọn","caption":"Bài Facebook 150-230 chữ chia 4-6 đoạn bằng \\n\\n","igCaption":"Phiên bản Instagram gọn, aesthetic, có xuống dòng","threadsCaption":"Phiên bản Threads dưới 400 ký tự, bắt trend, như câu nói thật","tiktokCaption":"Caption TikTok ngắn có hook hỏi ý kiến","hashtags":["#ChamCoffeeAndTea","#SongLaCham","#Quan5"],"cta":"Lời kêu gọi ghé quán / Zalo","imagePrompt":"English 4:5 editorial photo prompt matching the EXACT drink in caption, clear cup with flat lid (no dome lid)...","contentAngle":"Góc nội dung bằng tiếng Việt"}`;
 
   const edOut = await callWithFallback(env, state, ["gemini", "groq", "nvidia", "openrouter", "cloudflare"], edSys, `${brandBlock}\n\nNGÀY: ${date}\nCHỦ ĐỀ: ${topic}\n\n${draftsBlock}`, true);
   const fin = parseFinal(edOut.text, topic);
@@ -486,9 +572,25 @@ function authorizedChatIds(env) {
 async function tgCall(env, method, payload) {
   if (!env.TELEGRAM_BOT_TOKEN) return null;
   const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    method: "POST",
+    signal: AbortSignal.timeout(10000),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
   });
-  return r.json().catch(() => null);
+  const j = await r.json().catch(() => null);
+  // Fallback to plain text if Telegram rejects HTML entities
+  if (j && !j.ok && payload?.parse_mode === "HTML" && method === "sendMessage") {
+    const plain = { ...payload, text: String(payload.text || "").replace(/<[^>]+>/g, "") };
+    delete plain.parse_mode;
+    const r2 = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, {
+      method: "POST",
+      signal: AbortSignal.timeout(10000),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(plain),
+    });
+    return r2.json().catch(() => null);
+  }
+  return j;
 }
 async function sendAdmins(env, text, extra = {}) {
   for (const id of authorizedChatIds(env)) await tgCall(env, "sendMessage", { chat_id: id, text, parse_mode: "HTML", ...extra });
@@ -511,16 +613,15 @@ async function researchTopicsWithAI(env, state, { count = 7, focus = "" } = {}) 
   const recent = (state.posts || []).slice(0, 30).map((p) => p.topic);
   const avoidList = [...new Set([...existing, ...recent])].slice(0, 45).map((s) => `- ${s}`).join("\n") || "(Chưa có)";
 
-  const sys = `Bạn là Giám Đốc Nội Dung & Nghiên Cứu Thị Trường F&B cho ${CHAM_BRAND.name} (${CHAM_BRAND.address}, gần ĐH Sư Phạm, KHTN, ĐH Sài Gòn, dân văn phòng Quận 5/Quận 1).
-Nhiệm vụ: Tự research bối cảnh thực tế (thời điểm ${today}, thời tiết/nhịp sống Sài Gòn Quận 5, hành vi sinh viên & dân văn phòng, tâm lý mua mang đi/đặt Zalo) để đề xuất đúng ${count} CHỦ ĐỀ BÀI VIẾT MỚI hoàn toàn, sắc nét, dễ chuyển đổi ra đơn.
-QUY TẮC BẮT BUỘC:
-- Cà phê CHỈ ghi Đắk Lắk (TUYỆT ĐỐI CẤM từ "Cầu Đất").
-- Đã bỏ Coffee Kem Muối (TUYỆT ĐỐI CẤM nhắc).
+  const sys = `Bạn là Giám Đốc Nội Dung & Nghiên Cứu Xu Hướng F&B 2026 cho ${CHAM_BRAND.name} (${CHAM_BRAND.address}, gần ĐH Sư Phạm, KHTN, ĐH Sài Gòn, dân văn phòng Quận 5/Quận 1; định vị ${CHAM_BRAND.positioning}).
+Nhiệm vụ: Tự research xu hướng mạng xã hội hiện tại (POV, storytelling đời thật, gu sống chậm, nhịp sống Sài Gòn Quận 5 ngày ${today}) để đề xuất đúng ${count} CHỦ ĐỀ BÀI VIẾT MỚI hoàn toàn, hợp thời, sắc nét, dễ kéo tương tác và chuyển đổi ra đơn.
+QUY TẮC:
+- Chỉ dùng nguồn cà phê Đắk Lắk (Tây Nguyên) và các món nằm trong menu 16 món hiện tại.
 - Khi nhắc Matcha phải bám key: "${CHAM_BRAND.matchaKey}".
 - Rải đều 4 trụ cột: "Bán hàng & Món nổi bật", "Kiến thức Đắk Lắk & 100% Matcha Uji", "Tương tác & Đời sống Quận 5", "Ưu đãi & Dịp lễ / Thời tiết".
 - KHÔNG lặp lại bất kỳ ý tưởng nào trong danh sách đã có.
 Trả về ĐÚNG JSON thuần (không markdown thừa):
-{"topics":[{"topic":"Tiêu đề chủ đề cụ thể, hấp dẫn","pillar":"Tên 1 trong 4 trụ cột","hook":"Góc mở bài 1 câu đánh trúng insight","targetDrink":"Tên món chính từ menu"}]}`;
+{"topics":[{"topic":"Tiêu đề chủ đề cụ thể, hợp xu hướng 2026","pillar":"Tên 1 trong 4 trụ cột","hook":"Góc mở bài POV/insight 1 câu đánh trúng tim đen","targetDrink":"Tên món chính từ menu"}]}`;
 
   const usr = `NGÀY HIỆN TẠI: ${today}
 ${focus ? `TRỌNG TÂM NGƯỜI DÙNG YÊU CẦU: ${focus}\n` : ""}MENU LIVE 16 MÓN CỦA CHẠM:
@@ -596,11 +697,52 @@ async function processTelegramUpdate(env, update) {
   const allowed = authorizedChatIds(env);
   if (allowed.length && !allowed.includes(userId)) return;
 
+  try {
+    await handleTelegramInner(env, update, msg, cb, chatId);
+  } catch (err) {
+    if (chatId) {
+      await tgCall(env, "sendMessage", {
+        chat_id: chatId,
+        text: `❌ Bot gặp lỗi khi xử lý: ${String(err?.message || err).slice(0, 300)}\n👉 Bạn thử bấm lại hoặc mở https://bot.cham.info.vn để xem chi tiết.`,
+      });
+    }
+  }
+}
+
+async function handleTelegramInner(env, update, msg, cb, chatId) {
   const state = await loadState(env);
 
   if (cb) {
     const [act, pid] = String(cb.data || "").split(":");
     await tgCall(env, "answerCallbackQuery", { callback_query_id: cb.id });
+    if (act === "quick") {
+      if (pid === "tao_bai") {
+        const d = vnTodayISO(env, 0);
+        await tgCall(env, "sendMessage", { chat_id: chatId, text: `🧠 Hội đồng 3 AI đang viết bài xu hướng mới cho ngày ${d}...` });
+        const post = await createPost(env, state, { date: d });
+        post.telegramMsgId = await sendDraftTg(env, chatId, post);
+        await saveState(env, state);
+      } else if (pid === "research") {
+        await tgCall(env, "sendMessage", { chat_id: chatId, text: "🔍 AI đang tự research xu hướng Q.5 & sinh 7 chủ đề mới..." });
+        const { added, provider } = await researchTopicsWithAI(env, state, { count: 7 });
+        await saveState(env, state);
+        const lines = added.map((t, i) => `${i + 1}. <b>${escHtml(t.topic)}</b>\n   <i>${escHtml(t.pillar)}</i>`).join("\n");
+        await tgCall(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", text: added.length ? `✅ <b>AI đã thêm ${added.length} chủ đề mới</b> (${escHtml(provider)}):\n\n${lines}` : "⚠️ Chưa tạo được chủ đề mới." });
+      } else if (pid === "lich") {
+        const list = state.posts.filter((p) => p.date >= vnTodayISO(env, 0) && p.status !== "skipped").sort((a, b) => a.date.localeCompare(b.date)).slice(0, 10);
+        const ic = { draft: "🟡 Chờ duyệt", waiting_image: "🖼️ Chờ ảnh", scheduled: "🟢 Sẵn sàng", published: "✅ Đã đăng", missed: "🔴 Lỡ giờ" };
+        const body = list.length ? list.map((p) => `• <b>${p.date} (${p.publishTime})</b> — ${ic[p.status] || p.status}\n  <i>${escHtml(p.topic)}</i>`).join("\n") : "Chưa có bài. Gõ /len_tuan để tạo!";
+        await tgCall(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", text: `📅 <b>HÀNG CHỜ CHẠM</b>\n\n${body}` });
+      } else if (pid === "idea" && state.pendingIdea?.[chatId]) {
+        const idea = state.pendingIdea[chatId];
+        delete state.pendingIdea[chatId];
+        await tgCall(env, "sendMessage", { chat_id: chatId, text: "⚡ Hội đồng 3 AI đang viết bài theo ý tưởng của bạn (~10 giây)..." });
+        const post = await createPost(env, state, { date: vnTodayISO(env, 0), topic: idea, pillar: "Tin nóng" });
+        post.telegramMsgId = await sendDraftTg(env, chatId, post);
+        await saveState(env, state);
+      }
+      return;
+    }
     const post = state.posts.find((p) => p.id === pid);
     if (!post) { await tgCall(env, "sendMessage", { chat_id: chatId, text: "Không tìm thấy bài viết." }); return; }
     if (act === "approve") {
@@ -724,6 +866,28 @@ async function processTelegramUpdate(env, update) {
     const ic = { draft: "🟡 Chờ duyệt", waiting_image: "🖼️ Chờ ảnh", scheduled: "🟢 Sẵn sàng", published: "✅ Đã đăng", missed: "🔴 Lỡ giờ" };
     const body = list.length ? list.map((p) => `• <b>${p.date} (${p.publishTime})</b> — ${ic[p.status] || p.status}\n  <i>${escHtml(p.topic)}</i>`).join("\n") : "Chưa có bài. Gõ /len_tuan để tạo!";
     await tgCall(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", text: `📅 <b>HÀNG CHỜ CHẠM</b>\n\n${body}` });
+  } else {
+    // Always respond to normal messages instead of staying silent!
+    const buttons = [
+      [{ text: "⚡ Viết bài hôm nay", callback_data: "quick:tao_bai" }, { text: "🔍 AI Research 7 chủ đề", callback_data: "quick:research" }],
+      [{ text: "📅 Xem hàng chờ tuần", callback_data: "quick:lich" }],
+    ];
+    let intro = "👋 Chạm Bot đang trực tuyến và sẵn sàng!";
+    if (text.length >= 10 && !text.startsWith("/")) {
+      if (!state.pendingIdea) state.pendingIdea = {};
+      state.pendingIdea[chatId] = text;
+      await saveState(env, state);
+      buttons.unshift([{ text: "✨ Dùng tin nhắn này viết bài ngay", callback_data: "quick:idea" }]);
+      intro = `💡 Đã nhận ý tưởng: <i>"${escHtml(text.slice(0, 120))}"</i>\nBấm nút bên dưới để Hội đồng 3 AI viết bài ngay, hoặc chọn nhanh:`;
+    } else {
+      intro = `👋 <b>Chạm Bot đang online!</b> Chọn nhanh bên dưới hoặc gõ lệnh:\n• <code>/tao_bai</code> · <code>/len_tuan</code> · <code>/research_chu_de</code> · <code>/bai_nong &lt;ý tưởng&gt;</code> · <code>/lich</code>`;
+    }
+    await tgCall(env, "sendMessage", {
+      chat_id: chatId,
+      parse_mode: "HTML",
+      text: intro,
+      reply_markup: { inline_keyboard: buttons },
+    });
   }
 }
 
@@ -821,6 +985,23 @@ export default {
           state.settings = { ...state.settings, ...body };
           await saveState(env, state);
           return jsonResp({ ok: true });
+        }
+        if (m === "POST" && p === "/api/providers/test") {
+          const state = await loadState(env);
+          const avail = getProviderAvailability(env, state.settings).filter((x) => x.configured);
+          const results = await Promise.all(avail.map(async (prov) => {
+            const t0 = Date.now();
+            try {
+              const txt = await invokeProvider(env, prov.id, "Trả lời ngắn gọn 1 câu tiếng Việt.", "Chào Chạm Coffee & Tea!");
+              recordApiCall(env, state, prov.id, true);
+              return { id: prov.id, label: prov.label, ok: true, ms: Date.now() - t0, sample: txt.slice(0, 80) };
+            } catch (e) {
+              recordApiCall(env, state, prov.id, false, e.message);
+              return { id: prov.id, label: prov.label, ok: false, ms: Date.now() - t0, error: String(e.message).slice(0, 220) };
+            }
+          }));
+          await saveState(env, state);
+          return jsonResp({ ok: true, colo: request.cf?.colo || "unknown", results });
         }
         if (m === "POST" && p === "/api/topics/research") {
           const body = await request.json().catch(() => ({}));

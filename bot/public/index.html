@@ -209,8 +209,13 @@
     <!-- TAB 2: AI COUNCIL & BRAND SETTINGS -->
     <main class="main hidden" id="tab-settings">
       <section class="card">
-        <h2 style="font-size:15px;font-weight:800;color:var(--ocean);">Trạng thái 5 Nhà Cung Cấp AI Free (Multi-Provider Fallback)</h2>
-        <p style="font-size:12px;color:var(--muted);">Hãng nào chạm giới hạn hoặc lỗi mạng, hệ thống tự động chuyển sang hãng kế tiếp — không cần tạo nhiều tài khoản cùng 1 hãng.</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 style="font-size:15px;font-weight:800;color:var(--ocean);">Trạng thái 5 Nhà Cung Cấp AI Free (Multi-Provider Fallback)</h2>
+            <p style="font-size:12px;color:var(--muted);">Hãng nào chạm giới hạn hoặc lỗi mạng, hệ thống tự động chuyển sang hãng kế tiếp — không cần tạo nhiều tài khoản cùng 1 hãng.</p>
+          </div>
+          <button class="btn btn-matcha btn-sm" id="testProvBtn" onclick="testProviders()">🧪 Kiểm tra live 5 AI ngay</button>
+        </div>
         <div class="prov-grid" id="provGrid"></div>
       </section>
 
@@ -536,7 +541,7 @@
 
       const stats = dashData.apiStatsToday || {};
       document.getElementById("provGrid").innerHTML = (dashData.providers || []).map(p => {
-        const s = stats[p.id] || { ok: 0, err: 0 };
+        const s = stats[p.id] || { ok: 0, err: 0, lastError: "" };
         return `
           <div class="prov-card">
             <div>
@@ -544,12 +549,27 @@
               <div class="mono" style="font-size:11.5px;color:var(--muted);">
                 ${p.configured ? "● Đã gắn API Key" : "○ Chưa gắn API Key"} · Hôm nay: ${s.ok} OK / ${s.err} lỗi
               </div>
+              ${s.lastError ? `<div style="font-size:11px;color:var(--danger);margin-top:3px;word-break:break-word;">⚠️ ${esc(s.lastError)}</div>` : ""}
             </div>
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;">
               <input type="checkbox" data-prov="${p.id}" ${p.enabled ? "checked" : ""} /> Bật
             </label>
           </div>`;
       }).join("");
+    }
+
+    async function testProviders() {
+      const btn = document.getElementById("testProvBtn");
+      btn.disabled = true; btn.textContent = "Đang kiểm tra 5 AI...";
+      try {
+        const res = await fetch("/api/providers/test", { method: "POST" });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(d.error || "Lỗi kiểm tra");
+        const okCount = (d.results || []).filter(r => r.ok).length;
+        toast(`✅ ${okCount}/${(d.results || []).length} hãng AI hoạt động tốt (Edge: ${d.colo || "?"})`);
+        loadDashboard();
+      } catch (e) { toast(e.message); }
+      finally { btn.disabled = false; btn.textContent = "🧪 Kiểm tra live 5 AI ngay"; }
     }
 
     async function saveSettings() {

@@ -3,6 +3,9 @@
   "name": "cham-fanpage-bot",
   "main": "src/worker.js",
   "compatibility_date": "2025-12-01",
+  "placement": {
+    "region": "aws:ap-southeast-1"
+  },
   "observability": {
     "enabled": true
   },
@@ -32,9 +35,9 @@
   "vars": {
     "APP_BASE_URL": "https://bot.cham.info.vn",
     "TIMEZONE_OFFSET_HOURS": "7",
-    "GEMINI_MODEL": "gemini-4-hydrogen,gemini-3-flash-preview,gemini-3.5-flash-lite",
+    "GEMINI_MODEL": "gemini-3-flash-preview,gemini-3.5-flash-lite,gemini-4-hydrogen",
     "GROQ_MODEL": "openai/gpt-oss-120b,qwen/qwen3.8-27b",
-    "NVIDIA_MODEL": "meta/llama-3.3-70b-instruct,qwen/qwen2.5-72b-instruct",
+    "NVIDIA_MODEL": "qwen/qwen4-35b-a3b,nvidia/nemotron-3.5-super-vl-120b-a12b",
     "OPENROUTER_MODEL": "openrouter/free",
     "CF_AI_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   }
