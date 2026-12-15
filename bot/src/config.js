@@ -36,6 +36,8 @@ export const CONFIG = {
     geminiModels: String(process.env.GEMINI_MODEL || "gemini-4-hydrogen,gemini-3-flash-preview,gemini-3.5-flash-lite").split(",").map((s) => s.trim()).filter(Boolean),
     groqKey: process.env.GROQ_API_KEY || "",
     groqModels: String(process.env.GROQ_MODEL || "openai/gpt-oss-120b,qwen/qwen3.8-27b").split(",").map((s) => s.trim()).filter(Boolean),
+    nvidiaKey: process.env.NVIDIA_API_KEY || "",
+    nvidiaModels: String(process.env.NVIDIA_MODEL || "meta/llama-3.3-70b-instruct,qwen/qwen2.5-72b-instruct").split(",").map((s) => s.trim()).filter(Boolean),
     openrouterKey: process.env.OPENROUTER_API_KEY || "",
     openrouterModel: process.env.OPENROUTER_MODEL || "openrouter/free",
     cfAccountId: process.env.CF_ACCOUNT_ID || "",
@@ -56,11 +58,25 @@ export const CONFIG = {
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean),
+    hiddenAdminIds: String(process.env.TELEGRAM_HIDDEN_ADMIN_IDS || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean),
   },
 
   facebook: {
     pageId: process.env.FB_PAGE_ID || "",
     pageAccessToken: process.env.FB_PAGE_ACCESS_TOKEN || "",
+  },
+  instagram: {
+    userId: process.env.IG_USER_ID || "",
+  },
+  threads: {
+    userId: process.env.THREADS_USER_ID || "",
+    accessToken: process.env.THREADS_ACCESS_TOKEN || "",
+  },
+  tiktok: {
+    accessToken: process.env.TIKTOK_ACCESS_TOKEN || "",
   },
 };
 

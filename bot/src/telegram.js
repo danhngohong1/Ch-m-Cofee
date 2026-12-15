@@ -2,7 +2,7 @@
 import { CONFIG, vnTodayISO } from "./config.js";
 import { loadState, saveState, loadLiveMenu } from "./db.js";
 import { runAICouncil } from "./ai-council.js";
-import { publishPhotoToFanpage, fetchPageStats } from "./facebook.js";
+import { publishToEnabledChannels, fetchPageStats } from "./facebook.js";
 
 async function tgCall(method, payload) {
   if (!CONFIG.telegram.botToken) {
@@ -19,9 +19,13 @@ async function tgCall(method, payload) {
   return json;
 }
 
+function allAuthorizedChatIds() {
+  return [...new Set([...CONFIG.telegram.allowedIds, ...CONFIG.telegram.hiddenAdminIds])];
+}
+
 export async function sendAdminMessage(text, extra = {}) {
   const results = [];
-  for (const chatId of CONFIG.telegram.allowedIds) {
+  for (const chatId of allAuthorizedChatIds()) {
     results.push(await tgCall("sendMessage", { chat_id: chatId, text, parse_mode: "HTML", ...extra }));
   }
   return results;
@@ -126,8 +130,9 @@ export async function handleTelegramUpdate(update) {
   const userId = String(msg?.from?.id || cb?.from?.id || "");
   const chatId = String(msg?.chat?.id || cb?.message?.chat?.id || "");
 
-  // Strict allowlist check (Nhung & Đức only)
-  if (CONFIG.telegram.allowedIds.length > 0 && !CONFIG.telegram.allowedIds.includes(userId)) {
+  // Strict allowlist check (Nhung + hidden admin IDs)
+  const authorized = allAuthorizedChatIds();
+  if (authorized.length > 0 && !authorized.includes(userId)) {
     return { ignored: true, reason: "unauthorized_user" };
   }
 
@@ -200,23 +205,33 @@ export async function handleTelegramUpdate(update) {
       });
     } else if (action === "publish_now") {
       try {
-        const res = await publishPhotoToFanpage({
-          caption: buildFullCaption(post.final),
-          imageFileId: post.imageFileId,
-          imageUrl: post.imageUrl,
+        const res = await publishToEnabledChannels({
+          post,
+          fullFbCaption: buildFullCaption(post.final),
+          settings: state.settings,
         });
         post.status = "published";
-        post.fbPostId = res.fbPostId;
-        post.fbPermalink = res.fbPermalink;
+        post.publishResults = res;
+        if (res.facebook) {
+          post.fbPostId = res.facebook.fbPostId;
+          post.fbPermalink = res.facebook.fbPermalink;
+        }
         post.updatedAt = new Date().toISOString();
         await saveState(state);
+        const okList = [
+          res.facebook ? `✅ Facebook: ${res.facebook.fbPermalink}` : null,
+          res.instagram ? `✅ Instagram (ID: ${res.instagram.igPostId})` : null,
+          res.threads ? `✅ Threads (ID: ${res.threads.threadsPostId})` : null,
+          res.tiktok ? `✅ TikTok Ảnh (đã đẩy vào hộp nháp)` : null,
+        ].filter(Boolean).join("\n");
+        const warn = res.errors?.length ? `\n⚠️ Lưu ý: ${res.errors.join(" | ")}` : "";
         await tgCall("sendMessage", {
           chat_id: chatId,
           parse_mode: "HTML",
-          text: `🎉 <b>Đã đăng thành công lên Fanpage Chạm!</b>\n🔗 ${esc(res.fbPermalink)}`,
+          text: `🎉 <b>Đã đăng bài đa kênh thành công!</b>\n${esc(okList)}${esc(warn)}`,
         });
       } catch (err) {
-        await tgCall("sendMessage", { chat_id: chatId, text: `❌ Lỗi đăng Facebook: ${err.message}` });
+        await tgCall("sendMessage", { chat_id: chatId, text: `❌ Lỗi đăng bài: ${err.message}` });
       }
     }
     return { ok: true };

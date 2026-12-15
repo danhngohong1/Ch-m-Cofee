@@ -107,6 +107,25 @@ async function callGroq(systemPrompt, userPrompt) {
   throw lastErr || new Error("Groq failed");
 }
 
+async function callNvidia(systemPrompt, userPrompt) {
+  if (!CONFIG.ai.nvidiaKey) throw new Error("Missing NVIDIA_API_KEY");
+  let lastErr = null;
+  for (const model of CONFIG.ai.nvidiaModels) {
+    try {
+      return await callOpenAICompat(
+        "https://integrate.api.nvidia.com/v1/chat/completions",
+        CONFIG.ai.nvidiaKey,
+        model,
+        systemPrompt,
+        userPrompt
+      );
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("NVIDIA NIM failed");
+}
+
 async function callOpenRouter(systemPrompt, userPrompt) {
   return callOpenAICompat(
     "https://openrouter.ai/api/v1/chat/completions",
@@ -145,6 +164,7 @@ async function callCloudflareAI(systemPrompt, userPrompt) {
 const ADAPTERS = {
   gemini:     { label: "Google AI Studio (Gemini 4 / 3 Flash)", fn: callGemini },
   groq:       { label: "Groq (GPT-OSS-120B / Qwen3.8)",         fn: callGroq },
+  nvidia:     { label: "NVIDIA NIM Free (Llama 3.3 70B)",       fn: callNvidia },
   openrouter: { label: "OpenRouter Free (Auto-Router)",         fn: callOpenRouter },
   cloudflare: { label: "Cloudflare Workers AI",                 fn: callCloudflareAI },
 };
@@ -153,11 +173,12 @@ export function getProviderAvailability(settings) {
   const configured = {
     gemini: Boolean(CONFIG.ai.geminiKey),
     groq: Boolean(CONFIG.ai.groqKey),
+    nvidia: Boolean(CONFIG.ai.nvidiaKey),
     openrouter: Boolean(CONFIG.ai.openrouterKey),
     cloudflare: Boolean(CONFIG.ai.cfAccountId && CONFIG.ai.cfApiToken),
   };
-  const order = settings?.providerOrder || ["gemini", "groq", "openrouter", "cloudflare"];
-  const enabled = settings?.enabledProviders || { gemini: true, groq: true, openrouter: true, cloudflare: true };
+  const order = settings?.providerOrder || ["gemini", "groq", "nvidia", "openrouter", "cloudflare"];
+  const enabled = settings?.enabledProviders || { gemini: true, groq: true, nvidia: true, openrouter: true, cloudflare: true };
   return order.map((id) => ({
     id,
     label: ADAPTERS[id]?.label || id,
@@ -242,7 +263,7 @@ ${recentTopics}
     },
     {
       role: "Writer 3 · Chuyên Sâu Nguyên Liệu & Gu Thưởng Thức",
-      preferred: ["openrouter", "cloudflare", "groq", "gemini"],
+      preferred: ["nvidia", "openrouter", "cloudflare", "groq", "gemini"],
       anglePrompt: "Viết theo góc độ CHUYÊN SÂU CHẤT LƯỢNG NGUYÊN LIỆU (cà phê Đắk Lắk rang mộc, 100% Matcha Uji nguyên chất không pha trộn, trà trái cây tươi), giọng gần gũi như barista chia sẻ thật.",
     },
   ];
@@ -276,10 +297,13 @@ Nhiệm vụ của bạn:
 2. Chấm điểm ngầm theo 6 tiêu chí: Hook 2 dòng đầu dừng lướt · Giọng người thật (XÓA SẠCH 'không chỉ X mà còn Y', 'đừng bỏ lỡ', 'hãy đến và trải nghiệm') · Đúng 100% bảng giá sống từ D1 · Đúng key '100% Matcha Uji nguyên chất — Không pha trộn' & cà phê Đắk Lắk (CẤM 'Cầu Đất', CẤM 'Coffee Kem Muối') · CTA tự nhiên · Độ dài gọn 130–210 chữ.
 3. Tổng hợp và nâng cấp thành 1 BẢN FINAL DUY NHẤT xuất sắc nhất (lấy hook hay nhất + thân bài mượt nhất + kết tự nhiên nhất).
 4. Viết kèm 1 'imagePrompt' tiếng Anh chi tiết tỉ lệ 4:5 để người duyệt dán vào công cụ tạo ảnh (bắt buộc: 5 màu thương hiệu Chạm Ocean Blue #0B4F8A & Matcha Mist #DCE6C9, ly nhựa trong NẮP BẰNG flat lid — NO dome lid, logo CHẠM tối giản, ánh sáng studio tự nhiên).
-5. Trả về DUY NHẤT 1 JSON hợp lệ theo mẫu:
+5. Trả về DUY NHẤT 1 JSON hợp lệ theo mẫu (kèm bản biến thể ngắn gọn cho Instagram, Threads và TikTok Ảnh):
 {
   "title": "Tiêu đề ngắn gọn (5–10 từ)",
-  "caption": "Toàn bộ nội dung bài đăng Facebook đã hoàn chỉnh (chưa gồm hashtag)",
+  "caption": "Toàn bộ nội dung bài đăng Facebook Fanpage đã hoàn chỉnh (chưa gồm hashtag)",
+  "igCaption": "Bản Instagram gọn đẹp giàu cảm xúc (60–110 chữ) kèm 6 hashtag",
+  "threadsCaption": "Bản Threads siêu ngắn 2–4 dòng kiểu trò chuyện tự nhiên (tối đa 420 ký tự)",
+  "tiktokCaption": "Bản TikTok Ảnh ngắn gọn bắt mắt + 4 hashtag trend",
   "hashtags": ["#ChamCoffeeAndTea", "#SongLaCham", "#Quan5"],
   "cta": "1 dòng CTA ngắn",
   "imagePrompt": "Detailed 4:5 photo/design prompt in English...",
@@ -301,6 +325,9 @@ function safeParseFinal(rawText, fallbackTopic) {
     return {
       title: String(obj.title || fallbackTopic).trim(),
       caption: String(obj.caption || rawText).trim(),
+      igCaption: String(obj.igCaption || obj.caption || rawText).trim(),
+      threadsCaption: String(obj.threadsCaption || obj.title || rawText).trim().slice(0, 480),
+      tiktokCaption: String(obj.tiktokCaption || obj.title || rawText).trim(),
       hashtags: Array.isArray(obj.hashtags) ? obj.hashtags.map(String) : ["#ChamCoffeeAndTea", "#SongLaCham", "#Quan5"],
       cta: String(obj.cta || "Ghé Chạm tại 31 Nguyễn Văn Cừ, Q.5 hoặc nhắn Zalo 0777 447 110.").trim(),
       imagePrompt: String(obj.imagePrompt || "Minimalist 4:5 studio beverage photography for Cham Coffee & Tea, clear iced cup with FLAT LID (no dome lid), Ocean Blue #0B4F8A and Matcha Mist #DCE6C9 accents, soft natural daylight.").trim(),

@@ -14,7 +14,7 @@ import {
   sendAdminMessage,
   buildFullCaption,
 } from "./telegram.js";
-import { publishPhotoToFanpage, fetchPageStats, fetchPostMetrics } from "./facebook.js";
+import { publishToEnabledChannels, fetchPageStats, fetchPostMetrics } from "./facebook.js";
 
 const PUBLIC_INDEX = path.resolve(process.cwd(), "public", "index.html");
 
@@ -155,17 +155,26 @@ const server = http.createServer(async (req, res) => {
 
         if (p.status === "scheduled" && (p.imageFileId || p.imageUrl)) {
           try {
-            const out = await publishPhotoToFanpage({
-              caption: buildFullCaption(p.final),
-              imageFileId: p.imageFileId,
-              imageUrl: p.imageUrl,
+            const out = await publishToEnabledChannels({
+              post: p,
+              fullFbCaption: buildFullCaption(p.final),
+              settings: state.settings,
             });
             p.status = "published";
-            p.fbPostId = out.fbPostId;
-            p.fbPermalink = out.fbPermalink;
+            p.publishResults = out;
+            if (out.facebook) {
+              p.fbPostId = out.facebook.fbPostId;
+              p.fbPermalink = out.facebook.fbPermalink;
+            }
             p.updatedAt = new Date().toISOString();
             published.push(p.id);
-            await sendAdminMessage(`🎉 <b>Đã tự động đăng bài ngày ${p.date}!</b>\n🔗 ${out.fbPermalink}`);
+            const okChannels = [
+              out.facebook ? "Facebook" : null,
+              out.instagram ? "Instagram" : null,
+              out.threads ? "Threads" : null,
+              out.tiktok ? "TikTok Ảnh (nháp)" : null,
+            ].filter(Boolean).join(", ");
+            await sendAdminMessage(`🎉 <b>Đã tự động đăng bài ngày ${p.date} (${okChannels})!</b>${p.fbPermalink ? `\n🔗 ${p.fbPermalink}` : ""}`);
           } catch (err) {
             await sendAdminMessage(`❌ <b>Lỗi đăng bài ngày ${p.date}:</b> ${err.message}`);
           }
@@ -256,9 +265,34 @@ const server = http.createServer(async (req, res) => {
       if (method === "PUT" && pathname === "/api/settings") {
         const body = await readBody(req);
         const state = await loadState();
+        // Preserve existing secret tokens if UI leaves them blank
+        if (body.channels && state.settings.channels) {
+          const prev = state.settings.channels;
+          const next = body.channels;
+          body.channels = {
+            facebook: {
+              enabled: next.facebook?.enabled !== false,
+              pageId: next.facebook?.pageId ?? prev.facebook?.pageId ?? "",
+              pageAccessToken: next.facebook?.pageAccessToken ? next.facebook.pageAccessToken : (prev.facebook?.pageAccessToken || ""),
+            },
+            instagram: {
+              enabled: Boolean(next.instagram?.enabled),
+              userId: next.instagram?.userId ?? prev.instagram?.userId ?? "",
+            },
+            threads: {
+              enabled: Boolean(next.threads?.enabled),
+              userId: next.threads?.userId ?? prev.threads?.userId ?? "",
+              accessToken: next.threads?.accessToken ? next.threads.accessToken : (prev.threads?.accessToken || ""),
+            },
+            tiktok: {
+              enabled: Boolean(next.tiktok?.enabled),
+              accessToken: next.tiktok?.accessToken ? next.tiktok.accessToken : (prev.tiktok?.accessToken || ""),
+            },
+          };
+        }
         state.settings = { ...state.settings, ...body };
         await saveState(state);
-        return sendJson(res, 200, { ok: true, settings: state.settings });
+        return sendJson(res, 200, { ok: true });
       }
 
       if (method === "POST" && pathname === "/api/posts/generate") {
@@ -322,17 +356,20 @@ const server = http.createServer(async (req, res) => {
         const state = await loadState();
         const post = state.posts.find((p) => p.id === id);
         if (!post) return sendJson(res, 404, { error: "Không tìm thấy bài viết" });
-        const out = await publishPhotoToFanpage({
-          caption: buildFullCaption(post.final),
-          imageFileId: post.imageFileId,
-          imageUrl: post.imageUrl,
+        const out = await publishToEnabledChannels({
+          post,
+          fullFbCaption: buildFullCaption(post.final),
+          settings: state.settings,
         });
         post.status = "published";
-        post.fbPostId = out.fbPostId;
-        post.fbPermalink = out.fbPermalink;
+        post.publishResults = out;
+        if (out.facebook) {
+          post.fbPostId = out.facebook.fbPostId;
+          post.fbPermalink = out.facebook.fbPermalink;
+        }
         post.updatedAt = new Date().toISOString();
         await saveState(state);
-        return sendJson(res, 200, { ok: true, post });
+        return sendJson(res, 200, { ok: true, post, results: out });
       }
 
       if (method === "DELETE" && pathname.startsWith("/api/posts/")) {

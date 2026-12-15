@@ -9,8 +9,14 @@ const DEFAULT_SETTINGS = {
   draftTime: "07:30",
   reportTime: "08:00",
   defaultPublishTime: "11:00",
-  providerOrder: ["gemini", "groq", "openrouter", "cloudflare"],
-  enabledProviders: { gemini: true, groq: true, openrouter: true, cloudflare: true },
+  providerOrder: ["gemini", "groq", "nvidia", "openrouter", "cloudflare"],
+  enabledProviders: { gemini: true, groq: true, nvidia: true, openrouter: true, cloudflare: true },
+  channels: {
+    facebook:  { enabled: true,  pageId: "", pageAccessToken: "" },
+    instagram: { enabled: false, userId: "" },
+    threads:   { enabled: false, userId: "", accessToken: "" },
+    tiktok:    { enabled: false, accessToken: "" },
+  },
   guideline: [
     "Giọng văn tối giản, gần gũi, tinh tế như người bạn có gu rủ đi uống nước; xưng 'Chạm' – 'bạn'.",
     "Mở bài 2 dòng đầu phải đánh trúng bối cảnh thật (trưa nắng Quận 5, chiều buồn ngủ văn phòng, thèm matcha nguyên chất).",
