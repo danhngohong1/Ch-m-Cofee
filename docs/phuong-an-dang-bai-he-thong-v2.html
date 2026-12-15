@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chạm Coffee &amp; Tea — Phương Án Hệ Thống Tự Động Đăng Bài Fanpage (V2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'Cham Optima';
+      src: url('../assets/fonts/ChamOptima-Regular.woff') format('woff'),
+           url('../assets/fonts/ChamOptima-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --ocean: #0B4F8A;
+      --matcha: #DCE6C9;
+      --ink: #111315;
+      --white: #FFFFFF;
+      --mist: #F5F7FA;
+      --line: #DDE5EE;
+      --muted: #52606D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--ink);
+      background: #E9EFF5;
+      padding: 18px;
+      font-size: 11px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+    .doc {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 24px 28px;
+      box-shadow: 0 12px 32px rgba(11, 79, 138, 0.1);
+    }
+    @page { size: A4 portrait; margin: 11mm 12mm; }
+    @media print {
+      body { background: var(--white); padding: 0; }
+      .doc { max-width: none; border-radius: 0; padding: 0; box-shadow: none; }
+      .sec, .arch-box, table { break-inside: avoid; page-break-inside: avoid; }
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--ocean);
+      color: var(--white);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .head-left { display: flex; align-items: center; gap: 14px; }
+    .head-logo { height: 34px; width: auto; }
+    .head-title { font-family: 'Cham Optima', sans-serif; font-size: 19px; letter-spacing: 0.04em; color: var(--white); }
+    .head-sub { font-size: 10.5px; color: var(--matcha); margin-top: 2px; }
+    .head-meta { text-align: right; font-size: 10px; color: rgba(255,255,255,0.88); line-height: 1.5; }
+    .head-meta strong { color: var(--matcha); }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--mist);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .kpi.hi { background: #F2F7E9; border-color: #C7D7AB; }
+    .kpi-k { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .kpi-v { font-size: 14px; font-weight: 800; color: var(--ocean); margin-top: 2px; }
+
+    .sec { margin-bottom: 14px; }
+    .sec-h {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 10px;
+      background: var(--matcha);
+      border-left: 4px solid var(--ocean);
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .sec-h h2 { font-family: 'Cham Optima', sans-serif; font-size: 14px; letter-spacing: 0.05em; color: var(--ocean); font-weight: 400; }
+    .sec-h span { font-size: 10px; font-weight: 600; color: var(--ocean); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 10.3px; margin-bottom: 6px; }
+    th {
+      background: var(--ocean);
+      color: var(--white);
+      text-align: left;
+      padding: 6px 8px;
+      font-size: 9.8px;
+      font-weight: 700;
+    }
+    td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:nth-child(even) td { background: var(--mist); }
+
+    /* Council Architecture visual */
+    .arch-box {
+      border: 1.2px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--mist);
+      margin-bottom: 8px;
+    }
+    .writers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .w-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--ocean);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .w-card h4 { font-size: 11px; color: var(--ocean); margin-bottom: 3px; }
+    .w-card .tag { display: inline-block; font-size: 9.2px; background: var(--matcha); color: var(--ocean); padding: 1px 6px; border-radius: 99px; font-weight: 700; margin-bottom: 4px; }
+    .w-card p { font-size: 10px; color: #334155; }
+
+    .editor-box {
+      background: var(--ocean);
+      color: var(--white);
+      border-radius: 9px;
+      padding: 10px 13px;
+    }
+    .editor-box h4 { font-size: 11.5px; color: var(--matcha); margin-bottom: 4px; }
+    .editor-box p { font-size: 10.2px; color: rgba(255,255,255,0.93); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: var(--white);
+    }
+    .card.tint { background: #F4F8EC; border-color: #C7D7AB; }
+    .card h4 { font-size: 11px; font-weight: 800; color: var(--ocean); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 10.2px; }
+    ul.clean li strong { color: var(--ocean); }
+
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; font-size: 10.2px; }
+    .chk { display: flex; gap: 6px; align-items: flex-start; }
+    .chk-box {
+      width: 12px; height: 12px; border: 1.5px solid var(--ocean); border-radius: 3px;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    .foot {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--ocean);
+      color: var(--white);
+      font-size: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .foot strong { color: var(--matcha); }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <header class="head">
+      <div class="head-left">
+        <img class="head-logo" src="../assets/svg/icon/cham-icon-c-white.svg" alt="C." />
+        <div>
+          <div class="head-title">PHƯƠNG ÁN HỆ THỐNG TỰ ĐỘNG ĐĂNG BÀI FANPAGE (V2)</div>
+          <div class="head-sub">HỘI ĐỒNG 3 AI WRITERS + 1 AI ĐẦU NÃO BIÊN TẬP · MULTI-PROVIDER FALLBACK · HẠ TẦNG 0 ₫/THÁNG</div>
+        </div>
+      </div>
+      <div class="head-meta mono">
+        <div>Dự án: <strong>Chạm Coffee &amp; Tea</strong></div>
+        <div>Ngày lập: <strong>15/12/2026</strong> · Nâng cấp từ bản V1 (@Nhung)</div>
+      </div>
+    </header>
+
+    <div class="kpi-strip">
+      <div class="kpi hi"><div class="kpi-k">Chi phí vận hành</div><div class="kpi-v mono">0 ₫ / tháng</div></div>
+      <div class="kpi"><div class="kpi-k">Kiến trúc AI</div><div class="kpi-v">3 Writers + 1 Đầu Não</div></div>
+      <div class="kpi"><div class="kpi-k">Dự phòng API</div><div class="kpi-v">4 Nhà cung cấp Free</div></div>
+      <div class="kpi"><div class="kpi-k">Thời gian duyệt</div><div class="kpi-v">5–10 phút / ngày</div></div>
+    </div>
+
+    <section class="sec">
+      <div class="sec-h"><h2>1. SO SÁNH NÂNG CẤP TỪ BẢN V1 → V2</h2><span>Tối ưu chất lượng bài viết, độ ổn định &amp; chi phí</span></div>
+      <table>
+        <thead><tr><th style="width:18%;">Hạng mục</th><th style="width:32%;">Bản V1 (File gốc)</th><th style="width:32%;">Bản V2 (Nâng cấp đề xuất)</th><th style="width:18%;">Giá trị mang lại</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Chất lượng nội dung</strong></td><td>1 model Gemini viết thẳng 1 bản</td><td><strong>Hội đồng 3 AI Writers song song + 1 AI Đầu Não biên tập</strong></td><td>Hook sắc, giọng tự nhiên, loại sạch văn AI</td></tr>
+          <tr><td><strong>Độ bền hạn mức API</strong></td><td>Phụ thuộc 1 nhà cung cấp duy nhất</td><td><strong>4 nhà cung cấp Free độc lập</strong> (tự động chuyển dự phòng)</td><td>Sạch luật ToS, không cần tạo nhiều acc</td></tr>
+          <tr><td><strong>Máy chủ &amp; HTTPS</strong></td><td>Thuê VPS 60–150K/tháng + cài Caddy</td><td><strong>Google Cloud Run Free + Cloud Scheduler</strong> (<code>bot.cham.info.vn</code>)</td><td>Tiết kiệm 100% phí VPS, tự có HTTPS</td></tr>
+          <tr><td><strong>Dữ liệu giá &amp; menu</strong></td><td>Nhập tay lại vào Google Sheet</td><td><strong>Đọc thẳng Cloudflare D1</strong> (<code>manage.cham.info.vn</code> · 16 món S/M/L)</td><td>Không bao giờ viết sai giá bán</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>2. KIẾN TRÚC HỘI ĐỒNG 3 AI WRITERS + 1 AI ĐẦU NÃO</h2><span>Mỗi ngày chỉ tốn ~8–12 request (&lt; 1% Free Tier mỗi hãng)</span></div>
+      <div class="arch-box">
+        <div style="font-size:10px;font-weight:700;color:var(--ocean);text-align:center;">
+          ĐẦU VÀO: Google Sheet (Lịch · Chủ đề · Guideline) &nbsp;+&nbsp; Cloudflare D1 (16 món &amp; giá live 15K–49K) &nbsp;+&nbsp; Lịch sử 30 bài gần nhất
+        </div>
+        <div class="writers-grid">
+          <div class="w-card">
+            <span class="tag">Google AI Studio Free</span>
+            <h4>Writer 1 · Cảm Xúc &amp; Brand</h4>
+            <p><strong>Gemini 4 Hydrogen:</strong> Tiếng Việt mềm mại, storytelling đời sống, giữ đúng nhịp điệu <em>"Sống là Chạm"</em>.</p>
+          </div>
+          <div class="w-card">
+            <span class="tag">Groq Free Tier</span>
+            <h4>Writer 2 · Hook &amp; CTA Mạnh</h4>
+            <p><strong>Llama 3.3 70B:</strong> Viết 2 dòng mở đầu dừng lướt Facebook cực sắc, bố cục ngắn gọn, CTA tự nhiên.</p>
+          </div>
+          <div class="w-card">
+            <span class="tag">OpenRouter Free / CF AI</span>
+            <h4>Writer 3 · Chuyên Sâu Sản Phẩm</h4>
+            <p><strong>Qwen / DeepSeek:</strong> Khai thác chiều sâu cà phê Đắk Lắk &amp; <strong>100% Matcha Uji không pha trộn</strong>.</p>
+          </div>
+        </div>
+        <div class="editor-box">
+          <h4>★ AI ĐẦU NÃO — TỔNG BIÊN TẬP (Gemini 4 Hydrogen · Thinking Mode — dự phòng Groq/OpenRouter)</h4>
+          <p>Nhận cả 3 bản nháp → chấm điểm theo 6 tiêu chí Copywriting → loại sạch câu văn AI sáo rỗng (<em>"không chỉ X mà còn Y"</em>, <em>"đừng bỏ lỡ"</em>) → khóa 100% đúng giá D1, địa chỉ 31 Nguyễn Văn Cừ Q.5, Hotline 0777 447 110, cấm từ <em>"Cầu Đất"</em> → ghép ra <strong>1 bản Final hay nhất + Prompt ảnh 4:5</strong> chuẩn 5 màu Chạm &amp; ly nắp bằng → gửi Telegram duyệt.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h4>Cơ chế dự phòng API (Sạch luật ToS)</h4>
+          <ul class="clean">
+            <li><strong>Không tạo nhiều tài khoản cùng 1 hãng:</strong> Tránh bị Google khóa hàng loạt API key vì vi phạm ToS.</li>
+            <li><strong>Chuỗi dự phòng 4 hãng chính chủ:</strong> <span class="mono">Google AI Studio → Groq → OpenRouter :free → Cloudflare Workers AI</span>.</li>
+            <li><strong>Tự động phục hồi:</strong> Hãng nào lỗi mạng / 429, hệ thống tự chuyển hãng kế tiếp trong 1 giây, không gián đoạn lịch đăng.</li>
+          </ul>
+        </div>
+        <div class="card tint">
+          <h4>Luồng duyệt 1 chạm trên Telegram (Giữ gọn như V1)</h4>
+          <ul class="clean">
+            <li><strong>07:30:</strong> Bot gửi bản nháp + Prompt ảnh 4:5 (chỉ nhận lệnh từ ID Nhung &amp; Đức).</li>
+            <li><strong>4 nút thao tác:</strong> <strong>Duyệt</strong> · <strong>Viết lại</strong> (đổi góc / lấy phương án #2) · <strong>Sửa</strong> (gõ yêu cầu) · <strong>Bỏ</strong>.</li>
+            <li><strong>An toàn tuyệt đối:</strong> Reply ảnh → bấm <strong>Xác nhận đăng</strong> mới vào hàng chờ. Chưa duyệt/chưa ảnh → <strong>không tự đăng</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>3. HẠ TẦNG 0 ₫/THÁNG &amp; LỘ TRÌNH 3 ĐỢT</h2><span>Tận dụng sẵn domain cham.info.vn &amp; Cloudflare D1 của quán</span></div>
+      <table>
+        <thead><tr><th>Thành phần</th><th>Công nghệ V2</th><th>Vai trò chính</th><th style="width:14%;">Chi phí</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Server &amp; Cron</strong></td><td>Google Cloud Run Free + Cloud Scheduler</td><td>Chạy Node.js, Telegram Webhook, hẹn giờ 07:30 / 08:00 / giờ đăng</td><td class="mono"><strong>0 ₫</strong></td></tr>
+          <tr><td><strong>HTTPS &amp; Domain</strong></td><td>Cloud Run HTTPS + <code>bot.cham.info.vn</code></td><td>Trỏ DNS sẵn trên Cloudflare của Chạm (không cần Caddy/VPS)</td><td class="mono"><strong>0 ₫</strong></td></tr>
+          <tr><td><strong>Database &amp; Giá</strong></td><td>Cloudflare D1 (<code>cham-budget-db</code>) + Google Sheet</td><td>Lưu trạng thái/số liệu 24h-7d-30d; đọc thẳng 16 món &amp; giá live</td><td class="mono"><strong>0 ₫</strong></td></tr>
+          <tr><td><strong>Kênh &amp; AI</strong></td><td>4 AI API Free + Telegram + Facebook Graph API</td><td>Viết/biên tập bài, duyệt qua bot, đăng Fanpage &amp; báo cáo sáng</td><td class="mono"><strong>0 ₫</strong></td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:10px;color:var(--muted);margin-bottom:8px;">
+        <strong>Lộ trình 3 Đợt:</strong> <strong>Đợt 1</strong> (Fanpage Facebook 1 bài/ngày, chạy ổn 2 tuần không lỗi) → <strong>Đợt 2</strong> (Tự biến thể caption sang Instagram &amp; Threads) → <strong>Đợt 3</strong> (Nháp TikTok &amp; AI phân tích tối ưu giờ đăng theo số liệu 30 ngày).
+      </div>
+    </section>
+
+    <section class="sec" style="margin-bottom:0;">
+      <div class="sec-h"><h2>4. CHECKLIST 7 MỤC CẦN CHỐT TRƯỚC KHI CODE</h2><span>Duyệt xong là dựng code chạy thử ngay</span></div>
+      <div class="check-grid">
+        <div class="chk"><span class="chk-box"></span><span><strong>1. Chốt hạ tầng:</strong> Google Cloud Run Free (đặt Billing Alert $1) + <code>bot.cham.info.vn</code>.</span></div>
+        <div class="chk"><span class="chk-box"></span><span><strong>2. Tạo 3–4 API Key Free:</strong> Google AI Studio, Groq, OpenRouter + Cloudflare AI.</span></div>
+        <div class="chk"><span class="chk-box"></span><span><strong>3. Tạo Bot Telegram:</strong> Lấy <code>BOT_TOKEN</code> qua @BotFather + User ID Nhung &amp; Đức.</span></div>
+        <div class="chk"><span class="chk-box"></span><span><strong>4. App Meta Developers:</strong> Lấy Page Token dài hạn cho Fanpage Chạm (chế độ Dev).</span></div>
+        <div class="chk"><span class="chk-box"></span><span><strong>5. Tạo Google Sheet 6 tab:</strong> Lịch, Kho chủ đề, Tiêu chí, Guideline, Bài đăng, Số liệu.</span></div>
+        <div class="chk"><span class="chk-box"></span><span><strong>6. Dán 5 bài mẫu ưng ý:</strong> Giúp AI Đầu Não khóa đúng gu viết của Nhung.</span></div>
+        <div class="chk" style="grid-column:1/-1;"><span class="chk-box"></span><span><strong>7. Chốt khung giờ mặc định:</strong> Đề xuất <code>07:30</code> gửi nháp · <code>08:00</code> gửi báo cáo tương tác · <code>11:00</code> hoặc <code>14:00</code> tự đăng Fanpage.</span></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div><strong>CHẠM COFFEE &amp; TEA</strong> · 31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5 · Hotline/Zalo: <strong>0777 447 110</strong></div>
+      <div class="mono">docs/phuong-an-dang-bai-he-thong-v2.md</div>
+    </footer>
+  </div>
+</body>
+</html>
