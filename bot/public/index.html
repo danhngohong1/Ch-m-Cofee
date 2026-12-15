@@ -152,7 +152,7 @@
       <div class="brand-mark">CHẠM <span class="pill-tag mono">BOT V2</span></div>
       <div>
         <h1 style="font-size:18px;font-weight:800;">Đăng nhập Dashboard AI Đăng Bài</h1>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">Dành riêng cho quản trị viên (<strong>nhung</strong>, <strong>duc</strong>).</p>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">Dùng chung tài khoản Admin hệ thống Chạm (<strong>nhung</strong>, <strong>duc</strong> — giống <code>manage.cham.info.vn</code> &amp; <code>menu.cham.info.vn</code>).</p>
       </div>
       <div class="err-box hidden" id="loginErr"></div>
       <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
@@ -209,7 +209,7 @@
     <!-- TAB 2: AI COUNCIL & BRAND SETTINGS -->
     <main class="main hidden" id="tab-settings">
       <section class="card">
-        <h2 style="font-size:15px;font-weight:800;color:var(--ocean);">Trạng thái 4 Nhà Cung Cấp AI Free (Multi-Provider Fallback)</h2>
+        <h2 style="font-size:15px;font-weight:800;color:var(--ocean);">Trạng thái 5 Nhà Cung Cấp AI Free (Multi-Provider Fallback)</h2>
         <p style="font-size:12px;color:var(--muted);">Hãng nào chạm giới hạn hoặc lỗi mạng, hệ thống tự động chuyển sang hãng kế tiếp — không cần tạo nhiều tài khoản cùng 1 hãng.</p>
         <div class="prov-grid" id="provGrid"></div>
       </section>
@@ -276,7 +276,17 @@
     <!-- TAB 3: TOPIC BACKLOG -->
     <main class="main hidden" id="tab-topics">
       <section class="card">
-        <h2 style="font-size:15px;font-weight:800;color:var(--ocean);">Kho Chủ Đề Dự Phòng (AI tự bốc khi chạy /len_tuan)</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 style="font-size:15px;font-weight:800;color:var(--ocean);">Kho Chủ Đề AI Tự Research &amp; Tự Nạp</h2>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">Khi kho còn dưới <strong>3 chủ đề chưa dùng</strong>, AI tự động research bối cảnh Q.5 + menu live để nạp thêm 7 chủ đề mới không trùng lặp. Bạn cũng có thể bấm nút dưới để research ngay.</p>
+          </div>
+          <span class="status-chip mono" id="topicCountChip">0 chưa dùng</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#F5F7FA;padding:10px;border-radius:12px;border:1px solid var(--border);">
+          <input id="researchFocusIn" placeholder="Gợi ý trọng tâm (tùy chọn), VD: mùa mưa Quận 5, sinh viên ôn thi, 100% Matcha Uji..." style="border:1.5px solid var(--border);border-radius:10px;padding:9px 11px;font-size:13px;background:#fff;" />
+          <button class="btn btn-matcha" id="researchTopicsBtn" onclick="researchTopics()">🔍 AI tự Research &amp; Gen 7 chủ đề mới</button>
+        </div>
         <div class="gen-row">
           <select id="newPillar">
             <option>Bán hàng &amp; Món nổi bật</option>
@@ -284,9 +294,9 @@
             <option>Tương tác &amp; Đời sống Quận 5</option>
             <option>Ưu đãi &amp; Dịp lễ / Thời tiết</option>
           </select>
-          <input id="newTopicIn" placeholder="Nhập ý tưởng chủ đề mới..." />
+          <input id="newTopicIn" placeholder="Hoặc tự nhập ý tưởng chủ đề riêng..." />
           <span></span>
-          <button class="btn btn-primary" onclick="addTopic()">+ Thêm chủ đề</button>
+          <button class="btn btn-primary" onclick="addTopic()">+ Thêm thủ công</button>
         </div>
         <div id="topicList" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
       </section>
@@ -353,8 +363,9 @@
       dashData = await res.json();
       document.getElementById("genDate").value = document.getElementById("genDate").value || dashData.today;
       const readyProvs = (dashData.providers || []).filter(p => p.ready).length;
+      const totalProvs = (dashData.providers || []).length || 5;
       document.getElementById("connChip").textContent =
-        `${dashData.d1Connected ? "● D1 Live" : "● Local"} · ${readyProvs}/4 AI · ${dashData.menuCount} món`;
+        `${dashData.d1Connected ? "● D1 Live" : "● Local"} · ${readyProvs}/${totalProvs} AI · ${dashData.menuCount} món`;
       renderKPIs();
       renderPosts();
       renderSettings();
@@ -371,7 +382,7 @@
         <div class="kpi accent"><div class="k">Sẵn sàng tự đăng</div><div class="v mono">${sched} bài</div></div>
         <div class="kpi"><div class="k">Chờ duyệt / chờ ảnh</div><div class="v mono" style="color:var(--warn);">${pending} bài</div></div>
         <div class="kpi"><div class="k">Đã đăng Fanpage</div><div class="v mono" style="color:var(--ok);">${pub} bài</div></div>
-        <div class="kpi"><div class="k">Hội đồng AI sẵn sàng</div><div class="v mono" style="color:var(--ocean);">${readyAI} / 4 hãng</div></div>`;
+        <div class="kpi"><div class="k">Hội đồng AI sẵn sàng</div><div class="v mono" style="color:var(--ocean);">${readyAI} / ${(dashData.providers || []).length || 5} hãng</div></div>`;
     }
 
     const STATUS_LABEL = {
@@ -583,14 +594,40 @@
 
     function renderTopics() {
       const list = dashData.settings.topicBacklog || [];
+      const unused = list.filter(t => !t.used).length;
+      const chip = document.getElementById("topicCountChip");
+      if (chip) chip.textContent = `${unused} chưa dùng / ${list.length} tổng`;
       document.getElementById("topicList").innerHTML = list.map((t, idx) => `
         <div class="prov-card">
           <div>
-            <div style="font-size:13px;font-weight:700;${t.used ? "text-decoration:line-through;opacity:0.55;" : ""}">${esc(t.topic)}</div>
-            <div style="font-size:11.5px;color:var(--muted);">${esc(t.pillar)} ${t.used ? "· Đã dùng" : "· Chưa dùng"}</div>
+            <div style="font-size:13px;font-weight:700;${t.used ? "text-decoration:line-through;opacity:0.55;" : ""}">
+              ${t.aiResearched ? '<span class="pill-tag" style="margin-right:6px;">AI Research</span>' : ""}${esc(t.topic)}
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">
+              ${esc(t.pillar)}${t.targetDrink ? ` · 🥤 ${esc(t.targetDrink)}` : ""} · ${t.used ? "Đã dùng" : "Chưa dùng"}${t.researchedAt ? ` · ${esc(t.researchedAt)}` : ""}
+            </div>
+            ${t.hook ? `<div style="font-size:11.5px;color:var(--ocean);margin-top:3px;">💡 Hook: ${esc(t.hook)}</div>` : ""}
           </div>
           <button class="btn btn-danger btn-sm" onclick="removeTopic(${idx})">Xóa</button>
         </div>`).join("");
+    }
+
+    async function researchTopics() {
+      const btn = document.getElementById("researchTopicsBtn");
+      btn.disabled = true; btn.textContent = "🔍 AI đang research...";
+      try {
+        const res = await fetch("/api/topics/research", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ count: 7, focus: document.getElementById("researchFocusIn").value.trim() }),
+        });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(d.error || "Lỗi AI research");
+        document.getElementById("researchFocusIn").value = "";
+        toast(`✅ AI đã research & thêm ${d.addedCount} chủ đề mới (${d.provider})!`);
+        loadDashboard();
+      } catch (e) { toast(e.message); }
+      finally { btn.disabled = false; btn.textContent = "🔍 AI tự Research & Gen 7 chủ đề mới"; }
     }
 
     async function addTopic() {

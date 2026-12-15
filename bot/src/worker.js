@@ -503,15 +503,79 @@ async function sendDraftTg(env, chatId, post) {
   });
   return r?.result?.message_id || null;
 }
-function pickTopic(state, custom = "") {
+async function researchTopicsWithAI(env, state, { count = 7, focus = "" } = {}) {
+  const menu = await loadLiveMenu(env);
+  const menuTxt = menu.map((m) => `- ${m.name} (${m.group}): S ${Math.round(m.sellPrice / 1000)}K · M ${Math.round(m.sellPriceM / 1000)}K · L ${Math.round(m.sellPriceL / 1000)}K`).join("\n");
+  const today = vnTodayISO(env, 0);
+  const existing = (state.settings.topicBacklog || []).map((t) => t.topic);
+  const recent = (state.posts || []).slice(0, 30).map((p) => p.topic);
+  const avoidList = [...new Set([...existing, ...recent])].slice(0, 45).map((s) => `- ${s}`).join("\n") || "(Chưa có)";
+
+  const sys = `Bạn là Giám Đốc Nội Dung & Nghiên Cứu Thị Trường F&B cho ${CHAM_BRAND.name} (${CHAM_BRAND.address}, gần ĐH Sư Phạm, KHTN, ĐH Sài Gòn, dân văn phòng Quận 5/Quận 1).
+Nhiệm vụ: Tự research bối cảnh thực tế (thời điểm ${today}, thời tiết/nhịp sống Sài Gòn Quận 5, hành vi sinh viên & dân văn phòng, tâm lý mua mang đi/đặt Zalo) để đề xuất đúng ${count} CHỦ ĐỀ BÀI VIẾT MỚI hoàn toàn, sắc nét, dễ chuyển đổi ra đơn.
+QUY TẮC BẮT BUỘC:
+- Cà phê CHỈ ghi Đắk Lắk (TUYỆT ĐỐI CẤM từ "Cầu Đất").
+- Đã bỏ Coffee Kem Muối (TUYỆT ĐỐI CẤM nhắc).
+- Khi nhắc Matcha phải bám key: "${CHAM_BRAND.matchaKey}".
+- Rải đều 4 trụ cột: "Bán hàng & Món nổi bật", "Kiến thức Đắk Lắk & 100% Matcha Uji", "Tương tác & Đời sống Quận 5", "Ưu đãi & Dịp lễ / Thời tiết".
+- KHÔNG lặp lại bất kỳ ý tưởng nào trong danh sách đã có.
+Trả về ĐÚNG JSON thuần (không markdown thừa):
+{"topics":[{"topic":"Tiêu đề chủ đề cụ thể, hấp dẫn","pillar":"Tên 1 trong 4 trụ cột","hook":"Góc mở bài 1 câu đánh trúng insight","targetDrink":"Tên món chính từ menu"}]}`;
+
+  const usr = `NGÀY HIỆN TẠI: ${today}
+${focus ? `TRỌNG TÂM NGƯỜI DÙNG YÊU CẦU: ${focus}\n` : ""}MENU LIVE 16 MÓN CỦA CHẠM:
+${menuTxt}
+
+DANH SÁCH CHỦ ĐỀ ĐÃ CÓ / ĐÃ ĐĂNG (CẤM TRÙNG):
+${avoidList}
+
+Hãy research và tạo đúng ${count} chủ đề mới nhất cho tuần tới.`;
+
+  const out = await callWithFallback(env, state, ["gemini", "groq", "nvidia", "openrouter", "cloudflare"], sys, usr, true);
+  let parsed = [];
+  try {
+    const j = JSON.parse(stripJson(out.text));
+    parsed = Array.isArray(j.topics) ? j.topics : [];
+  } catch (_) {
+    parsed = [];
+  }
+  const existingSet = new Set(existing.map((s) => s.toLowerCase().trim()));
+  const added = [];
+  for (const item of parsed) {
+    const topic = String(item?.topic || "").trim();
+    if (!topic || existingSet.has(topic.toLowerCase())) continue;
+    if (checkGuardrails(topic).some((g) => g.startsWith("Từ cấm"))) continue;
+    const entry = {
+      topic,
+      pillar: String(item?.pillar || "Bán hàng & Món nổi bật").trim(),
+      hook: String(item?.hook || "").trim(),
+      targetDrink: String(item?.targetDrink || "").trim(),
+      used: false,
+      aiResearched: true,
+      researchedAt: today,
+    };
+    state.settings.topicBacklog.push(entry);
+    existingSet.add(topic.toLowerCase());
+    added.push(entry);
+  }
+  return { added, provider: out.label };
+}
+
+async function pickTopic(env, state, custom = "") {
   if (custom) return { topic: custom, pillar: "Tin nóng / Chủ đề riêng" };
+  const unusedCount = (state.settings.topicBacklog || []).filter((t) => !t.used).length;
+  if (unusedCount < 3) {
+    try {
+      await researchTopicsWithAI(env, state, { count: 7 });
+    } catch (_) {}
+  }
   const u = (state.settings.topicBacklog || []).find((t) => !t.used);
   if (u) { u.used = true; return { topic: u.topic, pillar: u.pillar }; }
   return { topic: "100% Matcha Uji nguyên chất không pha trộn & Cà phê Đắk Lắk từ 15K tại Chạm Q.5", pillar: "Bán hàng & Món nổi bật" };
 }
 async function createPost(env, state, { date, topic = "", pillar = "", publishTime = "" }) {
   const menu = await loadLiveMenu(env);
-  const picked = topic ? { topic, pillar: pillar || "Chủ đề tùy chọn" } : pickTopic(state);
+  const picked = topic ? { topic, pillar: pillar || "Chủ đề tùy chọn" } : await pickTopic(env, state);
   const { writers, final } = await runAICouncil(env, { state, menu, date, topic: picked.topic, pillar: picked.pillar });
   const now = new Date().toISOString();
   const post = {
@@ -617,7 +681,17 @@ async function processTelegramUpdate(env, update) {
   if (text === "/start" || text === "/help") {
     await tgCall(env, "sendMessage", {
       chat_id: chatId, parse_mode: "HTML",
-      text: `👋 <b>Chạm Coffee &amp; Tea — Bot AI Đa Kênh</b>\n\n• <code>/len_tuan</code> — Tạo sẵn nháp 7 ngày tới\n• <code>/tao_bai 2026-12-18</code> — Tạo bài 1 ngày\n• <code>/bai_nong &lt;ý tưởng&gt;</code> — Viết bài đột xuất\n• <code>/lich</code> — Xem hàng chờ tuần\n\n🌐 Dashboard: ${escHtml(env.APP_BASE_URL || "https://bot.cham.info.vn")}`,
+      text: `👋 <b>Chạm Coffee &amp; Tea — Bot AI Đa Kênh</b>\n\n• <code>/len_tuan</code> — Tạo sẵn nháp 7 ngày tới (tự research nếu kho sắp hết)\n• <code>/research_chu_de [gợi ý]</code> — AI tự research &amp; thêm 7 chủ đề mới vào kho\n• <code>/tao_bai 2026-12-18</code> — Tạo bài 1 ngày\n• <code>/bai_nong &lt;ý tưởng&gt;</code> — Viết bài đột xuất\n• <code>/lich</code> — Xem hàng chờ tuần\n\n🌐 Dashboard: ${escHtml(env.APP_BASE_URL || "https://bot.cham.info.vn")}`,
+    });
+  } else if (text.startsWith("/research_chu_de")) {
+    const focus = text.replace("/research_chu_de", "").trim();
+    await tgCall(env, "sendMessage", { chat_id: chatId, text: `🔍 AI đang tự research bối cảnh Q.5 & menu live để sinh 7 chủ đề mới${focus ? ` (${focus})` : ""}...` });
+    const { added, provider } = await researchTopicsWithAI(env, state, { count: 7, focus });
+    await saveState(env, state);
+    const lines = added.map((t, i) => `${i + 1}. <b>${escHtml(t.topic)}</b>\n   <i>${escHtml(t.pillar)}${t.targetDrink ? ` · ${escHtml(t.targetDrink)}` : ""}</i>`).join("\n");
+    await tgCall(env, "sendMessage", {
+      chat_id: chatId, parse_mode: "HTML",
+      text: added.length ? `✅ <b>AI đã research &amp; thêm ${added.length} chủ đề mới</b> (${escHtml(provider)}):\n\n${lines}` : "⚠️ Không tạo được chủ đề mới lúc này, thử lại sau ít phút.",
     });
   } else if (text.startsWith("/len_tuan")) {
     await tgCall(env, "sendMessage", { chat_id: chatId, text: "🗓️ Hội đồng 3 AI đang lên lịch 7 ngày tới (bỏ qua ngày đã có bài sẵn)..." });
@@ -675,10 +749,40 @@ export default {
       if (m === "POST" && p === "/api/auth/login") {
         const body = await request.json().catch(() => ({}));
         const u = String(body.username || "").trim().toLowerCase(), pw = String(body.password || "");
-        const admins = { nhung: { name: "Nhung", pw: env.ADMIN_NHUNG_PASSWORD || "cham2026" }, duc: { name: "Đức", pw: env.ADMIN_DUC_PASSWORD || "cham2026" } };
-        if (!admins[u] || admins[u].pw !== pw) return jsonResp({ error: "Sai tài khoản hoặc mật khẩu." }, 401);
-        const tok = await signSession(env, { username: u, name: admins[u].name, role: "admin" });
-        return jsonResp({ ok: true, user: { username: u, name: admins[u].name } }, 200, { "Set-Cookie": `cham_bot_sess=${tok}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800` });
+        if (!u || !pw) return jsonResp({ error: "Vui lòng nhập đầy đủ tài khoản và mật khẩu." }, 400);
+
+        // 1. Primary: Unified Auth with manage.cham.info.vn & menu.cham.info.vn (Single Source of Truth)
+        let authed = null;
+        try {
+          const authRes = await fetch("https://manage.cham.info.vn/api/pos/auth", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username: u, password: pw }),
+          });
+          const authData = await authRes.json().catch(() => ({}));
+          if (authRes.ok && authData.authenticated) {
+            if (authData.role !== "admin") {
+              return jsonResp({ error: "Tài khoản nhân viên không có quyền truy cập Bot Fanpage (chỉ dành cho Admin: Nhung & Đức)." }, 403);
+            }
+            authed = { username: authData.user || u, name: authData.name || u, role: "admin" };
+          } else if (authRes.status === 401) {
+            return jsonResp({ error: "Sai tài khoản hoặc mật khẩu (dùng chung tài khoản Admin của manage.cham.info.vn)." }, 401);
+          }
+        } catch (_) {
+          // Network fallback below if manage.cham.info.vn is temporarily unreachable
+        }
+
+        // 2. Fallback: Local Worker Secrets if manage.cham.info.vn is unreachable
+        if (!authed) {
+          const admins = { nhung: { name: "Nhung", pw: env.ADMIN_NHUNG_PASSWORD || "" }, duc: { name: "Đức", pw: env.ADMIN_DUC_PASSWORD || "" } };
+          if (!admins[u] || !admins[u].pw || admins[u].pw !== pw) {
+            return jsonResp({ error: "Sai tài khoản hoặc mật khẩu." }, 401);
+          }
+          authed = { username: u, name: admins[u].name, role: "admin" };
+        }
+
+        const tok = await signSession(env, authed);
+        return jsonResp({ ok: true, user: { username: authed.username, name: authed.name } }, 200, { "Set-Cookie": `cham_bot_sess=${tok}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800` });
       }
       if (m === "POST" && p === "/api/auth/logout") {
         return jsonResp({ ok: true }, 200, { "Set-Cookie": "cham_bot_sess=; Path=/; HttpOnly; Secure; Max-Age=0" });
@@ -717,6 +821,16 @@ export default {
           state.settings = { ...state.settings, ...body };
           await saveState(env, state);
           return jsonResp({ ok: true });
+        }
+        if (m === "POST" && p === "/api/topics/research") {
+          const body = await request.json().catch(() => ({}));
+          const state = await loadState(env);
+          const count = Math.min(12, Math.max(3, Number(body.count) || 7));
+          const focus = String(body.focus || "").trim();
+          const { added, provider } = await researchTopicsWithAI(env, state, { count, focus });
+          await saveState(env, state);
+          const totalUnused = (state.settings.topicBacklog || []).filter((t) => !t.used).length;
+          return jsonResp({ ok: true, addedCount: added.length, added, provider, totalUnused });
         }
         if (m === "POST" && p === "/api/posts/generate") {
           const body = await request.json().catch(() => ({}));
