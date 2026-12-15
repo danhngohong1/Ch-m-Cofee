@@ -33,11 +33,11 @@ export const CONFIG = {
 
   ai: {
     geminiKey: process.env.GEMINI_API_KEY || "",
-    geminiModel: process.env.GEMINI_MODEL || "gemini-4-hydrogen",
+    geminiModels: String(process.env.GEMINI_MODEL || "gemini-4-hydrogen,gemini-3-flash-preview,gemini-3.5-flash-lite").split(",").map((s) => s.trim()).filter(Boolean),
     groqKey: process.env.GROQ_API_KEY || "",
-    groqModel: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+    groqModels: String(process.env.GROQ_MODEL || "openai/gpt-oss-120b,qwen/qwen3.8-27b").split(",").map((s) => s.trim()).filter(Boolean),
     openrouterKey: process.env.OPENROUTER_API_KEY || "",
-    openrouterModel: process.env.OPENROUTER_MODEL || "qwen/qwen-2.5-72b-instruct:free",
+    openrouterModel: process.env.OPENROUTER_MODEL || "openrouter/free",
     cfAccountId: process.env.CF_ACCOUNT_ID || "",
     cfApiToken: process.env.CF_API_TOKEN || "",
     cfAiModel: process.env.CF_AI_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast",

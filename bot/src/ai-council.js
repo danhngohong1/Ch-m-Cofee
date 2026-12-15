@@ -34,25 +34,33 @@ function checkGuardrails(text) {
 // ===== INDIVIDUAL PROVIDER ADAPTERS (NATIVE FETCH) =====
 async function callGemini(systemPrompt, userPrompt, { thinking = false } = {}) {
   if (!CONFIG.ai.geminiKey) throw new Error("Missing GEMINI_API_KEY");
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(CONFIG.ai.geminiModel)}:generateContent?key=${encodeURIComponent(CONFIG.ai.geminiKey)}`;
-  const body = {
-    systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-    generationConfig: {
-      temperature: thinking ? 0.7 : 0.85,
-      maxOutputTokens: 2048,
-    },
-  };
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`Gemini ${res.status}: ${json.error?.message || res.statusText}`);
-  const text = (json.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("\n").trim();
-  if (!text) throw new Error("Gemini empty response");
-  return text;
+  let lastErr = null;
+  for (const model of CONFIG.ai.geminiModels) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(CONFIG.ai.geminiKey)}`;
+      const body = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+        generationConfig: {
+          temperature: thinking ? 0.7 : 0.85,
+          maxOutputTokens: 2048,
+        },
+      };
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(`Gemini(${model}) ${res.status}: ${json.error?.message || res.statusText}`);
+      const text = (json.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("\n").trim();
+      if (!text) throw new Error(`Gemini(${model}) empty response`);
+      return text;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("Gemini failed");
 }
 
 async function callOpenAICompat(endpoint, apiKey, model, systemPrompt, userPrompt, extraHeaders = {}) {
@@ -82,13 +90,21 @@ async function callOpenAICompat(endpoint, apiKey, model, systemPrompt, userPromp
 }
 
 async function callGroq(systemPrompt, userPrompt) {
-  return callOpenAICompat(
-    "https://api.groq.com/openai/v1/chat/completions",
-    CONFIG.ai.groqKey,
-    CONFIG.ai.groqModel,
-    systemPrompt,
-    userPrompt
-  );
+  let lastErr = null;
+  for (const model of CONFIG.ai.groqModels) {
+    try {
+      return await callOpenAICompat(
+        "https://api.groq.com/openai/v1/chat/completions",
+        CONFIG.ai.groqKey,
+        model,
+        systemPrompt,
+        userPrompt
+      );
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("Groq failed");
 }
 
 async function callOpenRouter(systemPrompt, userPrompt) {
@@ -127,10 +143,10 @@ async function callCloudflareAI(systemPrompt, userPrompt) {
 }
 
 const ADAPTERS = {
-  gemini:     { label: "Google AI Studio (Gemini 4 Hydrogen)", fn: callGemini },
-  groq:       { label: "Groq (Llama 3.3 70B)",                 fn: callGroq },
-  openrouter: { label: "OpenRouter Free",                      fn: callOpenRouter },
-  cloudflare: { label: "Cloudflare Workers AI",                fn: callCloudflareAI },
+  gemini:     { label: "Google AI Studio (Gemini 4 / 3 Flash)", fn: callGemini },
+  groq:       { label: "Groq (GPT-OSS-120B / Qwen3.8)",         fn: callGroq },
+  openrouter: { label: "OpenRouter Free (Auto-Router)",         fn: callOpenRouter },
+  cloudflare: { label: "Cloudflare Workers AI",                 fn: callCloudflareAI },
 };
 
 export function getProviderAvailability(settings) {
