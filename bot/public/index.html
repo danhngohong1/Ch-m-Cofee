@@ -213,11 +213,12 @@
         <div class="toolbar">
           <div>
             <h2 style="font-size:15px;font-weight:800;color:var(--ocean);">Dashboard Hiệu Quả Bài Đăng (Facebook · Instagram · Threads)</h2>
-            <p style="font-size:12px;color:var(--muted);">Tự động đồng bộ chỉ số &amp; gửi báo cáo hiệu quả về <strong>Telegram mỗi 09:00 sáng hằng ngày</strong>.</p>
+            <p style="font-size:12px;color:var(--muted);">Tự động gửi Telegram lúc <strong>09:00 sáng</strong> (hiệu quả bài + lịch ngày) và <strong>23:00 mỗi tối</strong> (chốt Doanh thu · Chi phí · Hiệu quả bài đăng).</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" id="syncMetricsBtn" onclick="syncMetrics()">🔄 Đồng bộ chỉ số ngay</button>
-            <button class="btn btn-matcha btn-sm" id="sendReportBtn" onclick="sendReportNow()">📨 Gửi báo cáo 09:00 về Telegram</button>
+            <button class="btn btn-matcha btn-sm" id="sendReportBtn" onclick="sendReportNow()">📨 Gửi báo cáo 09:00</button>
+            <button class="btn btn-outline btn-sm" id="sendNightlyBtn" onclick="sendNightlyNow()">🌙 Gửi chốt ngày 23:00</button>
           </div>
         </div>
         <div class="kpi-grid" id="anKpiGrid"></div>
@@ -490,14 +491,26 @@
 
     async function sendReportNow() {
       const btn = document.getElementById("sendReportBtn");
-      btn.disabled = true; btn.textContent = "Đang gửi Telegram...";
+      btn.disabled = true; btn.textContent = "Đang gửi...";
       try {
         const res = await fetch("/api/analytics/send-report", { method: "POST" });
         const d = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(d.error || "Lỗi gửi báo cáo");
-        toast("📨 Đã gửi báo cáo hiệu quả về Telegram!");
+        toast("📨 Đã gửi báo cáo sáng 09:00 về Telegram!");
       } catch (e) { toast(e.message); }
-      finally { btn.disabled = false; btn.textContent = "📨 Gửi báo cáo 09:00 về Telegram"; }
+      finally { btn.disabled = false; btn.textContent = "📨 Gửi báo cáo 09:00"; }
+    }
+
+    async function sendNightlyNow() {
+      const btn = document.getElementById("sendNightlyBtn");
+      btn.disabled = true; btn.textContent = "Đang tổng hợp...";
+      try {
+        const res = await fetch("/api/analytics/send-nightly", { method: "POST" });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(d.error || "Lỗi gửi báo cáo tối");
+        toast("🌙 Đã gửi báo cáo chốt ngày 23:00 (Doanh thu + Chi phí + Bài đăng) về Telegram!");
+      } catch (e) { toast(e.message); }
+      finally { btn.disabled = false; btn.textContent = "🌙 Gửi chốt ngày 23:00"; }
     }
 
     function renderKPIs() {

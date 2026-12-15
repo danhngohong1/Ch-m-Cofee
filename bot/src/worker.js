@@ -861,6 +861,11 @@ async function handleTelegramInner(env, update, msg, cb, chatId) {
     const post = await createPost(env, state, { date: vnTodayISO(env, 0), topic: idea, pillar: "Tin nóng" });
     post.telegramMsgId = await sendDraftTg(env, chatId, post);
     await saveState(env, state);
+  } else if (text === "/chot_ngay") {
+    await tgCall(env, "sendMessage", { chat_id: chatId, text: "🌙 Đang tổng hợp doanh thu, chi phí & hiệu quả bài đăng hôm nay..." });
+    await syncPostMetrics(env, state);
+    await saveState(env, state);
+    await tgCall(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", text: await buildNightlyReportMessage(env, state) });
   } else if (text === "/bao_cao" || text === "/report") {
     await tgCall(env, "sendMessage", { chat_id: chatId, text: "📊 Đang đồng bộ chỉ số bài đăng mới nhất..." });
     await syncPostMetrics(env, state);
@@ -1098,6 +1103,113 @@ function buildMorningReportMessage(env, state) {
   ].filter((x) => x !== null).join("\n");
 }
 
+function vnd(n) {
+  return `${Math.round(Number(n) || 0).toLocaleString("vi-VN")} ₫`;
+}
+
+async function loadDailyFinance(env, dateStr) {
+  const monthPrefix = `${dateStr.slice(0, 7)}%`;
+  const fin = {
+    ordersCount: 0, cupsCount: 0, revenue: 0, cost: 0, grossProfit: 0,
+    byMethod: {}, expenseToday: 0, depositToday: 0, expenseCats: [],
+    monthRevenue: 0, monthProfit: 0, monthExpense: 0, fundBalance: 0,
+  };
+  if (!env.DB) return fin;
+  try {
+    const oDay = await env.DB.prepare(
+      "SELECT COUNT(*) AS cnt, COALESCE(SUM(cups_count),0) AS cups, COALESCE(SUM(total_revenue),0) AS rev, COALESCE(SUM(total_cost),0) AS cost, COALESCE(SUM(profit),0) AS prof FROM orders WHERE order_date = ?"
+    ).bind(dateStr).first();
+    if (oDay) {
+      fin.ordersCount = Number(oDay.cnt || 0);
+      fin.cupsCount = Number(oDay.cups || 0);
+      fin.revenue = Number(oDay.rev || 0);
+      fin.cost = Number(oDay.cost || 0);
+      fin.grossProfit = Number(oDay.prof || 0);
+    }
+    const oMethods = await env.DB.prepare(
+      "SELECT payment_method, COUNT(*) AS cnt, COALESCE(SUM(total_revenue),0) AS rev FROM orders WHERE order_date = ? GROUP BY payment_method"
+    ).bind(dateStr).all();
+    for (const r of oMethods?.results || []) {
+      fin.byMethod[r.payment_method] = { count: Number(r.cnt || 0), revenue: Number(r.rev || 0) };
+    }
+    const oMonth = await env.DB.prepare(
+      "SELECT COALESCE(SUM(total_revenue),0) AS rev, COALESCE(SUM(profit),0) AS prof FROM orders WHERE order_date LIKE ?"
+    ).bind(monthPrefix).first();
+    if (oMonth) {
+      fin.monthRevenue = Number(oMonth.rev || 0);
+      fin.monthProfit = Number(oMonth.prof || 0);
+    }
+  } catch (_) {}
+
+  try {
+    const tDay = await env.DB.prepare(
+      "SELECT type, category, COALESCE(SUM(amount),0) AS total FROM transactions WHERE date = ? GROUP BY type, category"
+    ).bind(dateStr).all();
+    for (const r of tDay?.results || []) {
+      const amt = Number(r.total || 0);
+      if (r.type === "expense") {
+        fin.expenseToday += amt;
+        fin.expenseCats.push({ category: r.category || "Khác", amount: amt });
+      } else if (r.type === "deposit") {
+        fin.depositToday += amt;
+      }
+    }
+    const tMonth = await env.DB.prepare(
+      "SELECT COALESCE(SUM(CASE WHEN type='expense' THEN amount ELSE 0 END),0) AS exp FROM transactions WHERE date LIKE ?"
+    ).bind(monthPrefix).first();
+    if (tMonth) fin.monthExpense = Number(tMonth.exp || 0);
+
+    const tBal = await env.DB.prepare(
+      "SELECT COALESCE(SUM(CASE WHEN type='deposit' THEN amount ELSE -amount END),0) AS bal FROM transactions"
+    ).first();
+    if (tBal) fin.fundBalance = Number(tBal.bal || 0);
+  } catch (_) {}
+
+  return fin;
+}
+
+async function buildNightlyReportMessage(env, state) {
+  const today = vnTodayISO(env, 0);
+  const tomorrow = vnTodayISO(env, 1);
+  const fin = await loadDailyFinance(env, today);
+  const an = computeAnalytics(env, state);
+  const d7 = an.last7Days;
+
+  const methodNames = { cash: "Tiền mặt", vietqr: "VietQR", grab: "GrabFood", be: "BeFood", shopee: "ShopeeFood" };
+  const methodParts = Object.entries(fin.byMethod).map(([k, v]) => `${methodNames[k] || k}: ${vnd(v.revenue)} (${v.count}đ)`);
+  const catParts = fin.expenseCats.sort((a, b) => b.amount - a.amount).map((c) => `${c.category}: ${vnd(c.amount)}`);
+  const netToday = fin.grossProfit - fin.expenseToday;
+
+  const todayPost = (state.posts || []).find((p) => p.date === today && p.status === "published");
+  const tomorrowPost = (state.posts || []).find((p) => p.date === tomorrow && p.status !== "skipped");
+  const stLabel = { draft: "🟡 Chờ duyệt", waiting_image: "🖼️ Chờ ảnh", scheduled: "🟢 Sẵn sàng tự đăng", published: "✅ Đã đăng" };
+  const top = an.topPosts[0];
+
+  return [
+    `🌙 <b>BÁO CÁO CHỐT NGÀY 23:00 · CHẠM (${today})</b>`,
+    ``,
+    `💰 <b>1. DOANH THU &amp; CHI PHÍ HÔM NAY</b>`,
+    `• Đơn POS: <b>${fin.ordersCount} đơn</b> · <b>${fin.cupsCount} ly</b>`,
+    `• Doanh thu: <b>${vnd(fin.revenue)}</b>${methodParts.length ? `\n   ↳ ${escHtml(methodParts.join(" · "))}` : ""}`,
+    `• Giá vốn nguyên liệu: <b>${vnd(fin.cost)}</b> → Lãi gộp: <b>${vnd(fin.grossProfit)}</b>`,
+    `• Chi phí Sổ Quỹ hôm nay: <b>${vnd(fin.expenseToday)}</b>${catParts.length ? `\n   ↳ ${escHtml(catParts.join(" · "))}` : ""}`,
+    fin.depositToday > 0 ? `• Nạp quỹ hôm nay: <b>+${vnd(fin.depositToday)}</b>` : null,
+    `• Chênh lệch ngày (Lãi gộp − Chi hôm nay): <b>${netToday >= 0 ? "+" : ""}${vnd(netToday)}</b>`,
+    `• Số dư Quỹ chung hiện tại: <b>${vnd(fin.fundBalance)}</b>`,
+    `• Lũy kế tháng ${today.slice(5, 7)}/${today.slice(0, 4)}: Doanh thu <b>${vnd(fin.monthRevenue)}</b> · Lãi gộp <b>${vnd(fin.monthProfit)}</b> · Chi phí <b>${vnd(fin.monthExpense)}</b>`,
+    ``,
+    `📊 <b>2. HIỆU QUẢ ĐĂNG BÀI</b>`,
+    todayPost
+      ? `• Bài hôm nay: <i>${escHtml(todayPost.topic.slice(0, 80))}</i>\n   👁 ${(todayPost.metrics?.totalReach ?? todayPost.metrics?.reach ?? 0).toLocaleString("vi-VN")} reach · 👍 ${todayPost.metrics?.totalLikes ?? todayPost.metrics?.likes ?? 0} · 💬 ${todayPost.metrics?.totalComments ?? todayPost.metrics?.comments ?? 0} · ↗️ ${todayPost.metrics?.totalShares ?? todayPost.metrics?.shares ?? 0}`
+      : `• Hôm nay chưa có bài đã đăng lên Fanpage.`,
+    `• 7 ngày qua: <b>${d7.count} bài</b> · <b>${d7.reach.toLocaleString("vi-VN")}</b> reach · <b>${d7.engagement.toLocaleString("vi-VN")}</b> tương tác${d7.reach > 0 ? ` (ER ${d7.er}%)` : ""}`,
+    top ? `• 🏆 Nổi bật nhất: <i>${escHtml(top.topic.slice(0, 75))}</i> (${top.engagement} tương tác)` : null,
+    `• 📅 Ngày mai (${tomorrow}): ${tomorrowPost ? `${stLabel[tomorrowPost.status] || tomorrowPost.status} (${tomorrowPost.publishTime})` : "Chưa có bài — 07:30 sáng mai AI sẽ tự soạn"}`,
+    ``,
+    `🌐 Manage: https://manage.cham.info.vn · Bot: ${escHtml(env.APP_BASE_URL || "https://bot.cham.info.vn")}`,
+  ].filter((x) => x !== null).join("\n");
+}
+
 // ===== WORKER FETCH & CRON HANDLERS =====
 export default {
   async fetch(request, env, ctx) {
@@ -1189,6 +1301,13 @@ export default {
           const out = await syncPostMetrics(env, state);
           await saveState(env, state);
           await sendAdmins(env, buildMorningReportMessage(env, state));
+          return jsonResp({ ok: true, ...out });
+        }
+        if (m === "POST" && p === "/api/analytics/send-nightly") {
+          const state = await loadState(env);
+          const out = await syncPostMetrics(env, state);
+          await saveState(env, state);
+          await sendAdmins(env, await buildNightlyReportMessage(env, state));
           return jsonResp({ ok: true, ...out });
         }
         if (m === "PUT" && p === "/api/settings") {
@@ -1316,6 +1435,11 @@ export default {
       const post = await createPost(env, state, { date: today });
       for (const cid of authorizedChatIds(env)) post.telegramMsgId = await sendDraftTg(env, cid, post);
       await saveState(env, state);
+    } else if (cron === "0 16 * * *") {
+      // 23:00 VN (16:00 UTC): Nightly Closing Report (Revenue + Cost + Expenses + Post Performance)
+      await syncPostMetrics(env, state);
+      await saveState(env, state);
+      await sendAdmins(env, await buildNightlyReportMessage(env, state));
     } else if (cron === "0 2 * * *" || cron === "0 1 * * *") {
       // 09:00 VN (02:00 UTC): Sync live post metrics & send daily performance report to Telegram
       await syncPostMetrics(env, state);
