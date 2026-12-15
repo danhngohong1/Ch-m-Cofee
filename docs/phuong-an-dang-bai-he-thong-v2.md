@@ -14,7 +14,8 @@
 | **Độ bền API & Hạn mức** | Phụ thuộc 1 nhà cung cấp (Gemini Free) | **Multi-Provider Fallback 4 hãng độc lập** *(Google AI Studio · Groq · OpenRouter Free · Cloudflare Workers AI)* | Không cần tạo nhiều tài khoản lách luật; 1 hãng lỗi/hết lượt tự chuyển hãng khác |
 | **Chi phí máy chủ** | VPS `60–150 nghìn ₫/tháng` + tự cài Caddy HTTPS | **Google Cloud Run Free + Cloud Scheduler Free** (`bot.cham.info.vn`) | **`0 ₫/tháng`**, tự có chứng chỉ HTTPS, không phải bảo trì VPS |
 | **Chống sai giá & menu** | Nhập tay bảng giá sản phẩm vào Google Sheet | **Đọc trực tiếp Menu 16 món × 3 size S/M/L (`15K–49K`) từ Cloudflare D1** (`manage.cham.info.vn`) | Sửa giá trên web quản trị là AI cập nhật ngay, **không bao giờ viết sai giá** |
-| **Phạm vi & Luồng duyệt** | 1 Fanpage · 1 bài/ngày · Duyệt & gửi ảnh qua Telegram | **Giữ nguyên sự gọn nhẹ của V1** (5–10 phút/ngày, bài chưa duyệt & chưa có ảnh tuyệt đối không đăng) | Nhung/Đức không phải học lại cách dùng, thêm tùy chọn đổi góc viết khi bấm "Viết lại" |
+| **Phạm vi & Luồng duyệt** | 1 Fanpage · 1 bài/ngày · Duyệt & gửi ảnh qua Telegram | **Song song Làm trước cả tuần (`/len_tuan`) + Duyệt hằng ngày + Dashboard `bot.cham.info.vn`** | Chủ Nhật làm sẵn 5–7 ngày, ngày thường rảnh tay; cần tin nóng gõ `/bai_nong` |
+| **Lưu trữ ảnh** | Lưu trên ổ cứng VPS | **Telegram `file_id` (`0 KB` server) + sao lưu Google Drive** | `0 ₫/tháng`, không đầy ổ cứng, dễ tái sử dụng cho Instagram/TikTok |
 
 ---
 
@@ -91,17 +92,21 @@ Thay vì giao toàn bộ việc nghĩ ý tưởng, viết hook và biên tập c
 
 ---
 
-## 5. Luồng Vận Hành Hằng Ngày & Tương Tác Telegram
+## 5. Luồng Vận Hành Song Song (Làm Trước Cả Tuần + Hằng Ngày) & Dashboard `bot.cham.info.vn`
 
-1. **`07:30` — Lên nháp tự động:** Hệ thống đọc Google Sheet (`Lịch` + `Kho chủ đề` + `Guideline`) + đọc giá live từ D1 → chạy **Hội đồng 3 AI + Đầu Não** → gửi bản nháp hoàn chỉnh + Prompt ảnh 4:5 qua Telegram.
-2. **Người duyệt thao tác (5–10 phút/ngày)** bằng 4 nút dưới tin nhắn Telegram *(bot chỉ nhận lệnh từ Telegram ID của Nhung & Đức)*:
-   - **`✅ Duyệt`:** Chốt nội dung, bot chuyển sang trạng thái chờ ảnh.
-   - **`🔄 Viết lại`:** Đổi góc tiếp cận / lấy bản phương án #2 từ Hội đồng.
-   - **`✏️ Sửa`:** Gõ yêu cầu tự nhiên (ví dụ: *"ngắn hơn 30%, nhấn mạnh Matcha Uji 29K"*), AI Đầu Não sửa ngay.
-   - **`❌ Bỏ`:** Hủy bài hôm nay.
-3. **Gửi ảnh & Xác nhận:** Người duyệt dùng prompt tạo ảnh (hoặc chọn ảnh thật chụp tại quán) → **Reply** trực tiếp vào tin nhắn bot → bot gửi bản xem trước gồm Ảnh + Caption kèm nút **`🚀 Xác nhận đăng`**.
-4. **Đăng tự động đúng giờ hẹn:** Qua Facebook Graph API (thử lại tối đa 3 lần nếu lỗi mạng, lỗi token báo ngay về Telegram). **Nguyên tắc an toàn:** Chưa duyệt hoặc chưa có ảnh → **tuyệt đối không tự đăng**, chuyển trạng thái *"Lỡ giờ"* để người duyệt chọn đăng ngay hoặc bỏ.
-5. **`08:00` sáng hôm sau — Báo cáo tương tác Telegram:** Tổng hợp Follower tăng/giảm, hiệu quả bài hôm qua (mốc 24h / 7 ngày / 30 ngày), bài tốt nhất/kém nhất 7 ngày gần nhất, và trạng thái bài hôm nay — đồng thời ghi ngược vào sheet `Số liệu`.
+1. **Chế độ Làm trước cả tuần (Batch Weekly):**
+   - Nhắn **`/len_tuan`** trên Telegram (hoặc bấm nút trên `https://bot.cham.info.vn`) → Hệ thống đọc lịch 7 ngày tới, chạy Hội đồng 3 AI + Đầu Não và tạo sẵn bản nháp cho từng ngày.
+   - Duyệt bài ngày nào → **Reply ảnh** trực tiếp vào tin nhắn ngày đó (Telegram lưu miễn phí bằng `telegram_file_id`, tùy chọn sao lưu song song sang thư mục Google Drive) → bấm **`🚀 Xác nhận đăng`** → bài chuyển sang **`🟢 Sẵn sàng đăng`**.
+2. **Chế độ Tự động hằng ngày (chạy song song, không viết đè):**
+   - **`07:30` mỗi sáng:** Nếu hôm nay **đã có bài `🟢 Sẵn sàng đăng`** từ đầu tuần → bot **không viết đè**, chỉ nhắc nhẹ 1 dòng kèm nút **Đổi bài**. Nếu hôm nay **chưa có bài** → bot tự chạy Hội đồng AI tạo nháp gửi duyệt.
+   - **Tin đột xuất:** Gõ **`/bai_nong <ý tưởng>`** bất cứ lúc nào → AI viết trong ~15 giây để duyệt và đăng ngay.
+3. **Thao tác duyệt 1 chạm qua Telegram** *(chỉ nhận lệnh từ Telegram ID của Nhung & Đức)*:
+   - 4 nút dưới mỗi bản nháp: **`✅ Duyệt`** · **`🔄 Viết lại`** (đổi góc tiếp cận / lấy phương án #2) · **`✏️ Sửa`** (gõ yêu cầu) · **`❌ Bỏ`**.
+   - **Nguyên tắc an toàn:** Chưa duyệt hoặc chưa có ảnh → **tuyệt đối không tự đăng**, chuyển trạng thái *"Lỡ giờ"* để người duyệt chọn đăng ngay hoặc bỏ.
+4. **Web Dashboard quản trị (`https://bot.cham.info.vn` — Mobile & PC):**
+   - Đăng nhập chung tài khoản **`nhung` / `duc`**.
+   - Xem lịch & hàng chờ cả tuần kèm ảnh preview, xem hậu trường cả **3 bản nháp của 3 Writers + bản Final của Đầu Não**, sửa trực tiếp caption/đổi giờ đăng, chỉnh Guideline/bài mẫu/thứ tự 4 hãng API Free và xem báo cáo tương tác 24h / 7 ngày / 30 ngày.
+5. **`08:00` sáng hôm sau — Báo cáo tương tác Telegram:** Tổng hợp Follower tăng/giảm, hiệu quả bài hôm qua, bài tốt nhất/kém nhất 7 ngày gần nhất và trạng thái bài hôm nay — đồng thời ghi ngược vào Google Sheet `Số liệu`.
 
 ---
 

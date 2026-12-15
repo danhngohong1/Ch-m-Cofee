@@ -4,3 +4,6 @@ Thumbs.db
 *.tmp
 __pycache__/
 *.pyc
+.env
+bot/.env
+bot/data/
