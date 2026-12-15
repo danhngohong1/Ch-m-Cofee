@@ -17,6 +17,7 @@
 | **Website giới thiệu** | **`https://cham.info.vn`** |
 | **Web Quản trị nội bộ** | **`https://manage.cham.info.vn`** *(Tên miền cũ `budget.cham.info.vn` đã xóa hoàn toàn)* |
 | **Web POS Order & VietQR** | **`https://menu.cham.info.vn`** |
+| **Bot Fanpage & Dashboard AI** | **`https://bot.cham.info.vn`** *(Cloudflare Workers `cham-fanpage-bot`)* |
 | **Tagline chính** | **`Sống là Chạm.`** |
 | **Tagline mở rộng** | `Sống là Chạm — Chạm hương nguyên bản, chạm khoảng bình an.` / `Chạm vị đậm, chậm nhịp yên.` |
 | **Key Cà phê** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) — **TUYỆT ĐỐI KHÔNG dùng từ "Cầu Đất"** |
@@ -25,15 +26,16 @@
 
 ---
 
-## 2. Bản Đồ 3 Hệ Thống Web & Hạ Tầng Cloudflare
+## 2. Bản Đồ 4 Hệ Thống Web & Hạ Tầng Cloudflare
 
-Toàn bộ mã nguồn nằm trong 1 kho GitHub duy nhất: **`danhngohong1/Ch-m-Cofee`** (nhánh `main`). Mỗi lần `git push origin main`, Cloudflare Pages tự động build & deploy cả 3 web trong **15–30 giây**.
+Toàn bộ mã nguồn nằm trong 1 kho GitHub duy nhất: **`danhngohong1/Ch-m-Cofee`** (nhánh `main`). Mỗi lần `git push origin main`, Cloudflare Pages/Workers tự động build & deploy trong **15–30 giây**.
 
-| Web | Tên miền | Cloudflare Pages Project | Build Output Dir | API Functions | Database |
+| Web | Tên miền | Cloudflare Project | Thư mục / Config | API Functions | Database |
 |---|---|---|---|---|---|
-| **1. Website chính** | `https://cham.info.vn` | `cham-web` *(hoặc project chính)* | `web` | *(tĩnh)* | — |
-| **2. Web Quản trị** | `https://manage.cham.info.vn` | `cham-budget` | **`budget`** *(KHÔNG đổi tên/xóa thư mục `budget/`!)* | `functions/api/*` *(đồng bộ sang `budget/functions/api/*`)* | D1 binding **`DB`** (`cham-budget-db`) |
-| **3. Web POS Order** | `https://menu.cham.info.vn` | `cham-menu` | `menu` | `functions/api/pos/*` *(đồng bộ sang `menu/functions/api/pos/*`)* | Dùng chung D1 binding **`DB`** (`cham-budget-db`) |
+| **1. Website chính** | `https://cham.info.vn` | Pages `cham-web` *(hoặc project chính)* | `web` | *(tĩnh)* | — |
+| **2. Web Quản trị** | `https://manage.cham.info.vn` | Pages `cham-budget` | **`budget`** *(KHÔNG đổi tên/xóa thư mục `budget/`!)* | `functions/api/*` *(đồng bộ sang `budget/functions/api/*`)* | D1 binding **`DB`** (`cham-budget-db`) |
+| **3. Web POS Order** | `https://menu.cham.info.vn` | Pages `cham-menu` | `menu` | `functions/api/pos/*` *(đồng bộ sang `menu/functions/api/pos/*`)* | Dùng chung D1 binding **`DB`** (`cham-budget-db`) |
+| **4. Bot Fanpage AI** | `https://bot.cham.info.vn` | Workers **`cham-fanpage-bot`** | `bot/` (`bot/wrangler.jsonc`) | `bot/src/worker.js` + 3 Cron Triggers | D1 **`DB`** (`social_bot_state` + đọc live `costing_state`) + Workers **`AI`** |
 
 ### Quy tắc kỹ thuật sống còn (KHÔNG được phá vỡ)
 1. **Không xóa thư mục `budget/`:** Dù tên miền `budget.cham.info.vn` đã xóa và đổi sang `manage.cham.info.vn`, Cloudflare Pages project `cham-budget` vẫn đang trỏ `Build output directory = budget`.
