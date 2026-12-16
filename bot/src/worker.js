@@ -62,6 +62,7 @@ const DEFAULT_SAMPLES_V2 = [
 
 const DEFAULT_SETTINGS = {
   guidelineVersion: 2,
+  botPaused: true,
   draftTime: "07:30",
   reportTime: "09:00",
   defaultPublishTime: "11:00",
@@ -711,6 +712,31 @@ async function processTelegramUpdate(env, update) {
 
 async function handleTelegramInner(env, update, msg, cb, chatId) {
   const state = await loadState(env);
+
+  if (cb && cb.data === "bot:resume") {
+    await tgCall(env, "answerCallbackQuery", { callback_query_id: cb.id });
+    state.settings.botPaused = false;
+    await saveState(env, state);
+    await tgCall(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", text: "▶️ <b>Đã bật lại Chạm Bot!</b> Hệ thống soạn bài, đăng tự động và báo cáo đã hoạt động trở lại." });
+    return;
+  }
+  if (cb && cb.data === "bot:pause") {
+    await tgCall(env, "answerCallbackQuery", { callback_query_id: cb.id });
+    state.settings.botPaused = true;
+    await saveState(env, state);
+    await tgCall(env, "sendMessage", { chat_id: chatId, parse_mode: "HTML", text: "⏸️ <b>Đã tạm tắt Chạm Bot.</b> Mọi lịch tự soạn bài, tự đăng và báo cáo đã dừng cho tới khi bạn bật lại." });
+    return;
+  }
+  if (state.settings?.botPaused) {
+    if (cb) await tgCall(env, "answerCallbackQuery", { callback_query_id: cb.id });
+    await tgCall(env, "sendMessage", {
+      chat_id: chatId,
+      parse_mode: "HTML",
+      text: "⏸️ <b>Tính năng Bot đăng bài đang TẠM TẮT</b> (mọi lịch tự tạo bài, tự đăng và báo cáo tự động đều đang dừng).\nBấm nút bên dưới khi bạn muốn bật lại:",
+      reply_markup: { inline_keyboard: [[{ text: "▶️ Bật lại Bot ngay", callback_data: "bot:resume" }]] },
+    });
+    return;
+  }
 
   if (cb) {
     const [act, pid] = String(cb.data || "").split(":");
@@ -1423,6 +1449,8 @@ export default {
   async scheduled(event, env, ctx) {
     const cron = event.cron;
     const state = await loadState(env);
+    // Respect master pause switch — do nothing when paused
+    if (state.settings?.botPaused) return;
     const today = vnTodayISO(env, 0);
 
     if (cron === "30 0 * * *") {

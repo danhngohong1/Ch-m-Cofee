@@ -1441,8 +1441,8 @@
       <span class="brand-tag mono">QUỸ · QUẢN TRỊ</span>
     </div>
     <div>
-      <h1 style="font-size:19px;font-weight:700;margin-bottom:4px;">Đăng nhập Sổ Quỹ &amp; Giá Cost</h1>
-      <p style="font-size:13px;color:var(--muted);">Khu vực riêng tư — chỉ dành cho tài khoản quản trị (<strong>nhung</strong>, <strong>duc</strong>).</p>
+      <h1 style="font-size:19px;font-weight:700;margin-bottom:4px;">Đăng nhập Hệ Thống Nội Bộ Chạm</h1>
+      <p style="font-size:13px;color:var(--muted);">1 cổng duy nhất cho <strong>Chủ quán (nhung, duc)</strong> &amp; <strong>Nhân viên</strong> — tự động phân quyền theo tài khoản.</p>
     </div>
     <div class="auth-err" id="budgetAuthErr"></div>
     <form id="budgetLoginForm" style="display:flex;flex-direction:column;gap:12px;">
@@ -1471,9 +1471,6 @@
       </div>
 
       <div class="top-actions">
-        <a href="https://menu.cham.info.vn" target="_blank" class="order-link-pill" title="Mở Web Order &amp; VietQR">
-          Order ↗
-        </a>
         <div class="sync-chip mono" title="Trạng thái đồng bộ">
           <span class="sync-dot" id="syncDot"></span>
           <span id="syncText">Đang nối...</span>
@@ -1507,6 +1504,10 @@
     </div>
 
     <nav class="view-tabs" aria-label="Chuyển mục quản lý">
+      <button type="button" class="view-tab" data-view="pos">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        POS &amp; VietQR
+      </button>
       <button type="button" class="view-tab active admin-tab" data-view="budget">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
         Sổ Quỹ
@@ -1519,9 +1520,17 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         Lịch Trực
       </button>
+      <button type="button" class="view-tab" data-view="recipes">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Công Thức
+      </button>
       <button type="button" class="view-tab admin-tab" data-view="staff">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         Nhân Sự
+      </button>
+      <button type="button" class="view-tab admin-tab" data-view="bot">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2a2 2 0 0 1 2 2v2h4a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a2 2 0 0 1 2-2h4V4a2 2 0 0 1 2-2z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
+        Fanpage AI
       </button>
     </nav>
   </header>
@@ -1775,6 +1784,37 @@
       <button type="button" class="week-btn primary" onclick="openStaffModal()">+ Tạo tài khoản nhân viên</button>
     </div>
     <div class="staff-grid" id="staffListBox"></div>
+  </main>
+
+  <!-- VIEW 5: EMBEDDED POS & VIETQR (SAME-ORIGIN SHARED SESSION — ADMIN + STAFF) -->
+  <main class="content hidden-view" id="posView" style="padding-top:10px;">
+    <iframe id="posFrame" title="POS Order &amp; VietQR" style="width:100%;height:calc(100vh - 132px);min-height:680px;border:1px solid var(--border);border-radius:16px;background:#fff;"></iframe>
+  </main>
+
+  <!-- VIEW 6: BARISTA RECIPE GUIDE (17 DRINKS — NO COST SHOWN, PRINTABLE) -->
+  <main class="content hidden-view" id="recipesView" style="padding-top:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <div>
+        <h2 style="font-size:16px;font-weight:700;color:var(--ink);">Bảng Công Thức Pha Chế (17 Món · 3 Size S / M / L)</h2>
+        <div style="font-size:12px;color:var(--muted);">Link công thức chuẩn nội bộ: <a href="/cong-thuc.html" target="_blank" style="color:var(--ocean);font-weight:700;">manage.cham.info.vn/cong-thuc.html ↗</a></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a href="/cong-thuc.html" target="_blank" class="week-btn primary" style="text-decoration:none;">Mở trang in A4 / Chia sẻ ↗</a>
+      </div>
+    </div>
+    <iframe id="recipesFrame" title="Bảng Công Thức Pha Chế Chạm" style="width:100%;height:calc(100vh - 185px);min-height:660px;border:1px solid var(--border);border-radius:16px;background:#fff;"></iframe>
+  </main>
+
+  <!-- VIEW 7: FANPAGE AI BOT (ADMIN ONLY) -->
+  <main class="content hidden-view" id="botView" style="padding-top:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <div>
+        <h2 style="font-size:16px;font-weight:700;color:var(--ink);">Điều Phối Bot Fanpage AI (Đa kênh)</h2>
+        <div style="font-size:12px;color:var(--muted);">Tính năng tự động đăng bài hiện đang <strong>tạm tắt</strong> cho tới khi bạn bấm bật lại trên giao diện bên dưới.</div>
+      </div>
+      <a href="https://bot.cham.info.vn" target="_blank" class="week-btn primary" style="text-decoration:none;">Mở toàn màn hình ↗</a>
+    </div>
+    <iframe id="botFrame" title="Chạm Fanpage AI Bot" style="width:100%;height:calc(100vh - 185px);min-height:680px;border:1px solid var(--border);border-radius:16px;background:#fff;"></iframe>
   </main>
 </div>
 
@@ -2742,11 +2782,12 @@
     if (toastMsg) showToast(toastMsg);
   }
 
-  // View Switcher (Sổ Quỹ <-> Giá Cost <-> Lịch Trực <-> Nhân Sự)
+  // View Switcher (POS <-> Sổ Quỹ <-> Giá Cost <-> Lịch Trực <-> Công Thức <-> Nhân Sự <-> Fanpage AI)
   let currentAuthUser = null; // { user, name, role }
+  const STAFF_ALLOWED_VIEWS = ["pos", "shifts", "recipes"];
   function switchView(view) {
-    if (currentAuthUser && currentAuthUser.role !== "admin" && view !== "shifts") {
-      view = "shifts";
+    if (currentAuthUser && currentAuthUser.role !== "admin" && !STAFF_ALLOWED_VIEWS.includes(view)) {
+      view = "pos";
     }
     activeView = view;
     document.querySelectorAll(".view-tab").forEach(t => t.classList.toggle("active", t.dataset.view === view));
@@ -2754,6 +2795,9 @@
     document.getElementById("costingView").classList.toggle("hidden-view", view !== "costing");
     document.getElementById("shiftsView").classList.toggle("hidden-view", view !== "shifts");
     document.getElementById("staffView").classList.toggle("hidden-view", view !== "staff");
+    document.getElementById("posView").classList.toggle("hidden-view", view !== "pos");
+    document.getElementById("recipesView").classList.toggle("hidden-view", view !== "recipes");
+    document.getElementById("botView").classList.toggle("hidden-view", view !== "bot");
     document.querySelectorAll(".budget-only").forEach(el => el.classList.toggle("hidden-view", view !== "budget"));
     document.querySelectorAll(".costing-only").forEach(el => el.classList.toggle("hidden-view", view !== "costing"));
     const dock = document.querySelector(".bottom-dock");
@@ -2761,6 +2805,18 @@
     if (view === "costing") renderCosting();
     if (view === "shifts") loadShiftsData();
     if (view === "staff") loadStaffList();
+    if (view === "pos") {
+      const f = document.getElementById("posFrame");
+      if (f && !f.src) f.src = "/pos.html?embed=1";
+    }
+    if (view === "recipes") {
+      const f = document.getElementById("recipesFrame");
+      if (f && !f.src) f.src = "/cong-thuc.html";
+    }
+    if (view === "bot") {
+      const f = document.getElementById("botFrame");
+      if (f && !f.src) f.src = "https://bot.cham.info.vn";
+    }
   }
   document.querySelectorAll(".view-tab").forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
 
@@ -3350,18 +3406,20 @@
         const iAmIn = currentAuthUser && list.some(s => s.username === currentAuthUser.username);
         const isFull = list.length >= MAX_PER_SLOT;
         const canStaffJoin = !isAdmin && !isFull && !iAmIn;
-        const locked = !isAdmin && !canStaffJoin;
+        const canStaffCancelSelf = !isAdmin && iAmIn;
+        const locked = !isAdmin && !canStaffJoin && !canStaffCancelSelf;
         const cls = `shift-cell ${isFull ? "full" : "partial"} ${locked ? "locked" : ""}`;
         const chips = list.map(s => {
           const isMine = currentAuthUser && s.username === currentAuthUser.username;
           const safeStaff = String(s.staff_name || s.username).replace(/</g, "&lt;");
-          return `<span class="shift-chip ${isMine ? "mine" : "taken"}">${safeStaff}</span>`;
+          return `<span class="shift-chip ${isMine ? "mine" : "taken"}">${safeStaff}${isMine && !isAdmin ? " ×" : ""}</span>`;
         }).join("");
         const addChip = !isFull && (isAdmin || canStaffJoin)
           ? `<span class="shift-chip add-slot">+ Thêm (1/2)</span>`
           : "";
         const titleNames = list.map(s => s.staff_name || s.username).join(", ");
-        return `<td><button type="button" class="${cls}" onclick="onShiftCellClick('${d}',${hr})" title="${titleNames.replace(/"/g, "&quot;")} (${hrLbl})">${chips}${addChip}</button></td>`;
+        const tipSuffix = canStaffCancelSelf ? " — Chạm để hủy ca của bạn" : "";
+        return `<td><button type="button" class="${cls}" onclick="onShiftCellClick('${d}',${hr})" title="${titleNames.replace(/"/g, "&quot;")} (${hrLbl})${tipSuffix}">${chips}${addChip}</button></td>`;
       }).join("");
       return `<tr><td class="hr-col mono">${hrLbl}</td>${cells}</tr>`;
     }).join("");
@@ -3396,7 +3454,13 @@
 
     if (!isAdmin) {
       if (currentAuthUser && list.some(s => s.username === currentAuthUser.username)) {
-        showToast(`Bạn đã đăng ký khung ${hrLbl} rồi (muốn đổi/xóa vui lòng báo Nhung/Đức).`);
+        const resDel = await fetch(`/api/shifts?date=${encodeURIComponent(dateStr)}&hour=${hr}&username=${encodeURIComponent(currentAuthUser.username)}`, {
+          method: "DELETE",
+        });
+        const dDel = await resDel.json().catch(() => ({}));
+        if (!resDel.ok) { showToast(dDel.error || "Không thể xóa ca trực này"); return; }
+        showToast(`Đã hủy ca trực ${hrLbl} (${fmtShortDM(dateStr)})`);
+        await loadShiftsData();
         return;
       }
       if (list.length >= MAX_PER_SLOT) {
@@ -3594,19 +3658,24 @@
     const isAdmin = currentAuthUser.role === "admin";
     budgetLoginView.classList.add("hidden-view");
     budgetLogoutBtn.classList.remove("hidden-view");
-    document.getElementById("brandRoleTag").textContent = isAdmin ? "MANAGE" : "CA TRỰC";
+    document.getElementById("brandRoleTag").textContent = isAdmin ? "CHẠM OS · ADMIN" : "CHẠM OS · NHÂN VIÊN";
     document.querySelectorAll(".admin-tab").forEach(el => el.classList.toggle("hidden-view", !isAdmin));
     const exportBtn = document.getElementById("exportCsvBtn");
     if (exportBtn) exportBtn.classList.toggle("hidden-view", !isAdmin);
     if (!isAdmin) {
-      switchView("shifts");
+      if (location.hash === "#shifts") switchView("shifts");
+      else if (location.hash === "#recipes") switchView("recipes");
+      else switchView("pos");
       document.getElementById("syncDot").classList.add("ok");
       document.getElementById("syncText").textContent = currentAuthUser.name;
     } else {
       await loadAllData();
-      if (location.hash === "#costing") switchView("costing");
+      if (location.hash === "#pos") switchView("pos");
+      else if (location.hash === "#costing") switchView("costing");
       else if (location.hash === "#shifts") switchView("shifts");
+      else if (location.hash === "#recipes") switchView("recipes");
       else if (location.hash === "#staff") switchView("staff");
+      else if (location.hash === "#bot") switchView("bot");
       else switchView("budget");
     }
   }

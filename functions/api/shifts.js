@@ -250,8 +250,8 @@ export async function onRequestPost({ request, env }) {
 }
 
 export async function onRequestDelete({ request, env }) {
-  // Strictly Admin-only (Nhung / Đức)
-  const auth = await requireAuth(request, env, "admin");
+  // Admin (Nhung / Đức) can delete any shift; Staff can delete ONLY their own shift
+  const auth = await requireAuth(request, env);
   if (auth.error) return auth.error;
   if (!env.DB) return new Response(JSON.stringify({ error: "D1 database not bound" }), { status: 503, headers: JSON_HEADERS });
 
@@ -259,14 +259,27 @@ export async function onRequestDelete({ request, env }) {
   const url = new URL(request.url);
   const shiftDate = String(url.searchParams.get("date") || "").trim();
   const shiftHour = parseInt(url.searchParams.get("hour"), 10);
-  const username = String(url.searchParams.get("username") || "").trim().toLowerCase();
+  const reqUsername = String(url.searchParams.get("username") || "").trim().toLowerCase();
 
   if (!isValidDate(shiftDate) || Number.isNaN(shiftHour)) {
     return new Response(JSON.stringify({ error: "Thiếu ngày hoặc giờ cần xóa." }), { status: 400, headers: JSON_HEADERS });
   }
 
-  if (username) {
-    await env.DB.prepare("DELETE FROM shifts WHERE shift_date = ? AND shift_hour = ? AND username = ?").bind(shiftDate, shiftHour, username).run();
+  const isAdmin = auth.session.role === "admin";
+  if (!isAdmin) {
+    // Staff can ONLY delete their own shift registration
+    const targetUser = auth.session.username;
+    if (reqUsername && reqUsername !== targetUser) {
+      return new Response(JSON.stringify({ error: "Bạn chỉ có thể xóa ca trực do chính mình đăng ký." }), { status: 403, headers: JSON_HEADERS });
+    }
+    await env.DB.prepare("DELETE FROM shifts WHERE shift_date = ? AND shift_hour = ? AND username = ?")
+      .bind(shiftDate, shiftHour, targetUser)
+      .run();
+    return new Response(JSON.stringify({ ok: true, deletedSelf: true }), { status: 200, headers: JSON_HEADERS });
+  }
+
+  if (reqUsername) {
+    await env.DB.prepare("DELETE FROM shifts WHERE shift_date = ? AND shift_hour = ? AND username = ?").bind(shiftDate, shiftHour, reqUsername).run();
   } else {
     await env.DB.prepare("DELETE FROM shifts WHERE shift_date = ? AND shift_hour = ?").bind(shiftDate, shiftHour).run();
   }
