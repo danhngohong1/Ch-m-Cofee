@@ -1317,10 +1317,10 @@
     .sheet.wide { max-width: 660px; }
   }
 
-  /* 3-Size Recipe Line Grid (Ing + S + M + L + Delete) */
+  /* 2-Size Recipe Line Grid (Ing + M + L + Delete) */
   .rec-line-head {
     display: grid;
-    grid-template-columns: minmax(0, 1.8fr) 56px 56px 56px 28px;
+    grid-template-columns: minmax(0, 1.8fr) 74px 74px 28px;
     gap: 6px;
     padding: 0 8px 4px;
     font-size: 10.5px;
@@ -1332,7 +1332,7 @@
   .rec-line-head span:not(:first-child) { text-align: center; }
   .rec-line.sml {
     display: grid;
-    grid-template-columns: minmax(0, 1.8fr) 56px 56px 56px 28px;
+    grid-template-columns: minmax(0, 1.8fr) 74px 74px 28px;
     gap: 6px;
     align-items: center;
     background: var(--mist);
@@ -1343,7 +1343,7 @@
   .rec-line.sml select { min-width: 0; width: 100%; height: 34px; font-size: 12.5px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--white); }
   .rec-line.sml input.rl-q { width: 100%; height: 34px; text-align: center; font-size: 12.5px; font-weight: 600; padding: 0 4px; border-radius: 8px; border: 1px solid var(--border); background: var(--white); }
   @media (max-width: 520px) {
-    .rec-line-head, .rec-line.sml { grid-template-columns: minmax(0, 1.4fr) 46px 46px 46px 26px; gap: 4px; }
+    .rec-line-head, .rec-line.sml { grid-template-columns: minmax(0, 1.4fr) 58px 58px 26px; gap: 4px; }
     .rec-line.sml select { font-size: 11.5px; }
     .rec-line.sml input.rl-q { font-size: 11.5px; }
   }
@@ -1795,7 +1795,7 @@
   <main class="content hidden-view" id="recipesView" style="padding-top:10px;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
       <div>
-        <h2 style="font-size:16px;font-weight:700;color:var(--ink);">Bảng Công Thức Pha Chế (17 Món · 3 Size S / M / L)</h2>
+        <h2 style="font-size:16px;font-weight:700;color:var(--ink);">Bảng Công Thức Pha Chế (17 Món · 2 Size M / L)</h2>
         <div style="font-size:12px;color:var(--muted);">Link công thức chuẩn nội bộ: <a href="/cong-thuc.html" target="_blank" style="color:var(--ocean);font-weight:700;">manage.cham.info.vn/cong-thuc.html ↗</a></div>
       </div>
       <div style="display:flex;gap:8px;">
@@ -1937,12 +1937,11 @@
 
       <div class="field">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <label style="margin:0;">Công thức nguyên liệu theo từng Size (S · M · L)</label>
+          <label style="margin:0;">Công thức nguyên liệu theo 2 Size (M · L)</label>
           <button type="button" onclick="openIngredientModal('', true)" style="font-size:11.5px;font-weight:700;color:var(--ocean);">+ Tạo nguyên liệu mới</button>
         </div>
         <div class="rec-line-head">
           <span>Nguyên liệu</span>
-          <span>Size S</span>
           <span>Size M</span>
           <span>Size L</span>
           <span></span>
@@ -1951,11 +1950,8 @@
         <button type="button" class="add-line-btn" onclick="addRecipeLine()">+ Thêm dòng nguyên liệu</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-        <div class="field">
-          <label for="recOverheadInput">Chi phí ly S (360ml)</label>
-          <input type="text" inputmode="numeric" id="recOverheadInput" class="mono" placeholder="3,000" />
-        </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+        <input type="hidden" id="recOverheadInput" value="3300" />
         <div class="field">
           <label for="recOverheadMInput">Chi phí ly M (500ml)</label>
           <input type="text" inputmode="numeric" id="recOverheadMInput" class="mono" placeholder="3,300" />
@@ -1966,18 +1962,15 @@
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-        <div class="field">
-          <label for="recPriceInput">Giá bán Size S (360ml)</label>
-          <input type="text" inputmode="numeric" id="recPriceInput" class="mono" placeholder="28,000" />
-        </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+        <input type="hidden" id="recPriceInput" value="0" />
         <div class="field">
           <label for="recPriceMInput">Giá bán Size M (500ml)</label>
-          <input type="text" inputmode="numeric" id="recPriceMInput" class="mono" placeholder="34,000" />
+          <input type="text" inputmode="numeric" id="recPriceMInput" class="mono" placeholder="30,000" />
         </div>
         <div class="field">
           <label for="recPriceLInput">Giá bán Size L (700ml)</label>
-          <input type="text" inputmode="numeric" id="recPriceLInput" class="mono" placeholder="40,000" />
+          <input type="text" inputmode="numeric" id="recPriceLInput" class="mono" placeholder="36,000" />
         </div>
       </div>
 
@@ -1986,17 +1979,14 @@
         <input type="text" id="recNoteInput" placeholder="Ví dụ: 2-3 lát đào, ít ngọt..." />
       </div>
 
-      <div class="live-summary">
+      <div class="live-summary" style="grid-template-columns:repeat(2,1fr);">
+        <span id="liveCostS" style="display:none;"></span>
         <div>
-          <div class="ls-k">TỔNG COST SIZE S</div>
-          <div class="ls-v hi mono" id="liveCostS">0 ₫</div>
-        </div>
-        <div>
-          <div class="ls-k">TỔNG COST SIZE M</div>
+          <div class="ls-k">TỔNG COST SIZE M (500ml)</div>
           <div class="ls-v hi mono" id="liveCostM">0 ₫</div>
         </div>
         <div>
-          <div class="ls-k">TỔNG COST SIZE L</div>
+          <div class="ls-k">TỔNG COST SIZE L (700ml)</div>
           <div class="ls-v hi mono" id="liveCostL">0 ₫</div>
         </div>
       </div>
@@ -2912,9 +2902,9 @@
           const ing = getIng(it.ingId);
           if (!ing) return "";
           const isMiss = getUnitPrice(ing) <= 0;
-          const qStr = (it.qtyM !== undefined && it.qtyL !== undefined)
-            ? `${it.qty}/${it.qtyM}/${it.qtyL}${ing.unit}`
-            : `${it.qty}${ing.unit}`;
+          const qM = it.qtyM !== undefined ? it.qtyM : it.qty;
+          const qL = it.qtyL !== undefined ? it.qtyL : qM;
+          const qStr = `${qM}/${qL}${ing.unit}`;
           return `<span class="ing-tag ${isMiss ? "missing" : ""}">${ing.name} <strong class="mono">${qStr}</strong></span>`;
         }).join("");
         const noteHtml = r.note ? `<div style="font-size:11.5px;color:var(--muted);">${r.note.replace(/</g, "&lt;")}</div>` : "";
@@ -2955,15 +2945,10 @@
                 </button>
               </div>
             </div>
-            <div class="cost-breakdown">
-              <div class="cb-col">
-                <span class="cb-k">Size S · 360ml</span>
-                <span class="cb-v total mono">${fmtVND(costS)}</span>
-                <span class="cb-k mono" style="margin-top:2px;">Cost ${pctTag(costS, pS)} · Lãi ${pS ? fmtK(pS - costS) : "--"}</span>
-              </div>
+            <div class="cost-breakdown" style="grid-template-columns:repeat(2,1fr);">
               <div class="cb-col">
                 <span class="cb-k">Size M · 500ml</span>
-                <span class="cb-v mono">${fmtVND(costM)}</span>
+                <span class="cb-v total mono">${fmtVND(costM)}</span>
                 <span class="cb-k mono" style="margin-top:2px;">Cost ${pctTag(costM, pM)} · Lãi ${pM ? fmtK(pM - costM) : "--"}</span>
               </div>
               <div class="cb-col">
@@ -2973,27 +2958,23 @@
               </div>
             </div>
             <div style="font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;" class="mono">
-              <span>NL gốc (S): ${fmtVND(c.ingCost)}</span>
-              <span>· Overhead: +${fmtVND(c.overhead)}</span>
+              <span>NL gốc (M): ${fmtVND(c.ingCostM || c.ingCost)}</span>
+              <span>· Overhead M/L: +${fmtVND(r.overheadM || 3300)} / +${fmtVND(r.overheadL || 3800)}</span>
             </div>
             <div class="recipe-ings">${ingTags}</div>
             ${noteHtml}
             <div class="sell-price-bar" style="flex-direction:column;align-items:stretch;gap:6px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:11.5px;color:var(--muted);">Giá bán 3 size → <a href="https://menu.cham.info.vn" target="_blank" style="color:var(--ocean);text-decoration:none;font-weight:700;">menu.cham.info.vn</a></span>
-                <button type="button" class="sell-save-btn" onclick="quickSaveSellPrice('${r.id}')">Lưu 3 size</button>
+                <span style="font-size:11.5px;color:var(--muted);">Giá bán 2 size (M · L) → đồng bộ POS</span>
+                <button type="button" class="sell-save-btn" onclick="quickSaveSellPrice('${r.id}')">Lưu 2 size</button>
               </div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">
                 <label style="display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted);font-weight:600;">
-                  Size S
-                  <input type="text" inputmode="numeric" id="sp-${r.id}-S" class="sell-inp mono" style="width:100%;" value="${fNum(pS)}" placeholder="Size S" onkeydown="if(event.key==='Enter'){event.preventDefault();quickSaveSellPrice('${r.id}');}" />
-                </label>
-                <label style="display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted);font-weight:600;">
-                  Size M
+                  Size M (500ml)
                   <input type="text" inputmode="numeric" id="sp-${r.id}-M" class="sell-inp mono" style="width:100%;" value="${fNum(pM)}" placeholder="Size M" onkeydown="if(event.key==='Enter'){event.preventDefault();quickSaveSellPrice('${r.id}');}" />
                 </label>
                 <label style="display:flex;flex-direction:column;gap:2px;font-size:10.5px;color:var(--muted);font-weight:600;">
-                  Size L
+                  Size L (700ml)
                   <input type="text" inputmode="numeric" id="sp-${r.id}-L" class="sell-inp mono" style="width:100%;" value="${fNum(pL)}" placeholder="Size L" onkeydown="if(event.key==='Enter'){event.preventDefault();quickSaveSellPrice('${r.id}');}" />
                 </label>
               </div>
@@ -3066,11 +3047,10 @@
     const firstId = ingId || (costingState.ingredients[0] ? costingState.ingredients[0].id : "");
     const row = document.createElement("div");
     row.className = "rec-line sml";
-    const defM = (qtyM !== "" && qtyM !== undefined) ? qtyM : (qtyS !== "" ? Math.round(qtyS * 1.35 * 10) / 10 : "");
-    const defL = (qtyL !== "" && qtyL !== undefined) ? qtyL : (qtyS !== "" ? Math.round(qtyS * 1.75 * 10) / 10 : "");
+    const defM = (qtyM !== "" && qtyM !== undefined) ? qtyM : (qtyS !== "" ? qtyS : "");
+    const defL = (qtyL !== "" && qtyL !== undefined) ? qtyL : (defM !== "" ? Math.round(defM * 1.35 * 10) / 10 : "");
     row.innerHTML = `
       <select class="rl-ing">${makeIngOptions(firstId)}</select>
-      <input type="number" step="any" min="0" class="rl-q rl-qty-s mono" placeholder="S" value="${qtyS !== "" ? qtyS : ""}" title="Định lượng Size S (360ml)" />
       <input type="number" step="any" min="0" class="rl-q rl-qty-m mono" placeholder="M" value="${defM !== "" ? defM : ""}" title="Định lượng Size M (500ml)" />
       <input type="number" step="any" min="0" class="rl-q rl-qty-l mono" placeholder="L" value="${defL !== "" ? defL : ""}" title="Định lượng Size L (700ml)" />
       <button type="button" class="mini-act del" aria-label="Xóa dòng" style="width:26px;height:26px;">
@@ -3084,47 +3064,41 @@
   }
 
   function updateLiveRecipeCost() {
-    let ingS = 0, ingM = 0, ingL = 0;
+    let ingM = 0, ingL = 0;
     recLinesBox.querySelectorAll(".rec-line").forEach(row => {
       const ing = getIng(row.querySelector(".rl-ing").value);
       const up = ing ? getUnitPrice(ing) : 0;
-      const qS = parseFloat(row.querySelector(".rl-qty-s").value) || 0;
       const qM = parseFloat(row.querySelector(".rl-qty-m").value) || 0;
       const qL = parseFloat(row.querySelector(".rl-qty-l").value) || 0;
-      ingS += up * qS;
       ingM += up * qM;
       ingL += up * qL;
     });
-    const ohS = parseAmount(recOverheadInput.value);
     const ohM = parseAmount(recOverheadMInput.value);
     const ohL = parseAmount(recOverheadLInput.value);
-    document.getElementById("liveCostS").textContent = fmtVND(ingS + ohS);
     document.getElementById("liveCostM").textContent = fmtVND(ingM + ohM);
     document.getElementById("liveCostL").textContent = fmtVND(ingL + ohL);
   }
 
   function openRecipeModal(id = "") {
     const rec = id ? costingState.recipes.find(r => r.id === id) : null;
-    document.getElementById("recipeModalTitle").textContent = rec ? "Sửa công thức món (3 size S · M · L)" : "Thêm món mới & tính cost 3 size";
+    document.getElementById("recipeModalTitle").textContent = rec ? "Sửa công thức món (2 size M · L)" : "Thêm món mới & tính cost 2 size";
     document.getElementById("recIdInput").value = rec ? rec.id : "";
     document.getElementById("recNameInput").value = rec ? rec.name : "";
     document.getElementById("recGroupInput").value = rec ? rec.group : "Trà trái cây";
-    const ohS = rec ? (Number(rec.overhead) || 0) : (costingState.defaultOverhead || 3000);
-    const ohM = rec && rec.overheadM !== undefined ? Number(rec.overheadM) : (ohS ? ohS + 300 : 3300);
-    const ohL = rec && rec.overheadL !== undefined ? Number(rec.overheadL) : (ohS ? ohS + 800 : 3800);
-    recOverheadInput.value  = ohS ? new Intl.NumberFormat("en-US").format(ohS) : "0";
+    const ohM = rec && rec.overheadM !== undefined ? Number(rec.overheadM) : 3300;
+    const ohL = rec && rec.overheadL !== undefined ? Number(rec.overheadL) : 3800;
+    recOverheadInput.value  = ohM;
     recOverheadMInput.value = ohM ? new Intl.NumberFormat("en-US").format(ohM) : "0";
     recOverheadLInput.value = ohL ? new Intl.NumberFormat("en-US").format(ohL) : "0";
-    const pS = rec && rec.sellPrice ? rec.sellPrice : 0;
-    const pM = rec && rec.sellPriceM ? rec.sellPriceM : (pS ? pS + 6000 : 0);
-    const pL = rec && rec.sellPriceL ? rec.sellPriceL : (pS ? pS + 12000 : 0);
-    recPriceInput.value  = pS ? new Intl.NumberFormat("en-US").format(pS) : "";
+    const pM = rec && (rec.sellPriceM || rec.sellPrice) ? (rec.sellPriceM || rec.sellPrice) : 0;
+    const pL = rec && rec.sellPriceL ? rec.sellPriceL : (pM ? pM + 6000 : 0);
+    recPriceInput.value  = pM;
     recPriceMInput.value = pM ? new Intl.NumberFormat("en-US").format(pM) : "";
     recPriceLInput.value = pL ? new Intl.NumberFormat("en-US").format(pL) : "";
     document.getElementById("recNoteInput").value = rec ? (rec.note || "") : "";
     recLinesBox.innerHTML = "";
     if (rec && rec.items && rec.items.length) {
-      rec.items.forEach(it => addRecipeLine(it.ingId, it.qty, it.qtyM !== undefined ? it.qtyM : "", it.qtyL !== undefined ? it.qtyL : ""));
+      rec.items.forEach(it => addRecipeLine(it.ingId, it.qtyM !== undefined ? it.qtyM : it.qty, it.qtyM !== undefined ? it.qtyM : it.qty, it.qtyL !== undefined ? it.qtyL : ""));
     } else {
       addRecipeLine();
     }
@@ -3142,21 +3116,22 @@
     const items = [];
     recLinesBox.querySelectorAll(".rec-line").forEach(row => {
       const ingId = row.querySelector(".rl-ing").value;
-      const qty  = parseFloat(row.querySelector(".rl-qty-s").value) || 0;
       const qtyM = parseFloat(row.querySelector(".rl-qty-m").value) || 0;
       const qtyL = parseFloat(row.querySelector(".rl-qty-l").value) || 0;
-      if (ingId && (qty > 0 || qtyM > 0 || qtyL > 0)) items.push({ ingId, qty, qtyM, qtyL });
+      if (ingId && (qtyM > 0 || qtyL > 0)) items.push({ ingId, qty: qtyM, qtyM, qtyL });
     });
     if (!items.length) { showToast("Hãy chọn ít nhất 1 nguyên liệu & định lượng"); return; }
+    const pMVal = parseAmount(recPriceMInput.value);
+    const ohMVal = parseAmount(recOverheadMInput.value);
     const obj = {
       id,
       name,
       group: document.getElementById("recGroupInput").value,
-      overhead: parseAmount(recOverheadInput.value),
-      overheadM: parseAmount(recOverheadMInput.value),
+      overhead: ohMVal,
+      overheadM: ohMVal,
       overheadL: parseAmount(recOverheadLInput.value),
-      sellPrice: parseAmount(recPriceInput.value),
-      sellPriceM: parseAmount(recPriceMInput.value),
+      sellPrice: pMVal,
+      sellPriceM: pMVal,
       sellPriceL: parseAmount(recPriceLInput.value),
       note: document.getElementById("recNoteInput").value.trim(),
       items,
@@ -3269,17 +3244,15 @@
 
   async function quickSaveSellPrice(id) {
     const rec = costingState.recipes.find(r => r.id === id);
-    const inpS = document.getElementById("sp-" + id + "-S");
     const inpM = document.getElementById("sp-" + id + "-M");
     const inpL = document.getElementById("sp-" + id + "-L");
-    if (!rec || !inpS) return;
-    const vS = parseAmount(inpS.value);
-    const vM = inpM ? parseAmount(inpM.value) : (vS ? vS + 6000 : 0);
-    const vL = inpL ? parseAmount(inpL.value) : (vS ? vS + 12000 : 0);
-    rec.sellPrice = vS;
+    if (!rec || !inpM) return;
+    const vM = parseAmount(inpM.value);
+    const vL = inpL ? parseAmount(inpL.value) : (vM ? vM + 6000 : 0);
+    rec.sellPrice = vM;
     rec.sellPriceM = vM;
     rec.sellPriceL = vL;
-    await saveCostingData(`Đã lưu giá 3 size ${rec.name}: S ${fmtVND(vS)} · M ${fmtVND(vM)} · L ${fmtVND(vL)}`);
+    await saveCostingData(`Đã lưu giá 2 size ${rec.name}: M ${fmtVND(vM)} · L ${fmtVND(vL)}`);
   }
 
   // ===== WEEKLY HOURLY SHIFTS & STAFF ACCOUNTS (MANAGE.CHAM.INFO.VN) =====

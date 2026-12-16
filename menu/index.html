@@ -937,20 +937,18 @@
       return;
     }
     grid.innerHTML = list.map(m => {
-      const qS = cart.filter(c => (c.baseId === m.id || c.id === m.id + "-S") && c.size === "S").reduce((s, c) => s + c.qty, 0);
       const qM = cart.filter(c => (c.baseId === m.id || c.id === m.id + "-M") && c.size === "M").reduce((s, c) => s + c.qty, 0);
       const qL = cart.filter(c => (c.baseId === m.id || c.id === m.id + "-L") && c.size === "L").reduce((s, c) => s + c.qty, 0);
-      const inCart = qS + qM + qL;
+      const inCart = qM + qL;
       const safeName = m.name.replace(/</g, "&lt;");
-      const pS = Number(m.sellPrice) || 0;
-      const pM = Number(m.sellPriceM) || (pS ? pS + 6000 : 0);
-      const pL = Number(m.sellPriceL) || (pS ? pS + 12000 : 0);
+      const pM = Number(m.sellPriceM) || Number(m.sellPrice) || 0;
+      const pL = Number(m.sellPriceL) || (pM ? pM + 6000 : 0);
       const fmtK = (v) => v ? (Math.round(v / 1000) + "K") : "--";
       const szBtn = (sz, price, qty) => {
         const activeStyle = qty > 0
           ? "background:var(--ocean);color:#FFFFFF;border-color:var(--ocean);box-shadow:0 2px 8px rgba(11,79,138,0.28);"
           : "background:var(--white);color:var(--ink);border-color:var(--border);";
-        return `<button type="button" class="n-chip mono" style="padding:7px 2px;font-weight:700;text-align:center;${activeStyle}" onclick="addToCart('${m.id}','${sz}')">${sz} · ${fmtK(price)}${qty > 0 ? ` (${qty})` : ""}</button>`;
+        return `<button type="button" class="n-chip mono" style="padding:8px 4px;font-weight:700;text-align:center;${activeStyle}" onclick="addToCart('${m.id}','${sz}')">${sz} · ${fmtK(price)}${qty > 0 ? ` (${qty})` : ""}</button>`;
       };
       return `
         <div class="drink-card ${inCart ? "in-cart" : ""}" style="cursor:default;">
@@ -959,8 +957,7 @@
             <div class="drink-group">${m.group}</div>
             <div class="drink-name">${safeName}</div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:100%;margin-top:8px;">
-            ${szBtn("S", pS, qS)}
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:100%;margin-top:8px;">
             ${szBtn("M", pM, qM)}
             ${szBtn("L", pL, qL)}
           </div>
@@ -969,16 +966,13 @@
     renderCart();
   }
 
-  function addToCart(id, size = "S") {
+  function addToCart(id, size = "M") {
     const item = menuItems.find(m => m.id === id);
     if (!item) return;
-    const pS = Number(item.sellPrice) || 0;
-    const price = size === "M" ? (Number(item.sellPriceM) || (pS ? pS + 6000 : 0))
-                : size === "L" ? (Number(item.sellPriceL) || (pS ? pS + 12000 : 0))
-                : pS;
-    const cost  = size === "M" ? (Number(item.unitCostM) || Math.round((Number(item.unitCost) || 0) * 1.28))
-                : size === "L" ? (Number(item.unitCostL) || Math.round((Number(item.unitCost) || 0) * 1.6))
-                : (Number(item.unitCost) || 0);
+    const pM = Number(item.sellPriceM) || Number(item.sellPrice) || 0;
+    const price = size === "L" ? (Number(item.sellPriceL) || (pM ? pM + 6000 : 0)) : pM;
+    const cost  = size === "L" ? (Number(item.unitCostL) || Math.round((Number(item.unitCostM) || Number(item.unitCost) || 0) * 1.3))
+                : (Number(item.unitCostM) || Number(item.unitCost) || 0);
     if (!price || price <= 0) {
       if (currentUser?.role === "admin") {
         showToast("Món chưa có giá bán — vào Cài đặt QR & Giá để nhập");
@@ -1331,20 +1325,18 @@
     document.getElementById("accountNoInput").value = vietqrConfig.accountNo || "";
     document.getElementById("accountNameInput").value = vietqrConfig.accountName || "";
     document.getElementById("priceEditorList").innerHTML = menuItems.map(m => {
-      const pS = Number(m.sellPrice) || 0;
-      const pM = Number(m.sellPriceM) || (pS ? pS + 6000 : 0);
-      const pL = Number(m.sellPriceL) || (pS ? pS + 12000 : 0);
+      const pM = Number(m.sellPriceM) || Number(m.sellPrice) || 0;
+      const pL = Number(m.sellPriceL) || (pM ? pM + 6000 : 0);
       const f = (v) => v ? new Intl.NumberFormat('en-US').format(v) : '';
       return `
       <div class="price-row" style="grid-template-columns:1fr auto;gap:8px;align-items:center;">
         <div>
           <div style="font-size:13.5px;font-weight:700;">${m.name.replace(/</g, "&lt;")}</div>
-          <div style="font-size:11px;color:var(--muted);">${m.group} · Cost S ${fmtVND(m.unitCost || 0)}</div>
+          <div style="font-size:11px;color:var(--muted);">${m.group} · Cost M ${fmtVND(m.unitCostM || m.unitCost || 0)}</div>
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
-          <input type="text" inputmode="numeric" class="mono price-inp" style="width:74px;" data-id="${m.id}" data-size="S" value="${f(pS)}" placeholder="Size S" title="Giá Size S (360ml)" />
-          <input type="text" inputmode="numeric" class="mono price-inp" style="width:74px;" data-id="${m.id}" data-size="M" value="${f(pM)}" placeholder="Size M" title="Giá Size M (500ml)" />
-          <input type="text" inputmode="numeric" class="mono price-inp" style="width:74px;" data-id="${m.id}" data-size="L" value="${f(pL)}" placeholder="Size L" title="Giá Size L (700ml)" />
+          <input type="text" inputmode="numeric" class="mono price-inp" style="width:82px;" data-id="${m.id}" data-size="M" value="${f(pM)}" placeholder="Size M" title="Giá Size M (500ml)" />
+          <input type="text" inputmode="numeric" class="mono price-inp" style="width:82px;" data-id="${m.id}" data-size="L" value="${f(pL)}" placeholder="Size L" title="Giá Size L (700ml)" />
         </div>
       </div>`;
     }).join("");
@@ -1402,8 +1394,7 @@
       priceUpdates[id][sz] = val;
       const m = menuItems.find(x => x.id === id);
       if (m) {
-        if (sz === "S") m.sellPrice = val;
-        if (sz === "M") m.sellPriceM = val;
+        if (sz === "M") { m.sellPriceM = val; m.sellPrice = val; }
         if (sz === "L") m.sellPriceL = val;
       }
     });
