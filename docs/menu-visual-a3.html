@@ -147,7 +147,7 @@
     /* ================= ROW 1: BRAND + CHẠM CÀ PHÊ (4 CUPS) ================= */
     .top-row {
       display: grid;
-      grid-template-columns: 432px 1fr;
+      grid-template-columns: 432px 1fr 224px;
       gap: 0;
       align-items: stretch;
       padding-bottom: 16px;
@@ -260,7 +260,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 0 0 0 28px;
+      padding: 0 24px 0 26px;
     }
 
     /* ================= SECTION HEADERS ================= */
@@ -337,7 +337,7 @@
 
     .row-split-2-4-1 {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) 216px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
       gap: 0;
       align-items: stretch;
     }
@@ -347,7 +347,7 @@
     }
 
     .group-mid {
-      padding: 0 22px;
+      padding: 0 0 0 22px;
       border-left: 1.5px solid var(--line);
     }
 
@@ -751,14 +751,14 @@
       <div class="top-group">
         <div class="section-head">
           <h2 class="section-title">CHẠM CÀ PHÊ</h2>
-          <span class="section-note">Cà phê Đắk Lắk nguyên bản · Giá S / M / L</span>
+          <span class="section-note">Cà phê Đắk Lắk nguyên bản · Giá M / L</span>
           <div class="section-rule"></div>
         </div>
         <div class="grid-3">
           <article class="drink-card">
             <div class="cup-frame">
               <img src="../assets/menu-cups/coffee-den-da.png" alt="Coffee Đen Đá" />
-              <div class="price-pill" contenteditable="true">15 / 18 / 22K</div>
+              <div class="price-pill" contenteditable="true">18 / 22K</div>
             </div>
             <h3 class="drink-name" contenteditable="true">Coffee Đen Đá</h3>
             <p class="drink-desc">Cà phê Đắk Lắk nguyên bản</p>
@@ -768,7 +768,7 @@
             <div class="cup-frame">
               <img src="../assets/menu-cups/coffee-sua-da.png" alt="Coffee Sữa Đá" />
               <span class="cup-tag">Best</span>
-              <div class="price-pill" contenteditable="true">18 / 22 / 27K</div>
+              <div class="price-pill" contenteditable="true">22 / 27K</div>
             </div>
             <h3 class="drink-name" contenteditable="true">Coffee Sữa Đá</h3>
             <p class="drink-desc">Đậm vị phin &amp; sữa đặc béo</p>
@@ -778,7 +778,7 @@
             <div class="cup-frame">
               <img src="../assets/menu-cups/bac-xiu.png" alt="Bạc Xỉu" />
               <span class="cup-tag">Signature</span>
-              <div class="price-pill" contenteditable="true">20 / 25 / 30K</div>
+              <div class="price-pill" contenteditable="true">25 / 30K</div>
             </div>
             <h3 class="drink-name" contenteditable="true">Bạc Xỉu</h3>
             <p class="drink-desc">3 tầng sữa béo dịu &amp; phin thơm</p>
@@ -786,6 +786,27 @@
         </div>
       </div>
 
+
+      <div style="padding-left:20px;border-left:1.5px solid var(--line);display:flex;">
+
+        <!-- Right: Google Maps QR & Craft Note -->
+        <aside class="qr-story-card">
+          <span class="qr-story-eyebrow">Ghé Chạm</span>
+          <div class="qr-story-title">Quét chỉ đường<br/>&amp; Đánh giá quán</div>
+          <div class="qr-box">
+            <!-- Real Scannable QR Code for https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9 -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" role="img" aria-label="QR Google Maps Chạm Coffee &amp; Tea">
+              <title>Google Maps QR — Chạm Coffee &amp; Tea</title>
+              <rect fill="#FFFFFF" x="0" y="0" width="29" height="29"/>
+              <path fill="#0B4F8A" d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 9,0 l 1,0 0,1 -1,0 z M 11,0 l 1,0 0,1 -1,0 z M 14,0 l 1,0 0,1 -1,0 z M 16,0 l 1,0 0,1 -1,0 z M 17,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 24,0 l 1,0 0,1 -1,0 z M 25,0 l 1,0 0,1 -1,0 z M 26,0 l 1,0 0,1 -1,0 z M 27,0 l 1,0 0,1 -1,0 z M 28,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 10,1 l 1,0 0,1 -1,0 z M 11,1 l 1,0 0,1 -1,0 z M 12,1 l 1,0 0,1 -1,0 z M 14,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 20,1 l 1,0 0,1 -1,0 z M 22,1 l 1,0 0,1 -1,0 z M 28,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 8,2 l 1,0 0,1 -1,0 z M 9,2 l 1,0 0,1 -1,0 z M 10,2 l 1,0 0,1 -1,0 z M 12,2 l 1,0 0,1 -1,0 z M 15,2 l 1,0 0,1 -1,0 z M 18,2 l 1,0 0,1 -1,0 z M 19,2 l 1,0 0,1 -1,0 z M 20,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 25,2 l 1,0 0,1 -1,0 z M 26,2 l 1,0 0,1 -1,0 z M 28,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 9,3 l 1,0 0,1 -1,0 z M 10,3 l 1,0 0,1 -1,0 z M 14,3 l 1,0 0,1 -1,0 z M 16,3 l 1,0 0,1 -1,0 z M 17,3 l 1,0 0,1 -1,0 z M 18,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 24,3 l 1,0 0,1 -1,0 z M 25,3 l 1,0 0,1 -1,0 z M 26,3 l 1,0 0,1 -1,0 z M 28,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 8,4 l 1,0 0,1 -1,0 z M 9,4 l 1,0 0,1 -1,0 z M 10,4 l 1,0 0,1 -1,0 z M 12,4 l 1,0 0,1 -1,0 z M 16,4 l 1,0 0,1 -1,0 z M 17,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 19,4 l 1,0 0,1 -1,0 z M 20,4 l 1,0 0,1 -1,0 z M 22,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 25,4 l 1,0 0,1 -1,0 z M 26,4 l 1,0 0,1 -1,0 z M 28,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 9,5 l 1,0 0,1 -1,0 z M 10,5 l 1,0 0,1 -1,0 z M 13,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 17,5 l 1,0 0,1 -1,0 z M 22,5 l 1,0 0,1 -1,0 z M 28,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 23,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 25,6 l 1,0 0,1 -1,0 z M 26,6 l 1,0 0,1 -1,0 z M 27,6 l 1,0 0,1 -1,0 z M 28,6 l 1,0 0,1 -1,0 z M 8,7 l 1,0 0,1 -1,0 z M 9,7 l 1,0 0,1 -1,0 z M 10,7 l 1,0 0,1 -1,0 z M 16,7 l 1,0 0,1 -1,0 z M 19,7 l 1,0 0,1 -1,0 z M 20,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 5,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 17,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 22,8 l 1,0 0,1 -1,0 z M 23,8 l 1,0 0,1 -1,0 z M 24,8 l 1,0 0,1 -1,0 z M 25,8 l 1,0 0,1 -1,0 z M 26,8 l 1,0 0,1 -1,0 z M 0,9 l 1,0 0,1 -1,0 z M 2,9 l 1,0 0,1 -1,0 z M 4,9 l 1,0 0,1 -1,0 z M 5,9 l 1,0 0,1 -1,0 z M 7,9 l 1,0 0,1 -1,0 z M 8,9 l 1,0 0,1 -1,0 z M 9,9 l 1,0 0,1 -1,0 z M 12,9 l 1,0 0,1 -1,0 z M 13,9 l 1,0 0,1 -1,0 z M 14,9 l 1,0 0,1 -1,0 z M 16,9 l 1,0 0,1 -1,0 z M 17,9 l 1,0 0,1 -1,0 z M 18,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 21,9 l 1,0 0,1 -1,0 z M 22,9 l 1,0 0,1 -1,0 z M 24,9 l 1,0 0,1 -1,0 z M 28,9 l 1,0 0,1 -1,0 z M 1,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 7,10 l 1,0 0,1 -1,0 z M 12,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 18,10 l 1,0 0,1 -1,0 z M 20,10 l 1,0 0,1 -1,0 z M 22,10 l 1,0 0,1 -1,0 z M 23,10 l 1,0 0,1 -1,0 z M 0,11 l 1,0 0,1 -1,0 z M 1,11 l 1,0 0,1 -1,0 z M 2,11 l 1,0 0,1 -1,0 z M 5,11 l 1,0 0,1 -1,0 z M 9,11 l 1,0 0,1 -1,0 z M 10,11 l 1,0 0,1 -1,0 z M 12,11 l 1,0 0,1 -1,0 z M 18,11 l 1,0 0,1 -1,0 z M 19,11 l 1,0 0,1 -1,0 z M 20,11 l 1,0 0,1 -1,0 z M 21,11 l 1,0 0,1 -1,0 z M 22,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 25,11 l 1,0 0,1 -1,0 z M 27,11 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 2,12 l 1,0 0,1 -1,0 z M 5,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 10,12 l 1,0 0,1 -1,0 z M 11,12 l 1,0 0,1 -1,0 z M 14,12 l 1,0 0,1 -1,0 z M 15,12 l 1,0 0,1 -1,0 z M 16,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 19,12 l 1,0 0,1 -1,0 z M 23,12 l 1,0 0,1 -1,0 z M 25,12 l 1,0 0,1 -1,0 z M 26,12 l 1,0 0,1 -1,0 z M 1,13 l 1,0 0,1 -1,0 z M 4,13 l 1,0 0,1 -1,0 z M 7,13 l 1,0 0,1 -1,0 z M 8,13 l 1,0 0,1 -1,0 z M 10,13 l 1,0 0,1 -1,0 z M 14,13 l 1,0 0,1 -1,0 z M 15,13 l 1,0 0,1 -1,0 z M 16,13 l 1,0 0,1 -1,0 z M 17,13 l 1,0 0,1 -1,0 z M 18,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 20,13 l 1,0 0,1 -1,0 z M 21,13 l 1,0 0,1 -1,0 z M 22,13 l 1,0 0,1 -1,0 z M 23,13 l 1,0 0,1 -1,0 z M 24,13 l 1,0 0,1 -1,0 z M 28,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 5,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 8,14 l 1,0 0,1 -1,0 z M 11,14 l 1,0 0,1 -1,0 z M 12,14 l 1,0 0,1 -1,0 z M 14,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 17,14 l 1,0 0,1 -1,0 z M 18,14 l 1,0 0,1 -1,0 z M 20,14 l 1,0 0,1 -1,0 z M 21,14 l 1,0 0,1 -1,0 z M 24,14 l 1,0 0,1 -1,0 z M 25,14 l 1,0 0,1 -1,0 z M 26,14 l 1,0 0,1 -1,0 z M 2,15 l 1,0 0,1 -1,0 z M 4,15 l 1,0 0,1 -1,0 z M 5,15 l 1,0 0,1 -1,0 z M 9,15 l 1,0 0,1 -1,0 z M 11,15 l 1,0 0,1 -1,0 z M 14,15 l 1,0 0,1 -1,0 z M 16,15 l 1,0 0,1 -1,0 z M 18,15 l 1,0 0,1 -1,0 z M 19,15 l 1,0 0,1 -1,0 z M 20,15 l 1,0 0,1 -1,0 z M 24,15 l 1,0 0,1 -1,0 z M 27,15 l 1,0 0,1 -1,0 z M 0,16 l 1,0 0,1 -1,0 z M 1,16 l 1,0 0,1 -1,0 z M 3,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 7,16 l 1,0 0,1 -1,0 z M 8,16 l 1,0 0,1 -1,0 z M 9,16 l 1,0 0,1 -1,0 z M 10,16 l 1,0 0,1 -1,0 z M 11,16 l 1,0 0,1 -1,0 z M 13,16 l 1,0 0,1 -1,0 z M 15,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 23,16 l 1,0 0,1 -1,0 z M 25,16 l 1,0 0,1 -1,0 z M 26,16 l 1,0 0,1 -1,0 z M 0,17 l 1,0 0,1 -1,0 z M 1,17 l 1,0 0,1 -1,0 z M 5,17 l 1,0 0,1 -1,0 z M 10,17 l 1,0 0,1 -1,0 z M 11,17 l 1,0 0,1 -1,0 z M 13,17 l 1,0 0,1 -1,0 z M 14,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 17,17 l 1,0 0,1 -1,0 z M 19,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 22,17 l 1,0 0,1 -1,0 z M 23,17 l 1,0 0,1 -1,0 z M 24,17 l 1,0 0,1 -1,0 z M 26,17 l 1,0 0,1 -1,0 z M 28,17 l 1,0 0,1 -1,0 z M 0,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 5,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 7,18 l 1,0 0,1 -1,0 z M 12,18 l 1,0 0,1 -1,0 z M 15,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 21,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 24,18 l 1,0 0,1 -1,0 z M 26,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 3,19 l 1,0 0,1 -1,0 z M 9,19 l 1,0 0,1 -1,0 z M 10,19 l 1,0 0,1 -1,0 z M 11,19 l 1,0 0,1 -1,0 z M 12,19 l 1,0 0,1 -1,0 z M 14,19 l 1,0 0,1 -1,0 z M 19,19 l 1,0 0,1 -1,0 z M 20,19 l 1,0 0,1 -1,0 z M 21,19 l 1,0 0,1 -1,0 z M 24,19 l 1,0 0,1 -1,0 z M 27,19 l 1,0 0,1 -1,0 z M 0,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 7,20 l 1,0 0,1 -1,0 z M 8,20 l 1,0 0,1 -1,0 z M 9,20 l 1,0 0,1 -1,0 z M 11,20 l 1,0 0,1 -1,0 z M 15,20 l 1,0 0,1 -1,0 z M 16,20 l 1,0 0,1 -1,0 z M 20,20 l 1,0 0,1 -1,0 z M 21,20 l 1,0 0,1 -1,0 z M 22,20 l 1,0 0,1 -1,0 z M 23,20 l 1,0 0,1 -1,0 z M 24,20 l 1,0 0,1 -1,0 z M 26,20 l 1,0 0,1 -1,0 z M 27,20 l 1,0 0,1 -1,0 z M 28,20 l 1,0 0,1 -1,0 z M 8,21 l 1,0 0,1 -1,0 z M 9,21 l 1,0 0,1 -1,0 z M 10,21 l 1,0 0,1 -1,0 z M 11,21 l 1,0 0,1 -1,0 z M 12,21 l 1,0 0,1 -1,0 z M 13,21 l 1,0 0,1 -1,0 z M 16,21 l 1,0 0,1 -1,0 z M 20,21 l 1,0 0,1 -1,0 z M 24,21 l 1,0 0,1 -1,0 z M 25,21 l 1,0 0,1 -1,0 z M 26,21 l 1,0 0,1 -1,0 z M 27,21 l 1,0 0,1 -1,0 z M 28,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 1,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 3,22 l 1,0 0,1 -1,0 z M 4,22 l 1,0 0,1 -1,0 z M 5,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 10,22 l 1,0 0,1 -1,0 z M 12,22 l 1,0 0,1 -1,0 z M 13,22 l 1,0 0,1 -1,0 z M 14,22 l 1,0 0,1 -1,0 z M 15,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 19,22 l 1,0 0,1 -1,0 z M 20,22 l 1,0 0,1 -1,0 z M 22,22 l 1,0 0,1 -1,0 z M 24,22 l 1,0 0,1 -1,0 z M 25,22 l 1,0 0,1 -1,0 z M 26,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 6,23 l 1,0 0,1 -1,0 z M 8,23 l 1,0 0,1 -1,0 z M 9,23 l 1,0 0,1 -1,0 z M 10,23 l 1,0 0,1 -1,0 z M 12,23 l 1,0 0,1 -1,0 z M 13,23 l 1,0 0,1 -1,0 z M 15,23 l 1,0 0,1 -1,0 z M 19,23 l 1,0 0,1 -1,0 z M 20,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 2,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 10,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 16,24 l 1,0 0,1 -1,0 z M 17,24 l 1,0 0,1 -1,0 z M 20,24 l 1,0 0,1 -1,0 z M 21,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z M 26,24 l 1,0 0,1 -1,0 z M 27,24 l 1,0 0,1 -1,0 z M 28,24 l 1,0 0,1 -1,0 z M 0,25 l 1,0 0,1 -1,0 z M 2,25 l 1,0 0,1 -1,0 z M 3,25 l 1,0 0,1 -1,0 z M 4,25 l 1,0 0,1 -1,0 z M 6,25 l 1,0 0,1 -1,0 z M 8,25 l 1,0 0,1 -1,0 z M 9,25 l 1,0 0,1 -1,0 z M 10,25 l 1,0 0,1 -1,0 z M 11,25 l 1,0 0,1 -1,0 z M 12,25 l 1,0 0,1 -1,0 z M 20,25 l 1,0 0,1 -1,0 z M 25,25 l 1,0 0,1 -1,0 z M 26,25 l 1,0 0,1 -1,0 z M 27,25 l 1,0 0,1 -1,0 z M 28,25 l 1,0 0,1 -1,0 z M 0,26 l 1,0 0,1 -1,0 z M 2,26 l 1,0 0,1 -1,0 z M 3,26 l 1,0 0,1 -1,0 z M 4,26 l 1,0 0,1 -1,0 z M 6,26 l 1,0 0,1 -1,0 z M 8,26 l 1,0 0,1 -1,0 z M 9,26 l 1,0 0,1 -1,0 z M 13,26 l 1,0 0,1 -1,0 z M 14,26 l 1,0 0,1 -1,0 z M 15,26 l 1,0 0,1 -1,0 z M 16,26 l 1,0 0,1 -1,0 z M 17,26 l 1,0 0,1 -1,0 z M 19,26 l 1,0 0,1 -1,0 z M 20,26 l 1,0 0,1 -1,0 z M 22,26 l 1,0 0,1 -1,0 z M 23,26 l 1,0 0,1 -1,0 z M 24,26 l 1,0 0,1 -1,0 z M 25,26 l 1,0 0,1 -1,0 z M 26,26 l 1,0 0,1 -1,0 z M 27,26 l 1,0 0,1 -1,0 z M 0,27 l 1,0 0,1 -1,0 z M 6,27 l 1,0 0,1 -1,0 z M 9,27 l 1,0 0,1 -1,0 z M 11,27 l 1,0 0,1 -1,0 z M 12,27 l 1,0 0,1 -1,0 z M 13,27 l 1,0 0,1 -1,0 z M 14,27 l 1,0 0,1 -1,0 z M 16,27 l 1,0 0,1 -1,0 z M 20,27 l 1,0 0,1 -1,0 z M 21,27 l 1,0 0,1 -1,0 z M 23,27 l 1,0 0,1 -1,0 z M 24,27 l 1,0 0,1 -1,0 z M 25,27 l 1,0 0,1 -1,0 z M 27,27 l 1,0 0,1 -1,0 z M 0,28 l 1,0 0,1 -1,0 z M 1,28 l 1,0 0,1 -1,0 z M 2,28 l 1,0 0,1 -1,0 z M 3,28 l 1,0 0,1 -1,0 z M 4,28 l 1,0 0,1 -1,0 z M 5,28 l 1,0 0,1 -1,0 z M 6,28 l 1,0 0,1 -1,0 z M 8,28 l 1,0 0,1 -1,0 z M 9,28 l 1,0 0,1 -1,0 z M 12,28 l 1,0 0,1 -1,0 z M 17,28 l 1,0 0,1 -1,0 z M 21,28 l 1,0 0,1 -1,0 z M 23,28 l 1,0 0,1 -1,0 z M 26,28 l 1,0 0,1 -1,0 z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="qr-caption">Google Maps</div>
+            <div class="qr-sub">Tùy chỉnh ít ngọt / ít đá</div>
+          </div>
+        </aside>
+      </div>
     </section>
 
     <!-- ================= ROW 2: CHẠM TRÀ TRÁI CÂY (5) + CHẠM MATCHA (2) ================= -->
@@ -802,7 +823,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-dao.png" alt="Trà đào" />
-                <div class="price-pill" contenteditable="true">25 / 30 / 36K</div>
+                <div class="price-pill" contenteditable="true">30 / 36K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà đào</h3>
               <p class="drink-desc">Trà ủ thanh mát &amp; đào giòn</p>
@@ -812,7 +833,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-buoi.png" alt="Trà bưởi" />
                 <span class="cup-tag">Best</span>
-                <div class="price-pill" contenteditable="true">25 / 30 / 36K</div>
+                <div class="price-pill" contenteditable="true">30 / 36K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà bưởi</h3>
               <p class="drink-desc">Tép bưởi hồng tươi &amp; hương thảo</p>
@@ -821,7 +842,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-dau.png" alt="Trà dâu" />
-                <div class="price-pill" contenteditable="true">25 / 30 / 36K</div>
+                <div class="price-pill" contenteditable="true">30 / 36K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà dâu</h3>
               <p class="drink-desc">Dâu tươi ngâm &amp; cốt trà thanh</p>
@@ -830,7 +851,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-nhan.png" alt="Trà nhãn" />
-                <div class="price-pill" contenteditable="true">25 / 32 / 38K</div>
+                <div class="price-pill" contenteditable="true">32 / 38K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà nhãn</h3>
               <p class="drink-desc">Nhãn ngọt thanh, hậu trà dịu</p>
@@ -840,7 +861,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-vai-hoa-hong.png" alt="Trà vải hoa hồng" />
                 <span class="cup-tag">Signature</span>
-                <div class="price-pill" contenteditable="true">25 / 32 / 38K</div>
+                <div class="price-pill" contenteditable="true">32 / 38K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà vải hoa hồng</h3>
               <p class="drink-desc">Vải mọng nước &amp; hoa hồng khô</p>
@@ -860,7 +881,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/matcha-latte.png" alt="Matcha latte" />
                 <span class="cup-tag">Signature</span>
-                <div class="price-pill" contenteditable="true">29 / 35 / 45K</div>
+                <div class="price-pill" contenteditable="true">35 / 45K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Matcha latte</h3>
               <p class="drink-desc">100% Matcha Uji nguyên chất &amp; sữa tươi</p>
@@ -869,7 +890,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/matcha-chuoi.png" alt="Matcha latte chuối" />
-                <div class="price-pill" contenteditable="true">32 / 39 / 49K</div>
+                <div class="price-pill" contenteditable="true">39 / 49K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Matcha latte chuối</h3>
               <p class="drink-desc">2 tầng 100% Matcha Uji &amp; sữa chuối</p>
@@ -894,7 +915,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/hong-tra-sua.png" alt="Hồng trà sữa" />
                 <span class="cup-tag">Best</span>
-                <div class="price-pill" contenteditable="true">25 / 30 / 36K</div>
+                <div class="price-pill" contenteditable="true">30 / 36K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Hồng trà sữa</h3>
               <p class="drink-desc">Cốt hồng trà ủ mới, thơm ngậy</p>
@@ -903,7 +924,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/tra-sua-chuoi.png" alt="Trà sữa chuối" />
-                <div class="price-pill" contenteditable="true">25 / 30 / 36K</div>
+                <div class="price-pill" contenteditable="true">30 / 36K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Trà sữa chuối</h3>
               <p class="drink-desc">Trà sữa thanh dịu hòa vị chuối</p>
@@ -918,11 +939,11 @@
             <div class="section-rule"></div>
           </div>
 
-          <div class="grid-4">
+          <div class="grid-5">
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/sua-chuoi.png" alt="Sữa chuối" />
-                <div class="price-pill" contenteditable="true">29 / 36 / 44K</div>
+                <div class="price-pill" contenteditable="true">36 / 44K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Sữa chuối</h3>
               <p class="drink-desc">Sữa tươi béo nhẹ &amp; chuối thơm</p>
@@ -932,7 +953,7 @@
               <div class="cup-frame">
                 <img src="../assets/menu-cups/sua-tuoi-bo.png" alt="Sữa tươi bơ" />
                 <span class="cup-tag">Best</span>
-                <div class="price-pill" contenteditable="true">29 / 35 / 42K</div>
+                <div class="price-pill" contenteditable="true">35 / 42K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Sữa tươi bơ</h3>
               <p class="drink-desc">Bơ sáp sánh mịn &amp; sữa tươi lạnh</p>
@@ -941,7 +962,7 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/sua-tuoi-cacao.png" alt="Sữa tươi cacao" />
-                <div class="price-pill" contenteditable="true">29 / 35 / 42K</div>
+                <div class="price-pill" contenteditable="true">35 / 42K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Sữa tươi cacao</h3>
               <p class="drink-desc">Cacao nguyên chất đậm vị &amp; sữa</p>
@@ -950,37 +971,28 @@
             <article class="drink-card">
               <div class="cup-frame">
                 <img src="../assets/menu-cups/sua-tuoi-oreo-pho-mai.png" alt="Sữa tươi oreo phô mai dằm" />
-                <div class="price-pill" contenteditable="true">32 / 38 / 45K</div>
+                <div class="price-pill" contenteditable="true">38 / 45K</div>
               </div>
               <h3 class="drink-name" contenteditable="true">Sữa tươi oreo phô mai</h3>
               <p class="drink-desc">Oreo vụn giòn &amp; phô mai dằm béo</p>
             </article>
+            <article class="drink-card">
+              <div class="cup-frame">
+                <img src="../assets/menu-cups/cacao-mint-oreo.png" alt="Cacao Mint Oreo" />
+                <span class="cup-tag">Mới</span>
+                <div class="price-pill" contenteditable="true">38 / 45K</div>
+              </div>
+              <h3 class="drink-name" contenteditable="true">Cacao Mint Oreo</h3>
+              <p class="drink-desc">Cacao đậm, bạc hà mát &amp; Oreo</p>
+            </article>
           </div>
         </div>
-
-        <!-- Right: Google Maps QR & Craft Note -->
-        <aside class="qr-story-card">
-          <span class="qr-story-eyebrow">Ghé Chạm</span>
-          <div class="qr-story-title">Quét chỉ đường<br/>&amp; Đánh giá quán</div>
-          <div class="qr-box">
-            <!-- Real Scannable QR Code for https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9 -->
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" role="img" aria-label="QR Google Maps Chạm Coffee &amp; Tea">
-              <title>Google Maps QR — Chạm Coffee &amp; Tea</title>
-              <rect fill="#FFFFFF" x="0" y="0" width="29" height="29"/>
-              <path fill="#0B4F8A" d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 9,0 l 1,0 0,1 -1,0 z M 11,0 l 1,0 0,1 -1,0 z M 14,0 l 1,0 0,1 -1,0 z M 16,0 l 1,0 0,1 -1,0 z M 17,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 24,0 l 1,0 0,1 -1,0 z M 25,0 l 1,0 0,1 -1,0 z M 26,0 l 1,0 0,1 -1,0 z M 27,0 l 1,0 0,1 -1,0 z M 28,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 10,1 l 1,0 0,1 -1,0 z M 11,1 l 1,0 0,1 -1,0 z M 12,1 l 1,0 0,1 -1,0 z M 14,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 20,1 l 1,0 0,1 -1,0 z M 22,1 l 1,0 0,1 -1,0 z M 28,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 8,2 l 1,0 0,1 -1,0 z M 9,2 l 1,0 0,1 -1,0 z M 10,2 l 1,0 0,1 -1,0 z M 12,2 l 1,0 0,1 -1,0 z M 15,2 l 1,0 0,1 -1,0 z M 18,2 l 1,0 0,1 -1,0 z M 19,2 l 1,0 0,1 -1,0 z M 20,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 25,2 l 1,0 0,1 -1,0 z M 26,2 l 1,0 0,1 -1,0 z M 28,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 9,3 l 1,0 0,1 -1,0 z M 10,3 l 1,0 0,1 -1,0 z M 14,3 l 1,0 0,1 -1,0 z M 16,3 l 1,0 0,1 -1,0 z M 17,3 l 1,0 0,1 -1,0 z M 18,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 24,3 l 1,0 0,1 -1,0 z M 25,3 l 1,0 0,1 -1,0 z M 26,3 l 1,0 0,1 -1,0 z M 28,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 8,4 l 1,0 0,1 -1,0 z M 9,4 l 1,0 0,1 -1,0 z M 10,4 l 1,0 0,1 -1,0 z M 12,4 l 1,0 0,1 -1,0 z M 16,4 l 1,0 0,1 -1,0 z M 17,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 19,4 l 1,0 0,1 -1,0 z M 20,4 l 1,0 0,1 -1,0 z M 22,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 25,4 l 1,0 0,1 -1,0 z M 26,4 l 1,0 0,1 -1,0 z M 28,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 9,5 l 1,0 0,1 -1,0 z M 10,5 l 1,0 0,1 -1,0 z M 13,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 17,5 l 1,0 0,1 -1,0 z M 22,5 l 1,0 0,1 -1,0 z M 28,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 23,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 25,6 l 1,0 0,1 -1,0 z M 26,6 l 1,0 0,1 -1,0 z M 27,6 l 1,0 0,1 -1,0 z M 28,6 l 1,0 0,1 -1,0 z M 8,7 l 1,0 0,1 -1,0 z M 9,7 l 1,0 0,1 -1,0 z M 10,7 l 1,0 0,1 -1,0 z M 16,7 l 1,0 0,1 -1,0 z M 19,7 l 1,0 0,1 -1,0 z M 20,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 5,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 17,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 22,8 l 1,0 0,1 -1,0 z M 23,8 l 1,0 0,1 -1,0 z M 24,8 l 1,0 0,1 -1,0 z M 25,8 l 1,0 0,1 -1,0 z M 26,8 l 1,0 0,1 -1,0 z M 0,9 l 1,0 0,1 -1,0 z M 2,9 l 1,0 0,1 -1,0 z M 4,9 l 1,0 0,1 -1,0 z M 5,9 l 1,0 0,1 -1,0 z M 7,9 l 1,0 0,1 -1,0 z M 8,9 l 1,0 0,1 -1,0 z M 9,9 l 1,0 0,1 -1,0 z M 12,9 l 1,0 0,1 -1,0 z M 13,9 l 1,0 0,1 -1,0 z M 14,9 l 1,0 0,1 -1,0 z M 16,9 l 1,0 0,1 -1,0 z M 17,9 l 1,0 0,1 -1,0 z M 18,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 21,9 l 1,0 0,1 -1,0 z M 22,9 l 1,0 0,1 -1,0 z M 24,9 l 1,0 0,1 -1,0 z M 28,9 l 1,0 0,1 -1,0 z M 1,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 7,10 l 1,0 0,1 -1,0 z M 12,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 18,10 l 1,0 0,1 -1,0 z M 20,10 l 1,0 0,1 -1,0 z M 22,10 l 1,0 0,1 -1,0 z M 23,10 l 1,0 0,1 -1,0 z M 0,11 l 1,0 0,1 -1,0 z M 1,11 l 1,0 0,1 -1,0 z M 2,11 l 1,0 0,1 -1,0 z M 5,11 l 1,0 0,1 -1,0 z M 9,11 l 1,0 0,1 -1,0 z M 10,11 l 1,0 0,1 -1,0 z M 12,11 l 1,0 0,1 -1,0 z M 18,11 l 1,0 0,1 -1,0 z M 19,11 l 1,0 0,1 -1,0 z M 20,11 l 1,0 0,1 -1,0 z M 21,11 l 1,0 0,1 -1,0 z M 22,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 25,11 l 1,0 0,1 -1,0 z M 27,11 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 2,12 l 1,0 0,1 -1,0 z M 5,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 10,12 l 1,0 0,1 -1,0 z M 11,12 l 1,0 0,1 -1,0 z M 14,12 l 1,0 0,1 -1,0 z M 15,12 l 1,0 0,1 -1,0 z M 16,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 19,12 l 1,0 0,1 -1,0 z M 23,12 l 1,0 0,1 -1,0 z M 25,12 l 1,0 0,1 -1,0 z M 26,12 l 1,0 0,1 -1,0 z M 1,13 l 1,0 0,1 -1,0 z M 4,13 l 1,0 0,1 -1,0 z M 7,13 l 1,0 0,1 -1,0 z M 8,13 l 1,0 0,1 -1,0 z M 10,13 l 1,0 0,1 -1,0 z M 14,13 l 1,0 0,1 -1,0 z M 15,13 l 1,0 0,1 -1,0 z M 16,13 l 1,0 0,1 -1,0 z M 17,13 l 1,0 0,1 -1,0 z M 18,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 20,13 l 1,0 0,1 -1,0 z M 21,13 l 1,0 0,1 -1,0 z M 22,13 l 1,0 0,1 -1,0 z M 23,13 l 1,0 0,1 -1,0 z M 24,13 l 1,0 0,1 -1,0 z M 28,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 5,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 8,14 l 1,0 0,1 -1,0 z M 11,14 l 1,0 0,1 -1,0 z M 12,14 l 1,0 0,1 -1,0 z M 14,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 17,14 l 1,0 0,1 -1,0 z M 18,14 l 1,0 0,1 -1,0 z M 20,14 l 1,0 0,1 -1,0 z M 21,14 l 1,0 0,1 -1,0 z M 24,14 l 1,0 0,1 -1,0 z M 25,14 l 1,0 0,1 -1,0 z M 26,14 l 1,0 0,1 -1,0 z M 2,15 l 1,0 0,1 -1,0 z M 4,15 l 1,0 0,1 -1,0 z M 5,15 l 1,0 0,1 -1,0 z M 9,15 l 1,0 0,1 -1,0 z M 11,15 l 1,0 0,1 -1,0 z M 14,15 l 1,0 0,1 -1,0 z M 16,15 l 1,0 0,1 -1,0 z M 18,15 l 1,0 0,1 -1,0 z M 19,15 l 1,0 0,1 -1,0 z M 20,15 l 1,0 0,1 -1,0 z M 24,15 l 1,0 0,1 -1,0 z M 27,15 l 1,0 0,1 -1,0 z M 0,16 l 1,0 0,1 -1,0 z M 1,16 l 1,0 0,1 -1,0 z M 3,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 7,16 l 1,0 0,1 -1,0 z M 8,16 l 1,0 0,1 -1,0 z M 9,16 l 1,0 0,1 -1,0 z M 10,16 l 1,0 0,1 -1,0 z M 11,16 l 1,0 0,1 -1,0 z M 13,16 l 1,0 0,1 -1,0 z M 15,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 23,16 l 1,0 0,1 -1,0 z M 25,16 l 1,0 0,1 -1,0 z M 26,16 l 1,0 0,1 -1,0 z M 0,17 l 1,0 0,1 -1,0 z M 1,17 l 1,0 0,1 -1,0 z M 5,17 l 1,0 0,1 -1,0 z M 10,17 l 1,0 0,1 -1,0 z M 11,17 l 1,0 0,1 -1,0 z M 13,17 l 1,0 0,1 -1,0 z M 14,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 17,17 l 1,0 0,1 -1,0 z M 19,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 22,17 l 1,0 0,1 -1,0 z M 23,17 l 1,0 0,1 -1,0 z M 24,17 l 1,0 0,1 -1,0 z M 26,17 l 1,0 0,1 -1,0 z M 28,17 l 1,0 0,1 -1,0 z M 0,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 5,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 7,18 l 1,0 0,1 -1,0 z M 12,18 l 1,0 0,1 -1,0 z M 15,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 21,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 24,18 l 1,0 0,1 -1,0 z M 26,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 3,19 l 1,0 0,1 -1,0 z M 9,19 l 1,0 0,1 -1,0 z M 10,19 l 1,0 0,1 -1,0 z M 11,19 l 1,0 0,1 -1,0 z M 12,19 l 1,0 0,1 -1,0 z M 14,19 l 1,0 0,1 -1,0 z M 19,19 l 1,0 0,1 -1,0 z M 20,19 l 1,0 0,1 -1,0 z M 21,19 l 1,0 0,1 -1,0 z M 24,19 l 1,0 0,1 -1,0 z M 27,19 l 1,0 0,1 -1,0 z M 0,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 7,20 l 1,0 0,1 -1,0 z M 8,20 l 1,0 0,1 -1,0 z M 9,20 l 1,0 0,1 -1,0 z M 11,20 l 1,0 0,1 -1,0 z M 15,20 l 1,0 0,1 -1,0 z M 16,20 l 1,0 0,1 -1,0 z M 20,20 l 1,0 0,1 -1,0 z M 21,20 l 1,0 0,1 -1,0 z M 22,20 l 1,0 0,1 -1,0 z M 23,20 l 1,0 0,1 -1,0 z M 24,20 l 1,0 0,1 -1,0 z M 26,20 l 1,0 0,1 -1,0 z M 27,20 l 1,0 0,1 -1,0 z M 28,20 l 1,0 0,1 -1,0 z M 8,21 l 1,0 0,1 -1,0 z M 9,21 l 1,0 0,1 -1,0 z M 10,21 l 1,0 0,1 -1,0 z M 11,21 l 1,0 0,1 -1,0 z M 12,21 l 1,0 0,1 -1,0 z M 13,21 l 1,0 0,1 -1,0 z M 16,21 l 1,0 0,1 -1,0 z M 20,21 l 1,0 0,1 -1,0 z M 24,21 l 1,0 0,1 -1,0 z M 25,21 l 1,0 0,1 -1,0 z M 26,21 l 1,0 0,1 -1,0 z M 27,21 l 1,0 0,1 -1,0 z M 28,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 1,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 3,22 l 1,0 0,1 -1,0 z M 4,22 l 1,0 0,1 -1,0 z M 5,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 10,22 l 1,0 0,1 -1,0 z M 12,22 l 1,0 0,1 -1,0 z M 13,22 l 1,0 0,1 -1,0 z M 14,22 l 1,0 0,1 -1,0 z M 15,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 19,22 l 1,0 0,1 -1,0 z M 20,22 l 1,0 0,1 -1,0 z M 22,22 l 1,0 0,1 -1,0 z M 24,22 l 1,0 0,1 -1,0 z M 25,22 l 1,0 0,1 -1,0 z M 26,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 6,23 l 1,0 0,1 -1,0 z M 8,23 l 1,0 0,1 -1,0 z M 9,23 l 1,0 0,1 -1,0 z M 10,23 l 1,0 0,1 -1,0 z M 12,23 l 1,0 0,1 -1,0 z M 13,23 l 1,0 0,1 -1,0 z M 15,23 l 1,0 0,1 -1,0 z M 19,23 l 1,0 0,1 -1,0 z M 20,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 2,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 10,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 16,24 l 1,0 0,1 -1,0 z M 17,24 l 1,0 0,1 -1,0 z M 20,24 l 1,0 0,1 -1,0 z M 21,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z M 26,24 l 1,0 0,1 -1,0 z M 27,24 l 1,0 0,1 -1,0 z M 28,24 l 1,0 0,1 -1,0 z M 0,25 l 1,0 0,1 -1,0 z M 2,25 l 1,0 0,1 -1,0 z M 3,25 l 1,0 0,1 -1,0 z M 4,25 l 1,0 0,1 -1,0 z M 6,25 l 1,0 0,1 -1,0 z M 8,25 l 1,0 0,1 -1,0 z M 9,25 l 1,0 0,1 -1,0 z M 10,25 l 1,0 0,1 -1,0 z M 11,25 l 1,0 0,1 -1,0 z M 12,25 l 1,0 0,1 -1,0 z M 20,25 l 1,0 0,1 -1,0 z M 25,25 l 1,0 0,1 -1,0 z M 26,25 l 1,0 0,1 -1,0 z M 27,25 l 1,0 0,1 -1,0 z M 28,25 l 1,0 0,1 -1,0 z M 0,26 l 1,0 0,1 -1,0 z M 2,26 l 1,0 0,1 -1,0 z M 3,26 l 1,0 0,1 -1,0 z M 4,26 l 1,0 0,1 -1,0 z M 6,26 l 1,0 0,1 -1,0 z M 8,26 l 1,0 0,1 -1,0 z M 9,26 l 1,0 0,1 -1,0 z M 13,26 l 1,0 0,1 -1,0 z M 14,26 l 1,0 0,1 -1,0 z M 15,26 l 1,0 0,1 -1,0 z M 16,26 l 1,0 0,1 -1,0 z M 17,26 l 1,0 0,1 -1,0 z M 19,26 l 1,0 0,1 -1,0 z M 20,26 l 1,0 0,1 -1,0 z M 22,26 l 1,0 0,1 -1,0 z M 23,26 l 1,0 0,1 -1,0 z M 24,26 l 1,0 0,1 -1,0 z M 25,26 l 1,0 0,1 -1,0 z M 26,26 l 1,0 0,1 -1,0 z M 27,26 l 1,0 0,1 -1,0 z M 0,27 l 1,0 0,1 -1,0 z M 6,27 l 1,0 0,1 -1,0 z M 9,27 l 1,0 0,1 -1,0 z M 11,27 l 1,0 0,1 -1,0 z M 12,27 l 1,0 0,1 -1,0 z M 13,27 l 1,0 0,1 -1,0 z M 14,27 l 1,0 0,1 -1,0 z M 16,27 l 1,0 0,1 -1,0 z M 20,27 l 1,0 0,1 -1,0 z M 21,27 l 1,0 0,1 -1,0 z M 23,27 l 1,0 0,1 -1,0 z M 24,27 l 1,0 0,1 -1,0 z M 25,27 l 1,0 0,1 -1,0 z M 27,27 l 1,0 0,1 -1,0 z M 0,28 l 1,0 0,1 -1,0 z M 1,28 l 1,0 0,1 -1,0 z M 2,28 l 1,0 0,1 -1,0 z M 3,28 l 1,0 0,1 -1,0 z M 4,28 l 1,0 0,1 -1,0 z M 5,28 l 1,0 0,1 -1,0 z M 6,28 l 1,0 0,1 -1,0 z M 8,28 l 1,0 0,1 -1,0 z M 9,28 l 1,0 0,1 -1,0 z M 12,28 l 1,0 0,1 -1,0 z M 17,28 l 1,0 0,1 -1,0 z M 21,28 l 1,0 0,1 -1,0 z M 23,28 l 1,0 0,1 -1,0 z M 26,28 l 1,0 0,1 -1,0 z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="qr-caption">Google Maps</div>
-            <div class="qr-sub">Tùy chỉnh ít ngọt / ít đá</div>
-          </div>
-        </aside>
       </div>
     </section>
 
     <!-- ================= FOOTER BAR: SIZE & TOPPING ================= -->
     <footer class="footer-bar">
-      <div class="size-pill" contenteditable="true">SIZE S: 360ml &nbsp;|&nbsp; M: 500ml &nbsp;|&nbsp; L: 700ml</div>
+      <div class="size-pill" contenteditable="true">SIZE M: 500ml &nbsp;|&nbsp; L: 700ml</div>
 
       <div class="topping-zone">
         <div class="topping-title">TOPPING</div>
