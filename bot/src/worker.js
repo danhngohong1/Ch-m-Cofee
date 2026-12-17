@@ -393,7 +393,7 @@ function parseFinal(raw, topic) {
 }
 
 async function runAICouncil(env, { state, menu, date, topic, pillar, editInstruction = "", previousCaption = "" }) {
-  const menuTxt = menu.map((m) => `- ${m.name} (${m.group}): M ${Math.round((m.sellPriceM || m.sellPrice) / 1000)}K · L ${Math.round(m.sellPriceL / 1000)}K`).join("\n");
+  const menuTxt = menu.map((m) => `- ${m.name} (${m.group}): S ${Math.round(m.sellPrice / 1000)}K · M ${Math.round(m.sellPriceM / 1000)}K · L ${Math.round(m.sellPriceL / 1000)}K`).join("\n");
   const recent = (state.posts || []).slice(0, 30).map((p) => `- ${p.date}: ${p.topic}`).join("\n") || "(Chưa có bài cũ)";
   const brandBlock = `HỒ SƠ THƯƠNG HIỆU CHÍNH THỨC — ${CHAM_BRAND.name.toUpperCase()} (BRAND GUIDELINES):
 - Tên & Địa chỉ: ${CHAM_BRAND.name} · ${CHAM_BRAND.address} · Hotline/Zalo: ${CHAM_BRAND.hotline} · ${CHAM_BRAND.website} · Mở cửa: ${CHAM_BRAND.hours}
@@ -404,7 +404,7 @@ async function runAICouncil(env, { state, menu, date, topic, pillar, editInstruc
 - Nguồn Cà phê duy nhất: ${CHAM_BRAND.coffeeKey}
 - Key Matcha bắt buộc: ${CHAM_BRAND.matchaKey}
 - Khách hàng mục tiêu: ${CHAM_BRAND.audience}
-- Menu 17 món hiện tại (2 Size M 500ml / L 700ml; Topping +5K, Phô mai tươi +7K):
+- Menu 16 món hiện tại (Size S 360ml / M 500ml / L 700ml; Topping +5K, Phô mai tươi +7K):
 ${menuTxt}
 
 GUIDELINE GIỌNG VĂN & PHONG CÁCH XU HƯỚNG 2026:
@@ -608,7 +608,7 @@ async function sendDraftTg(env, chatId, post) {
 }
 async function researchTopicsWithAI(env, state, { count = 7, focus = "" } = {}) {
   const menu = await loadLiveMenu(env);
-  const menuTxt = menu.map((m) => `- ${m.name} (${m.group}): M ${Math.round((m.sellPriceM || m.sellPrice) / 1000)}K · L ${Math.round(m.sellPriceL / 1000)}K`).join("\n");
+  const menuTxt = menu.map((m) => `- ${m.name} (${m.group}): S ${Math.round(m.sellPrice / 1000)}K · M ${Math.round(m.sellPriceM / 1000)}K · L ${Math.round(m.sellPriceL / 1000)}K`).join("\n");
   const today = vnTodayISO(env, 0);
   const existing = (state.settings.topicBacklog || []).map((t) => t.topic);
   const recent = (state.posts || []).slice(0, 30).map((p) => p.topic);
