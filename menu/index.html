@@ -915,8 +915,8 @@
 
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--mist);padding:10px 12px;border-radius:12px;">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <label for="grabCostPct" style="font-size:12px;font-weight:600;color:var(--muted);">Cost nguyên liệu ước tính (% trên doanh thu gộp):</label>
-        <input type="number" id="grabCostPct" value="35" min="0" max="100" step="1" class="mono" style="width:64px;height:32px;border:1px solid var(--border);border-radius:8px;padding:0 8px;text-align:right;font-weight:700;background:#fff;" oninput="recalcGrabCosts()" />
+        <label for="grabCostPct" style="font-size:12px;font-weight:600;color:var(--muted);">Trừ thêm Cost ước tính (mặc định 0% — giữ nguyên số tiền thực nhận):</label>
+        <input type="number" id="grabCostPct" value="0" min="0" max="100" step="1" class="mono" style="width:60px;height:32px;border:1px solid var(--border);border-radius:8px;padding:0 8px;text-align:right;font-weight:700;background:#fff;" oninput="recalcGrabCosts()" />
         <span style="font-size:12px;color:var(--muted);">%</span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
@@ -931,18 +931,17 @@
       <table class="grab-tbl">
         <thead>
           <tr>
-            <th style="min-width:128px;">Ngày</th>
-            <th style="min-width:130px;">Mã / Ghi chú</th>
-            <th class="num" style="width:68px;">Đơn/Ly</th>
-            <th class="num" style="min-width:96px;">Gộp (Gross)</th>
-            <th class="num" style="min-width:88px;">Phí Grab</th>
-            <th class="num" style="min-width:104px;color:#00883D;">Thực nhận</th>
-            <th class="num" style="min-width:88px;">Cost ước tính</th>
-            <th style="width:36px;"></th>
+            <th style="min-width:126px;">Ngày</th>
+            <th style="min-width:110px;">Mã đơn</th>
+            <th class="num" style="width:60px;">Đơn</th>
+            <th class="num" style="min-width:118px;color:#00883D;">Tiền thực nhận</th>
+            <th class="num" style="min-width:92px;">Trị giá gốc</th>
+            <th class="num" style="min-width:86px;">Cost (tùy chọn)</th>
+            <th style="width:34px;"></th>
           </tr>
         </thead>
         <tbody id="grabPreviewBody">
-          <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">Chưa có dữ liệu. Hãy chọn file PDF GrabFood hoặc bấm "+ Thêm dòng thủ công".</td></tr>
+          <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Chưa có dữ liệu. Hãy chọn file PDF GrabFood hoặc bấm "+ Thêm dòng thủ công".</td></tr>
         </tbody>
       </table>
     </div>
@@ -1870,7 +1869,7 @@
         if (!text) continue;
         const x = item.transform ? item.transform[4] : 0;
         const y = item.transform ? item.transform[5] : 0;
-        let bucket = rowBuckets.find(b => Math.abs(b.y - y) <= 3.5);
+        let bucket = rowBuckets.find(b => Math.abs(b.y - y) <= 5.5);
         if (!bucket) {
           bucket = { y, parts: [] };
           rowBuckets.push(bucket);
@@ -2100,13 +2099,13 @@
     } else {
       const n = parseNum(val);
       r[field] = field === "cupsCount" ? Math.max(1, n) : n;
-      if (field === "gross" || field === "fee") {
-        if (r.gross > 0) r.net = Math.max(0, r.gross - r.fee);
+      if (field === "net" || field === "gross") {
         const pct = Number(document.getElementById("grabCostPct").value) || 0;
-        r.cost = Math.round(((r.gross || r.net) * pct) / 100);
-      }
-      if (field === "gross" || field === "fee" || field === "net") {
-        r.note = `GrabFood · Gộp ${fmtVND(r.gross)} · Phí Grab ${fmtVND(r.fee)}`;
+        r.cost = pct > 0 ? Math.round(((r.gross || r.net) * pct) / 100) : 0;
+        r.fee = r.gross > r.net ? (r.gross - r.net) : 0;
+        r.note = r.gross > 0
+          ? `GrabFood · Thực nhận ${fmtVND(r.net)} (Trị giá gốc ${fmtVND(r.gross)})`
+          : `GrabFood · Thực nhận ${fmtVND(r.net)}`;
       }
     }
     renderGrabPreview();
@@ -2121,8 +2120,8 @@
     const tbody = document.getElementById("grabPreviewBody");
     const btn = document.getElementById("grabConfirmImportBtn");
     if (!grabRows.length) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">Chưa có dữ liệu. Hãy chọn file PDF GrabFood hoặc bấm "+ Thêm dòng thủ công".</td></tr>';
-      document.getElementById("grabPreviewTotal").textContent = "Tổng: 0 ₫";
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Chưa có dữ liệu. Hãy chọn file PDF GrabFood hoặc bấm "+ Thêm dòng thủ công".</td></tr>';
+      document.getElementById("grabPreviewTotal").textContent = "Tổng thực nhận: 0 ₫";
       btn.disabled = true;
       return;
     }
@@ -2135,16 +2134,15 @@
           <td><input type="date" value="${r.orderDate}" onchange="updateGrabRow(${i},'orderDate',this.value)" /></td>
           <td><input type="text" value="${String(r.orderCode).replace(/"/g, "&quot;")}" onchange="updateGrabRow(${i},'orderCode',this.value)" /></td>
           <td><input type="text" class="num-inp" value="${r.cupsCount}" onchange="updateGrabRow(${i},'cupsCount',this.value)" /></td>
-          <td><input type="text" class="num-inp" value="${r.gross ? new Intl.NumberFormat('en-US').format(r.gross) : ''}" placeholder="0" onchange="updateGrabRow(${i},'gross',this.value)" /></td>
-          <td><input type="text" class="num-inp" value="${r.fee ? new Intl.NumberFormat('en-US').format(r.fee) : ''}" placeholder="0" onchange="updateGrabRow(${i},'fee',this.value)" /></td>
-          <td><input type="text" class="num-inp" style="color:#00883D;border-color:rgba(0,136,61,0.35);" value="${r.net ? new Intl.NumberFormat('en-US').format(r.net) : ''}" placeholder="0" onchange="updateGrabRow(${i},'net',this.value)" /></td>
+          <td><input type="text" class="num-inp" style="color:#00883D;border-color:rgba(0,136,61,0.45);background:#F3FBF6;" value="${r.net ? new Intl.NumberFormat('en-US').format(r.net) : ''}" placeholder="0" onchange="updateGrabRow(${i},'net',this.value)" /></td>
+          <td><input type="text" class="num-inp" style="color:var(--muted);" value="${r.gross ? new Intl.NumberFormat('en-US').format(r.gross) : ''}" placeholder="0" onchange="updateGrabRow(${i},'gross',this.value)" /></td>
           <td><input type="text" class="num-inp" value="${r.cost ? new Intl.NumberFormat('en-US').format(r.cost) : ''}" placeholder="0" onchange="updateGrabRow(${i},'cost',this.value)" /></td>
           <td><button type="button" onclick="removeGrabRow(${i})" style="color:var(--danger);font-weight:700;padding:4px 6px;">×</button></td>
         </tr>`;
     }).join("");
-    document.getElementById("grabPreviewTotal").textContent = `Tổng ${grabRows.length} dòng · Thực nhận: ${fmtVND(totalNet)} · Cost: ${fmtVND(totalCost)}`;
+    document.getElementById("grabPreviewTotal").textContent = `Tổng ${grabRows.length} đơn · Tiền thực nhận: ${fmtVND(totalNet)}${totalCost > 0 ? ` · Cost: ${fmtVND(totalCost)}` : ""}`;
     btn.disabled = totalNet <= 0;
-    btn.textContent = `Xác nhận Import ${grabRows.length} dòng GrabFood (${fmtVND(totalNet)})`;
+    btn.textContent = `Xác nhận Import ${grabRows.length} đơn GrabFood (${fmtVND(totalNet)})`;
   }
 
   async function submitGrabImport() {
