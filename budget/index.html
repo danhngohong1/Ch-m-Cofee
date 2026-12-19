@@ -859,25 +859,32 @@
 
   /* ===== TAB SWITCHER & COSTING MODULE ===== */
   .view-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 5px;
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 13px;
     padding: 4px;
-    margin-top: 10px;
+    margin-top: 8px;
   }
+  .view-tabs::-webkit-scrollbar { display: none; }
   .view-tab {
     height: 36px;
+    padding: 0 12px;
     border-radius: 9px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--muted);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: all 150ms ease;
   }
   .view-tab.active {
@@ -886,6 +893,21 @@
     box-shadow: 0 3px 10px rgba(11, 79, 138, 0.18);
   }
   .hidden-view { display: none !important; }
+  body.no-dock { padding-bottom: 0 !important; }
+  @media (max-width: 767px) {
+    #posView { padding: 0 !important; gap: 0 !important; }
+    #posFrame {
+      height: calc(100dvh - 102px) !important;
+      min-height: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+    #recipesView, #botView { padding: 8px 10px !important; }
+    #recipesFrame, #botFrame {
+      height: calc(100dvh - 154px) !important;
+      min-height: 0 !important;
+    }
+  }
 
   /* ===== ADMIN LOGIN GATE (PRIVATE BUDGET) ===== */
   .auth-gate {
@@ -1288,13 +1310,12 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
-    .view-tabs { max-width: 360px; }
+    .view-tabs { max-width: 100%; }
   }
 
   @media (min-width: 900px) {
     .view-tabs {
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      max-width: 640px;
+      max-width: 100%;
       margin-top: 12px;
     }
     .cost-hero-grid {
@@ -2801,7 +2822,9 @@
     document.querySelectorAll(".budget-only").forEach(el => el.classList.toggle("hidden-view", view !== "budget"));
     document.querySelectorAll(".costing-only").forEach(el => el.classList.toggle("hidden-view", view !== "costing"));
     const dock = document.querySelector(".bottom-dock");
-    if (dock) dock.style.display = (view === "budget" || view === "costing") ? "" : "none";
+    const showDock = (view === "budget" || view === "costing");
+    if (dock) dock.style.display = showDock ? "" : "none";
+    document.body.classList.toggle("no-dock", !showDock);
     if (view === "costing") renderCosting();
     if (view === "shifts") loadShiftsData();
     if (view === "staff") loadStaffList();
