@@ -18,7 +18,7 @@ export async function onRequestGet({ request, env }) {
       total_revenue INTEGER NOT NULL,
       total_cost INTEGER NOT NULL DEFAULT 0,
       profit INTEGER NOT NULL DEFAULT 0,
-      payment_method TEXT NOT NULL CHECK (payment_method IN ('vietqr', 'cash')),
+      payment_method TEXT NOT NULL CHECK (payment_method IN ('vietqr', 'cash', 'grab')),
       staff TEXT NOT NULL,
       note TEXT DEFAULT '',
       order_date TEXT NOT NULL,
@@ -57,29 +57,60 @@ export async function onRequestGet({ request, env }) {
     txRows = txRes.results || [];
   } catch (_) {}
 
-  let revenue = 0, cashRevenue = 0, qrRevenue = 0, totalCost = 0, cupsCount = 0;
+  let revenue = 0, cashRevenue = 0, qrRevenue = 0, grabRevenue = 0, totalCost = 0, cupsCount = 0;
+  let cashCount = 0, qrCount = 0, grabCount = 0;
   const dailyMap = new Map();
   const topMap = new Map();
 
   for (const o of ordersRes.results || []) {
-    revenue += Number(o.total_revenue) || 0;
-    totalCost += Number(o.total_cost) || 0;
-    cupsCount += Number(o.cups_count) || 0;
-    if (o.payment_method === "cash") cashRevenue += Number(o.total_revenue) || 0;
-    else qrRevenue += Number(o.total_revenue) || 0;
+    const rev = Number(o.total_revenue) || 0;
+    const cost = Number(o.total_cost) || 0;
+    const cups = Number(o.cups_count) || 0;
+    const prof = Number(o.profit) || (rev - cost);
+
+    revenue += rev;
+    totalCost += cost;
+    cupsCount += cups;
+
+    if (o.payment_method === "cash") {
+      cashRevenue += rev;
+      cashCount++;
+    } else if (o.payment_method === "grab") {
+      grabRevenue += rev;
+      grabCount++;
+    } else {
+      qrRevenue += rev;
+      qrCount++;
+    }
 
     const d = o.order_date;
-    if (!dailyMap.has(d)) dailyMap.set(d, { date: d, orders: 0, cups: 0, revenue: 0, cost: 0, profit: 0 });
+    if (!dailyMap.has(d)) {
+      dailyMap.set(d, {
+        date: d,
+        orders: 0,
+        cups: 0,
+        cashRevenue: 0,
+        qrRevenue: 0,
+        grabRevenue: 0,
+        revenue: 0,
+        cost: 0,
+        profit: 0,
+      });
+    }
     const dm = dailyMap.get(d);
     dm.orders++;
-    dm.cups += Number(o.cups_count) || 0;
-    dm.revenue += Number(o.total_revenue) || 0;
-    dm.cost += Number(o.total_cost) || 0;
-    dm.profit += Number(o.profit) || 0;
+    dm.cups += cups;
+    dm.revenue += rev;
+    dm.cost += cost;
+    dm.profit += prof;
+    if (o.payment_method === "cash") dm.cashRevenue += rev;
+    else if (o.payment_method === "grab") dm.grabRevenue += rev;
+    else dm.qrRevenue += rev;
 
     try {
       const items = JSON.parse(o.items_json || "[]");
       for (const it of items) {
+        if (it.id === "grab-import") continue;
         const key = it.name || "Món";
         if (!topMap.has(key)) topMap.set(key, { name: key, qty: 0, revenue: 0, cost: 0 });
         const tm = topMap.get(key);
@@ -108,6 +139,10 @@ export async function onRequestGet({ request, env }) {
       revenue,
       cashRevenue,
       qrRevenue,
+      grabRevenue,
+      cashCount,
+      qrCount,
+      grabCount,
       orderCount: (ordersRes.results || []).length,
       cupsCount,
       totalCost,

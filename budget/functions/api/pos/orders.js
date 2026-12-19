@@ -1,6 +1,8 @@
 // Cloudflare Pages Function — POS Orders API (/api/pos/orders)
 import { JSON_HEADERS, requireAuth } from "./_auth.js";
 
+const VALID_PAYMENTS = new Set(["vietqr", "cash", "grab"]);
+
 async function ensureOrdersTable(db) {
   await db.prepare(`
     CREATE TABLE IF NOT EXISTS orders (
@@ -11,13 +13,44 @@ async function ensureOrdersTable(db) {
       total_revenue INTEGER NOT NULL,
       total_cost INTEGER NOT NULL DEFAULT 0,
       profit INTEGER NOT NULL DEFAULT 0,
-      payment_method TEXT NOT NULL CHECK (payment_method IN ('vietqr', 'cash')),
+      payment_method TEXT NOT NULL CHECK (payment_method IN ('vietqr', 'cash', 'grab')),
       staff TEXT NOT NULL,
       note TEXT DEFAULT '',
       order_date TEXT NOT NULL,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `).run();
+
+  // Auto-migrate existing orders table if its CHECK constraint only allowed ('vietqr', 'cash')
+  try {
+    const meta = await db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'orders'").first();
+    if (meta && meta.sql && !meta.sql.includes("'grab'")) {
+      await db.batch([
+        db.prepare(`
+          CREATE TABLE IF NOT EXISTS orders_v2 (
+            id TEXT PRIMARY KEY,
+            order_code TEXT NOT NULL,
+            items_json TEXT NOT NULL,
+            cups_count INTEGER NOT NULL DEFAULT 1,
+            total_revenue INTEGER NOT NULL,
+            total_cost INTEGER NOT NULL DEFAULT 0,
+            profit INTEGER NOT NULL DEFAULT 0,
+            payment_method TEXT NOT NULL CHECK (payment_method IN ('vietqr', 'cash', 'grab')),
+            staff TEXT NOT NULL,
+            note TEXT DEFAULT '',
+            order_date TEXT NOT NULL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+          )
+        `),
+        db.prepare(`
+          INSERT INTO orders_v2 (id, order_code, items_json, cups_count, total_revenue, total_cost, profit, payment_method, staff, note, order_date, created_at)
+          SELECT id, order_code, items_json, cups_count, total_revenue, total_cost, profit, payment_method, staff, note, order_date, created_at FROM orders
+        `),
+        db.prepare("DROP TABLE orders"),
+        db.prepare("ALTER TABLE orders_v2 RENAME TO orders"),
+      ]);
+    }
+  } catch (_) {}
 }
 
 function normKey(s) {
@@ -99,8 +132,13 @@ export async function onRequestGet({ request, env }) {
   await ensureOrdersTable(env.DB);
   const url = new URL(request.url);
   const date = url.searchParams.get("date");
+  const payment = url.searchParams.get("payment");
   let results;
-  if (date) {
+  if (date && payment && VALID_PAYMENTS.has(payment)) {
+    ({ results } = await env.DB.prepare(
+      "SELECT id, order_code, items_json, cups_count, total_revenue, total_cost, profit, payment_method, staff, note, order_date, created_at FROM orders WHERE order_date = ? AND payment_method = ? ORDER BY created_at DESC"
+    ).bind(date, payment).all());
+  } else if (date) {
     ({ results } = await env.DB.prepare(
       "SELECT id, order_code, items_json, cups_count, total_revenue, total_cost, profit, payment_method, staff, note, order_date, created_at FROM orders WHERE order_date = ? ORDER BY created_at DESC"
     ).bind(date).all());
@@ -142,6 +180,98 @@ export async function onRequestPost({ request, env }) {
   }
   await ensureOrdersTable(env.DB);
   const body = await request.json().catch(() => ({}));
+
+  // ===== BATCH IMPORT MODE (Admin only — e.g. GrabFood PDF import) =====
+  if (Array.isArray(body.orders)) {
+    if (auth.session.role !== "admin") {
+      return new Response(JSON.stringify({ error: "Chỉ Admin mới có quyền import đơn hàng loạt" }), { status: 403, headers: JSON_HEADERS });
+    }
+    const incoming = body.orders;
+    if (!incoming.length) {
+      return new Response(JSON.stringify({ error: "Danh sách đơn import trống" }), { status: 400, headers: JSON_HEADERS });
+    }
+    const skipDuplicates = body.skipDuplicates !== false;
+    const costMap = await loadCostMap(env.DB);
+    const staff = auth.session.name || auth.session.username;
+
+    let imported = 0;
+    let skipped = 0;
+    const createdRows = [];
+
+    for (let idx = 0; idx < incoming.length; idx++) {
+      const rec = incoming[idx] || {};
+      const orderDate = String(rec.orderDate || new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10)).slice(0, 10);
+      const orderCode = String(rec.orderCode || `GRAB-${orderDate.replace(/-/g, "")}-${idx + 1}`).trim().slice(0, 60);
+      const paymentMethod = VALID_PAYMENTS.has(rec.paymentMethod) ? rec.paymentMethod : "grab";
+      const note = String(rec.note || "").trim().slice(0, 300);
+
+      if (skipDuplicates) {
+        const dup = await env.DB.prepare(
+          "SELECT id FROM orders WHERE order_code = ? AND order_date = ? LIMIT 1"
+        ).bind(orderCode, orderDate).first();
+        if (dup) {
+          skipped++;
+          continue;
+        }
+      }
+
+      const rawItems = Array.isArray(rec.items) && rec.items.length ? rec.items : [
+        {
+          id: "grab-import",
+          name: String(rec.label || "Đơn GrabFood (Import PDF)"),
+          qty: Math.max(1, Math.round(Number(rec.cupsCount) || 1)),
+          unitPrice: Math.max(0, Math.round(Number(rec.totalRevenue) || 0)),
+          unitCost: Math.max(0, Math.round(Number(rec.totalCost) || 0)),
+          note: "",
+        },
+      ];
+
+      let cupsCount = 0;
+      let totalRevenue = 0;
+      let totalCost = 0;
+      const useExplicitTotals = rec.totalRevenue !== undefined && (!Array.isArray(rec.items) || !rec.items.length);
+
+      const items = rawItems.map((it) => {
+        const qty = Math.max(1, Math.round(Number(it.qty) || 1));
+        const unitPrice = Math.max(0, Math.round(Number(it.unitPrice) || 0));
+        const unitCost = it.id === "grab-import" ? Math.max(0, Math.round(Number(it.unitCost) || 0)) : resolveUnitCost(costMap, it);
+        cupsCount += qty;
+        totalRevenue += unitPrice * qty;
+        totalCost += unitCost * qty;
+        return {
+          id: String(it.id || "grab-import"),
+          name: String(it.name || "Đơn GrabFood"),
+          qty,
+          unitPrice: useExplicitTotals ? Math.round((Number(rec.totalRevenue) || 0) / qty) : unitPrice,
+          unitCost: useExplicitTotals ? Math.round((Number(rec.totalCost) || 0) / qty) : unitCost,
+          note: String(it.note || "").trim(),
+        };
+      });
+
+      if (useExplicitTotals) {
+        cupsCount = Math.max(1, Math.round(Number(rec.cupsCount) || 1));
+        totalRevenue = Math.max(0, Math.round(Number(rec.totalRevenue) || 0));
+        totalCost = Math.max(0, Math.round(Number(rec.totalCost) || 0));
+      }
+
+      const profit = totalRevenue - totalCost;
+      const id = rec.id || `grab-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
+
+      await env.DB.prepare(
+        "INSERT INTO orders (id, order_code, items_json, cups_count, total_revenue, total_cost, profit, payment_method, staff, note, order_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(id, orderCode, JSON.stringify(items), cupsCount, totalRevenue, totalCost, profit, paymentMethod, `${staff} (Grab PDF)`, note, orderDate).run();
+
+      imported++;
+      createdRows.push({ id, orderCode, orderDate, cupsCount, totalRevenue, totalCost, profit, paymentMethod, note });
+    }
+
+    return new Response(
+      JSON.stringify({ ok: true, imported, skipped, orders: createdRows }),
+      { status: 201, headers: JSON_HEADERS }
+    );
+  }
+
+  // ===== SINGLE ORDER MODE =====
   const rawItems = Array.isArray(body.items) ? body.items : [];
   if (!rawItems.length) {
     return new Response(JSON.stringify({ error: "Đơn hàng trống" }), { status: 400, headers: JSON_HEADERS });
@@ -173,7 +303,7 @@ export async function onRequestPost({ request, env }) {
   const id = body.id || `ord-${Date.now()}`;
   const orderDate = String(body.orderDate || new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10));
   const orderCode = String(body.orderCode || `CHAM${String(Date.now()).slice(-4)}`);
-  const paymentMethod = body.paymentMethod === "cash" ? "cash" : "vietqr";
+  const paymentMethod = VALID_PAYMENTS.has(body.paymentMethod) ? body.paymentMethod : "vietqr";
   const staff = auth.session.name || auth.session.username;
   const note = String(body.note || "").trim();
 

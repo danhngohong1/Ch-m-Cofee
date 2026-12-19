@@ -244,9 +244,10 @@
   }
   .n-chip.active { background: var(--matcha); color: var(--ocean); border-color: rgba(11,79,138,0.25); }
 
-  .pay-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--mist); padding: 4px; border-radius: 12px; }
-  .pay-btn { height: 40px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .pay-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--mist); padding: 4px; border-radius: 12px; }
+  .pay-btn { height: 40px; border-radius: 9px; font-size: 12px; font-weight: 700; color: var(--muted); }
   .pay-btn.active { background: var(--white); color: var(--ocean); box-shadow: 0 2px 8px rgba(17,19,21,0.08); }
+  .pay-btn[data-pay="grab"].active { color: #00883D; background: #ECFDF3; }
 
   .cart-total-box {
     display: flex; justify-content: space-between; align-items: baseline;
@@ -358,6 +359,52 @@
   .pay-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
   .pay-tag.vietqr { background: #EBF3FA; color: var(--ocean); }
   .pay-tag.cash { background: var(--matcha); color: var(--ocean); }
+  .pay-tag.grab { background: #E6F8EE; color: #00883D; }
+
+  .day-sum-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  .day-sum-box {
+    background: var(--mist); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px;
+  }
+  .day-sum-box.total { background: var(--ocean); color: var(--white); border-color: var(--ocean); grid-column: 1 / -1; }
+  .day-sum-box.grab { background: #ECFDF3; border-color: rgba(0,177,79,0.22); }
+  .day-sum-box .k { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .day-sum-box.total .k { color: var(--matcha); }
+  .day-sum-box.grab .k { color: #00883D; }
+  .day-sum-box .v { font-size: 16px; font-weight: 700; margin-top: 2px; color: var(--ink); }
+  .day-sum-box.total .v { font-size: 20px; color: var(--white); }
+  .day-sum-box.grab .v { color: #00883D; }
+
+  .btn-grab {
+    height: 36px; padding: 0 13px; border-radius: 10px;
+    background: #00883D; color: var(--white);
+    font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: background 140ms ease;
+  }
+  .btn-grab:hover { background: #006E31; }
+
+  .modal.wide { max-width: 820px; }
+  .dropzone {
+    border: 2px dashed rgba(0, 136, 61, 0.35); background: #F3FBF6;
+    border-radius: 16px; padding: 20px 16px; text-align: center;
+    cursor: pointer; transition: all 150ms ease;
+  }
+  .dropzone:hover, .dropzone.drag { border-color: #00883D; background: #E6F8EE; }
+  .grab-tbl input {
+    height: 32px; border: 1px solid var(--border); border-radius: 8px;
+    padding: 0 7px; font-size: 12px; background: var(--white); width: 100%;
+  }
+  .grab-tbl input.num-inp { text-align: right; font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+  .daily-row-click { cursor: pointer; transition: background 120ms ease; }
+  .daily-row-click:hover { background: #F0F5FA; }
+  .custom-date-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .custom-date-bar input[type="date"] { height: 34px; border: 1px solid var(--border); border-radius: 9px; padding: 0 8px; font-size: 12.5px; background: var(--mist); }
+  @media (min-width: 768px) {
+    .day-sum-grid { grid-template-columns: 1.35fr 1fr 1fr 1fr; }
+    .day-sum-box.total { grid-column: auto; }
+  }
 
   .tbl-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -395,7 +442,7 @@
     .main { padding: 18px 28px 32px; }
     .pos-layout { grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; }
     .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .hp-grid { grid-template-columns: repeat(4, 1fr); }
+    .hp-grid { grid-template-columns: repeat(3, 1fr); }
     .cashflow-grid { grid-template-columns: repeat(4, 1fr); }
     .cf-item.highlight { grid-column: auto; }
     .admin-two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
@@ -480,7 +527,7 @@
     <nav class="nav-tabs" id="navTabs">
       <button type="button" class="nav-tab active" data-tab="order">Order &amp; VietQR</button>
       <button type="button" class="nav-tab" data-tab="orders">Đơn hôm nay</button>
-      <button type="button" class="nav-tab admin-only" data-tab="profit">Lợi nhuận &amp; Sổ Quỹ</button>
+      <button type="button" class="nav-tab admin-only" data-tab="profit">Doanh thu &amp; Lợi nhuận</button>
       <button type="button" class="nav-tab admin-only" data-tab="settings">Cài đặt QR &amp; Giá</button>
     </nav>
   </header>
@@ -522,8 +569,9 @@
           <div class="cart-items" id="cartItems"></div>
 
           <div class="pay-toggle">
-            <button type="button" class="pay-btn active" data-pay="vietqr">Chuyển khoản VietQR</button>
+            <button type="button" class="pay-btn active" data-pay="vietqr">VietQR</button>
             <button type="button" class="pay-btn" data-pay="cash">Tiền mặt</button>
+            <button type="button" class="pay-btn" data-pay="grab">GrabFood</button>
           </div>
 
           <div class="cart-total-box">
@@ -543,91 +591,152 @@
       <div class="card">
         <div class="card-head">
           <h2 class="card-title">Lịch sử đơn hàng</h2>
-          <input type="date" id="ordersDateFilter" style="height:36px;border:1px solid var(--border);border-radius:10px;padding:0 10px;font-size:13px;" />
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-grab admin-only" onclick="openGrabImportModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Import PDF Grab
+            </button>
+            <input type="date" id="ordersDateFilter" style="height:36px;border:1px solid var(--border);border-radius:10px;padding:0 10px;font-size:13px;" />
+          </div>
         </div>
+
+        <!-- Admin Daily Totals Strip -->
+        <div id="ordersDaySummary" class="day-sum-grid admin-only hidden">
+          <div class="day-sum-box total">
+            <div class="k">Tổng bán ngày (<span id="odsOrders">0</span> đơn · <span id="odsCups">0</span> ly)</div>
+            <div class="v mono" id="odsTotal">0 ₫</div>
+            <div class="mono" style="font-size:11px;color:var(--matcha);margin-top:2px;" id="odsProfit">Lãi gộp: 0 ₫</div>
+          </div>
+          <div class="day-sum-box">
+            <div class="k">Tiền mặt (<span id="odsCashCnt">0</span>)</div>
+            <div class="v mono" id="odsCash">0 ₫</div>
+          </div>
+          <div class="day-sum-box">
+            <div class="k">VietQR (<span id="odsQrCnt">0</span>)</div>
+            <div class="v mono" style="color:var(--ocean);" id="odsQr">0 ₫</div>
+          </div>
+          <div class="day-sum-box grab">
+            <div class="k">GrabFood (<span id="odsGrabCnt">0</span>)</div>
+            <div class="v mono" id="odsGrab">0 ₫</div>
+          </div>
+        </div>
+
+        <div class="cat-pills" id="ordersPayFilter" style="margin-bottom:12px;">
+          <button type="button" class="c-pill active" data-opay="all">Tất cả kênh</button>
+          <button type="button" class="c-pill" data-opay="cash">Tiền mặt</button>
+          <button type="button" class="c-pill" data-opay="vietqr">VietQR</button>
+          <button type="button" class="c-pill" data-opay="grab">GrabFood</button>
+        </div>
+
         <div id="ordersFeed"></div>
       </div>
     </section>
 
-    <!-- TAB 3: ADMIN PROFIT & CASHFLOW -->
+    <!-- TAB 3: ADMIN REVENUE, PROFIT & CASHFLOW -->
     <section id="tab-profit" class="hidden admin-only">
       <div class="card" style="padding:12px 14px;">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
           <div class="cat-pills" id="profitPeriodPills">
             <button type="button" class="c-pill active" data-pp="today">Hôm nay</button>
             <button type="button" class="c-pill" data-pp="week">Tuần này</button>
             <button type="button" class="c-pill" data-pp="month">Tháng này</button>
             <button type="button" class="c-pill" data-pp="all">Tất cả</button>
+            <button type="button" class="c-pill" data-pp="custom">Chọn ngày</button>
           </div>
-          <a href="https://manage.cham.info.vn" target="_blank" class="btn-ghost" style="text-decoration:none;height:34px;font-size:12px;">
-            Mở Chạm Manage ↗
-          </a>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="btn-grab" onclick="openGrabImportModal()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Import PDF GrabFood
+            </button>
+          </div>
+        </div>
+        <div id="profitCustomRange" class="custom-date-bar hidden">
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">Từ</span>
+          <input type="date" id="profitFromDate" />
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">đến</span>
+          <input type="date" id="profitToDate" />
+          <button type="button" class="btn-matcha" style="height:34px;font-size:12px;padding:0 12px;" onclick="loadProfitSummary()">Xem</button>
         </div>
       </div>
 
       <section class="hero-profit">
-        <div class="hp-label mono" id="profitPeriodTitle">LỢI NHUẬN GỘP · HÔM NAY</div>
-        <div class="hp-val mono" id="kpiGrossProfit">0 ₫</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+          <div>
+            <div class="hp-label mono" id="profitPeriodTitle">DOANH THU &amp; LỢI NHUẬN · HÔM NAY</div>
+            <div class="hp-val mono" id="kpiRevenue" style="margin-bottom:4px;">0 ₫</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,0.82);margin-bottom:14px;">
+              <strong id="kpiOrderCount">0</strong> đơn · <strong id="kpiCupsCount">0</strong> ly · Cost trừ: <strong class="mono" id="kpiCost">0 ₫</strong> · Lãi gộp: <strong class="mono" style="color:var(--matcha);" id="kpiGrossProfit">0 ₫</strong>
+            </div>
+          </div>
+          <span class="tag-pill mono" id="kpiMarginBadge" style="background:rgba(220,230,201,0.2);color:var(--matcha);">BIÊN LÃI 0%</span>
+        </div>
         <div class="hp-grid">
           <div class="hp-box">
-            <div class="k">Doanh thu (<span id="kpiOrderCount">0</span> đơn · <span id="kpiCupsCount">0</span> ly)</div>
-            <div class="v pos mono" id="kpiRevenue">0 ₫</div>
+            <div class="k">Tiền mặt tại quầy (<span id="kpiCashCount">0</span> đơn)</div>
+            <div class="v mono" id="kpiCashRev">0 ₫</div>
           </div>
           <div class="hp-box">
-            <div class="k">Tự trừ Cost nguyên liệu</div>
-            <div class="v mono" id="kpiCost">0 ₫</div>
-          </div>
-          <div class="hp-box">
-            <div class="k">Chuyển khoản VietQR</div>
+            <div class="k">Chuyển khoản VietQR (<span id="kpiQrCount">0</span> đơn)</div>
             <div class="v mono" id="kpiQrRev">0 ₫</div>
           </div>
-          <div class="hp-box">
-            <div class="k">Tiền mặt tại quầy</div>
-            <div class="v mono" id="kpiCashRev">0 ₫</div>
+          <div class="hp-box" style="background:rgba(0,177,79,0.22);border:1px solid rgba(110,231,183,0.3);">
+            <div class="k" style="color:#D1FAE5;">GrabFood (<span id="kpiGrabCount">0</span> đơn/báo cáo)</div>
+            <div class="v pos mono" id="kpiGrabRev">0 ₫</div>
           </div>
         </div>
       </section>
 
       <section class="card">
         <div class="card-head">
-          <h2 class="card-title">Tổng dòng tiền (Doanh thu + Sổ Quỹ)</h2>
-          <span class="tag-pill mono" id="kpiMarginBadge">BIÊN LÃI 0%</span>
+          <h2 class="card-title">Tổng bán theo từng ngày (Tiền mặt · VietQR · GrabFood)</h2>
+          <span style="font-size:11.5px;color:var(--muted);">Chạm vào ngày để xem chi tiết đơn</span>
         </div>
-        <div class="cashflow-grid">
-          <div class="cf-item">
-            <div class="k">Nạp quỹ (Sổ Quỹ)</div>
-            <div class="v mono" id="cfDeposits">0 ₫</div>
-          </div>
-          <div class="cf-item">
-            <div class="k">Doanh thu bán hàng</div>
-            <div class="v mono" style="color:var(--success);" id="cfRevenue">+0 ₫</div>
-          </div>
-          <div class="cf-item">
-            <div class="k">Chi tiêu (Sổ Quỹ)</div>
-            <div class="v mono" style="color:var(--danger);" id="cfExpenses">−0 ₫</div>
-          </div>
-          <div class="cf-item highlight">
-            <div class="k">TỔNG DÒNG TIỀN THỰC TẾ</div>
-            <div class="v mono" id="cfNet">0 ₫</div>
-          </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ngày</th>
+                <th class="num">Đơn/Ly</th>
+                <th class="num">Tiền mặt</th>
+                <th class="num">VietQR</th>
+                <th class="num" style="color:#00883D;">GrabFood</th>
+                <th class="num">Tổng bán</th>
+                <th class="num">Cost trừ</th>
+                <th class="num">Lãi ngày</th>
+              </tr>
+            </thead>
+            <tbody id="dailyProfitBody"></tbody>
+          </table>
         </div>
       </section>
 
       <div class="admin-two-col">
         <section class="card">
-          <div class="card-head"><h2 class="card-title">Doanh thu &amp; Lợi nhuận theo ngày</h2></div>
-          <div class="tbl-wrap">
-            <table>
-              <thead>
-                <tr><th>Ngày</th><th class="num">Đơn/Ly</th><th class="num">Doanh thu</th><th class="num">Cost trừ</th><th class="num">Lãi ngày</th></tr>
-              </thead>
-              <tbody id="dailyProfitBody"></tbody>
-            </table>
+          <div class="card-head">
+            <h2 class="card-title">Tổng dòng tiền (Doanh thu + Sổ Quỹ)</h2>
+          </div>
+          <div class="cashflow-grid" style="grid-template-columns:repeat(2,1fr);">
+            <div class="cf-item">
+              <div class="k">Nạp quỹ (Sổ Quỹ)</div>
+              <div class="v mono" id="cfDeposits">0 ₫</div>
+            </div>
+            <div class="cf-item">
+              <div class="k">Doanh thu bán hàng</div>
+              <div class="v mono" style="color:var(--success);" id="cfRevenue">+0 ₫</div>
+            </div>
+            <div class="cf-item">
+              <div class="k">Chi tiêu (Sổ Quỹ)</div>
+              <div class="v mono" style="color:var(--danger);" id="cfExpenses">−0 ₫</div>
+            </div>
+            <div class="cf-item highlight" style="grid-column:1/-1;">
+              <div class="k">TỔNG DÒNG TIỀN THỰC TẾ</div>
+              <div class="v mono" id="cfNet">0 ₫</div>
+            </div>
           </div>
         </section>
 
         <section class="card">
-          <div class="card-head"><h2 class="card-title">Top món bán chạy</h2></div>
+          <div class="card-head"><h2 class="card-title">Top món bán chạy (POS)</h2></div>
           <div class="tbl-wrap">
             <table>
               <thead>
@@ -731,6 +840,73 @@
     </div>
     <button type="button" class="btn-primary" id="confirmOrderBtn" onclick="confirmOrderPayment()">
       Xác nhận đã nhận tiền &amp; Lưu đơn
+    </button>
+  </div>
+</div>
+
+<!-- GRABFOOD PDF IMPORT MODAL (ADMIN ONLY) -->
+<div class="backdrop" id="grabImportBackdrop" role="dialog" aria-modal="true">
+  <div class="modal wide">
+    <div class="modal-head">
+      <div>
+        <h3 style="color:#00883D;">Import báo cáo PDF từ email GrabFood</h3>
+        <p style="font-size:12px;color:var(--muted);margin-top:2px;">Tải lên 1 hoặc nhiều file PDF báo cáo ngày/tuần Grab gửi qua email — hệ thống tự đọc số liệu để bạn duyệt trước khi lưu.</p>
+      </div>
+      <button type="button" class="icon-btn" onclick="closeGrabImportModal()" aria-label="Đóng">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="dropzone" id="grabDropzone" onclick="document.getElementById('grabPdfInput').click()">
+      <input type="file" id="grabPdfInput" accept=".pdf,application/pdf" multiple style="display:none;" />
+      <div style="font-weight:700;color:#00883D;font-size:14px;">Chọn hoặc kéo thả file PDF báo cáo GrabFood vào đây</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="grabParseStatus">Hỗ trợ cả báo cáo tổng hợp ngày/tuần và danh sách đơn chi tiết từ GrabMerchant Email.</div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--mist);padding:10px 12px;border-radius:12px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label for="grabCostPct" style="font-size:12px;font-weight:600;color:var(--muted);">Cost nguyên liệu ước tính (% trên doanh thu gộp):</label>
+        <input type="number" id="grabCostPct" value="35" min="0" max="100" step="1" class="mono" style="width:64px;height:32px;border:1px solid var(--border);border-radius:8px;padding:0 8px;text-align:right;font-weight:700;background:#fff;" oninput="recalcGrabCosts()" />
+        <span style="font-size:12px;color:var(--muted);">%</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn-ghost" style="height:32px;font-size:12px;" onclick="addManualGrabRow()">+ Thêm dòng thủ công</button>
+        <button type="button" class="btn-ghost hidden" id="toggleGrabRawBtn" style="height:32px;font-size:12px;" onclick="document.getElementById('grabRawPreview').classList.toggle('hidden')">Xem text PDF</button>
+      </div>
+    </div>
+
+    <pre id="grabRawPreview" class="hidden mono" style="max-height:140px;overflow:auto;background:#111315;color:#DCE6C9;padding:10px 12px;border-radius:10px;font-size:11px;white-space:pre-wrap;"></pre>
+
+    <div class="tbl-wrap" style="max-height:300px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;">
+      <table class="grab-tbl">
+        <thead>
+          <tr>
+            <th style="min-width:128px;">Ngày</th>
+            <th style="min-width:130px;">Mã / Ghi chú</th>
+            <th class="num" style="width:68px;">Đơn/Ly</th>
+            <th class="num" style="min-width:96px;">Gộp (Gross)</th>
+            <th class="num" style="min-width:88px;">Phí Grab</th>
+            <th class="num" style="min-width:104px;color:#00883D;">Thực nhận</th>
+            <th class="num" style="min-width:88px;">Cost ước tính</th>
+            <th style="width:36px;"></th>
+          </tr>
+        </thead>
+        <tbody id="grabPreviewBody">
+          <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">Chưa có dữ liệu. Hãy chọn file PDF GrabFood hoặc bấm "+ Thêm dòng thủ công".</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;">
+        <input type="checkbox" id="grabSkipDup" checked />
+        Bỏ qua nếu trùng mã đơn + ngày
+      </label>
+      <div class="mono" style="font-size:13px;font-weight:700;color:#00883D;" id="grabPreviewTotal">Tổng: 0 ₫</div>
+    </div>
+
+    <button type="button" class="btn-primary" id="grabConfirmImportBtn" style="background:#00883D;" onclick="submitGrabImport()" disabled>
+      Xác nhận Import vào Doanh thu GrabFood
     </button>
   </div>
 </div>
@@ -852,9 +1028,23 @@
       el.classList.toggle("hidden", user.role !== "admin");
     });
     document.getElementById("ordersDateFilter").value = todayISO();
-    switchTab("order");
+    const todayStr = todayISO();
+    const pFrom = document.getElementById("profitFromDate");
+    const pTo = document.getElementById("profitToDate");
+    if (pFrom && !pFrom.value) pFrom.value = todayStr.slice(0, 8) + "01";
+    if (pTo && !pTo.value) pTo.value = todayStr;
+    const urlTab = new URLSearchParams(location.search).get("tab");
+    const initialTab = (urlTab === "profit" && user.role === "admin") ? "profit"
+      : (urlTab === "orders" ? "orders" : "order");
+    switchTab(initialTab);
     refreshAll(false);
   }
+
+  window.addEventListener("message", (ev) => {
+    if (ev.data && ev.data.type === "cham-pos-tab" && ev.data.tab) {
+      switchTab(ev.data.tab);
+    }
+  });
 
   async function logout() {
     if (!isLocalMode) {
@@ -1030,7 +1220,9 @@
     btn.disabled = total <= 0;
     btn.textContent = paymentMethod === "vietqr"
       ? `Tạo mã VietQR (${fmtVND(total)})`
-      : `Xác nhận thu Tiền mặt (${fmtVND(total)})`;
+      : paymentMethod === "grab"
+        ? `Lưu đơn GrabFood (${fmtVND(total)})`
+        : `Xác nhận thu Tiền mặt (${fmtVND(total)})`;
   }
 
   function renderCart() {
@@ -1098,7 +1290,7 @@
     if (!cart.length) return;
     const total = cart.reduce((s, c) => s + c.unitPrice * c.qty, 0);
     pendingOrderCode = "CHAM" + String(Date.now()).slice(-4);
-    if (paymentMethod === "cash") {
+    if (paymentMethod === "cash" || paymentMethod === "grab") {
       confirmOrderPayment();
       return;
     }
@@ -1178,6 +1370,9 @@
   }
 
   // ===== ORDERS FEED =====
+  let ordersPayFilter = "all";
+  let ordersDayCache = [];
+
   function fmtOrderTime(raw) {
     if (!raw) return "";
     const s = String(raw).trim();
@@ -1192,6 +1387,20 @@
     });
   }
 
+  function payLabel(m) {
+    if (m === "cash") return "Tiền mặt";
+    if (m === "grab") return "GrabFood";
+    return "VietQR";
+  }
+
+  document.querySelectorAll("#ordersPayFilter .c-pill").forEach(p => {
+    p.addEventListener("click", () => {
+      ordersPayFilter = p.dataset.opay;
+      document.querySelectorAll("#ordersPayFilter .c-pill").forEach(b => b.classList.toggle("active", b === p));
+      renderOrdersList();
+    });
+  });
+
   document.getElementById("ordersDateFilter").addEventListener("change", loadOrders);
   async function loadOrders() {
     const date = document.getElementById("ordersDateFilter").value || todayISO();
@@ -1205,7 +1414,44 @@
         if (res.ok) list = await res.json();
       } catch (_) {}
     }
+    ordersDayCache = list;
+
+    // Update Admin Daily Totals Strip
+    const isAdmin = currentUser?.role === "admin";
+    const sumBox = document.getElementById("ordersDaySummary");
+    if (sumBox) {
+      sumBox.classList.toggle("hidden", !isAdmin);
+      if (isAdmin) {
+        let tot = 0, cups = 0, prof = 0, cash = 0, cashCnt = 0, qr = 0, qrCnt = 0, grab = 0, grabCnt = 0;
+        list.forEach(o => {
+          const r = Number(o.totalRevenue) || 0;
+          tot += r;
+          cups += Number(o.cupsCount) || 0;
+          prof += Number(o.profit) || 0;
+          if (o.paymentMethod === "cash") { cash += r; cashCnt++; }
+          else if (o.paymentMethod === "grab") { grab += r; grabCnt++; }
+          else { qr += r; qrCnt++; }
+        });
+        document.getElementById("odsOrders").textContent = list.length;
+        document.getElementById("odsCups").textContent = cups;
+        document.getElementById("odsTotal").textContent = fmtVND(tot);
+        document.getElementById("odsProfit").textContent = `Lãi gộp: ${fmtVND(prof)}`;
+        document.getElementById("odsCash").textContent = fmtVND(cash);
+        document.getElementById("odsCashCnt").textContent = cashCnt;
+        document.getElementById("odsQr").textContent = fmtVND(qr);
+        document.getElementById("odsQrCnt").textContent = qrCnt;
+        document.getElementById("odsGrab").textContent = fmtVND(grab);
+        document.getElementById("odsGrabCnt").textContent = grabCnt;
+      }
+    }
+    renderOrdersList();
+  }
+
+  function renderOrdersList() {
     const feed = document.getElementById("ordersFeed");
+    const list = ordersPayFilter === "all"
+      ? ordersDayCache
+      : ordersDayCache.filter(o => o.paymentMethod === ordersPayFilter);
     if (!list.length) {
       feed.innerHTML = '<div class="cart-empty">Chưa có đơn hàng nào trong ngày này.</div>';
       return;
@@ -1214,6 +1460,7 @@
     feed.innerHTML = list.map(o => {
       const itemsText = (o.items || []).map(it => `${it.name} ×${it.qty}${it.note ? ` (${it.note})` : ""}`).join(" · ");
       const timeStr = fmtOrderTime(o.createdAt);
+      const noteHtml = o.note ? `<div style="font-size:11.5px;color:var(--muted);">${String(o.note).replace(/</g, "&lt;")}</div>` : "";
       const adminLine = isAdmin
         ? `<div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px dashed var(--border);">
              <span class="mono">Cost: ${fmtVND(o.totalCost)} · <strong style="color:var(--success);">Lãi: ${fmtVND(o.profit)}</strong></span>
@@ -1225,16 +1472,24 @@
           <div class="order-top">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <strong class="mono">${o.orderCode}</strong>
-              <span class="pay-tag ${o.paymentMethod}">${o.paymentMethod === "cash" ? "Tiền mặt" : "VietQR"}</span>
+              <span class="pay-tag ${o.paymentMethod}">${payLabel(o.paymentMethod)}</span>
               <span style="font-size:11.5px;color:var(--muted);">${o.staff}</span>
               ${timeStr ? `<span class="mono" style="font-size:11.5px;color:var(--muted);">· ${timeStr}</span>` : ""}
             </div>
-            <strong class="mono" style="color:var(--ocean);font-size:15px;">${fmtVND(o.totalRevenue)}</strong>
+            <strong class="mono" style="color:${o.paymentMethod === "grab" ? "#00883D" : "var(--ocean)"};font-size:15px;">${fmtVND(o.totalRevenue)}</strong>
           </div>
           <div style="font-size:13px;color:var(--ink);">${itemsText.replace(/</g, "&lt;")}</div>
+          ${noteHtml}
           ${adminLine}
         </div>`;
     }).join("");
+  }
+
+  function jumpToOrdersDate(dateStr) {
+    document.getElementById("ordersDateFilter").value = dateStr;
+    ordersPayFilter = "all";
+    document.querySelectorAll("#ordersPayFilter .c-pill").forEach(b => b.classList.toggle("active", b.dataset.opay === "all"));
+    switchTab("orders");
   }
 
   async function deleteOrder(id) {
@@ -1243,11 +1498,13 @@
       const all = JSON.parse(localStorage.getItem("cham_pos_orders_local") || "[]").filter(o => o.id !== id);
       localStorage.setItem("cham_pos_orders_local", JSON.stringify(all));
       loadOrders();
+      if (activeTab === "profit") loadProfitSummary();
       showToast("Đã xóa đơn");
       return;
     }
     await fetch("/api/pos/orders?id=" + encodeURIComponent(id), { method: "DELETE" });
     loadOrders();
+    if (activeTab === "profit") loadProfitSummary();
     showToast("Đã xóa đơn");
   }
 
@@ -1256,7 +1513,8 @@
     p.addEventListener("click", () => {
       profitPeriod = p.dataset.pp;
       document.querySelectorAll("#profitPeriodPills .c-pill").forEach(b => b.classList.toggle("active", b === p));
-      loadProfitSummary();
+      document.getElementById("profitCustomRange").classList.toggle("hidden", profitPeriod !== "custom");
+      if (profitPeriod !== "custom") loadProfitSummary();
     });
   });
 
@@ -1271,25 +1529,45 @@
       const from = new Date(mon.getTime() - mon.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       return { from, to: today, label: "TUẦN NÀY" };
     }
+    if (p === "custom") {
+      const from = document.getElementById("profitFromDate").value || today;
+      const to = document.getElementById("profitToDate").value || today;
+      return { from, to, label: `${from} → ${to}` };
+    }
     return { from: "", to: "", label: "TẤT CẢ" };
   }
 
   async function loadProfitSummary() {
     if (currentUser?.role !== "admin") return;
     const range = getPeriodRange(profitPeriod);
-    document.getElementById("profitPeriodTitle").textContent = `LỢI NHUẬN GỘP · ${range.label}`;
+    document.getElementById("profitPeriodTitle").textContent = `DOANH THU & LỢI NHUẬN · ${range.label}`;
 
-    let data = { revenue: 0, cashRevenue: 0, qrRevenue: 0, orderCount: 0, cupsCount: 0, totalCost: 0, grossProfit: 0, profitMarginPct: 0, fundDeposits: 0, fundExpenses: 0, netCashflow: 0, dailyBreakdown: [], topItems: [] };
+    let data = {
+      revenue: 0, cashRevenue: 0, qrRevenue: 0, grabRevenue: 0,
+      cashCount: 0, qrCount: 0, grabCount: 0,
+      orderCount: 0, cupsCount: 0, totalCost: 0, grossProfit: 0, profitMarginPct: 0,
+      fundDeposits: 0, fundExpenses: 0, netCashflow: 0, dailyBreakdown: [], topItems: []
+    };
     if (isLocalMode) {
       const all = JSON.parse(localStorage.getItem("cham_pos_orders_local") || "[]");
       const filtered = all.filter(o => (!range.from || o.orderDate >= range.from) && (!range.to || o.orderDate <= range.to));
       const dMap = new Map(), tMap = new Map();
       filtered.forEach(o => {
-        data.revenue += o.totalRevenue; data.totalCost += o.totalCost; data.cupsCount += o.cupsCount; data.orderCount++;
-        if (o.paymentMethod === "cash") data.cashRevenue += o.totalRevenue; else data.qrRevenue += o.totalRevenue;
-        if (!dMap.has(o.orderDate)) dMap.set(o.orderDate, { date: o.orderDate, orders: 0, cups: 0, revenue: 0, cost: 0, profit: 0 });
-        const dm = dMap.get(o.orderDate); dm.orders++; dm.cups += o.cupsCount; dm.revenue += o.totalRevenue; dm.cost += o.totalCost; dm.profit += o.profit;
+        const r = Number(o.totalRevenue) || 0;
+        const c = Number(o.totalCost) || 0;
+        const cups = Number(o.cupsCount) || 0;
+        data.revenue += r; data.totalCost += c; data.cupsCount += cups; data.orderCount++;
+        if (o.paymentMethod === "cash") { data.cashRevenue += r; data.cashCount++; }
+        else if (o.paymentMethod === "grab") { data.grabRevenue += r; data.grabCount++; }
+        else { data.qrRevenue += r; data.qrCount++; }
+        if (!dMap.has(o.orderDate)) dMap.set(o.orderDate, { date: o.orderDate, orders: 0, cups: 0, cashRevenue: 0, qrRevenue: 0, grabRevenue: 0, revenue: 0, cost: 0, profit: 0 });
+        const dm = dMap.get(o.orderDate);
+        dm.orders++; dm.cups += cups; dm.revenue += r; dm.cost += c; dm.profit += (r - c);
+        if (o.paymentMethod === "cash") dm.cashRevenue += r;
+        else if (o.paymentMethod === "grab") dm.grabRevenue += r;
+        else dm.qrRevenue += r;
         (o.items || []).forEach(it => {
+          if (it.id === "grab-import") return;
           if (!tMap.has(it.name)) tMap.set(it.name, { name: it.name, qty: 0, revenue: 0, cost: 0 });
           const tm = tMap.get(it.name); tm.qty += it.qty; tm.revenue += it.unitPrice * it.qty; tm.cost += it.unitCost * it.qty;
         });
@@ -1297,8 +1575,8 @@
       data.grossProfit = data.revenue - data.totalCost;
       data.profitMarginPct = data.revenue > 0 ? Math.round((data.grossProfit / data.revenue) * 100) : 0;
       data.netCashflow = data.revenue;
-      data.dailyBreakdown = [...dMap.values()];
-      data.topItems = [...tMap.values()].sort((a, b) => b.qty - a.qty);
+      data.dailyBreakdown = [...dMap.values()].sort((a, b) => b.date.localeCompare(a.date));
+      data.topItems = [...tMap.values()].sort((a, b) => b.qty - a.qty).slice(0, 10);
     } else {
       try {
         const qs = range.from ? `?from=${range.from}&to=${range.to}` : "";
@@ -1314,6 +1592,10 @@
     document.getElementById("kpiCost").textContent = "−" + fmtVND(data.totalCost);
     document.getElementById("kpiQrRev").textContent = fmtVND(data.qrRevenue);
     document.getElementById("kpiCashRev").textContent = fmtVND(data.cashRevenue);
+    document.getElementById("kpiGrabRev").textContent = fmtVND(data.grabRevenue || 0);
+    document.getElementById("kpiCashCount").textContent = data.cashCount || 0;
+    document.getElementById("kpiQrCount").textContent = data.qrCount || 0;
+    document.getElementById("kpiGrabCount").textContent = data.grabCount || 0;
     document.getElementById("kpiMarginBadge").textContent = `BIÊN LÃI ${data.profitMarginPct}%`;
 
     document.getElementById("cfDeposits").textContent = fmtVND(data.fundDeposits);
@@ -1323,14 +1605,17 @@
 
     document.getElementById("dailyProfitBody").innerHTML = data.dailyBreakdown.length
       ? data.dailyBreakdown.map(d => `
-          <tr>
-            <td class="mono">${d.date}</td>
+          <tr class="daily-row-click" onclick="jumpToOrdersDate('${d.date}')" title="Xem chi tiết đơn ngày ${d.date}">
+            <td class="mono" style="font-weight:700;color:var(--ocean);">${d.date}</td>
             <td class="num mono">${d.orders}/${d.cups}</td>
-            <td class="num mono">${fmtVND(d.revenue)}</td>
+            <td class="num mono">${fmtVND(d.cashRevenue || 0)}</td>
+            <td class="num mono">${fmtVND(d.qrRevenue || 0)}</td>
+            <td class="num mono" style="color:#00883D;font-weight:600;">${fmtVND(d.grabRevenue || 0)}</td>
+            <td class="num mono" style="font-weight:700;">${fmtVND(d.revenue)}</td>
             <td class="num mono" style="color:var(--muted);">−${fmtVND(d.cost)}</td>
             <td class="num mono" style="color:var(--success);font-weight:700;">${fmtVND(d.profit)}</td>
           </tr>`).join("")
-      : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px;">Chưa có đơn hàng trong giai đoạn này.</td></tr>';
+      : '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">Chưa có đơn hàng trong giai đoạn này.</td></tr>';
 
     document.getElementById("topItemsBody").innerHTML = data.topItems.length
       ? data.topItems.map(it => `
@@ -1341,6 +1626,398 @@
             <td class="num mono" style="color:var(--success);font-weight:700;">${fmtVND(it.revenue - it.cost)}</td>
           </tr>`).join("")
       : '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:20px;">Chưa có dữ liệu món bán.</td></tr>';
+  }
+
+  // ===== GRABFOOD PDF EMAIL IMPORTER (ADMIN ONLY) =====
+  let grabRows = []; // { orderDate, orderCode, cupsCount, gross, fee, net, cost, note }
+  let pdfJsPromise = null;
+
+  function ensurePdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (pdfJsPromise) return pdfJsPromise;
+    pdfJsPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+      s.onload = () => {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          resolve(window.pdfjsLib);
+        } else reject(new Error("pdfjsLib not loaded"));
+      };
+      s.onerror = () => reject(new Error("Không tải được thư viện đọc PDF"));
+      document.head.appendChild(s);
+    });
+    return pdfJsPromise;
+  }
+
+  function openGrabImportModal() {
+    if (currentUser?.role !== "admin") return;
+    document.getElementById("grabImportBackdrop").classList.add("open");
+    ensurePdfJs().catch(() => {});
+  }
+  function closeGrabImportModal() {
+    document.getElementById("grabImportBackdrop").classList.remove("open");
+  }
+  document.getElementById("grabImportBackdrop").addEventListener("click", e => {
+    if (e.target.id === "grabImportBackdrop") closeGrabImportModal();
+  });
+
+  const grabDropzone = document.getElementById("grabDropzone");
+  grabDropzone.addEventListener("dragover", e => { e.preventDefault(); grabDropzone.classList.add("drag"); });
+  grabDropzone.addEventListener("dragleave", () => grabDropzone.classList.remove("drag"));
+  grabDropzone.addEventListener("drop", e => {
+    e.preventDefault();
+    grabDropzone.classList.remove("drag");
+    if (e.dataTransfer?.files?.length) handleGrabPdfFiles(e.dataTransfer.files);
+  });
+  document.getElementById("grabPdfInput").addEventListener("change", e => {
+    if (e.target.files?.length) handleGrabPdfFiles(e.target.files);
+    e.target.value = "";
+  });
+
+  function parseFlexibleDate(str) {
+    if (!str) return "";
+    // YYYY-MM-DD
+    let m = str.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
+    if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+    // DD/MM/YYYY or DD-MM-YYYY
+    m = str.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})\b/);
+    if (m) {
+      const dd = Number(m[1]), mm = Number(m[2]);
+      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+        return `${m[3]}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+      }
+    }
+    // 18 Dec 2026 or 18 Thg 12 2026
+    const months = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
+    m = str.match(/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s,]+(20\d{2})\b/i);
+    if (m) {
+      const mm = months[m[2].slice(0, 3).toLowerCase()];
+      return `${m[3]}-${String(mm).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+    }
+    m = str.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})[\s,]+(20\d{2})\b/i);
+    if (m) {
+      const mm = months[m[1].slice(0, 3).toLowerCase()];
+      return `${m[3]}-${String(mm).padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+    }
+    // Compact YYYYMMDD in filename
+    m = str.match(/\b(20\d{2})(\d{2})(\d{2})\b/);
+    if (m && Number(m[2]) <= 12 && Number(m[3]) <= 31) return `${m[1]}-${m[2]}-${m[3]}`;
+    return "";
+  }
+
+  function parseVndAmount(token) {
+    if (!token) return 0;
+    let s = String(token).replace(/[₫đVNDvnd\s]/g, "");
+    // Handle decimals like 125,000.00 or 125.000,00
+    s = s.replace(/[.,]00$/, "");
+    const neg = s.startsWith("-") || s.startsWith("(");
+    const digits = s.replace(/[^0-9]/g, "");
+    const val = parseInt(digits, 10) || 0;
+    return neg ? -val : val;
+  }
+
+  function extractLastAmount(line) {
+    const matches = line.match(/[-()]?\s*(?:₫|VND)?\s*\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?\s*(?:₫|đ|VND)?/gi);
+    if (!matches || !matches.length) return 0;
+    return parseVndAmount(matches[matches.length - 1]);
+  }
+
+  async function extractPdfLines(file) {
+    const pdfjs = await ensurePdfJs();
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjs.getDocument({ data: buf }).promise;
+    const allLines = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      const rowBuckets = [];
+      for (const item of tc.items) {
+        const text = (item.str || "").trim();
+        if (!text) continue;
+        const x = item.transform ? item.transform[4] : 0;
+        const y = item.transform ? item.transform[5] : 0;
+        let bucket = rowBuckets.find(b => Math.abs(b.y - y) <= 3.5);
+        if (!bucket) {
+          bucket = { y, parts: [] };
+          rowBuckets.push(bucket);
+        }
+        bucket.parts.push({ x, text });
+      }
+      rowBuckets.sort((a, b) => b.y - a.y);
+      for (const b of rowBuckets) {
+        b.parts.sort((a, c) => a.x - c.x);
+        const line = b.parts.map(pt => pt.text).join(" ").replace(/\s+/g, " ").trim();
+        if (line) allLines.push(line);
+      }
+    }
+    return allLines;
+  }
+
+  function parseGrabPdfText(lines, fileName) {
+    const fullText = lines.join("\n");
+    const costPct = Number(document.getElementById("grabCostPct").value) || 0;
+    const defaultDate = parseFlexibleDate(fullText) || parseFlexibleDate(fileName) || todayISO();
+
+    // Strategy 1: Detect itemized GrabFood order rows (e.g. GF-123, A-7XXXXX)
+    const itemized = [];
+    const seenCodes = new Set();
+    for (const line of lines) {
+      const codeMatch = line.match(/\b(GF-[A-Z0-9-]+|A-[0-9A-Z]{6,14})\b/i);
+      if (!codeMatch) continue;
+      const code = codeMatch[1].toUpperCase();
+      if (seenCodes.has(code)) continue;
+      const amounts = (line.match(/[-()]?\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?/g) || [])
+        .map(parseVndAmount)
+        .filter(n => Math.abs(n) >= 1000 && Math.abs(n) <= 50000000);
+      if (!amounts.length) continue;
+      seenCodes.add(code);
+      const rowDate = parseFlexibleDate(line) || defaultDate;
+      const gross = Math.abs(amounts[0]);
+      const net = amounts.length >= 2 ? Math.abs(amounts[amounts.length - 1]) : gross;
+      const fee = amounts.length >= 2 ? Math.max(0, gross - net) : 0;
+      itemized.push({
+        orderDate: rowDate,
+        orderCode: code,
+        cupsCount: 1,
+        gross,
+        fee,
+        net,
+        cost: Math.round((gross * costPct) / 100),
+        note: fee > 0 ? `GrabFood · Gộp ${fmtVND(gross)} · Phí ${fmtVND(fee)}` : `GrabFood (${fileName})`,
+      });
+    }
+    if (itemized.length >= 1) return itemized;
+
+    // Strategy 2: GrabFood Daily / Weekly Settlement Summary Statement
+    let gross = 0, net = 0, fee = 0, orderCount = 0;
+    for (const line of lines) {
+      const low = line.toLowerCase();
+      const amt = extractLastAmount(line);
+
+      if (!orderCount && /(tổng\s*số\s*đơn|số\s*đơn\s*hàng|số\s*giao\s*dịch|total\s*orders|completed\s*orders|number\s*of\s*orders)/i.test(low)) {
+        const cm = line.match(/(?:đơn|orders|dịch)[^\d]{0,12}(\d{1,4})\b/i) || line.match(/\b(\d{1,4})\s*(?:đơn|orders)\b/i);
+        if (cm) orderCount = parseInt(cm[1], 10) || 0;
+      }
+      if (amt !== 0) {
+        if (!net && /(thực\s*nhận|tổng\s*thanh\s*toán|tổng\s*tiền\s*chuyển|số\s*tiền\s*chuyển|net\s*payout|net\s*sales|total\s*payout|amount\s*transferred|total\s*net)/i.test(low)) {
+          net = Math.abs(amt);
+        } else if (!gross && /(doanh\s*thu\s*gộp|tổng\s*doanh\s*thu|tổng\s*tiền\s*hàng|doanh\s*số\s*gộp|gross\s*sales|total\s*sales|gross\s*amount|subtotal)/i.test(low)) {
+          gross = Math.abs(amt);
+        } else if (/(chiết\s*khấu|hoa\s*hồng|phí\s*dịch\s*vụ|phí\s*grab|khuyến\s*mãi|commission|grab\s*fee|merchant\s*promo|deduction|service\s*fee)/i.test(low)) {
+          fee += Math.abs(amt);
+        }
+      }
+    }
+
+    if (!net && gross > 0) net = Math.max(0, gross - fee);
+    if (!gross && net > 0) gross = net + fee;
+    if (gross > 0 && net > 0 && !fee && gross >= net) fee = gross - net;
+
+    const codeSuffix = defaultDate.replace(/-/g, "");
+    return [{
+      orderDate: defaultDate,
+      orderCode: `GRAB-${codeSuffix}`,
+      cupsCount: orderCount || 1,
+      gross,
+      fee,
+      net,
+      cost: Math.round(((gross || net) * costPct) / 100),
+      note: gross > 0 ? `GrabFood PDF · Gộp ${fmtVND(gross)} · Phí Grab ${fmtVND(fee)}` : `GrabFood PDF (${fileName})`,
+    }];
+  }
+
+  async function handleGrabPdfFiles(fileList) {
+    const files = Array.from(fileList).filter(f => f.name.toLowerCase().endsWith(".pdf") || f.type === "application/pdf");
+    if (!files.length) {
+      showToast("Vui lòng chọn file định dạng .PDF");
+      return;
+    }
+    const statusEl = document.getElementById("grabParseStatus");
+    statusEl.textContent = `Đang đọc ${files.length} file PDF GrabFood...`;
+    let rawLogs = [];
+    let parsedCount = 0;
+
+    for (const file of files) {
+      try {
+        const lines = await extractPdfLines(file);
+        rawLogs.push(`=== ${file.name} (${lines.length} dòng) ===\n${lines.join("\n")}`);
+        const rows = parseGrabPdfText(lines, file.name);
+        grabRows.push(...rows);
+        parsedCount += rows.length;
+      } catch (err) {
+        rawLogs.push(`=== ${file.name} (LỖI) ===\n${err.message}`);
+        showToast(`Lỗi đọc file ${file.name}`);
+      }
+    }
+
+    document.getElementById("grabRawPreview").textContent = rawLogs.join("\n\n");
+    document.getElementById("toggleGrabRawBtn").classList.remove("hidden");
+    statusEl.textContent = parsedCount
+      ? `Đã trích xuất ${parsedCount} dòng từ ${files.length} file PDF — kiểm tra & chỉnh sửa bên dưới trước khi lưu.`
+      : `Không tìm thấy chữ trong PDF (có thể là file ảnh scan) — bạn có thể nhập tay bên dưới.`;
+    renderGrabPreview();
+  }
+
+  function addManualGrabRow() {
+    const d = document.getElementById("ordersDateFilter").value || todayISO();
+    grabRows.push({
+      orderDate: d,
+      orderCode: `GRAB-${d.replace(/-/g, "")}`,
+      cupsCount: 1,
+      gross: 0,
+      fee: 0,
+      net: 0,
+      cost: 0,
+      note: "Báo cáo GrabFood",
+    });
+    renderGrabPreview();
+  }
+
+  function recalcGrabCosts() {
+    const pct = Number(document.getElementById("grabCostPct").value) || 0;
+    grabRows.forEach(r => {
+      const base = r.gross > 0 ? r.gross : r.net;
+      r.cost = Math.round((base * pct) / 100);
+    });
+    renderGrabPreview();
+  }
+
+  function updateGrabRow(idx, field, val) {
+    const r = grabRows[idx];
+    if (!r) return;
+    if (field === "orderDate" || field === "orderCode") {
+      r[field] = val;
+    } else {
+      const n = parseNum(val);
+      r[field] = field === "cupsCount" ? Math.max(1, n) : n;
+      if (field === "gross" || field === "fee") {
+        if (r.gross > 0) r.net = Math.max(0, r.gross - r.fee);
+        const pct = Number(document.getElementById("grabCostPct").value) || 0;
+        r.cost = Math.round(((r.gross || r.net) * pct) / 100);
+      }
+      if (field === "gross" || field === "fee" || field === "net") {
+        r.note = `GrabFood · Gộp ${fmtVND(r.gross)} · Phí Grab ${fmtVND(r.fee)}`;
+      }
+    }
+    renderGrabPreview();
+  }
+
+  function removeGrabRow(idx) {
+    grabRows.splice(idx, 1);
+    renderGrabPreview();
+  }
+
+  function renderGrabPreview() {
+    const tbody = document.getElementById("grabPreviewBody");
+    const btn = document.getElementById("grabConfirmImportBtn");
+    if (!grabRows.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">Chưa có dữ liệu. Hãy chọn file PDF GrabFood hoặc bấm "+ Thêm dòng thủ công".</td></tr>';
+      document.getElementById("grabPreviewTotal").textContent = "Tổng: 0 ₫";
+      btn.disabled = true;
+      return;
+    }
+    let totalNet = 0, totalCost = 0;
+    tbody.innerHTML = grabRows.map((r, i) => {
+      totalNet += Number(r.net) || 0;
+      totalCost += Number(r.cost) || 0;
+      return `
+        <tr>
+          <td><input type="date" value="${r.orderDate}" onchange="updateGrabRow(${i},'orderDate',this.value)" /></td>
+          <td><input type="text" value="${String(r.orderCode).replace(/"/g, "&quot;")}" onchange="updateGrabRow(${i},'orderCode',this.value)" /></td>
+          <td><input type="text" class="num-inp" value="${r.cupsCount}" onchange="updateGrabRow(${i},'cupsCount',this.value)" /></td>
+          <td><input type="text" class="num-inp" value="${r.gross ? new Intl.NumberFormat('en-US').format(r.gross) : ''}" placeholder="0" onchange="updateGrabRow(${i},'gross',this.value)" /></td>
+          <td><input type="text" class="num-inp" value="${r.fee ? new Intl.NumberFormat('en-US').format(r.fee) : ''}" placeholder="0" onchange="updateGrabRow(${i},'fee',this.value)" /></td>
+          <td><input type="text" class="num-inp" style="color:#00883D;border-color:rgba(0,136,61,0.35);" value="${r.net ? new Intl.NumberFormat('en-US').format(r.net) : ''}" placeholder="0" onchange="updateGrabRow(${i},'net',this.value)" /></td>
+          <td><input type="text" class="num-inp" value="${r.cost ? new Intl.NumberFormat('en-US').format(r.cost) : ''}" placeholder="0" onchange="updateGrabRow(${i},'cost',this.value)" /></td>
+          <td><button type="button" onclick="removeGrabRow(${i})" style="color:var(--danger);font-weight:700;padding:4px 6px;">×</button></td>
+        </tr>`;
+    }).join("");
+    document.getElementById("grabPreviewTotal").textContent = `Tổng ${grabRows.length} dòng · Thực nhận: ${fmtVND(totalNet)} · Cost: ${fmtVND(totalCost)}`;
+    btn.disabled = totalNet <= 0;
+    btn.textContent = `Xác nhận Import ${grabRows.length} dòng GrabFood (${fmtVND(totalNet)})`;
+  }
+
+  async function submitGrabImport() {
+    const valid = grabRows.filter(r => (Number(r.net) || 0) > 0 && r.orderDate);
+    if (!valid.length) {
+      showToast("Vui lòng nhập số tiền Thực nhận > 0");
+      return;
+    }
+    const skipDuplicates = document.getElementById("grabSkipDup").checked;
+    const btn = document.getElementById("grabConfirmImportBtn");
+    btn.disabled = true;
+    btn.textContent = "Đang lưu vào hệ thống...";
+
+    const payloadOrders = valid.map(r => ({
+      orderDate: r.orderDate,
+      orderCode: r.orderCode || `GRAB-${r.orderDate.replace(/-/g, "")}`,
+      cupsCount: Math.max(1, Number(r.cupsCount) || 1),
+      totalRevenue: Math.max(0, Math.round(Number(r.net) || 0)),
+      totalCost: Math.max(0, Math.round(Number(r.cost) || 0)),
+      paymentMethod: "grab",
+      label: `Báo cáo GrabFood (${Math.max(1, Number(r.cupsCount) || 1)} đơn)`,
+      note: r.note || `GrabFood · Gộp ${fmtVND(r.gross)} · Phí Grab ${fmtVND(r.fee)}`,
+    }));
+
+    if (isLocalMode) {
+      const localOrders = JSON.parse(localStorage.getItem("cham_pos_orders_local") || "[]");
+      let imported = 0, skipped = 0;
+      payloadOrders.forEach((o, idx) => {
+        if (skipDuplicates && localOrders.some(x => x.orderCode === o.orderCode && x.orderDate === o.orderDate)) {
+          skipped++;
+          return;
+        }
+        localOrders.unshift({
+          id: `grab-${Date.now()}-${idx}`,
+          orderCode: o.orderCode,
+          items: [{ id: "grab-import", name: o.label, qty: o.cupsCount, unitPrice: Math.round(o.totalRevenue / o.cupsCount), unitCost: Math.round(o.totalCost / o.cupsCount), note: "" }],
+          cupsCount: o.cupsCount,
+          totalRevenue: o.totalRevenue,
+          totalCost: o.totalCost,
+          profit: o.totalRevenue - o.totalCost,
+          paymentMethod: "grab",
+          staff: `${currentUser.name} (Grab PDF)`,
+          note: o.note,
+          orderDate: o.orderDate,
+          createdAt: new Date().toISOString(),
+        });
+        imported++;
+      });
+      localStorage.setItem("cham_pos_orders_local", JSON.stringify(localOrders));
+      grabRows = [];
+      renderGrabPreview();
+      closeGrabImportModal();
+      loadOrders();
+      loadProfitSummary();
+      showToast(`Đã import ${imported} dòng GrabFood${skipped ? ` (bỏ qua ${skipped} dòng trùng)` : ""}`);
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/pos/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orders: payloadOrders, skipDuplicates }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        grabRows = [];
+        renderGrabPreview();
+        closeGrabImportModal();
+        loadOrders();
+        loadProfitSummary();
+        showToast(`Đã import ${data.imported || 0} dòng GrabFood${data.skipped ? ` (bỏ qua ${data.skipped} dòng trùng)` : ""}`);
+      } else {
+        showToast(data.error || "Lỗi khi import dữ liệu GrabFood");
+      }
+    } catch (_) {
+      showToast("Lỗi mạng khi import GrabFood");
+    } finally {
+      btn.disabled = false;
+      renderGrabPreview();
+    }
   }
 
   // ===== ADMIN SETTINGS =====
@@ -1458,6 +2135,15 @@
   window.closeQrModal = closeQrModal;
   window.confirmOrderPayment = confirmOrderPayment;
   window.deleteOrder = deleteOrder;
+  window.jumpToOrdersDate = jumpToOrdersDate;
+  window.loadProfitSummary = loadProfitSummary;
+  window.openGrabImportModal = openGrabImportModal;
+  window.closeGrabImportModal = closeGrabImportModal;
+  window.addManualGrabRow = addManualGrabRow;
+  window.recalcGrabCosts = recalcGrabCosts;
+  window.updateGrabRow = updateGrabRow;
+  window.removeGrabRow = removeGrabRow;
+  window.submitGrabImport = submitGrabImport;
   window.previewTestQR = previewTestQR;
   window.saveAllPrices = saveAllPrices;
 
