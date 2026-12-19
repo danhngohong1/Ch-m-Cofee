@@ -243,6 +243,15 @@
     background: var(--white); border: 1px solid var(--border); color: var(--muted);
   }
   .n-chip.active { background: var(--matcha); color: var(--ocean); border-color: rgba(11,79,138,0.25); }
+  .tp-wrap { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding-top: 6px; border-top: 1px dashed var(--border); }
+  .tp-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 2px; }
+  .tp-chip {
+    font-size: 10.5px; font-weight: 600; padding: 3px 7px; border-radius: 7px;
+    background: var(--white); border: 1px solid var(--border); color: var(--ink);
+    transition: all 120ms ease;
+  }
+  .tp-chip:hover { border-color: var(--ocean); }
+  .tp-chip.active { background: var(--ocean); color: var(--white); border-color: var(--ocean); }
 
   .pay-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--mist); padding: 4px; border-radius: 12px; }
   .pay-btn { height: 40px; border-radius: 9px; font-size: 12px; font-weight: 700; color: var(--muted); }
@@ -931,6 +940,14 @@
     { id: "rec-matcha-chuoi",  name: "Matcha latte chuối",         group: "Matcha",       sellPrice: 32000, sellPriceM: 39000, sellPriceL: 49000, unitCost: 16938, unitCostM: 21481, unitCostL: 27956 },
   ];
 
+  const TOPPINGS_MENU = [
+    { id: "tp-tcd",    name: "Trân châu đen", price: 5000, cost: 1500 },
+    { id: "tp-thach",  name: "Thạch nổ",      price: 5000, cost: 1800 },
+    { id: "tp-buoi",   name: "Tép bưởi tươi", price: 5000, cost: 2000 },
+    { id: "tp-foambo", name: "Foam bơ",       price: 5000, cost: 2200 },
+    { id: "tp-phomai", name: "Phô mai tươi",  price: 7000, cost: 3000 },
+  ];
+
   let isLocalMode = false;
   let currentUser = null; // { user, name, role }
   let menuItems = [];
@@ -1181,9 +1198,21 @@
     }
     const cartId = `${item.id}-${size}`;
     const label = `${item.name} (Size ${size})`;
-    const existing = cart.find(c => c.id === cartId && !c.note);
+    const existing = cart.find(c => c.id === cartId && !c.note && !(c.toppings && c.toppings.length));
     if (existing) existing.qty++;
-    else cart.push({ id: cartId, baseId: item.id, size, name: label, unitPrice: price, unitCost: cost, qty: 1, note: "" });
+    else cart.push({
+      id: cartId,
+      baseId: item.id,
+      size,
+      name: label,
+      basePrice: price,
+      baseCost: cost,
+      unitPrice: price,
+      unitCost: cost,
+      toppings: [],
+      qty: 1,
+      note: "",
+    });
     renderMenu();
   }
 
@@ -1201,6 +1230,23 @@
     if (i >= 0) parts.splice(i, 1);
     else parts.push(tag);
     cart[idx].note = parts.join(", ");
+    renderCart();
+  }
+
+  function toggleTopping(idx, tpId) {
+    const c = cart[idx];
+    if (!c) return;
+    if (!Array.isArray(c.toppings)) c.toppings = [];
+    const i = c.toppings.indexOf(tpId);
+    if (i >= 0) c.toppings.splice(i, 1);
+    else c.toppings.push(tpId);
+    let tpPrice = 0, tpCost = 0;
+    c.toppings.forEach(id => {
+      const tp = TOPPINGS_MENU.find(x => x.id === id);
+      if (tp) { tpPrice += tp.price; tpCost += tp.cost; }
+    });
+    c.unitPrice = (Number(c.basePrice) || 0) + tpPrice;
+    c.unitCost = (Number(c.baseCost) || 0) + tpCost;
     renderCart();
   }
 
@@ -1245,12 +1291,21 @@
         const active = (c.note || "").includes(t);
         return `<button type="button" class="n-chip ${active ? "active" : ""}" onclick="toggleNoteChip(${idx}, '${t}')">${t}</button>`;
       }).join("");
+      const selTps = Array.isArray(c.toppings) ? c.toppings : [];
+      const tpChips = TOPPINGS_MENU.map(tp => {
+        const active = selTps.includes(tp.id);
+        return `<button type="button" class="tp-chip ${active ? "active" : ""}" onclick="toggleTopping(${idx}, '${tp.id}')">+${tp.name} ${Math.round(tp.price / 1000)}K</button>`;
+      }).join("");
+      const tpPriceSum = selTps.reduce((s, id) => s + (TOPPINGS_MENU.find(x => x.id === id)?.price || 0), 0);
+      const subText = tpPriceSum > 0
+        ? `${fmtVND(c.basePrice)} + ${fmtVND(tpPriceSum)} topping`
+        : `${fmtVND(c.unitPrice)} / ly`;
       return `
         <div class="cart-row">
           <div class="cart-row-top">
             <div>
               <div class="cart-item-name">${c.name.replace(/</g, "&lt;")}</div>
-              <div class="cart-item-sub mono">${fmtVND(c.unitPrice)} / ly</div>
+              <div class="cart-item-sub mono">${subText}</div>
             </div>
             <strong class="mono" style="color:var(--ocean);font-size:14px;">${fmtVND(c.unitPrice * c.qty)}</strong>
           </div>
@@ -1261,6 +1316,10 @@
               <span class="qty-val mono">${c.qty}</span>
               <button type="button" class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
             </div>
+          </div>
+          <div class="tp-wrap">
+            <span class="tp-lbl">Topping:</span>
+            ${tpChips}
           </div>
         </div>`;
     }).join("");
@@ -1316,7 +1375,23 @@
     btn.disabled = true;
     const payload = {
       orderCode: pendingOrderCode || ("CHAM" + String(Date.now()).slice(-4)),
-      items: cart.map(c => ({ id: c.id, name: c.name, qty: c.qty, unitPrice: c.unitPrice, unitCost: c.unitCost, note: c.note })),
+      items: cart.map(c => {
+        const selTps = (Array.isArray(c.toppings) ? c.toppings : [])
+          .map(id => TOPPINGS_MENU.find(x => x.id === id))
+          .filter(Boolean);
+        const toppingCost = selTps.reduce((s, tp) => s + tp.cost, 0);
+        const tpNames = selTps.map(tp => `+${tp.name}`);
+        const fullNote = [c.note, ...tpNames].filter(Boolean).join(", ");
+        return {
+          id: c.id,
+          name: c.name,
+          qty: c.qty,
+          unitPrice: c.unitPrice,
+          unitCost: c.unitCost,
+          toppingCost,
+          note: fullNote,
+        };
+      }),
       paymentMethod,
       orderDate: todayISO(),
     };
@@ -2225,6 +2300,7 @@
   window.addToCart = addToCart;
   window.changeQty = changeQty;
   window.toggleNoteChip = toggleNoteChip;
+  window.toggleTopping = toggleTopping;
   window.clearCart = clearCart;
   window.scrollToCart = scrollToCart;
   window.openCartSheet = openCartSheet;

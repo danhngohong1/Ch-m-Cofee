@@ -58,20 +58,21 @@ function normKey(s) {
 }
 
 function resolveUnitCost(costMap, item) {
+  const extraCost = Math.max(0, Math.round(Number(item.toppingCost) || 0));
   const rawId = String(item.id || "").trim();
-  if (rawId && costMap.has(rawId)) return costMap.get(rawId);
+  if (rawId && costMap.has(rawId)) return costMap.get(rawId) + extraCost;
 
   // Try stripping or appending ::S / ::M / ::L
   const sizeMatch = rawId.match(/::([SML])$/i) || String(item.name || "").match(/\(Size\s+([SML])\)/i);
   const size = sizeMatch ? sizeMatch[1].toUpperCase() : "S";
-  const baseId = rawId.replace(/::[SML]$/i, "");
-  if (baseId && costMap.has(`${baseId}::${size}`)) return costMap.get(`${baseId}::${size}`);
-  if (baseId && costMap.has(baseId)) return costMap.get(baseId);
+  const baseId = rawId.replace(/::[SML]$/i, "").replace(/-[SML]$/i, "");
+  if (baseId && costMap.has(`${baseId}::${size}`)) return costMap.get(`${baseId}::${size}`) + extraCost;
+  if (baseId && costMap.has(baseId)) return costMap.get(baseId) + extraCost;
 
   // Fallback by normalized drink name
   const cleanName = normKey(String(item.name || "").replace(/\s*\(Size\s+[SML]\)\s*$/i, ""));
-  if (cleanName && costMap.has(`name:${cleanName}::${size}`)) return costMap.get(`name:${cleanName}::${size}`);
-  if (cleanName && costMap.has(`name:${cleanName}`)) return costMap.get(`name:${cleanName}`);
+  if (cleanName && costMap.has(`name:${cleanName}::${size}`)) return costMap.get(`name:${cleanName}::${size}`) + extraCost;
+  if (cleanName && costMap.has(`name:${cleanName}`)) return costMap.get(`name:${cleanName}`) + extraCost;
 
   return Math.max(0, Math.round(Number(item.unitCost) || 0));
 }
