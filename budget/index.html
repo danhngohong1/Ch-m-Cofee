@@ -1504,13 +1504,9 @@
     </div>
 
     <nav class="view-tabs" aria-label="Chuyển mục quản lý">
-      <button type="button" class="view-tab" data-view="pos">
+      <button type="button" class="view-tab" data-view="pos" id="posViewTab">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        POS &amp; VietQR
-      </button>
-      <button type="button" class="view-tab admin-tab" data-view="revenue">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        Doanh Thu
+        <span id="posViewTabLabel">POS &amp; Doanh Thu</span>
       </button>
       <button type="button" class="view-tab active admin-tab" data-view="budget">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -2799,7 +2795,7 @@
     document.getElementById("costingView").classList.toggle("hidden-view", view !== "costing");
     document.getElementById("shiftsView").classList.toggle("hidden-view", view !== "shifts");
     document.getElementById("staffView").classList.toggle("hidden-view", view !== "staff");
-    document.getElementById("posView").classList.toggle("hidden-view", view !== "pos" && view !== "revenue");
+    document.getElementById("posView").classList.toggle("hidden-view", view !== "pos");
     document.getElementById("recipesView").classList.toggle("hidden-view", view !== "recipes");
     document.getElementById("botView").classList.toggle("hidden-view", view !== "bot");
     document.querySelectorAll(".budget-only").forEach(el => el.classList.toggle("hidden-view", view !== "budget"));
@@ -2809,14 +2805,9 @@
     if (view === "costing") renderCosting();
     if (view === "shifts") loadShiftsData();
     if (view === "staff") loadStaffList();
-    if (view === "pos" || view === "revenue") {
+    if (view === "pos") {
       const f = document.getElementById("posFrame");
-      const targetTab = view === "revenue" ? "profit" : "order";
-      if (f && !f.src) {
-        f.src = `/pos.html?embed=1&tab=${targetTab}`;
-      } else if (f && f.contentWindow) {
-        f.contentWindow.postMessage({ type: "cham-pos-tab", tab: targetTab }, "*");
-      }
+      if (f && !f.src) f.src = "/pos.html?embed=1";
     }
     if (view === "recipes") {
       const f = document.getElementById("recipesFrame");

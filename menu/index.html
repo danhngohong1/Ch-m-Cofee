@@ -1677,8 +1677,16 @@
 
   function parseFlexibleDate(str) {
     if (!str) return "";
+    // Vietnamese GrabFood format: "18 tháng 12 2026" or "18 tháng 12, 2026"
+    let m = str.match(/\b(\d{1,2})\s+th[aá]ng\s+(\d{1,2})\s*,?\s*(20\d{2})\b/i);
+    if (m) {
+      const dd = Number(m[1]), mm = Number(m[2]);
+      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+        return `${m[3]}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
+      }
+    }
     // YYYY-MM-DD
-    let m = str.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
+    m = str.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
     if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
     // DD/MM/YYYY or DD-MM-YYYY
     m = str.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})\b/);
@@ -1688,7 +1696,7 @@
         return `${m[3]}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
       }
     }
-    // 18 Dec 2026 or 18 Thg 12 2026
+    // 18 Dec 2026
     const months = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
     m = str.match(/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s,]+(20\d{2})\b/i);
     if (m) {
@@ -1704,6 +1712,17 @@
     m = str.match(/\b(20\d{2})(\d{2})(\d{2})\b/);
     if (m && Number(m[2]) <= 12 && Number(m[3]) <= 31) return `${m[1]}-${m[2]}-${m[3]}`;
     return "";
+  }
+
+  function parseAmPmTo24h(str) {
+    const m = String(str || "").match(/\b(\d{1,2}):(\d{2})\s*(AM|PM)\b/i);
+    if (!m) return "";
+    let h = parseInt(m[1], 10);
+    const min = m[2];
+    const ap = m[3].toUpperCase();
+    if (ap === "PM" && h < 12) h += 12;
+    if (ap === "AM" && h === 12) h = 0;
+    return `${String(h).padStart(2, "0")}:${min}`;
   }
 
   function parseVndAmount(token) {
@@ -1757,27 +1776,99 @@
   function parseGrabPdfText(lines, fileName) {
     const fullText = lines.join("\n");
     const costPct = Number(document.getElementById("grabCostPct").value) || 0;
-    const defaultDate = parseFlexibleDate(fullText) || parseFlexibleDate(fileName) || todayISO();
+    // Detect report date from header lines first ("18 tháng 12 2026, thứ sáu")
+    const headerText = lines.slice(0, 10).join("\n");
+    const defaultDate = parseFlexibleDate(headerText) || parseFlexibleDate(fullText) || parseFlexibleDate(fileName) || todayISO();
 
-    // Strategy 1: Detect itemized GrabFood order rows (e.g. GF-123, A-7XXXXX)
+    // Strategy 1A: Exact GrabFood Vietnam Daily Report rows ("1:20 PM GF-557 Tiền mặt 152.000 ... 92.265")
+    // Handles wrapped GF-\n557 or non-ASCII hyphens (\u2010-\u2015, \uFFFD) across adjacent lines
     const itemized = [];
     const seenCodes = new Set();
+    const timeRowIndices = [];
+    lines.forEach((ln, idx) => {
+      if (/\b\d{1,2}:\d{2}\s*(?:AM|PM)\b/i.test(ln)) timeRowIndices.push(idx);
+    });
+
+    if (timeRowIndices.length > 0) {
+      for (let t = 0; t < timeRowIndices.length; t++) {
+        const startIdx = timeRowIndices[t];
+        const prevIdx = t === 0 ? Math.max(0, startIdx - 1) : timeRowIndices[t - 1] + 1;
+        const nextBoundary = t + 1 < timeRowIndices.length ? timeRowIndices[t + 1] : Math.min(lines.length, startIdx + 3);
+        const endIdx = Math.min(nextBoundary, startIdx + 3);
+
+        // Combine the time line with immediate wrapped fragments (e.g. "GF-" above or "557" below)
+        const parts = [];
+        if (prevIdx < startIdx && /\bGF[\s\-\u2010-\u2015\uFFFD]*$/i.test(lines[startIdx - 1])) {
+          parts.push(lines[startIdx - 1]);
+        }
+        for (let j = startIdx; j < endIdx; j++) {
+          if (j > startIdx && /^(tổng cộng|hướng dẫn|đơn hàng|\d{1,3}(?:[.,]\d{3})+\s*$)/i.test(lines[j])) break;
+          parts.push(lines[j]);
+        }
+        const chunk = parts.join(" ").replace(/\s+/g, " ");
+        const orderTime = parseAmPmTo24h(lines[startIdx]);
+
+        // Extract GF-XXX or A-XXXXXX code even if split by space/unicode hyphen
+        const gfMatch = chunk.match(/\bGF[\s\-\u2010-\u2015\u00AD\uFFFD]*(\d{2,5})\b/i);
+        const aMatch = chunk.match(/\b(A-[0-9A-Z]{6,14})\b/i);
+        const code = gfMatch
+          ? `GF-${gfMatch[1]}`
+          : (aMatch ? aMatch[1].toUpperCase() : `GRAB-${defaultDate.replace(/-/g, "")}-${t + 1}`);
+        if (seenCodes.has(code)) continue;
+
+        // Extract positive VND amounts on the main order line (Gross = first positive >= 1000, Net = last positive <= Gross)
+        const tokens = chunk.match(/(?:-\s*)?\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?/g) || [];
+        const positives = [];
+        for (const tk of tokens) {
+          const val = parseVndAmount(tk);
+          if (val >= 1000 && val <= 50000000) positives.push(val);
+        }
+        if (!positives.length) continue;
+
+        seenCodes.add(code);
+        const gross = positives[0];
+        const netCandidates = positives.slice(1).filter(v => v <= gross);
+        const net = netCandidates.length ? netCandidates[netCandidates.length - 1] : gross;
+        const fee = gross >= net ? (gross - net) : 0;
+        const subPay = /tiền mặt/i.test(chunk) ? "COD" : (/trả thẻ|ví/i.test(chunk) ? "Thẻ/Ví" : "");
+        const noteParts = [`GrabFood${subPay ? ` (${subPay})` : ""}`];
+        if (orderTime) noteParts.push(orderTime);
+        if (gross > 0) noteParts.push(`Gộp ${fmtVND(gross)}`);
+        if (fee > 0) noteParts.push(`Phí+KM+Thuế ${fmtVND(fee)}`);
+
+        itemized.push({
+          orderDate: defaultDate,
+          orderTime,
+          orderCode: code,
+          cupsCount: 1,
+          gross,
+          fee,
+          net,
+          cost: Math.round((gross * costPct) / 100),
+          note: noteParts.join(" · "),
+        });
+      }
+      if (itemized.length >= 1) return itemized;
+    }
+
+    // Strategy 1B: Generic itemized order codes (GF-XXX / A-XXXX) without AM/PM timestamps
     for (const line of lines) {
-      const codeMatch = line.match(/\b(GF-[A-Z0-9-]+|A-[0-9A-Z]{6,14})\b/i);
+      const codeMatch = line.match(/\b(GF[\-\u2010-\u2015\uFFFD][A-Z0-9-]+|A-[0-9A-Z]{6,14})\b/i);
       if (!codeMatch) continue;
-      const code = codeMatch[1].toUpperCase();
+      const code = codeMatch[1].replace(/[\u2010-\u2015\uFFFD]/g, "-").toUpperCase();
       if (seenCodes.has(code)) continue;
-      const amounts = (line.match(/[-()]?\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?/g) || [])
+      const amounts = (line.match(/(?:-\s*)?\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?/g) || [])
         .map(parseVndAmount)
-        .filter(n => Math.abs(n) >= 1000 && Math.abs(n) <= 50000000);
+        .filter(n => n >= 1000 && n <= 50000000);
       if (!amounts.length) continue;
       seenCodes.add(code);
       const rowDate = parseFlexibleDate(line) || defaultDate;
-      const gross = Math.abs(amounts[0]);
-      const net = amounts.length >= 2 ? Math.abs(amounts[amounts.length - 1]) : gross;
-      const fee = amounts.length >= 2 ? Math.max(0, gross - net) : 0;
+      const gross = amounts[0];
+      const net = amounts.length >= 2 ? amounts[amounts.length - 1] : gross;
+      const fee = gross >= net ? (gross - net) : 0;
       itemized.push({
         orderDate: rowDate,
+        orderTime: "",
         orderCode: code,
         cupsCount: 1,
         gross,
@@ -1791,20 +1882,23 @@
 
     // Strategy 2: GrabFood Daily / Weekly Settlement Summary Statement
     let gross = 0, net = 0, fee = 0, orderCount = 0;
+    const ordCntMatch = fullText.match(/\b(\d{1,4})\s*đơn\s*hàng\b/i) || fullText.match(/(?:total\s*orders|completed\s*orders)[^\d]{0,12}(\d{1,4})\b/i);
+    if (ordCntMatch) orderCount = parseInt(ordCntMatch[1], 10) || 0;
+
+    // Look for "VND 231.269" near Tổng thu nhập / Tổng cộng
+    const vndNetMatch = fullText.match(/(?:tổng\s*thu\s*nhập|tổng\s*cộng|net\s*payout|total\s*payout)[\s\S]{0,60}?VND\s*([\d.,]+)/i)
+      || fullText.match(/VND\s*([\d.,]+)/i);
+    if (vndNetMatch) net = Math.abs(parseVndAmount(vndNetMatch[1]));
+
     for (const line of lines) {
       const low = line.toLowerCase();
       const amt = extractLastAmount(line);
-
-      if (!orderCount && /(tổng\s*số\s*đơn|số\s*đơn\s*hàng|số\s*giao\s*dịch|total\s*orders|completed\s*orders|number\s*of\s*orders)/i.test(low)) {
-        const cm = line.match(/(?:đơn|orders|dịch)[^\d]{0,12}(\d{1,4})\b/i) || line.match(/\b(\d{1,4})\s*(?:đơn|orders)\b/i);
-        if (cm) orderCount = parseInt(cm[1], 10) || 0;
-      }
       if (amt !== 0) {
-        if (!net && /(thực\s*nhận|tổng\s*thanh\s*toán|tổng\s*tiền\s*chuyển|số\s*tiền\s*chuyển|net\s*payout|net\s*sales|total\s*payout|amount\s*transferred|total\s*net)/i.test(low)) {
+        if (!net && /(thực\s*nhận|tổng\s*thu\s*nhập|tổng\s*thanh\s*toán|net\s*payout|net\s*sales|total\s*payout)/i.test(low)) {
           net = Math.abs(amt);
-        } else if (!gross && /(doanh\s*thu\s*gộp|tổng\s*doanh\s*thu|tổng\s*tiền\s*hàng|doanh\s*số\s*gộp|gross\s*sales|total\s*sales|gross\s*amount|subtotal)/i.test(low)) {
+        } else if (!gross && /(trị\s*giá\s*đơn\s*hàng|doanh\s*thu\s*gộp|tổng\s*doanh\s*thu|tổng\s*tiền\s*hàng|gross\s*sales|total\s*sales)/i.test(low)) {
           gross = Math.abs(amt);
-        } else if (/(chiết\s*khấu|hoa\s*hồng|phí\s*dịch\s*vụ|phí\s*grab|khuyến\s*mãi|commission|grab\s*fee|merchant\s*promo|deduction|service\s*fee)/i.test(low)) {
+        } else if (/(chiết\s*khấu|hoa\s*hồng|phí\s*dịch\s*vụ|phí\s*grab|khuyến\s*mãi|commission|grab\s*fee|merchant\s*promo|deduction)/i.test(low)) {
           fee += Math.abs(amt);
         }
       }
@@ -1817,6 +1911,7 @@
     const codeSuffix = defaultDate.replace(/-/g, "");
     return [{
       orderDate: defaultDate,
+      orderTime: "",
       orderCode: `GRAB-${codeSuffix}`,
       cupsCount: orderCount || 1,
       gross,
@@ -1951,12 +2046,15 @@
 
     const payloadOrders = valid.map(r => ({
       orderDate: r.orderDate,
+      orderTime: r.orderTime || "",
       orderCode: r.orderCode || `GRAB-${r.orderDate.replace(/-/g, "")}`,
       cupsCount: Math.max(1, Number(r.cupsCount) || 1),
       totalRevenue: Math.max(0, Math.round(Number(r.net) || 0)),
       totalCost: Math.max(0, Math.round(Number(r.cost) || 0)),
       paymentMethod: "grab",
-      label: `Báo cáo GrabFood (${Math.max(1, Number(r.cupsCount) || 1)} đơn)`,
+      label: r.orderCode && r.orderCode.startsWith("GF-")
+        ? `Đơn GrabFood ${r.orderCode}`
+        : `Báo cáo GrabFood (${Math.max(1, Number(r.cupsCount) || 1)} đơn)`,
       note: r.note || `GrabFood · Gộp ${fmtVND(r.gross)} · Phí Grab ${fmtVND(r.fee)}`,
     }));
 

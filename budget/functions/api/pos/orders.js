@@ -257,9 +257,24 @@ export async function onRequestPost({ request, env }) {
       const profit = totalRevenue - totalCost;
       const id = rec.id || `grab-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
 
-      await env.DB.prepare(
-        "INSERT INTO orders (id, order_code, items_json, cups_count, total_revenue, total_cost, profit, payment_method, staff, note, order_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-      ).bind(id, orderCode, JSON.stringify(items), cupsCount, totalRevenue, totalCost, profit, paymentMethod, `${staff} (Grab PDF)`, note, orderDate).run();
+      // Convert Vietnam orderDate + orderTime (HH:mm) to SQLite UTC timestamp if provided
+      let createdAtSql = null;
+      if (rec.orderTime && /^\d{2}:\d{2}$/.test(String(rec.orderTime).trim())) {
+        const dt = new Date(`${orderDate}T${String(rec.orderTime).trim()}:00+07:00`);
+        if (!isNaN(dt.getTime())) {
+          createdAtSql = dt.toISOString().slice(0, 19).replace("T", " ");
+        }
+      }
+
+      if (createdAtSql) {
+        await env.DB.prepare(
+          "INSERT INTO orders (id, order_code, items_json, cups_count, total_revenue, total_cost, profit, payment_method, staff, note, order_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        ).bind(id, orderCode, JSON.stringify(items), cupsCount, totalRevenue, totalCost, profit, paymentMethod, `${staff} (Grab PDF)`, note, orderDate, createdAtSql).run();
+      } else {
+        await env.DB.prepare(
+          "INSERT INTO orders (id, order_code, items_json, cups_count, total_revenue, total_cost, profit, payment_method, staff, note, order_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+        ).bind(id, orderCode, JSON.stringify(items), cupsCount, totalRevenue, totalCost, profit, paymentMethod, `${staff} (Grab PDF)`, note, orderDate).run();
+      }
 
       imported++;
       createdRows.push({ id, orderCode, orderDate, cupsCount, totalRevenue, totalCost, profit, paymentMethod, note });
