@@ -163,6 +163,16 @@
       color: var(--ink);
     }
     .ing-tbl tr:last-child td { border-bottom: none; }
+    .ing-tbl tr.sub-row td {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ocean);
+      background: #F0F5FA;
+      padding: 2.5px 5px;
+      border-bottom: 1px solid #DCE5EE;
+    }
     .ing-tbl .num { text-align: right; font-weight: 600; white-space: nowrap; width: 56px; }
     .rec-step {
       font-size: 10px;
@@ -413,9 +423,14 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Matcha latte</div><div class='rec-price mono'>29K · 35K · 45K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk:</strong> Matcha + Sữa lạnh + Đường</td><td class='num mono'>3.5g+45+5</td><td class='num mono'>5g+60+10</td><td class='num mono'>7g+80+15</td></tr>
-        <tr><td><strong>Nền sữa:</strong> Sữa tươi Dalat Milk lạnh</td><td class='num mono'>75ml</td><td class='num mono'>90ml</td><td class='num mono'>125ml</td></tr>
-        <tr><td>Sữa đặc + Kem béo Rich's lùn</td><td class='num mono'>20+10ml</td><td class='num mono'>25+15ml</td><td class='num mono'>35+20ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Sữa tươi lạnh (đánh Matcha)</td><td class='num mono'>45ml</td><td class='num mono'>60ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>5ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Nền sữa béo trong ly</td></tr>
+        <tr><td>Sữa tươi Dalat Milk lạnh</td><td class='num mono'>75ml</td><td class='num mono'>90ml</td><td class='num mono'>125ml</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>20ml</td><td class='num mono'>25ml</td><td class='num mono'>35ml</td></tr>
+        <tr><td>Kem béo Rich's lùn</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
       </tbody></table>
       <div class='rec-step'>
         <strong>Cách pha (0ml nước lã):</strong>
@@ -429,9 +444,15 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Matcha latte chuối</div><div class='rec-price mono'>32K · 39K · 49K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk:</strong> Matcha + Sữa lạnh + Đường</td><td class='num mono'>3.5g+45+5</td><td class='num mono'>5g+60+10</td><td class='num mono'>7g+80+15</td></tr>
-        <tr><td><strong>Nền sữa:</strong> Sữa tươi + Mứt chuối</td><td class='num mono'>70ml+25g</td><td class='num mono'>85ml+35g</td><td class='num mono'>120ml+45g</td></tr>
-        <tr><td>Sữa đặc + Kem béo Rich's lùn</td><td class='num mono'>10+10ml</td><td class='num mono'>15+15ml</td><td class='num mono'>20+20ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Sữa tươi lạnh (đánh Matcha)</td><td class='num mono'>45ml</td><td class='num mono'>60ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>5ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Nền sữa chuối trong ly</td></tr>
+        <tr><td>Sữa tươi Dalat Milk lạnh</td><td class='num mono'>70ml</td><td class='num mono'>85ml</td><td class='num mono'>120ml</td></tr>
+        <tr><td>Mứt chuối</td><td class='num mono'>25g</td><td class='num mono'>35g</td><td class='num mono'>45g</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr><td>Kem béo Rich's lùn</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
       </tbody></table>
       <div class='rec-step'>
         <strong>Cách pha:</strong>
@@ -445,8 +466,14 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Matcha Kem Cheese <span style='font-size:9px;background:#DCE6C9;color:#0B4F8A;padding:1px 5px;border-radius:99px;'>MỚI</span></div><div class='rec-price mono'>35K · 42K · 52K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk:</strong> Matcha + Sữa lạnh + Đường</td><td class='num mono'>3.5g+45+5</td><td class='num mono'>5g+60+10</td><td class='num mono'>7g+80+15</td></tr>
-        <tr><td><strong>Nền sữa:</strong> Sữa tươi + Sữa đặc + Rich's</td><td class='num mono'>60+20+10</td><td class='num mono'>75+25+12</td><td class='num mono'>105+35+15</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Sữa tươi lạnh (đánh Matcha)</td><td class='num mono'>45ml</td><td class='num mono'>60ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>5ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Nền sữa &amp; Phủ kem</td></tr>
+        <tr><td>Sữa tươi Dalat Milk lạnh</td><td class='num mono'>60ml</td><td class='num mono'>75ml</td><td class='num mono'>105ml</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>20ml</td><td class='num mono'>25ml</td><td class='num mono'>35ml</td></tr>
+        <tr><td>Kem béo Rich's lùn</td><td class='num mono'>10ml</td><td class='num mono'>12ml</td><td class='num mono'>15ml</td></tr>
         <tr><td>Kem muối / Kem cheese (cốt)</td><td class='num mono'>30ml</td><td class='num mono'>40ml</td><td class='num mono'>50ml</td></tr>
       </tbody></table>
       <div class='rec-step'>
@@ -461,9 +488,16 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Strawberry Cream Matcha (Matcha Kem Dâu) <span style='font-size:9px;background:#DCE6C9;color:#0B4F8A;padding:1px 5px;border-radius:99px;'>MỚI</span></div><div class='rec-price mono'>36K · 44K · 54K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk:</strong> Matcha + Sữa lạnh + Đường</td><td class='num mono'>3.5g+45+5</td><td class='num mono'>5g+60+10</td><td class='num mono'>7g+80+15</td></tr>
-        <tr><td>Mứt dâu Berri + Dâu tươi cắt lát</td><td class='num mono'>25g+10g</td><td class='num mono'>35g+15g</td><td class='num mono'>45g+20g</td></tr>
-        <tr><td><strong>Nền sữa:</strong> Sữa tươi + Sữa đặc + Rich's</td><td class='num mono'>55+12+10</td><td class='num mono'>70+15+12</td><td class='num mono'>100+20+15</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Sữa tươi lạnh (đánh Matcha)</td><td class='num mono'>45ml</td><td class='num mono'>60ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>5ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Đáy dâu, Nền sữa &amp; Phủ kem</td></tr>
+        <tr><td>Mứt dâu Berri</td><td class='num mono'>25g</td><td class='num mono'>35g</td><td class='num mono'>45g</td></tr>
+        <tr><td>Dâu tươi cắt lát</td><td class='num mono'>10g</td><td class='num mono'>15g</td><td class='num mono'>20g</td></tr>
+        <tr><td>Sữa tươi Dalat Milk lạnh</td><td class='num mono'>55ml</td><td class='num mono'>70ml</td><td class='num mono'>100ml</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>12ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr><td>Kem béo Rich's lùn</td><td class='num mono'>10ml</td><td class='num mono'>12ml</td><td class='num mono'>15ml</td></tr>
         <tr><td>Kem muối / Kem cheese (cốt)</td><td class='num mono'>30ml</td><td class='num mono'>40ml</td><td class='num mono'>50ml</td></tr>
       </tbody></table>
       <div class='rec-step'>
@@ -478,9 +512,14 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Matcha Nước Dừa Kem Mây <span style='font-size:9px;background:#0B4F8A;color:#FFFFFF;padding:1px 5px;border-radius:99px;'>FUSION</span></div><div class='rec-price mono'>35K · 42K · 52K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Đáy ly:</strong> Nước dừa 100% lạnh + Đường</td><td class='num mono'>110+10ml</td><td class='num mono'>150+15ml</td><td class='num mono'>200+20ml</td></tr>
-        <tr><td><strong>Kem mây Matcha:</strong> Bột Matcha rây mịn</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
-        <tr><td>Kem nền + Sữa tươi lạnh + Nước đường</td><td class='num mono'>30+25+8</td><td class='num mono'>40+30+10</td><td class='num mono'>50+40+15</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Đáy nước dừa trong ly</td></tr>
+        <tr><td>Nước dừa 100% (ướp lạnh)</td><td class='num mono'>110ml</td><td class='num mono'>150ml</td><td class='num mono'>200ml</td></tr>
+        <tr><td>Nước đường (pha nước dừa)</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Lớp Kem Mây Matcha (đánh máy chung)</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Kem muối / Kem cheese nền</td><td class='num mono'>30ml</td><td class='num mono'>40ml</td><td class='num mono'>50ml</td></tr>
+        <tr><td>Sữa tươi lạnh</td><td class='num mono'>25ml</td><td class='num mono'>30ml</td><td class='num mono'>40ml</td></tr>
+        <tr><td>Nước đường (đánh kem mây)</td><td class='num mono'>8ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
       </tbody></table>
       <div class='rec-step'>
         <strong>Cách pha (Chuẩn Matcha Cloud Foam — 0% chát):</strong>
@@ -494,9 +533,14 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Yuzu Matcha Cooler (Matcha Cam Nhật Soda) <span style='font-size:9px;background:#0B4F8A;color:#FFFFFF;padding:1px 5px;border-radius:99px;'>FUSION</span></div><div class='rec-price mono'>34K · 40K · 49K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk lạnh:</strong> Matcha + Nước lạnh + Đường</td><td class='num mono'>3.5g+35+10</td><td class='num mono'>5g+50+15</td><td class='num mono'>7g+65+20</td></tr>
-        <tr><td>Mứt cam Yuzu + Nước đường (đáy ly)</td><td class='num mono'>22g+8ml</td><td class='num mono'>30g+10ml</td><td class='num mono'>40g+15ml</td></tr>
-        <tr><td>Soda không đường (ướp thật lạnh)</td><td class='num mono'>95ml</td><td class='num mono'>130ml</td><td class='num mono'>175ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk nước lạnh</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Nước lọc lạnh (2–4°C)</td><td class='num mono'>35ml</td><td class='num mono'>50ml</td><td class='num mono'>65ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Đáy Yuzu &amp; Soda trong ly</td></tr>
+        <tr><td>Mứt cam Yuzu</td><td class='num mono'>22g</td><td class='num mono'>30g</td><td class='num mono'>40g</td></tr>
+        <tr><td>Nước đường (đáy ly)</td><td class='num mono'>8ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr><td>Soda không đường (ướp lạnh)</td><td class='num mono'>95ml</td><td class='num mono'>130ml</td><td class='num mono'>175ml</td></tr>
       </tbody></table>
       <div class='rec-step'>
         <strong>Cách pha (ĐÁNH NƯỚC LẠNH — KHÔNG NƯỚC NÓNG):</strong>
@@ -510,10 +554,17 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Whipped Kinako Matcha (Matcha Kem Đậu Nành Rang) <span style='font-size:9px;background:#0B4F8A;color:#FFFFFF;padding:1px 5px;border-radius:99px;'>FUSION</span></div><div class='rec-price mono'>38K · 45K · 55K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk:</strong> Matcha + Sữa lạnh + Đường</td><td class='num mono'>3.5g+45+5</td><td class='num mono'>5g+60+10</td><td class='num mono'>7g+80+15</td></tr>
-        <tr><td><strong>Nền sữa:</strong> Sữa tươi + Sữa đặc + Rich's</td><td class='num mono'>60+12+10</td><td class='num mono'>75+15+12</td><td class='num mono'>105+20+15</td></tr>
-        <tr><td>Đường nâu láng ly (hòa 10ml nước ấm)</td><td class='num mono'>12g</td><td class='num mono'>16g</td><td class='num mono'>22g</td></tr>
-        <tr><td>Kem nền + Bột Kinako (trộn đều)</td><td class='num mono'>30ml+5g</td><td class='num mono'>40ml+7g</td><td class='num mono'>50ml+9g</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Sữa tươi lạnh (đánh Matcha)</td><td class='num mono'>45ml</td><td class='num mono'>60ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>5ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Nền sữa &amp; Kem Kinako</td></tr>
+        <tr><td>Đường nâu (hòa 10ml nước ấm)</td><td class='num mono'>12g</td><td class='num mono'>16g</td><td class='num mono'>22g</td></tr>
+        <tr><td>Sữa tươi Dalat Milk lạnh</td><td class='num mono'>60ml</td><td class='num mono'>75ml</td><td class='num mono'>105ml</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>12ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr><td>Kem béo Rich's lùn</td><td class='num mono'>10ml</td><td class='num mono'>12ml</td><td class='num mono'>15ml</td></tr>
+        <tr><td>Kem muối / Kem cheese nền</td><td class='num mono'>30ml</td><td class='num mono'>40ml</td><td class='num mono'>50ml</td></tr>
+        <tr><td>Bột đậu nành rang Kinako</td><td class='num mono'>5g</td><td class='num mono'>7g</td><td class='num mono'>9g</td></tr>
       </tbody></table>
       <div class='rec-step'>
         <strong>Cách pha:</strong>
@@ -527,9 +578,15 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Ube Matcha Latte (Matcha Khoai Mỡ Tím) <span style='font-size:9px;background:#0B4F8A;color:#FFFFFF;padding:1px 5px;border-radius:99px;'>FUSION</span></div><div class='rec-price mono'>36K · 44K · 54K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk:</strong> Matcha + Sữa lạnh + Đường</td><td class='num mono'>3.5g+45+5</td><td class='num mono'>5g+60+10</td><td class='num mono'>7g+80+15</td></tr>
-        <tr><td>Bột / Xốt Ube + Sữa đặc + Rich's</td><td class='num mono'>15+18+10</td><td class='num mono'>20+25+15</td><td class='num mono'>28+32+20</td></tr>
-        <tr><td>Sữa tươi Dalat Milk lạnh (nền ly)</td><td class='num mono'>60ml</td><td class='num mono'>75ml</td><td class='num mono'>105ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Sữa tươi lạnh (đánh Matcha)</td><td class='num mono'>45ml</td><td class='num mono'>60ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>5ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Tầng khoai mỡ tím Ube &amp; Nền sữa</td></tr>
+        <tr><td>Bột / Xốt khoai mỡ tím Ube</td><td class='num mono'>15g</td><td class='num mono'>20g</td><td class='num mono'>28g</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>18ml</td><td class='num mono'>25ml</td><td class='num mono'>32ml</td></tr>
+        <tr><td>Kem béo Rich's lùn</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td></tr>
+        <tr><td>Sữa tươi Dalat Milk lạnh</td><td class='num mono'>60ml</td><td class='num mono'>75ml</td><td class='num mono'>105ml</td></tr>
       </tbody></table>
       <div class='rec-step'>
         <strong>Cách pha:</strong>
@@ -543,9 +600,16 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Biscoff Matcha Cream (Matcha Kem Biscoff) <span style='font-size:9px;background:#0B4F8A;color:#FFFFFF;padding:1px 5px;border-radius:99px;'>FUSION</span></div><div class='rec-price mono'>39K · 47K · 58K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk:</strong> Matcha + Sữa lạnh + Đường</td><td class='num mono'>3.5g+45+5</td><td class='num mono'>5g+60+10</td><td class='num mono'>7g+80+15</td></tr>
-        <tr><td><strong>Nền sữa:</strong> Sữa tươi + Sữa đặc + Rich's</td><td class='num mono'>60+15+10</td><td class='num mono'>75+20+12</td><td class='num mono'>105+25+15</td></tr>
-        <tr><td>Kem nền + Xốt Biscoff (quay ấm + quết ly)</td><td class='num mono'>30+10g</td><td class='num mono'>40+14g</td><td class='num mono'>50+18g</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Sữa tươi lạnh (đánh Matcha)</td><td class='num mono'>45ml</td><td class='num mono'>60ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>5ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Nền sữa, Kem Biscoff &amp; Topping</td></tr>
+        <tr><td>Sữa tươi Dalat Milk lạnh</td><td class='num mono'>60ml</td><td class='num mono'>75ml</td><td class='num mono'>105ml</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>15ml</td><td class='num mono'>20ml</td><td class='num mono'>25ml</td></tr>
+        <tr><td>Kem béo Rich's lùn</td><td class='num mono'>10ml</td><td class='num mono'>12ml</td><td class='num mono'>15ml</td></tr>
+        <tr><td>Kem muối / Kem cheese nền</td><td class='num mono'>30ml</td><td class='num mono'>40ml</td><td class='num mono'>50ml</td></tr>
+        <tr><td>Xốt Biscoff (quay ấm + quết ly)</td><td class='num mono'>10g</td><td class='num mono'>14g</td><td class='num mono'>18g</td></tr>
         <tr><td>Vụn bánh Lotus Biscoff</td><td class='num mono'>5g</td><td class='num mono'>7g</td><td class='num mono'>10g</td></tr>
       </tbody></table>
       <div class='rec-step'>
@@ -560,9 +624,18 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Tiramisu Matcha (Matcha Kem Tiramisu) <span style='font-size:9px;background:#0B4F8A;color:#FFFFFF;padding:1px 5px;border-radius:99px;'>FUSION</span></div><div class='rec-price mono'>39K · 47K · 58K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk:</strong> Matcha + Sữa lạnh + Đường</td><td class='num mono'>3.5g+45+5</td><td class='num mono'>5g+60+10</td><td class='num mono'>7g+80+15</td></tr>
-        <tr><td><strong>Nền:</strong> Sữa tươi + Sữa đặc + Rich's + Cafe</td><td class='num mono'>60+18+10+5</td><td class='num mono'>75+22+12+8</td><td class='num mono'>105+30+15+10</td></tr>
-        <tr><td>Kem nền + Bột Matcha rắc + Ladyfinger</td><td class='num mono'>30+0.5g+½</td><td class='num mono'>40+0.5g+1</td><td class='num mono'>50+0.5g+1</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Sữa tươi lạnh (đánh Matcha)</td><td class='num mono'>45ml</td><td class='num mono'>60ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>5ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Nền sữa cafe &amp; Phủ Tiramisu</td></tr>
+        <tr><td>Sữa tươi Dalat Milk lạnh</td><td class='num mono'>60ml</td><td class='num mono'>75ml</td><td class='num mono'>105ml</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>18ml</td><td class='num mono'>22ml</td><td class='num mono'>30ml</td></tr>
+        <tr><td>Kem béo Rich's lùn</td><td class='num mono'>10ml</td><td class='num mono'>12ml</td><td class='num mono'>15ml</td></tr>
+        <tr><td>Cốt cafe Đắk Lắk (tạo hương)</td><td class='num mono'>5ml</td><td class='num mono'>8ml</td><td class='num mono'>10ml</td></tr>
+        <tr><td>Kem muối / Kem cheese nền</td><td class='num mono'>30ml</td><td class='num mono'>40ml</td><td class='num mono'>50ml</td></tr>
+        <tr><td>Bột Matcha khô (rây mặt kem)</td><td class='num mono'>0.5g</td><td class='num mono'>0.5g</td><td class='num mono'>0.5g</td></tr>
+        <tr><td>Bánh quy Ladyfinger</td><td class='num mono'>0.5 cái</td><td class='num mono'>1 cái</td><td class='num mono'>1 cái</td></tr>
       </tbody></table>
       <div class='rec-step'>
         <strong>Cách pha:</strong>
@@ -576,8 +649,14 @@
     <article class='rec-card'>
       <div class='rec-top'><div class='rec-name'>Oreo Matcha (Matcha Kem Oreo) <span style='font-size:9px;background:#0B4F8A;color:#FFFFFF;padding:1px 5px;border-radius:99px;'>FUSION</span></div><div class='rec-price mono'>36K · 44K · 54K</div></div>
       <table class='ing-tbl'><thead><tr><th>Nguyên liệu</th><th class='num'>S (360)</th><th class='num'>M (500)</th><th class='num'>L (700)</th></tr></thead><tbody>
-        <tr><td><strong>Cold-Whisk:</strong> Matcha + Sữa lạnh + Đường</td><td class='num mono'>3.5g+45+5</td><td class='num mono'>5g+60+10</td><td class='num mono'>7g+80+15</td></tr>
-        <tr><td><strong>Nền sữa:</strong> Sữa tươi + Sữa đặc + Rich's</td><td class='num mono'>60+18+10</td><td class='num mono'>75+22+12</td><td class='num mono'>105+30+15</td></tr>
+        <tr class='sub-row'><td colspan='4'>1. Cốt Matcha Cold-Whisk</td></tr>
+        <tr><td>Bột Matcha (rây mịn)</td><td class='num mono'>3.5g</td><td class='num mono'>5g</td><td class='num mono'>7g</td></tr>
+        <tr><td>Sữa tươi lạnh (đánh Matcha)</td><td class='num mono'>45ml</td><td class='num mono'>60ml</td><td class='num mono'>80ml</td></tr>
+        <tr><td>Nước đường (đánh Matcha)</td><td class='num mono'>5ml</td><td class='num mono'>10ml</td><td class='num mono'>15ml</td></tr>
+        <tr class='sub-row'><td colspan='4'>2. Nền sữa, Kem &amp; Topping</td></tr>
+        <tr><td>Sữa tươi Dalat Milk lạnh</td><td class='num mono'>60ml</td><td class='num mono'>75ml</td><td class='num mono'>105ml</td></tr>
+        <tr><td>Sữa đặc</td><td class='num mono'>18ml</td><td class='num mono'>22ml</td><td class='num mono'>30ml</td></tr>
+        <tr><td>Kem béo Rich's lùn</td><td class='num mono'>10ml</td><td class='num mono'>12ml</td><td class='num mono'>15ml</td></tr>
         <tr><td>Kem muối / Kem cheese (cốt)</td><td class='num mono'>30ml</td><td class='num mono'>40ml</td><td class='num mono'>50ml</td></tr>
         <tr><td>Vụn bánh Oreo</td><td class='num mono'>10g</td><td class='num mono'>15g</td><td class='num mono'>20g</td></tr>
       </tbody></table>
