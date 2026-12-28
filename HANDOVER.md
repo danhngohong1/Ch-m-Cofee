@@ -17,11 +17,12 @@
 | **Website giới thiệu** | **`https://cham.info.vn`** |
 | **Web Quản trị nội bộ** | **`https://manage.cham.info.vn`** *(Tên miền cũ `budget.cham.info.vn` đã xóa hoàn toàn)* |
 | **Web POS Order & VietQR** | **`https://menu.cham.info.vn`** |
-| **Bot Fanpage & Dashboard AI** | **`https://bot.cham.info.vn`** *(Cloudflare Workers `cham-fanpage-bot`)* |
+| **Bot Fanpage & Dashboard AI** | **`https://bot.cham.info.vn`** *(Cloudflare Workers `cham-fanpage-bot` — hiện đang tạm tắt cho tới khi chủ quán bật lại)* |
 | **Tagline chính** | **`Sống là Chạm.`** |
 | **Tagline mở rộng** | `Sống là Chạm — Chạm hương nguyên bản, chạm khoảng bình an.` / `Chạm vị đậm, chậm nhịp yên.` |
 | **Key Cà phê** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) — **TUYỆT ĐỐI KHÔNG dùng từ "Cầu Đất"** |
 | **Key Matcha (BẮT BUỘC)** | **`100% Matcha Uji nguyên chất — Không pha trộn matcha khác.`** *(Rút gọn trên nhãn/menu: `100% Matcha Uji · Không pha trộn`)* |
+| **4 món Signature** | `Coffee Sữa Đá` · `Trà bưởi` · `Matcha latte` · `Sữa tươi bơ` *(không gắn nhãn "Best")* |
 | **Quản trị viên (Admin)** | **`nhung`** (Nhung) & **`duc`** (Đức) |
 
 ---
@@ -44,10 +45,10 @@ Toàn bộ mã nguồn nằm trong 1 kho GitHub duy nhất: **`danhngohong1/Ch-m
    - `functions/api/pos/*.js` → `menu/functions/api/pos/*.js`
 3. **Database Cloudflare D1 (binding `DB`):** Các bảng được khởi tạo/nâng cấp tự động trong code + lưu tham chiếu tại [`budget/schema.sql`](budget/schema.sql):
    - `transactions` — Sổ quỹ chung (chi tiêu 6 mục + nạp quỹ của Nhung/Đức). **KHÔNG bao giờ seed dữ liệu giả** (phải khởi động sạch từ `0 ₫`).
-   - `costing_state` — Kho nguyên liệu & công thức 16 món × 3 size S/M/L + giá bán (đồng bộ trực tiếp sang POS `menu.cham.info.vn`).
+   - `costing_state` — Kho nguyên liệu & công thức **27 món × 3 size S/M/L** + giá bán (đồng bộ trực tiếp sang POS `menu.cham.info.vn`).
    - `staff_users` — Tài khoản nhân viên (tên, username, mật khẩu hash, đơn giá/giờ, trạng thái hoạt động).
-   - `shifts` — Lịch đăng ký ca trực theo ngày & khung giờ (`07:00 – 22:00`), ràng buộc `UNIQUE(shift_date, shift_hour, username)`, **tối đa 2 nhân sự / khung giờ**.
-   - `orders` & `pos_settings` — Đơn hàng POS, doanh thu/lợi nhuận và cấu hình VietQR.
+   - `shifts` — Lịch đăng ký ca trực theo ngày & khung giờ (`07:00 – 22:00`), ràng buộc `UNIQUE(shift_date, shift_hour, username)`, **tối đa 2 nhân sự / khung giờ** (nhân viên được tự xóa lịch trực của chính mình).
+   - `orders` & `pos_settings` — Đơn hàng POS (tiền mặt / VietQR / GrabFood + giờ nhập đơn `HH:mm` + topping + import PDF GrabFood), doanh thu/lợi nhuận và cấu hình VietQR.
 4. **Responsive bắt buộc cho cả Mobile & PC:** Mọi thay đổi giao diện trên cả 3 web phải kiểm tra trên **Mobile (`390×844`)** và **PC (`1280×820`)** — không tràn ngang, nút bấm mobile cao `≥ 36–44px`.
 
 ---
@@ -56,53 +57,69 @@ Toàn bộ mã nguồn nằm trong 1 kho GitHub duy nhất: **`danhngohong1/Ch-m
 
 ### 3.1. Quản lý Tài khoản Nhân sự & Ca Trực (`https://manage.cham.info.vn`)
 - **Phân quyền:**
-  - **Admin (`nhung`, `duc`):** Truy cập trọn bộ 4 tab: **Sổ Quỹ**, **Giá Cost**, **Lịch Trực**, **Nhân Sự**.
-  - **Nhân viên (tạo bởi Admin):** Đăng nhập `manage.cham.info.vn` chỉ thấy duy nhất tab **Lịch Trực** (đăng ký ca & xem tổng giờ đã làm tuần/tháng). Dùng chung đúng tài khoản này để đăng nhập `menu.cham.info.vn` order món (để ghi nhận nhân viên nào tạo đơn).
+  - **Admin (`nhung`, `duc`):** Truy cập trọn bộ trên web hợp nhất `manage.cham.info.vn`: **Sổ Quỹ**, **Giá Cost**, **Lịch Trực**, **Nhân Sự**, **POS & Doanh Thu** (tổng bán mỗi ngày chia Tiền mặt / VietQR / GrabFood + Import PDF GrabFood).
+  - **Nhân viên (tạo bởi Admin):** Đăng nhập `manage.cham.info.vn` chỉ thấy tab **Lịch Trực** (đăng ký ca, tự xóa lịch trực của bản thân & xem tổng giờ làm) và tab **POS Order**. Dùng chung đúng tài khoản này trên `menu.cham.info.vn`.
 - **Cách tạo tài khoản nhân viên:**
   1. Nhung/Đức đăng nhập `manage.cham.info.vn` → chọn tab **Nhân Sự**.
   2. Bấm **`+ Tạo tài khoản nhân viên`** → nhập Tên hiển thị, Username (viết liền không dấu), Mật khẩu, Đơn giá/giờ (VNĐ) → Lưu.
 - **Cách đăng ký ca trực (Tối đa 2 nhân sự / khung giờ):**
   1. Bảng lịch chia theo tuần (`Thứ 2 → Chủ Nhật`) và từng giờ mở cửa (`07:00–08:00` đến `21:00–22:00`).
-  2. **Nhân viên:** Chạm 1 lần vào ô trống (`+`) hoặc ô mới có 1 người (`+ Thêm (1/2)`) để đăng ký ngay (không cần xác nhận popup). Khi đã đăng ký hoặc ô đã đủ 2 người, nhân viên không tự sửa/xóa được.
+  2. **Nhân viên:** Chạm 1 lần vào ô trống (`+`) hoặc ô mới có 1 người (`+ Thêm (1/2)`) để đăng ký ngay, và có thể bấm xóa ca trực của chính bản thân mình nếu đổi lịch.
   3. **Admin (Nhung/Đức):** Bấm vào bất kỳ ô nào để mở hộp thoại chọn **Người trực 1** & **Người trực 2**, đổi người hoặc bấm **Xóa trống**.
   4. **Tính công:** Bảng **Tổng hợp giờ trực & tính công nhân sự** bên dưới tự động cộng tổng giờ tuần, tổng giờ tháng và `Tổng giờ tháng × Đơn giá/giờ`.
 
 ### 3.2. Cập nhật Giá Nguyên liệu, Công thức 3 Size & Giá Bán (`https://manage.cham.info.vn` → tab `Giá Cost`)
-- **Sửa giá nhập nguyên liệu:** Vào tab con **Kho nguyên liệu** → sửa giá gói/lít/kg → toàn bộ giá cost 3 size S/M/L của 16 món tự tính lại ngay lập tức.
+- **Sửa giá nhập nguyên liệu:** Vào tab con **Kho nguyên liệu** → sửa giá gói/lít/kg → toàn bộ giá cost 3 size S/M/L của 27 món tự tính lại ngay lập tức.
 - **Sửa công thức 3 size của 1 món:** Bấm **Sửa** trên thẻ món → nhập định lượng riêng cho 3 cột **S · M · L** + chi phí ly/đá/ống hút từng size → Lưu.
 - **Đổi giá bán:** Chỉnh trực tiếp giá S/M/L trên thẻ món và bấm **Lưu** → tự đồng bộ lên POS `menu.cham.info.vn`.
 
-### 3.3. Bán hàng & Xuất VietQR tại Quầy (`https://menu.cham.info.vn`)
+### 3.3. Bán hàng, Xuất VietQR & Báo Cáo Doanh Thu (`https://menu.cham.info.vn` & `https://manage.cham.info.vn`)
 1. Nhân viên hoặc Admin đăng nhập bằng tài khoản của mình.
-2. Chạm chọn món & size (**S / M / L** — ô size đang chọn sẽ sáng nổi bật) → chọn thanh toán **Chuyển khoản VietQR** (tự tạo QR đúng số tiền đơn) hoặc **Tiền mặt** → bấm **Hoàn tất đơn**.
-3. Đơn hàng tự trừ giá vốn nguyên liệu tương ứng để thống kê **Doanh thu & Lợi nhuận** (chỉ Admin xem được tab Báo cáo / Dòng tiền).
+2. Chạm chọn món, size (**S / M / L**) & **Topping thêm** (`+5K` / `+7K`) → chọn thanh toán **Chuyển khoản VietQR** (tự tạo QR đúng số tiền đơn) hoặc **Tiền mặt** → bấm **Hoàn tất đơn** *(hệ thống tự ghi giờ nhập đơn `HH:mm` giờ Việt Nam)*.
+3. Cuối ngày, Admin import **file PDF Báo cáo Kinh doanh GrabFood** trực tiếp trong tab **POS & Doanh Thu** (tự nhận diện ngày, chống trùng đơn `GF-xxx` và ghi nhận đúng số tiền thực nhận).
 
 ---
 
-## 4. Thực Đơn & Bảng Giá Chính Thức (16 Món · 3 Size S / M / L)
+## 4. Thực Đơn & Bảng Giá Chính Thức (27 Món · 3 Size S / M / L)
 
-> **Quy chuẩn ly:** Size **S = 360ml** · Size **M = 500ml** · Size **L = 700ml** *(Đã bỏ món Coffee Kem Muối).*
-> **Topping:** `+5K` (`Trân châu đen`, `Thạch nổ`, `Tép bưởi tươi`, `Foam bơ`) · **`Phô mai tươi (+7K)`**.
-> **Giá áp dụng cho cả tại quán & mang đi** *(chốt 12/2026 — hạ giá để cạnh tranh mang đi; Matcha dùng công thức tối ưu 2,5 / 3 / 4g bột + nước đường thay sữa đặc).*
+> **Quy chuẩn ly:** Size **S = 360ml** · Size **M = 500ml** · Size **L = 700ml** · **BẮT BUỘC nắp bằng (flat lid)**.
+> **Topping:** `+5K` (`Trân châu đen`, `Thạch nổ`, `Tép bưởi tươi`, `Foam bơ`) · **`+7K`** (`Phô mai tươi`, `Kem cheese`).
+> **Quy chuẩn công thức & khóa định lượng (cập nhật 12/2026):**
+> - **Tổng sữa tươi Size M ≤ 100ml** (`95–100ml`) · **Nước dừa Size M ≤ 100ml** · **Soda Size M ≤ 85ml**.
+> - **Tổng thể tích các món trà Size M ≤ 180ml** (tính cả cốt trà + syrup + đường + mứt/cốt).
+> - **Matcha Cold-Whisk sữa lạnh:** S `3.5g` · M `5g` · L `7g` bột Matcha (0ml nước lã cho 9 món Matcha sữa/kem).
+> - **1 mẻ Kem nền đặc duy nhất** (`202ml` cốt: `100ml` Rich's + `50ml` Whip Savor + `35ml` sữa + `12g` Frappe + `2.5g` muối + `5g` đường) dùng chung cho Coffee Kem Muối & cả 7 món Matcha kem; **Xốt Ube tím & Syrup Đường Nâu** pha sẵn chai bóp; **Kem Biscoff** đánh máy 15s cùng `2g` Frappe chống lỏng.
+> - **Sổ tay công thức đầy đủ 27 món:** [`docs/Cham-So-Tay-Cong-Thuc-Pha-Che-27-Mon.docx`](docs/Cham-So-Tay-Cong-Thuc-Pha-Che-27-Mon.docx) · [`docs/cong-thuc-pha-che-nhan-vien-IN-A4.pdf`](docs/cong-thuc-pha-che-nhan-vien-IN-A4.pdf).
 
 | Nhóm món | Tên món | Size S (360ml) | Size M (500ml) | Size L (700ml) | Ghi chú |
 |---|---|---:|---:|---:|---|
 | **Chạm Cà Phê** *(Đắk Lắk)* | Coffee Đen Đá | 15K | 18K | 22K | |
-| | Coffee Sữa Đá | 18K | 22K | 27K | Best |
-| | Bạc Xỉu | 20K | 25K | 30K | Signature |
-| **Chạm Trà Trái Cây** | Trà đào | 25K | 30K | 36K | |
-| | Trà bưởi | 25K | 30K | 36K | Best |
+| | Coffee Sữa Đá | 18K | 22K | 27K | **Signature** |
+| | Bạc Xỉu | 20K | 25K | 30K | |
+| | Coffee Kem Muối | 25K | 30K | 36K | Dùng chung kem nền đặc |
+| **Chạm Trà Trái Cây** *(Tổng M ≤ 180ml)* | Trà đào | 25K | 30K | 36K | |
+| | Trà bưởi | 25K | 30K | 36K | **Signature** |
 | | Trà dâu | 25K | 30K | 36K | |
 | | Trà nhãn | 25K | 32K | 38K | |
-| | Trà vải hoa hồng | 25K | 32K | 38K | Signature |
-| **Chạm Matcha** *(100% Uji · Không pha trộn)* | Matcha latte | 29K | 35K | 45K | Signature |
+| | Trà vải hoa hồng | 25K | 32K | 38K | |
+| **Chạm Matcha** *(100% Uji · Cold-Whisk)* | Matcha latte | 29K | 35K | 45K | **Signature** |
 | | Matcha latte chuối | 32K | 39K | 49K | |
-| **Chạm Trà Sữa** | Hồng trà sữa | 25K | 30K | 36K | Best |
+| | Matcha Kem Cheese | 35K | 42K | 52K | Mới |
+| | Strawberry Cream Matcha (Matcha Kem Dâu) | 36K | 44K | 54K | Mới |
+| | Matcha Nước Dừa Kem Mây | 35K | 42K | 52K | Fusion |
+| | Yuzu Matcha Cooler (Matcha Cam Nhật Soda) | 34K | 40K | 49K | Fusion |
+| | Whipped Kinako Matcha (Matcha Kem Đậu Nành Rang) | 38K | 45K | 55K | Fusion |
+| | Ube Matcha Latte (Matcha Khoai Mỡ Tím) | 36K | 44K | 54K | Fusion |
+| | Biscoff Matcha Cream (Matcha Kem Biscoff) | 39K | 47K | 58K | Fusion |
+| | Tiramisu Matcha (Matcha Kem Tiramisu) | 39K | 47K | 58K | Fusion |
+| | Oreo Matcha (Matcha Kem Oreo) | 36K | 44K | 54K | Fusion |
+| **Chạm Trà Sữa** | Hồng trà sữa | 25K | 30K | 36K | |
 | | Trà sữa chuối | 25K | 30K | 36K | |
 | **Chạm Sữa & Cacao** | Sữa chuối | 29K | 36K | 44K | |
-| | Sữa tươi bơ | 29K | 35K | 42K | Best |
+| | Sữa tươi bơ | 29K | 35K | 42K | **Signature** |
 | | Sữa tươi cacao | 29K | 35K | 42K | |
-| | Sữa tươi oreo phô mai | 32K | 38K | 45K | |
+| | Sữa tươi oreo phô mai dằm | 32K | 38K | 45K | |
+| | Cacao Mint Oreo | 32K | 38K | 45K | Mới |
 
 ---
 
@@ -160,7 +177,7 @@ Write-Output "Xuat xong: $pdf | ShadingType3=$s3 (chuan = 0)"
 
 1. **Không có từ khóa cấm / thông tin cũ:**
    ```powershell
-   Select-String -Path "web\index.html","docs\*.html","AGENTS.md","README.md" -Pattern "Cầu Đất|09xx xxx xxx|seed-|Coffee Kem Muối"
+   Select-String -Path "web\index.html","docs\*.html","AGENTS.md","README.md" -Pattern "Cầu Đất|09xx xxx xxx|seed-"
    ```
 2. **Đồng bộ API Cloudflare Functions (nếu có sửa `functions/api/`):**
    ```powershell
@@ -180,10 +197,11 @@ Write-Output "Xuat xong: $pdf | ShadingType3=$s3 (chuan = 0)"
 
 ---
 
-## 7. Tài Liệu Tham Chiếu Nhanh
+## 7. Tài Liệu Tham Chiếu Nhanh & Bộ Doc Xuất Bản
 
+- **Bộ Tài Liệu Toàn Diện Quán (Word — gồm đủ Thương hiệu, Vận hành & 27 công thức):** [`docs/Cham-Bo-Tai-Lieu-Toan-Dien-Quan.docx`](docs/Cham-Bo-Tai-Lieu-Toan-Dien-Quan.docx)
+- **Sổ Tay Công Thức Pha Chế 27 Món (Word & PDF in A4):** [`docs/Cham-So-Tay-Cong-Thuc-Pha-Che-27-Mon.docx`](docs/Cham-So-Tay-Cong-Thuc-Pha-Che-27-Mon.docx) · [`docs/cong-thuc-pha-che-nhan-vien-IN-A4.pdf`](docs/cong-thuc-pha-che-nhan-vien-IN-A4.pdf)
 - Quy tắc bắt buộc cho AI Agent & Dev: [`AGENTS.md`](AGENTS.md)
-- Bộ 53 Marketing Skills cho AI Agent (tự nhận khi clone sang máy mới): [`.agents/skills/`](.agents/skills/) *(nguồn: `coreyhaines31/marketingskills`)*
 - Quy trình vận hành chi tiết (SOP): [`docs/WORKFLOW.md`](docs/WORKFLOW.md)
 - Lịch sử & các quyết định đã chốt/đã loại bỏ: [`CHANGELOG.md`](CHANGELOG.md)
 - Brand Guidelines đầy đủ: [`docs/brand-guidelines.md`](docs/brand-guidelines.md)
