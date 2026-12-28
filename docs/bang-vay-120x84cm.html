@@ -241,28 +241,42 @@
       z-index: 2;
     }
 
-    .real-duo-img {
+    .cup-back-coffee {
       position: absolute;
-      width: 472px;
-      height: auto;
-      bottom: 22px;
-      left: 50%;
+      height: 446px;
+      width: auto;
+      bottom: 68px;
+      left: 52.5%;
       transform: translateX(-50%);
       object-fit: contain;
-      filter: drop-shadow(0 16px 20px rgba(11, 79, 138, 0.22));
-      z-index: 7;
+      filter: drop-shadow(0 10px 14px rgba(17, 19, 21, 0.16));
+      z-index: 4;
     }
 
-    .coffee-hero-img {
+    .cup-front-straw {
       position: absolute;
-      height: 418px;
+      height: 432px;
       width: auto;
-      bottom: 128px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 22px;
+      left: 2px;
+      transform: rotate(-2deg);
+      transform-origin: bottom center;
       object-fit: contain;
-      filter: drop-shadow(0 10px 14px rgba(17, 19, 21, 0.18));
-      z-index: 4;
+      filter: drop-shadow(0 14px 18px rgba(11, 79, 138, 0.20));
+      z-index: 6;
+    }
+
+    .cup-front-oreo {
+      position: absolute;
+      height: 386px;
+      width: auto;
+      bottom: 22px;
+      right: 2px;
+      transform: rotate(2deg);
+      transform-origin: bottom center;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 18px rgba(11, 79, 138, 0.20));
+      z-index: 6;
     }
 
     /* ===== BOTTOM FULL-WIDTH ADDRESS STRIP (106px tall, HIGH-CONTRAST WHITE BAR) ===== */
@@ -342,8 +356,9 @@
         <div class="cups-stage">
           <div class="arch-backdrop"></div>
           <div class="cups-shadow"></div>
-          <img class="coffee-hero-img" src="../assets/menu-cups/coffee-sua-da-tran-ly.png" alt="Cà Phê Sữa Đá Đắk Lắk Tràn Ly" />
-          <img class="real-duo-img" src="../assets/menu-cups/real-matcha-duo-graded.png" alt="Matcha Kem Dâu &amp; Matcha Kem Oreo Chạm" />
+          <img class="cup-back-coffee" src="../assets/menu-cups/coffee-sua-da-tran-ly.png" alt="Cà Phê Sữa Đá Đắk Lắk Tràn Ly" />
+          <img class="cup-front-straw" src="../assets/menu-cups/cup-strawberry-matcha-fein.png" alt="Matcha Kem Dâu Chạm" />
+          <img class="cup-front-oreo" src="../assets/menu-cups/cup-oreo-matcha-fein.png" alt="Matcha Kem Oreo Chạm" />
         </div>
       </section>
     </div>
