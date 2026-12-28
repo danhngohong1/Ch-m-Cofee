@@ -82,7 +82,7 @@ export const CONFIG = {
 
 export const CHAM_BRAND = {
   name: "Chạm Coffee & Tea",
-  address: "31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5",
+  address: "31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM",
   hotline: "0777 447 110",
   zaloUrl: "https://zalo.me/0777447110",
   website: "cham.info.vn",
@@ -90,7 +90,7 @@ export const CHAM_BRAND = {
   tagline: "Sống là Chạm.",
   taglineExt: "Sống là Chạm — Chạm vị đậm, chậm nhịp yên.",
   coffeeKey: "Cà phê thủ công Đắk Lắk (Tây Nguyên)",
-  matchaKey: "100% Matcha Uji nguyên chất — Không pha trộn matcha khác",
+  matchaKey: "100% Matcha Shizuoka nguyên chất — Không pha trộn matcha khác",
   colors: ["#0B4F8A (Ocean Blue)", "#DCE6C9 (Matcha Mist)", "#111315 (Ink Black)", "#FFFFFF (Pure White)", "#F5F7FA (Sea Mist)"],
   cupRule: "Toàn bộ ly lạnh dùng nắp bằng (flat lid), không dùng nắp bán cầu (dome lid)",
   forbiddenTerms: ["Cầu Đất", "cầu đất", "Coffee Kem Muối", "coffee kem muối", "cà phê kem muối"],

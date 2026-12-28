@@ -254,7 +254,7 @@ ${recentTopics}
     {
       role: "Writer 1 · Cảm xúc & Storytelling",
       preferred: ["gemini", "openrouter", "groq", "cloudflare"],
-      anglePrompt: "Viết theo góc độ CẢM XÚC ĐỜI SỐNG & STORYTELLING nhẹ nhàng, tinh tế, đúng nhịp 'Sống là Chạm'. Mở bài bằng 1 khoảnh khắc thật ở Sài Gòn / Quận 5.",
+      anglePrompt: "Viết theo góc độ CẢM XÚC ĐỜI SỐNG & STORYTELLING nhẹ nhàng, tinh tế, đúng nhịp 'Sống là Chạm'. Mở bài bằng 1 khoảnh khắc thật ở Sài Gòn / TP.HCM.",
     },
     {
       role: "Writer 2 · Hook Dừng Lướt & CTA Sắc",
@@ -264,7 +264,7 @@ ${recentTopics}
     {
       role: "Writer 3 · Chuyên Sâu Nguyên Liệu & Gu Thưởng Thức",
       preferred: ["nvidia", "openrouter", "cloudflare", "groq", "gemini"],
-      anglePrompt: "Viết theo góc độ CHUYÊN SÂU CHẤT LƯỢNG NGUYÊN LIỆU (cà phê Đắk Lắk rang mộc, 100% Matcha Uji nguyên chất không pha trộn, trà trái cây tươi), giọng gần gũi như barista chia sẻ thật.",
+      anglePrompt: "Viết theo góc độ CHUYÊN SÂU CHẤT LƯỢNG NGUYÊN LIỆU (cà phê Đắk Lắk rang mộc, 100% Matcha Shizuoka nguyên chất không pha trộn, trà trái cây tươi), giọng gần gũi như barista chia sẻ thật.",
     },
   ];
 
@@ -294,7 +294,7 @@ ${recentTopics}
   const editorSys = `Bạn là AI ĐẦU NÃO (Tổng Biên Tập) của ${CHAM_BRAND.name}.
 Nhiệm vụ của bạn:
 1. Đọc kỹ các bản nháp từ Hội đồng Writers.
-2. Chấm điểm ngầm theo 6 tiêu chí: Hook 2 dòng đầu dừng lướt · Giọng người thật (XÓA SẠCH 'không chỉ X mà còn Y', 'đừng bỏ lỡ', 'hãy đến và trải nghiệm') · Đúng 100% bảng giá sống từ D1 · Đúng key '100% Matcha Uji nguyên chất — Không pha trộn' & cà phê Đắk Lắk (CẤM 'Cầu Đất', CẤM 'Coffee Kem Muối') · CTA tự nhiên · Độ dài gọn 130–210 chữ.
+2. Chấm điểm ngầm theo 6 tiêu chí: Hook 2 dòng đầu dừng lướt · Giọng người thật (XÓA SẠCH 'không chỉ X mà còn Y', 'đừng bỏ lỡ', 'hãy đến và trải nghiệm') · Đúng 100% bảng giá sống từ D1 · Đúng key '100% Matcha Shizuoka nguyên chất — Không pha trộn' & cà phê Đắk Lắk (CẤM 'Cầu Đất', CẤM 'Coffee Kem Muối') · CTA tự nhiên · Độ dài gọn 130–210 chữ.
 3. Tổng hợp và nâng cấp thành 1 BẢN FINAL DUY NHẤT xuất sắc nhất (lấy hook hay nhất + thân bài mượt nhất + kết tự nhiên nhất).
 4. Viết kèm 1 'imagePrompt' tiếng Anh chi tiết tỉ lệ 4:5 để người duyệt dán vào công cụ tạo ảnh (bắt buộc: 5 màu thương hiệu Chạm Ocean Blue #0B4F8A & Matcha Mist #DCE6C9, ly nhựa trong NẮP BẰNG flat lid — NO dome lid, logo CHẠM tối giản, ánh sáng studio tự nhiên).
 5. Trả về DUY NHẤT 1 JSON hợp lệ theo mẫu (kèm bản biến thể ngắn gọn cho Instagram, Threads và TikTok Ảnh):
@@ -329,7 +329,7 @@ function safeParseFinal(rawText, fallbackTopic) {
       threadsCaption: String(obj.threadsCaption || obj.title || rawText).trim().slice(0, 480),
       tiktokCaption: String(obj.tiktokCaption || obj.title || rawText).trim(),
       hashtags: Array.isArray(obj.hashtags) ? obj.hashtags.map(String) : ["#ChamCoffeeAndTea", "#SongLaCham", "#Quan5"],
-      cta: String(obj.cta || "Ghé Chạm tại 31 Nguyễn Văn Cừ, Q.5 hoặc nhắn Zalo 0777 447 110.").trim(),
+      cta: String(obj.cta || "Ghé Chạm tại 31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM hoặc nhắn Zalo 0777 447 110.").trim(),
       imagePrompt: String(obj.imagePrompt || "Minimalist 4:5 studio beverage photography for Cham Coffee & Tea, clear iced cup with FLAT LID (no dome lid), Ocean Blue #0B4F8A and Matcha Mist #DCE6C9 accents, soft natural daylight.").trim(),
       angle: String(obj.angle || "Tổng hợp từ Hội đồng AI").trim(),
     };
@@ -338,7 +338,7 @@ function safeParseFinal(rawText, fallbackTopic) {
       title: fallbackTopic,
       caption: String(rawText || "").trim(),
       hashtags: ["#ChamCoffeeAndTea", "#SongLaCham", "#Quan5"],
-      cta: "Ghé Chạm tại 31 Nguyễn Văn Cừ, Q.5 · Zalo 0777 447 110.",
+      cta: "Ghé Chạm tại 31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM · Zalo 0777 447 110.",
       imagePrompt: "Minimalist 4:5 studio beverage photography for Cham Coffee & Tea, clear iced cup with FLAT LID (no dome lid), Ocean Blue #0B4F8A and Matcha Mist #DCE6C9 accents, soft natural daylight.",
       angle: "Biên tập trực tiếp",
     };

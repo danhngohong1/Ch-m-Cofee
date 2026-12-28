@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chạm Coffee &amp; Tea — Bảng Vẫy Treo Cao 120 × 84 cm (100% Matcha MK4 · Cà Phê Đắk Lắk · 31 Nguyễn Văn Cừ)</title>
+  <title>Chạm Coffee &amp; Tea — Bảng Vẫy Treo Cao 120 × 84 cm (100% Matcha MK4 · Cà Phê Đắk Lắk · Giá Mềm Từ 15K)</title>
   <style>
     @font-face {
       font-family: 'Cham Optima';
@@ -48,31 +48,31 @@
       }
     }
 
-    /* Exact 120 x 84 cm canvas (10px = 1cm) — High-mount visibility layout, zero radial-gradient */
+    /* Exact 120 x 84 cm canvas (10px = 1cm) — High-mount 3-key visibility layout, zero radial-gradient */
     .signboard {
       position: relative;
       width: 1200px;
       height: 840px;
       display: grid;
-      grid-template-rows: 726px 114px;
+      grid-template-rows: 734px 106px;
       overflow: hidden;
       background: var(--ocean);
     }
 
-    /* ===== TOP MAIN SPLIT (726px tall) ===== */
+    /* ===== TOP MAIN SPLIT (734px tall) ===== */
     .main-split {
       display: grid;
-      grid-template-columns: 736px 464px;
+      grid-template-columns: 742px 458px;
       width: 1200px;
-      height: 726px;
+      height: 734px;
       overflow: hidden;
     }
 
-    /* LEFT PANEL: GIANT LOGO + 2 GIANT KEY SELLING CARDS (OCEAN BLUE) */
+    /* LEFT PANEL: GIANT LOGO + 3 HIGH-CONTRAST KEY SELLING CARDS (OCEAN BLUE) */
     .left-panel {
       position: relative;
       background: var(--ocean);
-      padding: 44px 36px 34px 48px;
+      padding: 36px 34px 28px 46px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -83,39 +83,39 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 18px;
-      padding-bottom: 20px;
+      gap: 16px;
+      padding-bottom: 16px;
       border-bottom: 2px solid rgba(220, 230, 201, 0.35);
     }
 
     .brand-logo {
-      height: 164px;
+      height: 136px;
       width: auto;
       display: block;
     }
 
     .tagline-main {
-      font-size: 31px;
+      font-size: 29px;
       font-weight: 400;
       letter-spacing: 0.045em;
       color: var(--matcha);
       white-space: nowrap;
-      padding-bottom: 10px;
+      padding-bottom: 8px;
     }
 
-    /* 2 Giant Street-Readable Key Cards — zero tiny eyebrows! */
+    /* 3 Balanced Street-Readable Key Cards */
     .keys-stack {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 16px;
     }
 
     .key-card {
-      border-radius: 22px;
-      padding: 26px 28px 24px;
+      border-radius: 20px;
+      padding: 20px 28px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
     .key-card.matcha-card {
@@ -125,40 +125,47 @@
 
     .key-card.coffee-card {
       background: rgba(255, 255, 255, 0.1);
-      border: 3px solid var(--white);
+      border: 2.5px solid var(--white);
       color: var(--white);
     }
 
+    .key-card.value-card {
+      background: var(--white);
+      color: var(--ocean);
+    }
+
     .key-title {
-      font-size: 68px;
+      font-size: 60px;
       font-weight: 400;
       line-height: 1.02;
-      letter-spacing: 0.025em;
+      letter-spacing: 0.03em;
       white-space: nowrap;
       -webkit-text-stroke: 0;
     }
 
     .matcha-card .key-title { color: var(--ocean); }
     .coffee-card .key-title { color: var(--white); }
+    .value-card .key-title  { color: var(--ocean); }
 
     .key-sub-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .key-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
     .matcha-card .key-dot { background: var(--ocean); }
     .coffee-card .key-dot { background: var(--matcha); }
+    .value-card .key-dot  { background: var(--ocean); }
 
     .key-desc {
-      font-size: 23.5px;
+      font-size: 22px;
       font-weight: 400;
       letter-spacing: 0.055em;
       text-transform: uppercase;
@@ -168,13 +175,14 @@
 
     .matcha-card .key-desc { color: var(--ink); }
     .coffee-card .key-desc { color: var(--matcha); }
+    .value-card .key-desc  { color: var(--ink); }
 
-    /* RIGHT PANEL: MATCHA MIST VISUAL MAGNET (2 GIANT FLAT-LID CUPS, ZERO TINY TEXT) */
+    /* RIGHT PANEL: MATCHA MIST VISUAL MAGNET (2 GIANT FLAT-LID CUPS) */
     .right-panel {
       position: relative;
       background: var(--matcha);
       border-left: 6px solid var(--white);
-      padding: 36px 32px 24px 28px;
+      padding: 36px 28px 24px 26px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -184,9 +192,9 @@
 
     .c-mark {
       position: absolute;
-      top: 34px;
-      right: 36px;
-      height: 54px;
+      top: 32px;
+      right: 34px;
+      height: 52px;
       width: auto;
       display: block;
       z-index: 6;
@@ -194,23 +202,22 @@
 
     .cups-stage {
       position: relative;
-      width: 416px;
-      height: 600px;
+      width: 410px;
+      height: 604px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       z-index: 3;
     }
 
-    /* Clean flat architectural arch behind cups — zero radial-gradient */
     .arch-backdrop {
       position: absolute;
-      width: 364px;
-      height: 500px;
+      width: 360px;
+      height: 504px;
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      border-radius: 182px 182px 26px 26px;
+      border-radius: 180px 180px 26px 26px;
       background: var(--white);
       opacity: 0.62;
       z-index: 1;
@@ -221,7 +228,7 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
-      width: 350px;
+      width: 346px;
       height: 30px;
       border-radius: 50%;
       background: rgba(11, 79, 138, 0.25);
@@ -252,10 +259,10 @@
       z-index: 4;
     }
 
-    /* ===== BOTTOM FULL-WIDTH ADDRESS STRIP (114px tall, HIGH-CONTRAST WHITE BAR) ===== */
+    /* ===== BOTTOM FULL-WIDTH ADDRESS STRIP (106px tall, HIGH-CONTRAST WHITE BAR) ===== */
     .address-bar {
       width: 1200px;
-      height: 114px;
+      height: 106px;
       background: var(--white);
       border-top: 6px solid var(--ocean);
       padding: 0 48px;
@@ -273,24 +280,20 @@
     }
 
     .address-text {
-      font-size: 40px;
+      font-size: 42px;
       font-weight: 400;
-      letter-spacing: 0.055em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ocean);
       white-space: nowrap;
       -webkit-text-stroke: 0;
-    }
-
-    .addr-num {
-      color: var(--ink);
     }
   </style>
 </head>
 <body>
   <main class="signboard">
     <div class="main-split">
-      <!-- LEFT: GIANT BRAND + 2 GIANT KEY SELLING CARDS -->
+      <!-- LEFT: GIANT BRAND + 3 KEY SELLING POINTS -->
       <section class="left-panel">
         <header class="brand-top">
           <img class="brand-logo" src="../assets/svg/primary/cham-primary-white.svg" alt="CHẠM Coffee &amp; Tea" />
@@ -315,6 +318,15 @@
               <span class="key-desc">PHA THỦ CÔNG · ĐẬM VỊ NGUYÊN BẢN</span>
             </div>
           </div>
+
+          <!-- KEY 3: GIÁ MỀM TỪ 15K · CHẤT LƯỢNG CAO -->
+          <div class="key-card value-card">
+            <div class="key-title">GIÁ MỀM TỪ 15K</div>
+            <div class="key-sub-row">
+              <span class="key-dot"></span>
+              <span class="key-desc">CHẤT LƯỢNG CAO · NGUYÊN LIỆU THẬT</span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -330,12 +342,12 @@
       </section>
     </div>
 
-    <!-- FULL-WIDTH GIANT ADDRESS BAR -->
+    <!-- FULL-WIDTH GIANT ADDRESS BAR (TP.HCM) -->
     <footer class="address-bar">
       <svg class="pin-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M12 2C7.86 2 4.5 5.36 4.5 9.5C4.5 14.95 11.15 21.12 11.43 21.38C11.75 21.68 12.25 21.68 12.57 21.38C12.85 21.12 19.5 14.95 19.5 9.5C19.5 5.36 16.14 2 12 2ZM12 12.5C10.34 12.5 9 11.16 9 9.5C9 7.84 10.34 6.5 12 6.5C13.66 6.5 15 7.84 15 9.5C15 11.16 13.66 12.5 12 12.5Z" fill="#0B4F8A"/>
       </svg>
-      <div class="address-text">31 NGUYỄN VĂN CỪ · P. CHỢ QUÁN · QUẬN 5</div>
+      <div class="address-text">31 NGUYỄN VĂN CỪ · P. CHỢ QUÁN · TP.HCM</div>
     </footer>
   </main>
 </body>

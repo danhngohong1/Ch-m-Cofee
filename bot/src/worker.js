@@ -10,7 +10,7 @@ const THREADS_GRAPH = "https://graph.threads.net/v1.0";
 
 const CHAM_BRAND = {
   name: "Chạm Coffee & Tea",
-  address: "31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5",
+  address: "31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM",
   hotline: "0777 447 110",
   zaloUrl: "https://zalo.me/0777447110",
   website: "cham.info.vn",
@@ -19,11 +19,11 @@ const CHAM_BRAND = {
   taglineExt1: "Sống là Chạm — Chạm hương nguyên bản, chạm khoảng bình an.",
   taglineExt2: "Sống là Chạm — Chạm vị đậm, chậm nhịp yên.",
   positioning: "Paris / Seoul High-Fashion Boutique Minimalism — tinh tế, thời trang, tối giản, thủ công, tĩnh tại.",
-  story: "Chạm Coffee & Tea kết nối hai dòng nguyên liệu chuẩn mực: hạt cà phê rang thủ công từ vùng đất đỏ Đắk Lắk đậm đà, sạch vị; và 100% bột Matcha Uji Nhật Bản nguyên chất (không pha trộn matcha khác), đánh tay bằng chổi Chasen cho từng ly để giữ trọn sắc xanh ngọc và hậu ngọt umami thanh tao.",
+  story: "Chạm Coffee & Tea kết nối hai dòng nguyên liệu chuẩn mực: hạt cà phê rang thủ công từ vùng đất đỏ Đắk Lắk đậm đà, sạch vị; và 100% bột Matcha Shizuoka Nhật Bản nguyên chất (không pha trộn matcha khác), đánh tay bằng chổi Chasen cho từng ly để giữ trọn sắc xanh ngọc và hậu ngọt umami thanh tao.",
   palette: "Chạm Ocean Blue (#0B4F8A), Matcha Mist (#DCE6C9), Ink Black (#111315), Pure White (#FFFFFF), Sea Mist (#F5F7FA)",
-  audience: "Khách hàng 20–38 tuổi có gu tối giản & hiện đại tại Quận 5/TP.HCM: sinh viên ĐH Sư Phạm, KHTN, ĐH Sài Gòn, dân văn phòng và giới sáng tạo.",
+  audience: "Khách hàng 20–38 tuổi có gu tối giản & hiện đại tại P. Chợ Quán, TP.HCM: sinh viên ĐH Sư Phạm, KHTN, ĐH Sài Gòn, dân văn phòng và giới sáng tạo.",
   coffeeKey: "Hạt cà phê rang thủ công Đắk Lắk (Tây Nguyên) đậm đà, sạch vị",
-  matchaKey: "100% Matcha Uji Nhật Bản nguyên chất — Không pha trộn matcha khác",
+  matchaKey: "100% Matcha Shizuoka Nhật Bản nguyên chất — Không pha trộn matcha khác",
   forbiddenTerms: ["Cầu Đất", "cầu đất", "Coffee Kem Muối", "coffee kem muối", "cà phê kem muối"],
 };
 
@@ -48,16 +48,16 @@ const FALLBACK_MENU = [
 
 const FULL_BRAND_GUIDELINE_V2 = [
   "1. KHÍ CHẤT THƯƠNG HIỆU (BRAND DNA): Tối giản, thời thượng kiểu boutique café Paris/Seoul ('Điểm Chạm') nhưng gần gũi, chân thành, ấm áp như một người bạn có gu ở Sài Gòn; xưng 'Chạm' – 'bạn'.",
-  "2. PHONG CÁCH VIẾT XU HƯỚNG, HỢP THỜI 2026: Bắt nhịp đời sống thật của Gen Z & dân văn phòng Quận 5 (kẹt xe Nguyễn Văn Cừ, chạy deadline chiều, ôn thi, thèm đồ ngon giá hợp lý). Dùng mở bài dừng lướt theo kiểu POV / insight đánh trúng tim đen / câu mở ngắn bất ngờ.",
+  "2. PHONG CÁCH VIẾT XU HƯỚNG, HỢP THỜI 2026: Bắt nhịp đời sống thật của Gen Z & dân văn phòng TP.HCM (kẹt xe Nguyễn Văn Cừ, chạy deadline chiều, ôn thi, thèm đồ ngon giá hợp lý). Dùng mở bài dừng lướt theo kiểu POV / insight đánh trúng tim đen / câu mở ngắn bất ngờ.",
   "3. NHỊP VĂN & TRÌNH BÀY: Độ dài 150–230 chữ, chia 4–6 đoạn ngắn có khoảng trắng xuống dòng thoáng mắt trên điện thoại (vibe Threads / editorial hiện đại). Đan xen câu ngắn 5–10 chữ tạo nhịp đọc cuốn, không viết 1 cục dài hay liệt kê giá như tờ rơi.",
-  "4. SHOW DON'T SELL (KỂ VỊ, ĐỪNG RAO HÀNG): Miêu tả cảm giác thật (ngụm cà phê Đắk Lắk rang thủ công đậm sạch vị, lớp sữa tươi Dalat Milk béo êm, sắc xanh ngọc từ 100% Matcha Uji nguyên chất đánh tay chổi Chasen hậu ngọt umami không chát gắt). Chỉ lồng giá 1–2 món tiêu biểu thật tự nhiên, không nhồi cả menu.",
-  "5. KEY BẮT BUỘC: Khi nói về Matcha phải nhấn rõ '100% Matcha Uji nguyên chất — không pha trộn matcha khác'. Khi nói về Cà phê chỉ dùng nguồn nguyên liệu Đắk Lắk (Tây Nguyên).",
-  "6. CHỐNG VĂN MẪU AI: Tuyệt đối không viết câu sáo rỗng ('không chỉ là X mà còn là Y', 'đừng bỏ lỡ', 'hãy đến và trải nghiệm', 'bùng nổ vị giác', 'siêu phẩm'). Tối đa 2–3 emoji tinh tế. Kết bài bằng CTA tự nhiên (hỏi gu chọn món, rủ ghé 31 Nguyễn Văn Cừ Q.5 hoặc đặt Zalo 0777 447 110)."
+  "4. SHOW DON'T SELL (KỂ VỊ, ĐỪNG RAO HÀNG): Miêu tả cảm giác thật (ngụm cà phê Đắk Lắk rang thủ công đậm sạch vị, lớp sữa tươi Dalat Milk béo êm, sắc xanh ngọc từ 100% Matcha Shizuoka nguyên chất đánh tay chổi Chasen hậu ngọt umami không chát gắt). Chỉ lồng giá 1–2 món tiêu biểu thật tự nhiên, không nhồi cả menu.",
+  "5. KEY BẮT BUỘC: Khi nói về Matcha phải nhấn rõ '100% Matcha Shizuoka nguyên chất — không pha trộn matcha khác'. Khi nói về Cà phê chỉ dùng nguồn nguyên liệu Đắk Lắk (Tây Nguyên).",
+  "6. CHỐNG VĂN MẪU AI: Tuyệt đối không viết câu sáo rỗng ('không chỉ là X mà còn là Y', 'đừng bỏ lỡ', 'hãy đến và trải nghiệm', 'bùng nổ vị giác', 'siêu phẩm'). Tối đa 2–3 emoji tinh tế. Kết bài bằng CTA tự nhiên (hỏi gu chọn món, rủ ghé 31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM hoặc đặt Zalo 0777 447 110)."
 ].join("\n");
 
 const DEFAULT_SAMPLES_V2 = [
   "POV: 2h15 chiều ở Nguyễn Văn Cừ, file Excel vẫn còn nửa trang mà mắt đã bắt đầu xin nghỉ phép.\n\nLúc này không cần triết lý lớn đâu — chỉ cần một ly Bạc Xỉu lạnh buốt tay.\n\nLớp sữa tươi Dalat Milk béo dịu đi trước, cà phê rang thủ công Đắk Lắk đậm thơm theo sau, tỉnh táo vừa đủ mà không bị say gắt. Size S chỉ 20K, Size M 25K — đủ gọn cho một buổi chiều nhẹ đầu.\n\nChiều nay team văn phòng hay team chạy deadline uống món nào? Nhắn Zalo 0777 447 110 để Chạm pha sẵn, ghé 31 Nguyễn Văn Cừ lấy đi cho kịp nhịp nha.\n\nSống là Chạm — Chạm vị đậm, chậm nhịp yên.",
-  "Nhiều bạn ghé Chạm hay hỏi: sao ly Matcha Latte ở đây màu xanh ngọc đẹp mà uống êm, không bị chát cổ?\n\nCâu trả lời nằm ở đúng 1 nguyên tắc Chạm giữ từ ngày đầu: 100% Matcha Uji Nhật Bản nguyên chất — không pha trộn matcha khác.\n\nMỗi ly đều được đánh tay trực tiếp bằng chổi Chasen để giữ trọn lớp bọt mịn và hậu ngọt umami thanh tao, quyện cùng sữa tươi lạnh. Một ly 29K (Size S) hoặc 35K (Size M) nhưng cảm giác uống vào thực sự khác biệt.\n\nNếu bạn đang tìm một điểm dừng tinh gọn giữa Quận 5 để thưởng trọn vị matcha thật, ghé Chạm tại 31 Nguyễn Văn Cừ nha. Mở cửa 07:00 – 22:00 mỗi ngày."
+  "Nhiều bạn ghé Chạm hay hỏi: sao ly Matcha Latte ở đây màu xanh ngọc đẹp mà uống êm, không bị chát cổ?\n\nCâu trả lời nằm ở đúng 1 nguyên tắc Chạm giữ từ ngày đầu: 100% Matcha Shizuoka Nhật Bản nguyên chất — không pha trộn matcha khác.\n\nMỗi ly đều được đánh tay trực tiếp bằng chổi Chasen để giữ trọn lớp bọt mịn và hậu ngọt umami thanh tao, quyện cùng sữa tươi lạnh. Một ly 29K (Size S) hoặc 35K (Size M) nhưng cảm giác uống vào thực sự khác biệt.\n\nNếu bạn đang tìm một điểm dừng tinh gọn giữa TP.HCM để thưởng trọn vị matcha thật, ghé Chạm tại 31 Nguyễn Văn Cừ nha. Mở cửa 07:00 – 22:00 mỗi ngày."
 ];
 
 const DEFAULT_SETTINGS = {
@@ -77,13 +77,13 @@ const DEFAULT_SETTINGS = {
   guideline: FULL_BRAND_GUIDELINE_V2,
   samplePosts: DEFAULT_SAMPLES_V2,
   topicBacklog: [
-    { topic: "Vì sao Chạm chọn 100% Matcha Uji không pha trộn dù giá vốn cao hơn?", pillar: "Kiến thức Đắk Lắk & 100% Matcha Uji", used: false },
-    { topic: "Cà phê Đắk Lắk chỉ từ 15K: Gu sáng nhanh gọn cho dân văn phòng & sinh viên Q.5", pillar: "Bán hàng & Món nổi bật", used: false },
-    { topic: "Trưa nóng Sài Gòn: Chọn Trà Bưởi thanh mát hay Trà Vải Hoa Hồng thơm dịu?", pillar: "Tương tác & Đời sống Quận 5", used: false },
+    { topic: "Vì sao Chạm chọn 100% Matcha Shizuoka không pha trộn dù giá vốn cao hơn?", pillar: "Kiến thức Đắk Lắk & 100% Matcha Shizuoka", used: false },
+    { topic: "Cà phê Đắk Lắk chỉ từ 15K: Gu sáng nhanh gọn cho dân văn phòng & sinh viên TP.HCM", pillar: "Bán hàng & Món nổi bật", used: false },
+    { topic: "Trưa nóng Sài Gòn: Chọn Trà Bưởi thanh mát hay Trà Vải Hoa Hồng thơm dịu?", pillar: "Tương tác & Đời sống Sài Gòn – TP.HCM", used: false },
     { topic: "Sữa Tươi Bơ foam sánh mịn — món best-seller cho buổi chiều cần nạp năng lượng", pillar: "Bán hàng & Món nổi bật", used: false },
-    { topic: "Hậu trường đánh tay Matcha Uji bằng chổi Chasen cho từng ly tại Chạm", pillar: "Kiến thức Đắk Lắk & 100% Matcha Uji", used: false },
+    { topic: "Hậu trường đánh tay Matcha Shizuoka bằng chổi Chasen cho từng ly tại Chạm", pillar: "Kiến thức Đắk Lắk & 100% Matcha Shizuoka", used: false },
     { topic: "Team béo ngậy không thể bỏ qua: Sữa tươi Oreo Phô Mai Dằm & Trà Sữa Chuối", pillar: "Bán hàng & Món nổi bật", used: false },
-    { topic: "Chủ Nhật chậm nhịp: Ngồi Chạm làm ly Matcha Latte Chuối 2 tầng cực êm", pillar: "Tương tác & Đời sống Quận 5", used: false }
+    { topic: "Chủ Nhật chậm nhịp: Ngồi Chạm làm ly Matcha Latte Chuối 2 tầng cực êm", pillar: "Tương tác & Đời sống Sài Gòn – TP.HCM", used: false }
   ],
 };
 
@@ -375,7 +375,7 @@ function parseFinal(raw, topic) {
       threadsCaption: sanitizeCopy(o.threadsCaption || o.title || cleanCap).slice(0, 480),
       tiktokCaption: sanitizeCopy(o.tiktokCaption || o.title || cleanCap),
       hashtags: Array.isArray(o.hashtags) ? o.hashtags.map(String) : ["#ChamCoffeeAndTea", "#SongLaCham", "#Quan5"],
-      cta: sanitizeCopy(o.cta || "Ghé Chạm tại 31 Nguyễn Văn Cừ, Q.5 · Zalo 0777 447 110."),
+      cta: sanitizeCopy(o.cta || "Ghé Chạm tại 31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM · Zalo 0777 447 110."),
       imagePrompt: String(o.imagePrompt || "Minimalist 4:5 editorial beverage photography for Cham Coffee & Tea, clear cup with FLAT LID (no dome lid), Ocean Blue #0B4F8A & Matcha Mist #DCE6C9.").trim(),
       angle: sanitizeCopy(o.contentAngle || o.angle || "Tổng hợp từ Hội đồng AI"),
     };
@@ -385,7 +385,7 @@ function parseFinal(raw, topic) {
       title: topic, caption: cleanCap, igCaption: cleanCap,
       threadsCaption: sanitizeCopy(topic).slice(0, 480), tiktokCaption: sanitizeCopy(topic),
       hashtags: ["#ChamCoffeeAndTea", "#SongLaCham", "#Quan5"],
-      cta: "Ghé Chạm 31 Nguyễn Văn Cừ, Q.5 · Zalo 0777 447 110.",
+      cta: "Ghé Chạm 31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM · Zalo 0777 447 110.",
       imagePrompt: "Minimalist 4:5 editorial beverage photography for Cham Coffee & Tea, clear cup with FLAT LID (no dome lid), Ocean Blue #0B4F8A & Matcha Mist #DCE6C9.",
       angle: "Biên tập trực tiếp",
     };
@@ -430,7 +430,7 @@ Trả về ĐÚNG 1 JSON thuần: {"title":"...","caption":"...","igCaption":"..
     {
       role: "Writer 1 · Xu hướng & POV Đời Thật",
       preferred: ["gemini", "nvidia", "groq", "openrouter", "cloudflare"],
-      angle: "Viết theo phong cách XU HƯỚNG 2026 kiểu Threads/Facebook Gen Z có gu: mở bài bằng 1 tình huống POV đời thật cực trúng tim đen ở Quận 5 (chạy deadline, nắng trưa, thèm vị thật), nhịp câu gãy gọn, xuống dòng thoáng mắt, tự nhiên và cuốn hút.",
+      angle: "Viết theo phong cách XU HƯỚNG 2026 kiểu Threads/Facebook Gen Z có gu: mở bài bằng 1 tình huống POV đời thật cực trúng tim đen ở P. Chợ Quán, TP.HCM (chạy deadline, nắng trưa, thèm vị thật), nhịp câu gãy gọn, xuống dòng thoáng mắt, tự nhiên và cuốn hút.",
     },
     {
       role: "Writer 2 · Hook Sắc & Kéo Tương Tác",
@@ -440,7 +440,7 @@ Trả về ĐÚNG 1 JSON thuần: {"title":"...","caption":"...","igCaption":"..
     {
       role: "Writer 3 · Thủ Công & Gu Nguyên Bản",
       preferred: ["nvidia", "openrouter", "cloudflare", "groq", "gemini"],
-      angle: "Viết theo góc nhìn BARISTA CÓ GU (Paris/Seoul boutique vibe): tập trung cảm giác vị giác chân thật của cà phê thủ công Đắk Lắk và 100% Matcha Uji đánh tay chổi Chasen, tinh giản, sang trọng nhưng gần gũi.",
+      angle: "Viết theo góc nhìn BARISTA CÓ GU (Paris/Seoul boutique vibe): tập trung cảm giác vị giác chân thật của cà phê thủ công Đắk Lắk và 100% Matcha Shizuoka đánh tay chổi Chasen, tinh giản, sang trọng nhưng gần gũi.",
     },
   ];
 
@@ -464,9 +464,9 @@ QUY TẮC NGẦM (KHÔNG BAO GIỜ viết lời nhắc quy tắc hay ngoặc đ�
 NHIỆM VỤ BẮT BUỘC:
 1. Đọc kỹ 3 bản nháp bên dưới → CHẮT LỌC những câu hook đắt nhất, chi tiết đời sống có hồn nhất và câu chuyện nguyên liệu hay nhất từ cả 3 bản để biên tập thành **1 BÀI FINAL XUẤT SẮC, HỢP XU HƯỚNG 2026**.
 2. TUYỆT ĐỐI KHÔNG tóm tắt cộc lốc thành 2–3 dòng! Bài \`caption\` Facebook PHẢI dài **150–230 chữ**, chia **4–6 đoạn ngắn cách nhau bằng \`\\n\\n\`** cho thoáng mắt trên điện thoại, đọc tự nhiên như người thật có gu viết.
-3. TUYỆT ĐỐI KHÔNG chép bất kỳ ghi chú nội bộ hay cụm kiểu "(CẤM ...)" vào bài. Chỉ viết thông tin chính xác từ Brand Guidelines & Menu 16 món (Cà phê Đắk Lắk, 100% Matcha Uji nguyên chất không pha trộn). Không nhồi cả bảng giá, chỉ nhắc tự nhiên 1–2 món đúng chủ đề.
+3. TUYỆT ĐỐI KHÔNG chép bất kỳ ghi chú nội bộ hay cụm kiểu "(CẤM ...)" vào bài. Chỉ viết thông tin chính xác từ Brand Guidelines & Menu 16 món (Cà phê Đắk Lắk, 100% Matcha Shizuoka nguyên chất không pha trộn). Không nhồi cả bảng giá, chỉ nhắc tự nhiên 1–2 món đúng chủ đề.
 4. \`imagePrompt\` (tiếng Anh, tỷ lệ 4:5): PHẢI mô tả ĐÚNG MÓN CHÍNH của bài viết (bài về cà phê thì chụp ly cà phê, bài về matcha thì chụp ly matcha!), ly nhựa trong **NẮP BẰNG (flat lid, strictly NO dome lid)**, thẩm mỹ tối giản Paris/Seoul boutique, điểm nhấn màu Chạm Ocean Blue (#0B4F8A) & Matcha Mist (#DCE6C9).
-5. \`contentAngle\`: Tóm tắt góc tiếp cận nội dung bằng tiếng Việt (VD: "POV sáng vội Q.5 + cà phê Đắk Lắk 15K") — KHÔNG ghi góc máy ảnh vào đây!
+5. \`contentAngle\`: Tóm tắt góc tiếp cận nội dung bằng tiếng Việt (VD: "POV sáng vội TP.HCM + cà phê Đắk Lắk 15K") — KHÔNG ghi góc máy ảnh vào đây!
 
 Trả về DUY NHẤT 1 JSON hợp lệ (không thêm chữ ngoài JSON):
 {"title":"Tiêu đề ngắn gọn","caption":"Bài Facebook 150-230 chữ chia 4-6 đoạn bằng \\n\\n","igCaption":"Phiên bản Instagram gọn, aesthetic, có xuống dòng","threadsCaption":"Phiên bản Threads dưới 400 ký tự, bắt trend, như câu nói thật","tiktokCaption":"Caption TikTok ngắn có hook hỏi ý kiến","hashtags":["#ChamCoffeeAndTea","#SongLaCham","#Quan5"],"cta":"Lời kêu gọi ghé quán / Zalo","imagePrompt":"English 4:5 editorial photo prompt matching the EXACT drink in caption, clear cup with flat lid (no dome lid)...","contentAngle":"Góc nội dung bằng tiếng Việt"}`;
@@ -614,12 +614,12 @@ async function researchTopicsWithAI(env, state, { count = 7, focus = "" } = {}) 
   const recent = (state.posts || []).slice(0, 30).map((p) => p.topic);
   const avoidList = [...new Set([...existing, ...recent])].slice(0, 45).map((s) => `- ${s}`).join("\n") || "(Chưa có)";
 
-  const sys = `Bạn là Giám Đốc Nội Dung & Nghiên Cứu Xu Hướng F&B 2026 cho ${CHAM_BRAND.name} (${CHAM_BRAND.address}, gần ĐH Sư Phạm, KHTN, ĐH Sài Gòn, dân văn phòng Quận 5/Quận 1; định vị ${CHAM_BRAND.positioning}).
-Nhiệm vụ: Tự research xu hướng mạng xã hội hiện tại (POV, storytelling đời thật, gu sống chậm, nhịp sống Sài Gòn Quận 5 ngày ${today}) để đề xuất đúng ${count} CHỦ ĐỀ BÀI VIẾT MỚI hoàn toàn, hợp thời, sắc nét, dễ kéo tương tác và chuyển đổi ra đơn.
+  const sys = `Bạn là Giám Đốc Nội Dung & Nghiên Cứu Xu Hướng F&B 2026 cho ${CHAM_BRAND.name} (${CHAM_BRAND.address}, gần ĐH Sư Phạm, KHTN, ĐH Sài Gòn, dân văn phòng TP.HCM/Quận 1; định vị ${CHAM_BRAND.positioning}).
+Nhiệm vụ: Tự research xu hướng mạng xã hội hiện tại (POV, storytelling đời thật, gu sống chậm, nhịp sống Sài Gòn – TP.HCM ngày ${today}) để đề xuất đúng ${count} CHỦ ĐỀ BÀI VIẾT MỚI hoàn toàn, hợp thời, sắc nét, dễ kéo tương tác và chuyển đổi ra đơn.
 QUY TẮC:
 - Chỉ dùng nguồn cà phê Đắk Lắk (Tây Nguyên) và các món nằm trong menu 16 món hiện tại.
 - Khi nhắc Matcha phải bám key: "${CHAM_BRAND.matchaKey}".
-- Rải đều 4 trụ cột: "Bán hàng & Món nổi bật", "Kiến thức Đắk Lắk & 100% Matcha Uji", "Tương tác & Đời sống Quận 5", "Ưu đãi & Dịp lễ / Thời tiết".
+- Rải đều 4 trụ cột: "Bán hàng & Món nổi bật", "Kiến thức Đắk Lắk & 100% Matcha Shizuoka", "Tương tác & Đời sống Sài Gòn – TP.HCM", "Ưu đãi & Dịp lễ / Thời tiết".
 - KHÔNG lặp lại bất kỳ ý tưởng nào trong danh sách đã có.
 Trả về ĐÚNG JSON thuần (không markdown thừa):
 {"topics":[{"topic":"Tiêu đề chủ đề cụ thể, hợp xu hướng 2026","pillar":"Tên 1 trong 4 trụ cột","hook":"Góc mở bài POV/insight 1 câu đánh trúng tim đen","targetDrink":"Tên món chính từ menu"}]}`;
@@ -673,7 +673,7 @@ async function pickTopic(env, state, custom = "") {
   }
   const u = (state.settings.topicBacklog || []).find((t) => !t.used);
   if (u) { u.used = true; return { topic: u.topic, pillar: u.pillar }; }
-  return { topic: "100% Matcha Uji nguyên chất không pha trộn & Cà phê Đắk Lắk từ 15K tại Chạm Q.5", pillar: "Bán hàng & Món nổi bật" };
+  return { topic: "100% Matcha Shizuoka nguyên chất không pha trộn & Cà phê Đắk Lắk từ 15K tại Chạm TP.HCM", pillar: "Bán hàng & Món nổi bật" };
 }
 async function createPost(env, state, { date, topic = "", pillar = "", publishTime = "" }) {
   const menu = await loadLiveMenu(env);
@@ -749,7 +749,7 @@ async function handleTelegramInner(env, update, msg, cb, chatId) {
         post.telegramMsgId = await sendDraftTg(env, chatId, post);
         await saveState(env, state);
       } else if (pid === "research") {
-        await tgCall(env, "sendMessage", { chat_id: chatId, text: "🔍 AI đang tự research xu hướng Q.5 & sinh 7 chủ đề mới..." });
+        await tgCall(env, "sendMessage", { chat_id: chatId, text: "🔍 AI đang tự research xu hướng TP.HCM & sinh 7 chủ đề mới..." });
         const { added, provider } = await researchTopicsWithAI(env, state, { count: 7 });
         await saveState(env, state);
         const lines = added.map((t, i) => `${i + 1}. <b>${escHtml(t.topic)}</b>\n   <i>${escHtml(t.pillar)}</i>`).join("\n");
@@ -853,7 +853,7 @@ async function handleTelegramInner(env, update, msg, cb, chatId) {
     });
   } else if (text.startsWith("/research_chu_de")) {
     const focus = text.replace("/research_chu_de", "").trim();
-    await tgCall(env, "sendMessage", { chat_id: chatId, text: `🔍 AI đang tự research bối cảnh Q.5 & menu live để sinh 7 chủ đề mới${focus ? ` (${focus})` : ""}...` });
+    await tgCall(env, "sendMessage", { chat_id: chatId, text: `🔍 AI đang tự research bối cảnh TP.HCM & menu live để sinh 7 chủ đề mới${focus ? ` (${focus})` : ""}...` });
     const { added, provider } = await researchTopicsWithAI(env, state, { count: 7, focus });
     await saveState(env, state);
     const lines = added.map((t, i) => `${i + 1}. <b>${escHtml(t.topic)}</b>\n   <i>${escHtml(t.pillar)}${t.targetDrink ? ` · ${escHtml(t.targetDrink)}` : ""}</i>`).join("\n");
@@ -882,7 +882,7 @@ async function handleTelegramInner(env, update, msg, cb, chatId) {
     await saveState(env, state);
   } else if (text.startsWith("/bai_nong")) {
     const idea = text.replace("/bai_nong", "").trim();
-    if (!idea) { await tgCall(env, "sendMessage", { chat_id: chatId, text: "👉 Nhập kèm ý tưởng, VD: /bai_nong Trời mưa Q.5 uống Matcha nóng" }); return; }
+    if (!idea) { await tgCall(env, "sendMessage", { chat_id: chatId, text: "👉 Nhập kèm ý tưởng, VD: /bai_nong Trời mưa TP.HCM uống Matcha nóng" }); return; }
     await tgCall(env, "sendMessage", { chat_id: chatId, text: "⚡ Đang viết bài nóng trong ~15 giây..." });
     const post = await createPost(env, state, { date: vnTodayISO(env, 0), topic: idea, pillar: "Tin nóng" });
     post.telegramMsgId = await sendDraftTg(env, chatId, post);

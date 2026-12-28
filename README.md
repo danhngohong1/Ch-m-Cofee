@@ -29,12 +29,12 @@ Kho lưu trữ chính thức chứa **toàn bộ hệ thống nhận diện thư
 | **Website chính** | `https://cham.info.vn` · mã nguồn [`web/`](web/) · hướng dẫn [`docs/deploy-cloudflare-matbao.md`](docs/deploy-cloudflare-matbao.md) |
 | **Web Quản Trị (Sổ Quỹ, Giá Cost 3 Size, Ca Trực & Nhân Sự)** | `https://manage.cham.info.vn` · mã nguồn [`budget/`](budget/) + [`functions/`](functions/) · hướng dẫn [`docs/deploy-budget-subdomain.md`](docs/deploy-budget-subdomain.md) *(tên miền cũ `budget.cham.info.vn` đã xóa)* |
 | **Web POS Order & VietQR** | `https://menu.cham.info.vn` · mã nguồn [`menu/`](menu/) + [`functions/api/pos/`](functions/api/pos/) · hướng dẫn [`docs/deploy-menu-subdomain.md`](docs/deploy-menu-subdomain.md) |
-| **Địa chỉ quán** | `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5` |
+| **Địa chỉ quán** | `31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM` |
 | **Google Maps** | `https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9` |
 | **Hotline / Zalo** | `0777 447 110` (`https://zalo.me/0777447110`) |
 | **Giờ mở cửa** | `Thứ 2 – Chủ Nhật · 07:00 – 22:00` |
 | **Tagline chính** | **`Sống là Chạm.`** *(Mở rộng 1: `Chạm hương nguyên bản, chạm khoảng bình an.` · Mở rộng 2: `Chạm vị đậm, chậm nhịp yên.`)* |
-| **Nguyên liệu & Key truyền thông** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) & **`100% Matcha Uji nguyên chất — Không pha trộn matcha khác`** |
+| **Nguyên liệu & Key truyền thông** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) & **`100% Matcha Shizuoka nguyên chất — Không pha trộn matcha khác`** |
 
 ---
 
@@ -152,7 +152,7 @@ Ch-m-Cofee/
 ├── AGENTS.md                              # Quy tắc BẮT BUỘC (Brand Rules, Tech Rules, QA Checklist)
 ├── CHANGELOG.md                           # Lịch sử dự án & Nhật ký các quyết định đã chốt/đã loại bỏ
 ├── web/                                   # Website chính thức (deploy lên https://cham.info.vn)
-│   ├── index.html                         # Trang chủ production (SEO, JSON-LD, 16 món S/M/L, 100% Matcha Uji)
+│   ├── index.html                         # Trang chủ production (SEO, JSON-LD, 16 món S/M/L, 100% Matcha Shizuoka)
 │   ├── images/                            # Ảnh tối ưu cho website (storefront, cups, og-cover)
 │   ├── robots.txt / sitemap.xml / _headers
 │   └── favicon.ico / app icons / site.webmanifest

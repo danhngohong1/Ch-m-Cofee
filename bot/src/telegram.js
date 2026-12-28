@@ -83,9 +83,9 @@ export function pickNextTopic(state, customTopic = "") {
     return { topic: unused.topic, pillar: unused.pillar };
   }
   const fallbackTopics = [
-    { topic: "100% Matcha Uji nguyên chất không pha trộn — đánh tay từng ly tại Chạm", pillar: "Kiến thức Đắk Lắk & 100% Matcha Uji" },
+    { topic: "100% Matcha Shizuoka nguyên chất không pha trộn — đánh tay từng ly tại Chạm", pillar: "Kiến thức Đắk Lắk & 100% Matcha Shizuoka" },
     { topic: "Cà phê Đắk Lắk chỉ từ 15K: Tỉnh táo nhẹ nhàng ngay 31 Nguyễn Văn Cừ", pillar: "Bán hàng & Món nổi bật" },
-    { topic: "Trà trái cây tươi giải nhiệt Quận 5 — Đào, Bưởi, Dâu, Nhãn, Vải Hoa Hồng", pillar: "Bán hàng & Món nổi bật" },
+    { topic: "Trà trái cây tươi giải nhiệt TP.HCM — Đào, Bưởi, Dâu, Nhãn, Vải Hoa Hồng", pillar: "Bán hàng & Món nổi bật" },
   ];
   return fallbackTopics[Math.floor(Math.random() * fallbackTopics.length)];
 }
@@ -180,7 +180,7 @@ export async function handleTelegramUpdate(update) {
       await saveState(state);
       await tgCall("sendMessage", {
         chat_id: chatId,
-        text: `✏️ Nhập yêu cầu sửa cho bài ngày ${post.date} (ví dụ: "ngắn gọn hơn, nhấn mạnh Matcha Uji 29K"):`,
+        text: `✏️ Nhập yêu cầu sửa cho bài ngày ${post.date} (ví dụ: "ngắn gọn hơn, nhấn mạnh Matcha Shizuoka 29K"):`,
       });
     } else if (action === "skip") {
       post.status = "skipped";
@@ -336,7 +336,7 @@ export async function handleTelegramUpdate(update) {
   } else if (text.startsWith("/bai_nong")) {
     const idea = text.replace("/bai_nong", "").trim();
     if (!idea) {
-      await tgCall("sendMessage", { chat_id: chatId, text: "👉 Gõ kèm ý tưởng, ví dụ: /bai_nong Trời mưa Q.5 ghé Chạm uống Matcha nóng" });
+      await tgCall("sendMessage", { chat_id: chatId, text: "👉 Gõ kèm ý tưởng, ví dụ: /bai_nong Trời mưa TP.HCM ghé Chạm uống Matcha nóng" });
       return { ok: true };
     }
     await tgCall("sendMessage", { chat_id: chatId, text: "⚡ Đang viết bài nóng trong 15 giây..." });

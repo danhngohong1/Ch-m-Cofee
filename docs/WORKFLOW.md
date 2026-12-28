@@ -8,7 +8,7 @@ Tài liệu này hướng dẫn **quy trình chuẩn (SOP)** cho từng phân h�
 ## 1. Checklist Bắt đầu trong 5 phút (Onboarding)
 
 1. Đọc [`HANDOVER.md`](../HANDOVER.md) — nắm toàn bộ 3 hệ thống web, bảng giá 16 món × 3 size S/M/L, phân quyền nhân sự & danh sách file in ấn.
-2. Đọc [`AGENTS.md`](../AGENTS.md) — nắm toàn bộ **Rule bắt buộc** (5 màu, font `Cham Optima`, ly nắp bằng, Đắk Lắk cấm "Cầu Đất", key `100% Matcha Uji không pha trộn`, không seed data giả).
+2. Đọc [`AGENTS.md`](../AGENTS.md) — nắm toàn bộ **Rule bắt buộc** (5 màu, font `Cham Optima`, ly nắp bằng, Đắk Lắk cấm "Cầu Đất", key `100% Matcha Shizuoka không pha trộn`, không seed data giả).
 3. Đọc [`CHANGELOG.md`](../CHANGELOG.md) — nắm **các quyết định đã chốt và các phương án đã bác bỏ** để không làm lại sai hướng.
 4. Kéo code mới nhất trước khi làm:
    ```powershell
@@ -33,7 +33,7 @@ Tài liệu này hướng dẫn **quy trình chuẩn (SOP)** cho từng phân h�
 
 ### Quy trình A — Cập nhật Website Chính (`https://cham.info.vn`)
 1. Sửa trực tiếp [`web/index.html`](../web/index.html) (menu, giá 3 size S/M/L, link Facebook/Instagram/TikTok/GrabFood/ShopeeFood, ảnh trong `web/images/`).
-2. Giữ đồng bộ các thông tin chính thức (Địa chỉ `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5`, Hotline/Zalo `0777 447 110`, Google Maps, giờ mở cửa `07:00 – 22:00`, key `100% Matcha Uji nguyên chất — không pha trộn`) trong cả JSON-LD, Hero, Menu, Ghé Quán và Footer.
+2. Giữ đồng bộ các thông tin chính thức (Địa chỉ `31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM`, Hotline/Zalo `0777 447 110`, Google Maps, giờ mở cửa `07:00 – 22:00`, key `100% Matcha Shizuoka nguyên chất — không pha trộn`) trong cả JSON-LD, Hero, Menu, Ghé Quán và Footer.
 3. Kiểm tra hiển thị cả **Mobile (`390×844`)** và **PC (`1280×820`)**.
 4. `git push origin main` → Cloudflare Pages tự động cập nhật trong ~15–30 giây.
 
@@ -82,7 +82,7 @@ Tài liệu này hướng dẫn **quy trình chuẩn (SOP)** cho từng phân h�
    - `docs/flyer-mua2tang1-a5.html`
    - `docs/visit-card-spec.html`
 2. Đảm bảo tuân thủ tuyệt đối:
-   - Font **`Cham Optima`**, 5 màu chuẩn, ly **nắp bằng**, nguồn cà phê **Đắk Lắk**, key **`100% Matcha Uji · Không pha trộn`**, QR Zalo `0777 447 110`, địa chỉ `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5`.
+   - Font **`Cham Optima`**, 5 màu chuẩn, ly **nắp bằng**, nguồn cà phê **Đắk Lắk**, key **`100% Matcha Shizuoka · Không pha trộn`**, QR Zalo `0777 447 110`, địa chỉ `31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM`.
    - **KHÔNG dùng CSS `radial-gradient()`** (gây lỗi ám hồng `/ShadingType 3` khi in) — dùng ảnh nền phẳng `assets/print/bg-blend-*.png`.
 3. Xuất PDF bằng Microsoft Edge Headless (dùng lệnh PowerShell trong [`HANDOVER.md`](../HANDOVER.md) Mục 5.3) và **xác nhận `ShadingType3=0`** trước khi gửi xưởng in hoặc commit.
 
@@ -104,5 +104,5 @@ Tài liệu này hướng dẫn **quy trình chuẩn (SOP)** cho từng phân h�
 ## 5. Việc Có Thể Làm Tiếp (Optional Next Backlog)
 
 1. Gắn link mạng xã hội / app giao hàng chính thức (Facebook, Instagram, TikTok, GrabFood, ShopeeFood) vào [`web/index.html`](../web/index.html) khi quán mở gian hàng.
-2. Thay ảnh mockup mặt tiền & đồ uống trong `web/images/` bằng ảnh chụp thực tế tại quán `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5` sau khi khai trương.
+2. Thay ảnh mockup mặt tiền & đồ uống trong `web/images/` bằng ảnh chụp thực tế tại quán `31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM` sau khi khai trương.
 3. Khi đổi chương trình khuyến mãi mới (thay cho "Mua 2 Tặng 1"), nhân bản `docs/standee-mua2tang1-80x200cm.html` & `docs/flyer-mua2tang1-a5.html`, giữ nguyên bộ khung `Cham Optima` + bộ ly tách nền `assets/menu-cups/` + nền phẳng `bg-blend-*.png`.

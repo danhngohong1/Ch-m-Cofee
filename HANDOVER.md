@@ -10,7 +10,7 @@
 | Hạng mục | Giá trị chính thức (Bắt buộc dùng đồng bộ mọi nơi) |
 |---|---|
 | **Tên thương hiệu** | **Chạm Coffee & Tea** *(wordmark: `CHẠM / COFFEE & TEA`, icon: `C.`)* |
-| **Địa chỉ quán** | **`31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5`** |
+| **Địa chỉ quán** | **`31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM`** |
 | **Hotline / Zalo** | **`0777 447 110`** (`tel:0777447110` · `https://zalo.me/0777447110`) |
 | **Giờ mở cửa** | **`Thứ 2 – Chủ Nhật · 07:00 – 22:00`** |
 | **Google Maps** | `https://maps.app.goo.gl/hjyUwo9rfRnxtBXU9` |

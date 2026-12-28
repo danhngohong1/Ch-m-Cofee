@@ -10,6 +10,7 @@
 | Hạng mục | Giá trị chính thức |
 |---|---|
 | **Tên thương hiệu** | **Chạm Coffee & Tea** *(wordmark viết hoa: `CHẠM / COFFEE & TEA`, icon rút gọn: `C.`)* |
+| **Địa chỉ quán** | **`31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM`** *(KHÔNG ghi "Quận 5" hay "Q.5" theo địa giới mới)* |
 | **Website chính** | `https://cham.info.vn` *(Cloudflare Pages — build output: `web`)* |
 | **Web Quản Trị (Sổ Quỹ, Giá Cost & Ca Trực)** | `https://manage.cham.info.vn` *(Cloudflare Pages — build output: `budget` + D1 `DB`)* |
 | **Web POS Order & VietQR** | `https://menu.cham.info.vn` *(Cloudflare Pages — build output: `menu` + D1 `DB` + RBAC Auth)* |
@@ -19,8 +20,8 @@
 | **Tagline chính** | **`Sống là Chạm.`** |
 | **Tagline mở rộng 1** | `Sống là Chạm — Chạm hương nguyên bản, chạm khoảng bình an.` |
 | **Tagline mở rộng 2** | `Sống là Chạm — Chạm vị đậm, chậm nhịp yên.` |
-| **Nguồn nguyên liệu** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) & **100% Matcha Uji Nhật Bản (không pha trộn matcha khác)** |
-| **Key truyền thông Matcha** | **`100% Matcha Uji nguyên chất — Không pha trộn matcha khác.`** |
+| **Nguồn nguyên liệu** | Cà phê thủ công **Đắk Lắk** (Tây Nguyên) & **100% Matcha Shizuoka Nhật Bản (không pha trộn matcha khác)** |
+| **Key truyền thông Matcha** | **`100% Matcha Shizuoka nguyên chất — Không pha trộn matcha khác.`** |
 | **Thành viên quỹ chung** | `Nhung`, `Đức` |
 
 ---
@@ -43,7 +44,7 @@
    - Bảng hiệu mặt bằng tuân thủ đúng phương án đã chốt: **1 hộp đèn `CHẠM` duy nhất**, còn lại dùng **biểu tượng `C.`** (tránh lặp chữ `CHẠM` nhiều lần).
 4. **Quy tắc Nội dung & Từ khóa Cấm:**
    - Nguồn cà phê **chỉ ghi Đắk Lắk** (hoặc Tây Nguyên — Đắk Lắk). **TUYỆT ĐỐI KHÔNG dùng từ "Cầu Đất"**.
-   - Key truyền thông Matcha bắt buộc: **100% Matcha Uji nguyên chất — không pha trộn matcha khác** (luôn nhấn mạnh khi giới thiệu nhóm Matcha trên website, menu, tờ rơi, standee và social).
+   - Key truyền thông Matcha bắt buộc: **100% Matcha Shizuoka nguyên chất — không pha trộn matcha khác** (luôn nhấn mạnh khi giới thiệu nhóm Matcha trên website, menu, tờ rơi, standee và social).
    - Phong cách thiết kế **thuần tối giản (Pure Minimalist)**: không thêm hình ly/ảnh rườm rà vào banner Digital Kit, không dùng emoji thay cho icon SVG trong giao diện web.
    - Luôn giữ các thông tin liên hệ chính thức đồng bộ ở tất cả các file khi có cập nhật (`web/index.html`, `docs/brand-guidelines.md`, `docs/website-plan.md`, `docs/website-preview.html`, `README.md`).
 

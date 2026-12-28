@@ -19,29 +19,29 @@ const DEFAULT_SETTINGS = {
   },
   guideline: [
     "Giọng văn tối giản, gần gũi, tinh tế như người bạn có gu rủ đi uống nước; xưng 'Chạm' – 'bạn'.",
-    "Mở bài 2 dòng đầu phải đánh trúng bối cảnh thật (trưa nắng Quận 5, chiều buồn ngủ văn phòng, thèm matcha nguyên chất).",
+    "Mở bài 2 dòng đầu phải đánh trúng bối cảnh thật (trưa nắng TP.HCM, chiều buồn ngủ văn phòng, thèm matcha nguyên chất).",
     "Độ dài 120–220 chữ, chia đoạn ngắn dễ đọc trên điện thoại, tối đa 2–3 emoji.",
     "Tuyệt đối tránh văn sáo rỗng kiểu AI ('không chỉ là X mà còn là Y', 'đừng bỏ lỡ', 'hãy đến và trải nghiệm').",
-    "Khi nhắc Matcha phải nhấn key: 100% Matcha Uji nguyên chất — Không pha trộn matcha khác.",
+    "Khi nhắc Matcha phải nhấn key: 100% Matcha Shizuoka nguyên chất — Không pha trộn matcha khác.",
     "Khi nhắc Cà phê chỉ ghi Đắk Lắk — tuyệt đối cấm từ 'Cầu Đất'."
   ].join("\n"),
   samplePosts: [
-    "3 giờ chiều ở Nguyễn Văn Cừ, mắt bắt đầu díu mà việc vẫn còn nửa trang.\nMột ly Bạc Xỉu 3 tầng lạnh buốt — sữa tươi Dalat Milk béo nhẹ, cà phê Đắk Lắk đậm vừa đủ tỉnh táo, giá chỉ 20K (Size S) hoặc 25K (Size M).\nGhé Chạm làm một ngụm rồi chạy tiếp nha.\n📍 31 Nguyễn Văn Cừ, Q.5 · Zalo đặt nhanh: 0777 447 110"
+    "3 giờ chiều ở Nguyễn Văn Cừ, mắt bắt đầu díu mà việc vẫn còn nửa trang.\nMột ly Bạc Xỉu 3 tầng lạnh buốt — sữa tươi Dalat Milk béo nhẹ, cà phê Đắk Lắk đậm vừa đủ tỉnh táo, giá chỉ 20K (Size S) hoặc 25K (Size M).\nGhé Chạm làm một ngụm rồi chạy tiếp nha.\n📍 31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM · Zalo đặt nhanh: 0777 447 110"
   ],
   contentMix: [
     { pillar: "Bán hàng & Món nổi bật", ratio: 40 },
-    { pillar: "Kiến thức Đắk Lắk & 100% Matcha Uji", ratio: 30 },
-    { pillar: "Tương tác & Đời sống Quận 5", ratio: 20 },
+    { pillar: "Kiến thức Đắk Lắk & 100% Matcha Shizuoka", ratio: 30 },
+    { pillar: "Tương tác & Đời sống Sài Gòn – TP.HCM", ratio: 20 },
     { pillar: "Ưu đãi & Dịp lễ / Thời tiết", ratio: 10 }
   ],
   topicBacklog: [
-    { topic: "Vì sao Chạm chọn 100% Matcha Uji không pha trộn dù giá vốn cao hơn?", pillar: "Kiến thức Đắk Lắk & 100% Matcha Uji", used: false },
-    { topic: "Cà phê Đắk Lắk chỉ từ 15K: Gu sáng nhanh gọn cho dân văn phòng & sinh viên Q.5", pillar: "Bán hàng & Món nổi bật", used: false },
-    { topic: "Trưa nóng Sài Gòn: Chọn Trà Bưởi thanh mát hay Trà Vải Hoa Hồng thơm dịu?", pillar: "Tương tác & Đời sống Quận 5", used: false },
+    { topic: "Vì sao Chạm chọn 100% Matcha Shizuoka không pha trộn dù giá vốn cao hơn?", pillar: "Kiến thức Đắk Lắk & 100% Matcha Shizuoka", used: false },
+    { topic: "Cà phê Đắk Lắk chỉ từ 15K: Gu sáng nhanh gọn cho dân văn phòng & sinh viên TP.HCM", pillar: "Bán hàng & Món nổi bật", used: false },
+    { topic: "Trưa nóng Sài Gòn: Chọn Trà Bưởi thanh mát hay Trà Vải Hoa Hồng thơm dịu?", pillar: "Tương tác & Đời sống Sài Gòn – TP.HCM", used: false },
     { topic: "Sữa Tươi Bơ foam sánh mịn — món best-seller cho buổi chiều cần nạp năng lượng", pillar: "Bán hàng & Món nổi bật", used: false },
-    { topic: "Hậu trường đánh tay Matcha Uji bằng chổi Chasen cho từng ly tại Chạm", pillar: "Kiến thức Đắk Lắk & 100% Matcha Uji", used: false },
+    { topic: "Hậu trường đánh tay Matcha Shizuoka bằng chổi Chasen cho từng ly tại Chạm", pillar: "Kiến thức Đắk Lắk & 100% Matcha Shizuoka", used: false },
     { topic: "Team béo ngậy không thể bỏ qua: Sữa tươi Oreo Phô Mai Dằm & Trà Sữa Chuối", pillar: "Bán hàng & Món nổi bật", used: false },
-    { topic: "Chủ Nhật chậm nhịp: Ngồi Chạm làm ly Matcha Latte Chuối 2 tầng cực êm", pillar: "Tương tác & Đời sống Quận 5", used: false }
+    { topic: "Chủ Nhật chậm nhịp: Ngồi Chạm làm ly Matcha Latte Chuối 2 tầng cực êm", pillar: "Tương tác & Đời sống Sài Gòn – TP.HCM", used: false }
   ],
 };
 

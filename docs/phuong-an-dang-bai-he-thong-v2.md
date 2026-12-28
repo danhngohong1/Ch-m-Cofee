@@ -1,6 +1,6 @@
 # PHƯƠNG ÁN HỆ THỐNG TỰ ĐỘNG ĐĂNG BÀI FANPAGE — PHIÊN BẢN NÂNG CẤP (V2)
 
-> **Dự án:** Chạm Coffee & Tea (`31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5`)  
+> **Dự án:** Chạm Coffee & Tea (`31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM`)  
 > **Ngày lập:** 15/12/2026 · **Nâng cấp từ:** `Phuong an dang bai he thong.docx` (@Nhung)  
 > **Mục tiêu V2:** Nâng chất lượng bài viết lên mức **tự nhiên như người thật, đúng nhận diện Chạm 100%** bằng kiến trúc **Hội đồng 3 AI Free + 1 AI Đầu Não biên tập**, đồng thời hạ chi phí vận hành xuống **`0 ₫/tháng`** và chống hết quota sạch luật.
 
@@ -32,7 +32,7 @@ Thay vì giao toàn bộ việc nghĩ ý tưởng, viết hook và biên tập c
   Gemini 4 Hydrogen          Groq (Llama 3.3 70B)        OpenRouter :free /
   (Google AI Studio Free)    (Free Tier)                 Cloudflare Workers AI
   • Storytelling nhẹ nhàng   • 2 dòng đầu dừng lướt      • Sâu về Đắk Lắk &
-  • Nhịp điệu "Sống là Chạm" • Cấu trúc ngắn, bắt trend    100% Matcha Uji
+  • Nhịp điệu "Sống là Chạm" • Cấu trúc ngắn, bắt trend    100% Matcha Shizuoka
           │                            │                            │
           └────────────────────────────┼────────────────────────────┘
                                        ▼
@@ -49,13 +49,13 @@ Thay vì giao toàn bộ việc nghĩ ý tưởng, viết hook và biên tập c
 ```
 
 ### Bộ 6 Tiêu Chí Bắt Buộc Của AI Đầu Não (Brand Guard + Copywriting Rules)
-1. **Hook 2 dòng đầu:** Phải chạm đúng bối cảnh thực tế (trưa nóng Quận 5, chiều buồn ngủ văn phòng, thèm matcha thật không bị bột/chát...) — tuyệt đối không mở bài chung chung.
+1. **Hook 2 dòng đầu:** Phải chạm đúng bối cảnh thực tế (trưa nóng TP.HCM, chiều buồn ngủ văn phòng, thèm matcha thật không bị bột/chát...) — tuyệt đối không mở bài chung chung.
 2. **Không dính "mùi văn AI":** Tự động loại bỏ các cấu trúc sáo rỗng (*"không chỉ là X mà còn là Y"*, *"đừng bỏ lỡ"*, *"hãy đến và trải nghiệm ngay hôm nay"*, liệt kê 3 vế giả tạo, nhồi quá 3–4 emoji).
 3. **Đúng 100% sự thật sản phẩm Chạm:**
    - Giá bán chỉ lấy từ D1 (`15K–49K`, đủ 3 size `S 360ml / M 500ml / L 700ml`, bỏ hoàn toàn *Coffee Kem Muối*).
    - Cà phê chỉ ghi **Đắk Lắk** (Tây Nguyên) — **cấm tuyệt đối từ "Cầu Đất"**.
-   - Key truyền thông Matcha bắt buộc: **`100% Matcha Uji nguyên chất — Không pha trộn matcha khác`**.
-   - Thông tin cố định: `31 Nguyễn Văn Cừ, P. Chợ Quán, Quận 5` · Hotline/Zalo `0777 447 110` · `07:00 – 22:00` · `cham.info.vn`.
+   - Key truyền thông Matcha bắt buộc: **`100% Matcha Shizuoka nguyên chất — Không pha trộn matcha khác`**.
+   - Thông tin cố định: `31 Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM` · Hotline/Zalo `0777 447 110` · `07:00 – 22:00` · `cham.info.vn`.
 4. **Prompt ảnh 4:5 chuẩn nhận diện:** Tự động đính kèm 5 mã màu chuẩn (`#0B4F8A`, `#DCE6C9`, `#111315`, `#FFFFFF`, `#F5F7FA`), ly nhựa **nắp bằng (flat lid)**, phong cách tối giản tinh tế để người duyệt copy tạo ảnh đẹp ngay lần đầu.
 5. **Chống trùng lặp 30 ngày:** Đối chiếu lịch sử 30 bài gần nhất trong Database để không lặp lại chủ đề, góc tiếp cận hay món vừa đăng hôm trước.
 6. **Lưu sẵn phương án #2:** Nếu người duyệt bấm **Viết lại**, Đầu Não chuyển ngay sang góc tiếp cận khác (Cảm xúc / Kiến thức nguyên liệu / Hài hước gần gũi) thay vì viết na ná bản cũ.
@@ -116,11 +116,11 @@ Thay vì giao toàn bộ việc nghĩ ý tưởng, viết hook và biên tập c
 |---|---|---|
 | **1. Hồ sơ Fanpage** | Google Sheet (`Guideline`) | Sẵn sàng: Giọng tối giản, gần gũi, tinh tế; xưng *"Chạm"* – *"bạn"*; tối đa 2–3 emoji |
 | **2. Sản phẩm & Giá chuẩn** | **Tự động đọc từ D1** (`manage.cham.info.vn`) | **Đã có 100%:** 16 món × 3 size S/M/L (`15K–49K`), Topping `+5K/+7K` |
-| **3. Tỉ lệ nhóm nội dung** | Google Sheet (`Lịch`) | Đề xuất: `40%` Bán hàng/Món · `30%` Kiến thức Đắk Lắk & 100% Matcha Uji · `20%` Tương tác/Đời sống Q.5 · `10%` Dịp lễ/Ưu đãi |
+| **3. Tỉ lệ nhóm nội dung** | Google Sheet (`Lịch`) | Đề xuất: `40%` Bán hàng/Món · `30%` Kiến thức Đắk Lắk & 100% Matcha Shizuoka · `20%` Tương tác/Đời sống TP.HCM · `10%` Dịp lễ/Ưu đãi |
 | **4. Bài mẫu (5–10 bài)** | Google Sheet (`Guideline`) | Cần Nhung/Đức dán thêm 5 bài ưng ý + 2 bài không thích để Đầu Não học gu |
 | **5. Điều cấm (Guardrails)** | Khóa cứng trong Code + Sheet | **Đã có 100%:** Cấm *"Cầu Đất"*, cấm món *Coffee Kem Muối*, cấm chê đối thủ, cấm từ dễ bị Meta bóp reach |
 | **6. Guideline Ảnh 4:5** | Khóa cứng trong Code + Sheet | **Đã có 100%:** 5 màu chuẩn Chạm, ly nắp bằng (`flat lid`), tối giản, font `Cham Optima` |
-| **7. Tiêu chí nghiên cứu** | Google Sheet (`Tiêu chí`) | Dịp lễ tháng, thời tiết Sài Gòn, giờ tan tầm/trưa khu vực Nguyễn Văn Cừ Q.5 |
+| **7. Tiêu chí nghiên cứu** | Google Sheet (`Tiêu chí`) | Dịp lễ tháng, thời tiết Sài Gòn, giờ tan tầm/trưa khu vực Nguyễn Văn Cừ, P. Chợ Quán, TP.HCM |
 
 ---
 
